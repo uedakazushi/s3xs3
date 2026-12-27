@@ -1,4 +1,4 @@
-"""Exact fan and meridian identities in s3xs3, §13 (Python 3, SymPy)."""
+"""Exact chart, period and meridian identities in s3xs3, §§9, 13 (Python 3, SymPy)."""
 from sympy import Matrix, symbols
 
 
@@ -24,5 +24,40 @@ def check_fan():
     print("Index 19, four smooth cones, projected determinants and meridian relation verified.")
 
 
+def check_twists():
+    # Rows are characters of (X,Y,t).  Inversion sends (X,Y) to (t/X,1/Y).
+    l, a, d, u, v, tau = symbols("l a d u v tau")
+    inversion = Matrix([[-1, 0, 1], [0, -1, 0], [0, 0, 1]])
+    swap = Matrix([[0, 1, 0], [1, 0, 0], [0, 0, -1]])
+
+    def chart_a(k):
+        return Matrix([[1, 0, -k], [-1, 0, k+1], [0, 1, -k]])
+
+    def chart_b(k):
+        return Matrix([[0, 1, -k], [0, -1, k+1], [1, 0, -k-1]])
+
+    assert chart_a(-l)*inversion == swap*chart_a(l)
+    assert chart_b(-l-1)*inversion == swap*chart_b(l)
+    # Ordered sums of positive meridians. First use the component meeting zero.
+    def sums(x, y):
+        return Matrix([[x, x+1], [y, y]])
+
+    assert sums(-a-1, -d) == -sums(a, d)*Matrix([[0, 1], [1, 0]])
+    assert sums(a, d).det() == -d
+    # Integer logarithm of d(uD0+vD1) restricted to the two quotient periods.
+    character = Matrix([[d*(v-u), u-a*(v-u)]])
+    assert (character*sums(a, d)).expand() == Matrix([[d*u, d*v]])
+    period = (character*Matrix([-tau, 1]))[0]
+    assert (period - (u*(1+a+d*tau) - v*(a+d*tau))).expand() == 0
+    # Columns in H_1(P): five simple values, infinity twice, and o.
+    boundary = Matrix.eye(8)
+    boundary[:, 6] = boundary[:, 5] + Matrix.eye(8)[:, 6]
+    boundary[:, 7] = Matrix([-1]*6+[a, d])
+    assert boundary.det() == d
+    assert (boundary.subs(d, 0)*Matrix([1]*5+[1+a, -a, 1])).is_zero_matrix
+    print("Twist involution, signed boundary, primitive kernel and periods verified.")
+
+
 if __name__ == "__main__":
+    check_twists()
     check_fan()

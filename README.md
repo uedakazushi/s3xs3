@@ -1,12 +1,12 @@
 # $S^3\times S^3$ 上の正則体積形式と変形
 
-2026-12-28 / v1.1　[研究方針](research/PLAN.md)・[研究ノート](research/NOTES.md)・[作業指示](AGENTS.md)・[文献](papers/references.bib)
+2026-12-28 / v1.2　[研究方針](research/PLAN.md)・[研究ノート](research/NOTES.md)・[作業指示](AGENTS.md)・[文献](papers/references.bib)
 
 正則な標準束が自明な $M_1$ の双正則同型類と変形同値類を分類する。$M_1=S^3\times S^3$、$M_N=\#_N(S^3\times S^3)$ とする。問題 C は $M_1$ 上で標準束自明かつ $\partial\bar\partial$ 補題を満たす複素構造の存在問題である。 代数次元が正の既知の例は問題 C の解にはならない。構成稿の公表、正の代数次元の完全分類、代数次元零での存在問題を独立の課題として進める。
 
 | 課題別の開始指示とノート | 最初の目標 | 主な編集先 |
 | --- | --- | --- |
-| [2　構成と剛性](research/tasks/construction.md) | 定理1.1・1.2・系1.3の証明と先行研究の照合 | [構成稿](papers/s3xs3.tex) §§1–8 |
+| [2　構成と剛性](research/tasks/construction.md) | 局所同型類と周期ごとの個数の公表準備 | [構成稿](papers/s3xs3.tex) §§1–9 |
 | [3　正の代数次元](research/tasks/positive-dimension.md) | 多重ファイバーの大域実現と非存在 | [既約台](papers/sections/irreducible-fibres.tex)・[横断曲線の商](papers/sections/multiple-critical.tex)・[臨界スキーム](papers/sections/critical-algebra.tex)・[剛性](papers/sections/reduced-rigidity.tex) |
 | [4　代数次元零](research/tasks/zero-dimension.md) | 大域正則場が消えるときの一次変形 | [二つの場の障害](papers/sections/zero-dimension-fields.tex) |
 
@@ -16,13 +16,15 @@
 
 ## 標準束が正則に自明な $S^3\times S^3$
 
-[構成稿の定理 1.1](papers/s3xs3.tex) で、代数次元一で互いに双有理型同値でない構造を無限個構成する。分類稿 §9 の必要条件から選んだ $I_{19}+5I_1$ 型の楕円 K3 曲面を使う。二成分のメリディアンの差が固定楕円曲線上の原始方向を記録する。全空間は単連結で整数第二ホモロジーが零。標準束の自明性だけを課した存在問題にはこれで肯定的な解が得られるが、有効因子があるため問題 C の ∂∂̄ 補題は満たさない。構成稿は独立に読める研究草稿である。
+[構成稿の定理 1.1](papers/s3xs3.tex) で $I_{19}+5I_1$ 型の楕円 K3 曲面から代数次元一の構造を無限個構成する。全空間は単連結で整数第二ホモロジーが零。特異値も含め底の上で局所的に同じ族にできる。有効因子があるため問題 C の条件は満たさない。
+
+**局所同型類の分類**　[構成稿 9.3–9.8](papers/sections/translation-twists.tex) で固定した局所同型類のうち全空間が球面の積となるものは、双有理型を除いて整数一つで尽くされる。基底と充填も動かすと、二つの Hopf 成分の直線束から得られる周期は $(1+i\sqrt{19})/2$ のモジュラー群軌道を動く。各点の逆像は18個か19個で、実 K3 曲面上の相対周期の評価から両方の個数が無限回現れる。対象はこの構成の範囲に限る。
 
 **存在の新規性**　[文献比較](research/tasks/construction.md#標準束自明な一個の積についての文献判定) と構成稿 §1 を参照。標準束が正則に自明な一個の積の先行例は確認できていない。通常の Clemens 型平滑化は $b_3\ge4$、既知の同じ積上のトーラス族は標準束が非自明。単連結な三次元多様体上の大域正則接触形式には K3 上の主楕円束に先例があり、$b_2=20$ である。優先権は未確定。
 
 **[Lean 形式化](https://github.com/uedakazushi/s3xs3-lean)**　専用リポジトリ v1.0 は標準積での存在一例について形式検証完了を報告。[目標](https://github.com/uedakazushi/s3xs3-lean/blob/main/S3xS3/Statement.lean) と [最終定理](https://github.com/uedakazushi/s3xs3-lean/blob/main/Bridge/Final.lean) を照合した。この検証は無限性、倉西環や本稿の他の結論には及ばない。
 
-構成稿の定理 1.2 で $h^1(T_X)=h^2(T_X)=1$、倉西局所環は $\mathbf C\{t\}/(t^2)$。唯一の一次変形方向は正則体積形式を失い、二次に延びない。系 1.3 では異なる二例は特異ファイバーを許しても同一の既約な底上の固有平坦族にファイバーとして共存できない。Reid §8 は大きな $N$ と Moishezon 空間の変形を考えるため、原問は残る。
+構成稿の定理 1.2 で $h^1(T_X)=h^2(T_X)=1$、倉西局所環は $\mathbf C\{t\}/(t^2)$。唯一の一次変形方向は正則体積形式を失い、二次に延びない。[定理 8.3・系 8.4](papers/sections/infinitesimal-picard.tex) で有限基本群の構成例について全 Artin 底上の直線束を決定し、中心で自明な普遍直線束のコホモロジーを計算した。球面の積では非自明な一次変形に延びる直線束は自明束だけである。系 1.3 では異なる二例は特異ファイバーを許しても同一の既約な底上の固有平坦族にファイバーとして共存できない。Reid §8 は大きな $N$ と Moishezon 空間の変形を考えるため、原問は残る。
 
 定理 1.4–1.5・系 1.6 では正規で標準因子が捩れの双有理型モデルの一意性を示し、任意の正整数 $r,d$ に対して $\pi_1=\mathbf Z/d$、$H_2=\mathbf Z/r$、$b_3=2$ の例を得る。自己同型群は位数 $r$ の自由に作用する巡回群。$r=d=1$ が上の球面の積である。
 
@@ -97,6 +99,7 @@ python3 scripts/elliptic_cm.py
 python3 scripts/cm_orders.py
 python3 scripts/contact_sphere.py
 python3 scripts/angle_change.py
+python3 scripts/real_period.py
 python3 scripts/reeb_period.py
 ```
 
@@ -104,7 +107,8 @@ python3 scripts/reeb_period.py
 | --- | --- |
 | [cm_orders.py](scripts/cm_orders.py) | 分類稿命題 9.12・系 9.17・10.13。島田・張の表2の格子データ、局所条件、判別形式の埋込みと被約二元形式の計算。Python 3.8 以上の標準ライブラリのみ |
 | [reeb_period.py](scripts/reeb_period.py) | 分類稿 §15 の周期恒等式、Hessian の行列式、Fourier 係数の倍率、反転係数の第7次までと法 1–128 の原始剰余類数、15.15 の局所因子と形式的な鏡像対の順序付き計数。Python 3 と SymPy |
-| [angle_change.py](scripts/angle_change.py) | 構成稿定理 13.4・命題 13.6 の四つの錐の単模性、射影行列式とメリディアンの関係。Python 3 と SymPy |
+| [angle_change.py](scripts/angle_change.py) | 構成稿 §§9, 13 の局所反転、メリディアンの向き、直線束の周期、四つの錐の単模性と射影行列式。Python 3 と SymPy |
+| [real_period.py](scripts/real_period.py) | 構成稿補題 9.8 の多項式、根の範囲と対数不等式を有理数で検算。Python 3.8 以上と SymPy |
 | [elliptic_cm.py](scripts/elliptic_cm.py) | 分類稿定理 9.10・系 9.11 の小平型の整数列挙。Python 3.8 以上の標準ライブラリのみ |
 | [contact_sphere.py](scripts/contact_sphere.py) | 分類稿 §11 の整数格子、平行移動、外積の不変部分を検査する。Python 3 と SymPy |
 

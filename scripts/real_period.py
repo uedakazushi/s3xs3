@@ -1,0 +1,65 @@
+"""Exact inequalities of Lemma 9.8. No numerical quadrature. Python 3 + SymPy."""
+from fractions import Fraction as Q
+from math import isqrt
+
+from sympy import Poly, Rational, expand, symbols
+
+
+def check_polynomials():
+    # Schütt--Top, arXiv:math/0510063, Proposition 1.1.
+    t = symbols("t")
+    f = Poly.from_list([1, 6, 21, 50, 86, 114, 109, 74, 28], t).as_expr()
+    g = Poly.from_list([1, 9, 45, 156, 408, 846, 1416, 1932, 2136, 1873,
+                        Rational(2517, 2), Rational(1167, 2), Rational(299, 2)], t).as_expr()
+    p = Poly.from_list([4, 15, 38, 61, 62, 59], t).as_expr()
+    assert expand(4*(g**2-f**3)-27*p) == 0
+    assert expand(p.diff(t)-5*(2*t**2+3*t)**2) == 69*t**2+122*t+62
+    assert 122**2 < 4*69*62
+    for expr in [f**3-361*p, 7*f.subs(t, -2-t)-3*f, -5*p.subs(t, -2-t)-p]:
+        assert min(Poly(expr, t).all_coeffs()) >= 0
+
+    left, right = Rational(-187, 100), Rational(-467, 250)
+    assert -17 < 100*p.subs(t, left) < -16 and p.subs(t, right) > 0
+    assert g.subs(t, left) < 0
+    assert min(Poly(f.subs(t, right-t) - Rational(122, 100), t).all_coeffs()) > 0
+    assert Q(122, 100)**3 > Q(27, 4)*Q(17, 100)
+    # On [0,1] combine -2*t^7 and -6*t^5 with 7*t^6 and 11*t^4.
+    coeffs = Poly(f.subs(t, t-1), t).all_coeffs()
+    assert coeffs == [1, -2, 7, -6, 11, 4, 0, 12, 1]
+    assert sum(max(0, a) for a in coeffs) <= 36
+    assert g.subs(t, -1) > 0 and 36**3 + Q(27, 4)*59 < 256**2
+
+
+def log_bounds(x):
+    """Log of a positive rational, using 2 atanh((x-1)/(x+1))."""
+    assert x > 0
+    y = (x-1)/(x+1)
+    n = 48
+    s = 2*sum(y**k/k for k in range(1, 2*n, 2))
+    tail = 2*abs(y)**(2*n+1)/((2*n+1)*(1-y*y))
+    return s-tail, s+tail
+
+
+def check_constants():
+    def roots(n):
+        low = isqrt(n*10**12)
+        return Q(low, 10**6), Q(low+1, 10**6)
+
+    a, b = roots(2)
+    c, d = roots(3)
+    e, f = roots(5)
+    g, h = log_bounds(Q(3, 7))
+    low = 2*log_bounds(1+a)[0] + log_bounds((2*c)**3*e/27)[0]/2 + 3*g/4
+    high = 2*log_bounds(1+b)[1] + log_bounds((2*d)**3*f/27)[1]/2 + 3*h/4
+    assert Q(17, 10) < low < high < Q(18, 10)
+    assert (2/c)**4*Q(7, 3) < Q(144, 100)**4
+    assert log_bounds(Q(19))[0] > Q(29, 10)
+    assert a + log_bounds(8/(3*d))[0] > Q(18, 10)
+    assert 2*log_bounds(1+b)[1] + log_bounds((2*d)**3/27*Q(5, 2))[1]/2 < 3
+    assert Q(14, 100)*2*d < Q(3, 4)
+
+
+if __name__ == "__main__":
+    check_polynomials()
+    check_constants()
+    print("Discriminant, coefficient bounds, root interval and log inequalities verified.")

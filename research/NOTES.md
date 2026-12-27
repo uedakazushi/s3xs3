@@ -1,12 +1,16 @@
 # 研究ノート　球面の積と変形同値類
 
-2026-12-28 / v1.1　[研究方針](PLAN.md)・[構成稿](../papers/s3xs3.tex)・[分類稿](../papers/classification.tex)
+2026-12-28 / v1.2　[研究方針](PLAN.md)・[構成稿](../papers/s3xs3.tex)・[分類稿](../papers/classification.tex)
 
 $M_1=S^3\times S^3$ とする。数学的な詳細は課題別に更新する。研究の共通部分と接触形式・極限の検証点を以下に置く。
 
-- [課題2　構成の証明、既知例との比較、剛性、Brauer 群](tasks/construction.md)
+- [課題2　局所同型な族、実周期、直線束の変形、既知例と Brauer 群](tasks/construction.md)
 - [課題3　代数的簡約の正則性、多重ファイバー、七特異値型](tasks/positive-dimension.md)
 - [課題4　代数次元零の Hodge 数、一次変形と大域場](tasks/zero-dimension.md)
+
+## 構成例と分類問題の接点
+
+[構成稿 9.3–9.8](../papers/sections/translation-twists.tex) は $I_{19}+5I_1$ に対する特定の局所模型の貼り合わせを分類する。局所模型自体を全ての正の代数次元の例から復元する問題が残る。代数的簡約と一般ファイバーが同じでも、二成分の正メリディアンの差だけでは滑らかな一点での巻き数は決まらない。二つの和または有効直線束の類が必要になる。[構成稿 8.3–8.4](../papers/sections/infinitesimal-picard.tex) の直線束の延長は $H^1(\mathcal O)\to H^2(\mathcal O)$ の連結写像が同型であることを使う。基本群が無限巡回の場合は同じ倉西環でもこの連結写像が零になる（命題9.6）。
 
 ## 非剛な構造と特殊化
 
