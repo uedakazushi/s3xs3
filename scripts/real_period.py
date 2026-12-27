@@ -1,8 +1,8 @@
-"""Exact inequalities of Lemma 9.8. No numerical quadrature. Python 3 + SymPy."""
+"""Exact inequalities for the two real fibres in §9. No numerical quadrature. Python 3 + SymPy."""
 from fractions import Fraction as Q
 from math import isqrt
 
-from sympy import Poly, Rational, expand, symbols
+from sympy import Matrix, Poly, Rational, diag, expand, symbols, zeros
 
 
 def check_polynomials():
@@ -59,7 +59,27 @@ def check_constants():
     assert Q(14, 100)*2*d < Q(3, 4)
 
 
+def check_cusp():
+    # At infinity the twisted real locus meets E9,E10 with opposite signs.
+    N = diag(*([-2]*18))
+    for i in range(17):
+        N[i, i+1] = N[i+1, i] = 1
+    q = Matrix([-i for i in range(1, 10)] + list(range(9, 0, -1)))/19
+    rhs = zeros(18, 1)
+    rhs[8], rhs[9] = 1, -1
+    assert N*q == rhs and q.dot(N*q) == -Rational(18, 19)
+    G = Matrix([[2, 1], [1, 10]])
+    e, f = G.eye(2).columnspace()
+    p = 3*(e-2*f)/19
+    assert e.dot(G*p) == 0 and p.dot(G*p) == Rational(18, 19)
+    assert (e-2*f).dot(G*G.inv()[:, 0]) == 1
+    # Multiplication by 1-2*tau on the dual lattice, tau^2=tau-5.
+    assert Matrix([[1, 10], [-2, -1]])*G.inv() == Matrix.hstack(-f, e)
+    print("Real intersections, orthogonal projections and dual period lattice verified.")
+
+
 if __name__ == "__main__":
     check_polynomials()
     check_constants()
     print("Discriminant, coefficient bounds, root interval and log inequalities verified.")
+    check_cusp()

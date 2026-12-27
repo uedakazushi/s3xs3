@@ -1,0 +1,154 @@
+% !TeX root = ../s3xs3.tex
+\subsection{実の幅一の値での許容条件}
+
+補題~\ref{realtheta} の実モデルで，今度は複素共役に楕円曲線の反転を
+合成する．この実構造では幅一の実の値で節点の両枝が実になり，
+無限遠での例外曲線との交点から双対格子上の周期の補正項が求まる．
+
+\begin{proposition}\label{realcusp}
+$y=t_*$ とする．第2節の交叉行列を与える基底を $e,f$，
+交叉対に関する双対基底を $e^\vee,f^\vee\in L'=L^\#$ とする．
+ある $0<\eta<1/2$ と，$c$ によらない符号に対し
+\[
+       \theta_y(c)=\pm\frac{3(1-\eta)}{19}\,(e-2f,c)\pmod{\Z}
+                     \qquad(c\in L')
+\]
+である．特に $c_1=e^\vee$ には許容整数がちょうど一つある．
+\end{proposition}
+\begin{proof}
+\textbf{実相対サイクル．}
+補題~\ref{realtheta} の三次式を用いて方程式を $z^2=Q_t(u)$ と書く．
+反正則対合 $(t,u,z)\mapsto(\bar t,\bar u,-\bar z)$ は極小解消にも作用する．
+その固定点集合を $R'$ とし，元の実構造で実定義の非零正則二形式
+$\sigma$ に対し $\sigma'=i\sigma$ で $R'$ を向き付ける．
+実際，反転は $\sigma$ の符号を変えるので，$\sigma'$ は新しい実構造で
+実定義され，固定点集合に制限して零点がない．
+
+$z=iv$ と書くと実方程式は $v^2=-Q_t(u)$ である．
+$t<y$ で三根を $l<m<h$ とし，$m\le u\le h$ の有界成分を
+集めたものの $S$ での閉包を $\Gamma'$ とする．向きは $R'$ からとる．
+$D_y=g^{-1}(y)$ では $a=\sqrt{f_0(y)}>0$ として
+\[
+                  v^2=(u+a)^2(2a-u)
+\]
+である．正規化の座標 $v/(u+a)$ で，この成分は区間
+$[-\sqrt{3a},\sqrt{3a}]$ の両端を節点に同一視した環に達する．
+各内点の近くで $t<y$ 側から一回だけ達するため，この環の係数は
+符号を除いて一である．
+
+無限遠の成分を零切断から巡回順に $E_0,\ldots,E_{18}$ とする．
+新しい対合は $E_0$ の正規化上で Weierstrass 模型の節点の二つの
+逆像を交換し，従って $E_i$ を $E_{-i}$ に移す（添字は法19）．
+この節点の上で固定されるのは $P=E_9\cap E_{10}$ だけである．
+$t\to-\infty$ で $m/t^4,h/t^4$ は共に $1$ に収束し，
+有界成分は Weierstrass 模型の節点に縮む．残る成分および
+$t\to+\infty$ での実成分では $u/t^4\le-2+o(1)$ である．
+従って $\Gamma'$ は $P$ の近くで $R'$ と一致する．
+これで $\Gamma'$ は $(S,D_y)$ の整数相対二サイクルとなり，
+その境界は $H_1(D_y,\Z)$ の原始元である．ここでも閉包と境界に
+適合する実半代数的な三角形分割を用いればよい．
+
+\[
+                 \eta=\frac{\int_{\Gamma'}\sigma'}{\int_{R'}\sigma'}
+\]
+とおく．$t<y$ の二つの成分の積分は実楕円曲線上の平行移動により
+等しく，$t>y$ の部分も正の面積をもつ．従って $0<\eta<1/2$ である．
+
+\textbf{例外曲線への射影．}
+実ファイバーの Euler 数は $y$ で $-1$，無限遠では $E_0$ 上の円と
+孤立点 $P$ により $1$，他では零である．よって $[R']^2=-\chi(R')=0$．
+ファイバー類と零切断の類は対合で符号を変えるので $[R']$ と直交する．
+Poincaré 双対で同一視し，有理直交分解を
+\[
+         [R']=p+q,\qquad p\in L_\Q,\qquad
+         q\in N_\Q,\quad N=\bigoplus_{i=1}^{18}\Z E_i
+\]
+と書く．$P$ では二枝が対合で交換されるので，固定実平面と各枝の
+接平面の共通部分は零である．従って交点は横断的であり，対合が
+複素曲線の向きを逆にするので二つの交点数は逆符号である．
+$(R',E_9)=\epsilon\in\{1,-1\}$ とすれば，負の $A_{18}$ の
+交叉行列から
+\[
+       q=\frac{\epsilon}{19}
+       \left(-\sum_{i=1}^9 i E_i+\sum_{i=10}^{18}(19-i)E_i\right),
+       \qquad q^2=-\frac{18}{19},\qquad p^2=\frac{18}{19}.
+\]
+実際，表示した $q$ と $E_i$ の交点数は $i=9,10$ で
+$\epsilon,-\epsilon$，他では零である．
+元の $[R]=\pm3e$ は $\operatorname{Im}\sigma$ に直交し，$p$ は
+$\operatorname{Re}\sigma$ に直交する．$\sigma$ の実部と虚部は
+$L_\R$ の直交基底なので $p\perp e$，従って
+$p=\pm3(e-2f)/19$ である．
+
+\textbf{双対格子での整数の持ち上げ．}
+$b_y:C\setminus\{y\}\hookrightarrow C$，$\mathcal W=R^1g_*\Z$，
+$\mathcal B_y=b_{y!}b_y^*\mathcal W$ とする．補題~\ref{realtheta} の
+相対比較を $D_y$ に適用すると
+\[
+     0\longrightarrow\Q k_y\longrightarrow
+     M_{y,\Q}=H^1(C,\mathcal B_y)\otimes\Q
+     \longrightarrow L_\Q\longrightarrow0
+\]
+を得る．ここで $k_y$ は $H^1(D_y,\Z)$ の生成元の境界像である．
+$M_{y,\Q}$ は $H^2(S,D_y;\Q)$ のうち全ファイバー成分で消える部分を
+底の相対二次類で割ったものである．$\Gamma'$ による評価は非実点上の
+ファイバー類で消え，$k_y$ での値は $\pm1$ である．
+
+$C^\circ=C\setminus\{\infty\}$，$S^\circ=g^{-1}(C^\circ)$ とおく．
+$c\in L'$ の持ち上げ $\widetilde c\in M_{y,\Q}$ には $C^\circ$ への
+制限が $H^1(C^\circ,\mathcal B_y)$ の整数類から来るものを使う．
+この条件を満たす二つの持ち上げの差は $\Z k_y$ に入る．実際，
+$H^0(C^\circ,\mathcal W)=0$ で，$H^1(C^\circ,\mathcal W)$ は
+補題~\ref{lattice} の自由群 $H^1(\Sigma,W)$ に入るため，
+$C^\circ$ 上でも核 $\Z k_y$ は原始的である．
+この条件は $\theta_y$ の定義に用いる Čech 表示で満たされる．
+実際，$\infty$ 以外を覆う円板では $B$ における $c$ の局所整数持ち上げをとり，
+$y$ を含む唯一の円板では定義に用いた不変な持ち上げを使う．
+$\infty$ の円板だけでは，$19c\in L$ の $B_0$ での不変な持ち上げを十九で割る．
+差の有理コサイクルは $y$ を避けた重なりで相対類を表し，
+$\infty$ の円板を外した被覆では整数値である．
+この持ち上げを原点とし，$k_y$ の周期を一とすれば，
+補題~\ref{realtheta} の比較写像は $y$ における局所解の値を $U_y(c)$ として
+$(c,b)\mapsto(\rho(c),U_y(c)+b)$ である．節点では局所的な二枝に
+同じ放射収縮を使える．従って
+$\operatorname{Re}\sigma',\operatorname{Im}\sigma'$ の相対類による
+実分裂を $s$ とすると，$s(c)-\widetilde c$ の $k_y$ 係数は
+法 $\Z$ で $-\theta_y(c)$ である．
+
+この持ち上げを交点数で計算する．$L$ は K3 格子の原始部分格子であり，
+ファイバーと零切断が張る平面はユニモジュラーである．従って任意の
+$c\in L^\#$ は，この平面に直交する整数二次類 $A=c+q_c$，
+$q_c\in N_\Q$ に持ち上がる．実際，$L$ 上の整数線形形式を K3 格子上に
+延ばし，交叉対で表してからこの平面への射影を引けばよい．
+$D_y$ は既約で $A$ はそこで消えるから，$A$ の整数相対類
+$\widetilde A$ をとれる．$E_i$ は $D_y$ と交わらないので，
+その台をもつ相対類を使って $q_c$ を $\widetilde q_c$ に持ち上げる．
+すると $\widetilde A-\widetilde q_c$ は全成分で消え，
+$S^\circ$ 上では整数類である．相対 Leray の同定は制限と可換であり，
+$C^\circ$ では底の相対二次類も零なので，この差を $\widetilde c$ に使える．
+
+$\Gamma'$ と $R'$ は例外曲線の近くで一致する．従って
+\[
+    \langle\widetilde c,\Gamma'\rangle
+      \equiv -(R',q_c)\equiv(p,c)\pmod{\Z}
+\]
+となる．最後は $([R'],A)\in\Z$ による．他方，$\operatorname{Im}\sigma'$
+は $R'$ 上で消え，$\operatorname{Re}\sigma'$ の二つの積分の比は
+$\eta$ だから $\langle s(c),\Gamma'\rangle=\eta(p,c)$ である．
+両者の差をとって所望の式を得る．$(e-2f,e^\vee)=1$ で
+$0<3(1-\eta)/19<1$ だから，幅一での許容区間の端点は整数にならない．
+\end{proof}
+
+\begin{corollary}\label{twenty}
+定理~\ref{allnineteen} の範囲で，各整数 $a$ に対し周期 $a-1/\tau_0$ の上に
+少なくとも二十個の異なる双有理型がある．このうち少なくとも一つでは
+全てのファイバーの一次ホモロジーが捩れをもたない．
+\end{corollary}
+\begin{proof}
+$L$ の基底 $(f,-e+af)$ には補題~\ref{realtheta} により十九個ある．
+$L'$ では $(e^\vee,f^\vee+a e^\vee)$ が同じ比を与え，
+命題~\ref{realcusp} により $y=t_*$ で一つ加わる．
+\end{proof}
+
+式~\eqref{totalcount} は相対周期を用いる分類である．
+残る非実の四点について全ての原始元での消滅判定は行っていない．

@@ -1,6 +1,6 @@
 # 研究リポジトリの作業指示
 
-2026-12-28 / v1.2
+2026-12-28 / v1.5
 
 ## 入口と正本
 
@@ -38,7 +38,7 @@
 
 ## 並行する課題と依存先
 
-- 課題2 [構成と剛性](research/tasks/construction.md) は構成稿 `papers/s3xs3.tex` とその分割入力（直線束の変形・局所同型類・特殊化）、位相の短稿を扱う。
+- 課題2 [構成と剛性](research/tasks/construction.md) は構成稿 `papers/s3xs3.tex` とその分割入力（直線束の変形・局所同型類・内在的分類・実相対周期・特殊化）、位相の短稿を扱う。
 - 課題3 [正の代数次元](research/tasks/positive-dimension.md) は主に分類稿の多重ファイバーと剛性の各入力を扱う。
 - 課題4 [代数次元零](research/tasks/zero-dimension.md) は `papers/sections/zero-dimension-fields.tex` を専用の入力とする。分類稿本体の変更は課題3と調整する。分類稿では課題2の構成稿を「別稿」と呼ぶ。
 - 各課題のノートと専用入力は独立に編集する。[特殊化の主稿](https://github.com/uedakazushi/algebraic-specialization/blob/main/papers/algebraic-specialization.tex) の定理8.7および証明中の評価を使う。構成稿の局所計算や分類稿の一意性を変えるときは [一節点境界](https://github.com/uedakazushi/reids-fantasy/blob/main/papers/sections/primitive-boundary.tex) と [存在一例の形式化](https://github.com/uedakazushi/s3xs3-lean) の適用範囲を確認する。
