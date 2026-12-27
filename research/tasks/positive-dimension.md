@@ -1,6 +1,6 @@
 # 課題3　正の代数次元の分類
 
-2026-12-28 / v1.1　[研究方針](../../research/PLAN.md)・[研究ノート](../../research/NOTES.md)・[作業指示](../../AGENTS.md)・[文献](../../papers/references.bib)
+2026-12-28 / v1.2　[研究方針](../../research/PLAN.md)・[研究ノート](../../research/NOTES.md)・[作業指示](../../AGENTS.md)・[文献](../../papers/references.bib)
 
 ## 開始指示
 
@@ -12,7 +12,7 @@
 
 ## 編集と検算
 
-このファイルと [既約台](../../papers/sections/irreducible-fibres.tex)、[横断曲線の商](../../papers/sections/multiple-critical.tex)、[臨界スキーム](../../papers/sections/critical-algebra.tex)、[剛性](../../papers/sections/reduced-rigidity.tex) が最初の編集先。第9節の末尾 [9.32](../../papers/sections/zero-dimension-fields.tex) は課題4。分類稿の共通部分、特に系9.25の変更は課題4と整合をとる。曲面族の基底変換と評価には第I部の定理8.7を使う。下の有限計算は必要条件の検算で、ファイバーの存在証明を含まない。
+このファイルと [既約台](../../papers/sections/irreducible-fibres.tex)、[横断曲線の商](../../papers/sections/multiple-critical.tex)、[臨界スキーム](../../papers/sections/critical-algebra.tex)、[剛性](../../papers/sections/reduced-rigidity.tex)、[自己同型](../../papers/sections/vertical-automorphisms.tex) が最初の編集先。第9節の末尾 [9.32](../../papers/sections/zero-dimension-fields.tex) は課題4。分類稿の共通部分、特に系9.25の変更は課題4と整合をとる。曲面族の基底変換と評価には第I部の定理8.7を使う。下の有限計算は必要条件の検算で、ファイバーの存在証明を含まない。
 
 ```sh
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/classification.tex"
@@ -57,6 +57,8 @@ python3 scripts/contact_sphere.py
 - [9.29](../../papers/sections/irreducible-fibres.tex) では $r_x=2$ で台が既約なとき軌道への一次の制限が同型。整数格子では $\Lambda$ の不変部分 $I$ と射影格子 $\Pi$ を区別する。$m$ は一次特殊化の指数であり、三次が全射なら中心での交叉対と比較して $mk\mid[\Pi:I]\mid\Delta_d$（$k$ は加法型の枝数、滑らかな台では一）。$c=1$ では三次の余核を大域不変元が生成できるためこの全射性を使えない。一般の三重点の $m=2$ は $m\Delta_3=6$ で残り、$m=4$ は $m\Delta_6=4$ なので消える。
 - [9.30](../../papers/sections/critical-algebra.tex) で $R=\sum_x(G_x-(G_x)_{\rm red})$、$L=f^*T_C(-R)$ とし $df$ の因子を除いた零スキームを $Z$ とする。$c=0$ で $h^0(L|_Z)=7-2\ell$（$\ell$ は非被約な値の個数）。[非被約な値での証明](../../papers/sections/multiple-critical.tex) は方程式 $h=Hg$ の被約部 $g$ の商をとる。捩り $H$ を忘れると指標が違う。二番目のトーラス生成場の横断成分が $H(q,-p)$ の倍数なので $H\mathcal O_Z$ 上にも局所定数の枠がある。横断次元は商の $\delta$ と枝軌道数 $k$ により $2\delta-k+1$。成分ごとの次数を足すと重複度差の平方と巡回指標の寄与が残る。双方零なら軌道商に非自明な連結被覆が降りる。これで商では $\delta=k-1$ が強制される。被覆前の横断型を滑らかまたは節点としたわけではない。
 - [9.31](../../papers/sections/reduced-rigidity.tex) で $u=0$ なら各 $R_x$ の構造層のコホモロジー次元は $(1,1,0)$。$H^0(\mathcal N^\vee)$ を $\xi$ 倍して二段の境界の双対に入れる合成が単射。三値での評価の全射性はこの単射の後に出す。$h^2(\mathcal N)=4-\ell$、$h^0(L)=3-\ell$、$h^1(L)=4-\ell$ で二次障害に使う一次元だけが残る。一般の $b_2=0$ で全台既約かつ $\ell=3$、残る節点曲線で $\xi$ が消えると、対数極を許す段階で一次式による三点補間ができない。$M_1$ では9.29と単連結性がこの場合を除く。局所系の降下、枝ごとの次数、二通りの Tor の跡、双対写像と対数極の論証を個別に点検。全ての依存結果の独立再証明や形式検証は未了。
+
+**[底上の自己同型](../../papers/sections/vertical-automorphisms.tex)。** $u=0$ では線形部分の恒等写像との差が非零なら核と像の実平面の一方に不変サイクルを与え、$c=0$ に反する。重複成分の滑らかな開部分で局所対数を積分すると根の変数で極は高々 $m-1$ 位なので、巡回和は正則。従って底を固定する群は有限で、一次コホモロジーの余不変群の双対に入る。$M_1$ の全台既約の場合には二捩れの延長まで確認して等号を得る。大域剛性には別稿12.6の有限軌道の議論が残る。有限軌道と大域不変元の区別に注意する。一方、別稿の垂直場の消滅の末尾で得る $t[\beta_t]\to0$ からは分類稿補題9.27を直接使えるので、二つの不変周期による枠という仮定をこの段階では外せる。一般トーラスの非射影性とメリディアンの消滅の確認は別途必要である。
 
 **既約台の整数条件と局所実現。** $M_1,c=0$ では9.29の滑らかな台で $[\Pi:I]=m$。積の楕円曲線から位数 $m$ の対角的な部分群で割る局所商があり、固定因子の平行移動は貼り合わせの点と独立である。節点型二重では $\Pi/I=\mathbf Z/4$。特異楕円曲線は一本、その逆像は線織面の底と特異曲線の両方の連結二枚被覆で、両側の等方群はそれぞれ $(\mathbf Z/2)^2,\mathbf Z/4$。平方根をとった後のモノドロミー差の像は原始的。[Hexagon II Example 15.14](https://hexagonmath.org/pdf/2612.00159v2#page=236) の二本ずつの特異曲線の例では同じ整数条件を前提にできない。
 
