@@ -454,3 +454,60 @@ $(e^\vee,f^\vee)$ は $(-f,e)$ に移る．従って $L'$ の比も同じ軌道�
 幅19と幅一の二つの系列の間でも可約な値での $W$ の幅が違うので重複しない．
 以上で \eqref{totalcount} を得る．
 \end{proof}
+
+\input{sections/real-cusp}
+
+\subsection{有効直線束からの判定}
+
+\begin{corollary}\label{effectivecriterion}
+\eqref{intrinsicass} の下で，有効直線束の同型類の加法半群を
+$\mathcal E_X\subset\Pic(X)$，その生成する群を $G_X$ とする．
+$\Pic(X)$ は複素直線である．可約なファイバーがあることと
+$G_X$ が階数二の格子であることは同値であり，そのとき
+\[
+                         \Pic(X)/G_X\simeq E^\vee
+\]
+である．右辺は固定商の双対楕円曲線である．特に，次の条件は同値である．
+\begin{enumerate}
+\item 定理~\ref{allnineteen} の分類の対象に入る．
+\item $G_X$ は格子で，$\Pic(X)/G_X$ の虚数乗法体は $\Q(\sqrt{-19})$ である．
+\item ある複素線形座標で
+\[
+ \mathcal E_X=\Z_{\ge0}(1+\tau)+\Z_{\ge0}(-\tau),
+       \qquad \tau\in\operatorname{PSL}_2(\Z)\cdot\tau_0
+\]
+と書ける．
+\end{enumerate}
+このとき $\tau$ は一意である．従って，この形の有効半群を指定すると，
+それをもつ双有理型の数は \eqref{totalcount} であり，十八以上二十四以下である．
+\end{corollary}
+\begin{proof}
+指数列と \cite[定理9.1, 9.22]{vsPositive} により
+$\Pic(X)=H^1(X,\OO_X)\simeq\C$ であり，正則値のファイバー $F_t$ への
+$H^1(\OO)$ の制限は単射である．実際，底は射影直線で
+$R^1f_*\OO_X\simeq\OO\oplus\OO(-2)$ である．全ての素因子は垂直である．
+全台既約なら素因子類はファイバー類の有理数倍で，分母は有限個の
+多重度で抑えられ，$G_X$ は無限巡回となる．
+
+可約な値があるとする．特異値と一つの正則値の全逆像を除いた開集合を
+$X_U$ とする．その補集合の素成分の類が $G_X$ を生成する．
+$H^1(X,\Z)=H^2(X,\Z)=0$ より，各成分での正のメリディアン評価は
+\[
+       H^1(X_U,\Z)\ \xrightarrow{\ \sim\ }\
+          \bigoplus_{D\subset X\setminus X_U}\Z
+\]
+を与える．右辺は素成分にわたる．命題~\ref{effectiveperiod} の巻き数の
+議論により，この整数一次類の $F_t$ 上の $(0,1)$ 成分は，共通の符号を除き，
+右辺の係数をもつ因子の直線束の対数を制限したものである．
+一方，$U$ はグラフのホモトピー型をもつので，$F_t$ への整数一次の制限像は
+不変格子全体である．これはちょうど $H^1(E,\Z)$ の引き戻しである．
+従って $H^1(X,\OO_X)$ と $H^1(E,\OO_E)$ は $H^1(F_t,\OO_{F_t})$ の
+同じ直線に写り，その中で $G_X$ は $H^1(E,\Z)$ の像に等しい．
+これで商の同定と最初の二条件の同値を得る．
+
+第一条件の下では全て被約であり，唯一の可約な値の二成分の和がファイバーと
+線形同値だから，命題~\ref{effectiveperiod} と定理~\ref{allnineteen} の証明から
+第三条件を得る．逆に第三条件なら $G_X=\Z+\Z\tau$ だから第二条件が従う．
+二元は実一次独立なので，半群の非零な既約元はこの二元に限る．
+両者の和を一に規格化して虚部が負の方を取れば $-\tau$ を得る．
+\end{proof}
