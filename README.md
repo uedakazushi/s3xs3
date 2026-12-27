@@ -1,13 +1,13 @@
 # $S^3\times S^3$ 上の正則体積形式と変形
 
-2026-12-28 / v1.0　[研究方針](research/PLAN.md)・[研究ノート](research/NOTES.md)・[作業指示](AGENTS.md)・[文献](papers/references.bib)
+2026-12-28 / v1.1　[研究方針](research/PLAN.md)・[研究ノート](research/NOTES.md)・[作業指示](AGENTS.md)・[文献](papers/references.bib)
 
 正則な標準束が自明な $M_1$ の双正則同型類と変形同値類を分類する。$M_1=S^3\times S^3$、$M_N=\#_N(S^3\times S^3)$ とする。問題 C は $M_1$ 上で標準束自明かつ $\partial\bar\partial$ 補題を満たす複素構造の存在問題である。 代数次元が正の既知の例は問題 C の解にはならない。構成稿の公表、正の代数次元の完全分類、代数次元零での存在問題を独立の課題として進める。
 
 | 課題別の開始指示とノート | 最初の目標 | 主な編集先 |
 | --- | --- | --- |
 | [2　構成と剛性](research/tasks/construction.md) | 定理1.1・1.2・系1.3の証明と先行研究の照合 | [構成稿](papers/s3xs3.tex) §§1–8 |
-| [3　正の代数次元](research/tasks/positive-dimension.md) | 多重ファイバーの格子と接層の補正 | [既約台](papers/sections/irreducible-fibres.tex)・[臨界スキーム](papers/sections/critical-algebra.tex)・[剛性](papers/sections/reduced-rigidity.tex) |
+| [3　正の代数次元](research/tasks/positive-dimension.md) | 多重ファイバーの大域実現と非存在 | [既約台](papers/sections/irreducible-fibres.tex)・[横断曲線の商](papers/sections/multiple-critical.tex)・[臨界スキーム](papers/sections/critical-algebra.tex)・[剛性](papers/sections/reduced-rigidity.tex) |
 | [4　代数次元零](research/tasks/zero-dimension.md) | 大域正則場が消えるときの一次変形 | [二つの場の障害](papers/sections/zero-dimension-fields.tex) |
 
 ## 論文
@@ -64,7 +64,9 @@
 
 **正規交叉を仮定しない変形**　$b_2=0,\ a>0,\ K_X\simeq\mathcal O_X$ で、[定理 9.24・系 9.25](papers/sections/volume-fields.tex) は $h^0(T_X)\le1,\ h^1(T_X)\ge b_3/2$ を与える。大域場があれば零点がなく、全てのファイバーの台が既約で、被約倉西空間に接触点を含む変形の方向と独立なもう一方向を得る。[定理 9.26](papers/sections/volume-fibres.tex) はこの場合の横断特異点を節点、尖点、二枝の二次接触、通常三重点に限る。一次ホモロジーの不変部分の次元を $c$ とすると被約で非正規交叉な値と滑らかな台の二重ファイバーは合わせて高々 $1-c$ 個。全て被約かつ $c=1$ なら六特異値の正規交叉型である。
 
-**局所作用と剛性**　[補題 9.27・定理 9.28](papers/sections/invariant-periods.tex) で、局所不変な一次サイクルの周期ベクトルを延長し、局所トーラス作用を得た。大域場を仮定せず相対場の行列式の零因子は消える。[定理 9.29](papers/sections/irreducible-fibres.tex) は既約な台での横断型を制限する。$M_1$ で $c=0$ なら、その多重ファイバーの候補は滑らかな台の二重・三重と節点型の二重に限られる。[補題 9.30](papers/sections/critical-algebra.tex) と [定理 9.31](papers/sections/reduced-rigidity.tex) で、全ファイバー被約なら局所剛性と大域場の消滅が同値となり、剛なら倉西局所環は双対数環になる。七特異値で非剛なら [命題 10.20](papers/sections/seven-periods.tex) によって接次元が跳び得る周期変数は高々一つ。この型の実現は未解決。
+**局所作用と剛性**　[分類稿 9.27–9.28](papers/sections/invariant-periods.tex) の局所トーラス作用から、[定理 9.29](papers/sections/irreducible-fibres.tex) は $M_1$ で一次ホモロジーの大域不変次元 $c=0$ なら、既約台の多重ファイバーを滑らかな二重・三重と節点型二重に限り、その格子を制限する。節点型二重の特異曲線は一本で枝は交換される。[補題 9.30](papers/sections/critical-algebra.tex) で $df$ の因子部分 $R$ を除くと、非被約な値 $\ell$ 個に対し残る臨界スキーム $Z$ 上で $h^0(Z,f^*T_C(-R)|_Z)=7-2\ell$（$c=0$）。[横断面の商](papers/sections/multiple-critical.tex) の計算は二成分の重複度が異なる場合も含む。
+
+[定理 9.31](papers/sections/reduced-rigidity.tex) により $K_X$ が自明で $a(X)>0$ の $M_1$ では、ファイバーの被約性を仮定せず局所剛性と大域場の消滅が同値となり、剛なら倉西局所環は双対数環になる。非剛なら体積形式と射を保つ二次元の滑らかな部分芽がある。多重ファイバーの候補の大域実現と変形同値類の全分類は未解決。七特異値で非剛なら [命題 10.20](papers/sections/seven-periods.tex) によって接次元が跳び得る周期変数は高々一つ。この型の実現は未解決。
 
 **代数次元零**　[命題 9.32](papers/sections/zero-dimension-fields.tex) で、標準束自明な $M_1$ に独立な大域場が二つあればその Lie 環はアフィン変換の Lie 環で $h^{0,1}\ge1$ と示した。Picard 群零なら $h^0(T_X)=h^{1,0}\le1$。存在と全分類は未解決。
 
@@ -74,7 +76,7 @@
 
 **商の延長と多重種数**　同じ可約な場合に、定理 9.13 は既約台の重複度で底を被覆し、固定楕円曲線への商写像を局所的に延長する。命題 9.14 は整数コホモロジーの消滅の下で局所余不変群の捩れと商の格子の指数を結ぶ。定理 9.15・系 9.16 では K3 と三次元の体積の押し出しを比較し、小平次元零と $P_{12}=1$ の同値、既約台での重複度の制限を得る。標準束が自明なら $I_n$ 型の上で被約かつ対数標準となる。定理 9.18・系 9.19 は固定トーラスへの延長の最小次数を決定し、唯一の可約な値では全ての有限基底変換後にも延長を排除する。定理 9.20・系 9.21 は可約性の仮定なしに $P_{12}$ の判定と既約台での消滅次数公式を与える。
 
-**検証の状態。** 定理 9.22 の正則性の証明案は曲線・曲面の両場合を独立に点検した。9.23–9.26 も独立に点検した。9.23 の整数 Leray の商と部分群を区別し、9.24 の降下と 9.26 の極の評価を補った。9.27–9.32・10.20 は新しい証明を記した研究草稿。[検証点と先行研究](research/NOTES.md)を参照。外部査読・形式検証・新規性の確定は未了。
+**検証の状態。** 定理 9.22 の正則性の証明案は曲線・曲面の両場合を独立に点検した。9.23–9.26 も独立に点検した。9.23 の整数 Leray の商と部分群を区別し、9.24 の降下と 9.26 の極の評価を補った。9.27–9.32・10.20 は証明を記した研究草稿。9.30 の局所系・指標・次数、9.31 の因子上のコホモロジーと二段の連結写像を個別に点検した。[検証点と先行研究](research/NOTES.md)を参照。外部査読・形式検証・新規性の確定は未了。
 
 ## 組版と再現
 

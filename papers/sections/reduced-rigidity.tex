@@ -1,97 +1,182 @@
 % !TeX root = ../classification.tex
-\subsection{被約な全ファイバーに対する剛性判定}
+\subsection{多重ファイバーを許した局所剛性判定}
 
 \begin{theorem}\label{reduced-rigidity}
-$b_2(X)=0,\ K_X\simeq\OO_X,\ a(X)>0$ とし，代数的簡約の
-全ファイバーが被約であるとする．このとき $X$ が局所剛であることと
-$H^0(X,T_X)=0$ は同値である．剛なら
+$X$ は $S^3\times S^3$ に微分同相で，
+$K_X\simeq\OO_X,\ a(X)>0$ とする．このとき $X$ が局所剛であることと
+$H^0(X,T_X)=0$ は同値である．ファイバーの被約性も正規交叉性も仮定しない．
+剛なら
 \[
              \OO_{\mathrm{Def}(X),0}\simeq\C\{z\}/(z^2)
 \]
 で，非零の一次方向では標準束が既に非自明になる．剛でなければ
 射と体積形式を保つ滑らかな二次元部分芽があり，平行移動による貼り替えの
 大域族には正則接触形式をもつ点がある．
+
+より一般に，微分同相の仮定は $b_2(X)=0$ と次の条件に弱められる．
+代数的簡約に可約ファイバーがあるか，非被約なファイバーが高々二つである．
 \end{theorem}
 
 \begin{proof}
 $u=1$ は定理~\ref{general-field} による．以下 $u=0$ とする．
-定理~\ref{period-action} により $c=0,\ \mathcal N=f^*\mathcal P$ であり，
-$F=\mathcal P^\vee=\OO_C(1)^{\oplus2}$ と書く．
-$D=f^*T_C$ として次の二段の連結写像を調べる．
-\[
- 0\to\mathcal N\to T_X\to D\to D|_Z\to0,\qquad
-           H^0(D|_Z)\longrightarrow H^2(\mathcal N).
-\]
-その双対は
-\[
- H^1(\mathcal N^\vee)\longrightarrow H^1(Z,\omega_Z\otimes D^{-1})
-\]
-であり，$\mathcal N^\vee$ から $\Omega_X^1$ の像で割る写像が誘導する．
-実際，上の局所自由分解を双対化すると最後の余核は
-$\mathcal E xt^2_X(D|_Z,\OO_X)=\omega_Z\otimes D^{-1}$ であり，
-Serre 双対性の自然性を使えばよい．この直線束は各 $Z_E$ 上自明である．
-実際，局所トーラスから $E$ 上消えない相対場を選び，底上で $\mathcal P$ の
-枠に補う．流れの座標で第一の場は $\partial_z$，第二の場はこれの関数倍と
-横断 Hamilton 場の単元倍の和である．従って双対の第二の枠が余核を生成する．
+定理~\ref{period-action} により $c=0$ で，
+$F=\mathcal P^\vee=\OO_C(1)^{\oplus2}$ と書ける．
+補題~\ref{jacobian-count} の記号を使う．非被約な値がそれぞれ
+$r_x=2$ を使うから $\ell\le3$ である．
+$S^3\times S^3$ で全ての台が既約なら $\ell\le2$ である．実際，
+定理~\ref{single-support} から重複度は二か三に限られ，同じ重複度の
+二値があれば，その二点を零と極とする底の座標の引き戻しの
+その次数の根をとる正規化は連結エタール被覆となる．局所的には
+単元の根をとるだけであり，二点を除いた部分では底の被覆とファイバーが
+ともに連結だからである．これは単連結性に反する．
 
-定理~\ref{pgone} と Leray により
-$H^1(\mathcal N^\vee)=H^0(C,F)\smile\xi$ である．
-双対写像の核にある $\sigma\smile\xi$ をとる．補題~\ref{jacobian-count}
-により $\sigma$ は高々一つの例外的な節点曲線を除いて，局所的に
-正則一形式から来る．
-
-\textbf{一つのファイバーでの対数極．}
-例外があればその値を $x_0$ とし，なければ任意の正則値をとる．
-$B=f^*x_0$ は既約被約正規交叉である．実際，例外があるとき
-$r_{x_0}=1$ で節点曲線は一本だけである．$B$ の近くでは
-$\Omega_X^1(\log B)\to\mathcal N^\vee$ は全射となる．
-節点では $t=y_1y_2$ として $d\log y_1$ が
-$y_1\partial_{y_1}-y_2\partial_{y_2}$ に一を与えるからである．
-この写像の核は全域で $f^*(K_C(x_0))$ である．$B$ の外では
-被約性により $df$ が余次元一で消えないことを使う．
+\textbf{因子上の二つのコホモロジー群．}
+非被約な $G=G_x$ ごとに $D=G_{\mathrm{red}},\ R_x=G-D$ とおく．
+\begin{equation}\label{ramification-sections}
+        (h^0,h^1,h^2)(\OO_{R_x})=(1,1,0),\qquad \xi|_{R_x}\ne0 .
+\end{equation}
+実際，重複成分上の軌道は楕円曲線であり，補題~\ref{jacobian-count} の
+最後の議論で $\xi$ はそこで非零となる．これは $D$ 上にも $R_x$ 上にも
+非零の制限を与える．局所で $\omega_G\simeq\OO_G$ であり，
 \[
- H^1(X,f^*(K_C(x_0)))=0
+       0\to\omega_D=\OO_D(-R_x)\to\OO_G\to\OO_{R_x}\to0
 \]
-が $K_C(x_0)=\OO_C(-1)$ と $R^1 f_*\OO_X=\OO_C\oplus K_C$ から従うので，
-$\sigma$ は大域的な対数一形式に持ち上がる．
+がある．定理~\ref{pgone} より $h^0(\OO_G)=1$ なので $h^0(\omega_D)=0$．
+$D$ は連結被約で，$b_2=0$ と Riemann--Roch から
+$\chi(\OO_D)=\chi(\OO_X)-\chi(\OO_X(-D))=0$ だから $h^1(\OO_D)=1$．
+よって $H^1(\OO_G)\to H^1(\OO_D)$ は全射である．
+その双対は上の完全列の $H^1(\omega_D)\to H^1(\OO_G)$ であり，
+二次の同じ射も定数の制限の双対で同型となる．これは Cartier 因子の
+随伴と Serre 双対性の自然性による（$\OO_G$ 内で $D$ のイデアルの
+零化イデアルが $\OO_D(-R_x)$）．$h^1(\OO_G)=2$ より
+式~\eqref{ramification-sections} が従う．
 
-一方，$\nu$ を $B$ の正規化として，留数列
+\textbf{相対接層の補正．}
+$\mathcal N=\ker df$ は局所自由で $\det\mathcal N=L^{-1}$ である．
+実際，局所積の座標で生成元は $\partial_z$ と，因子を除いた
+二偏微分 $p,q$ を使った $q\partial_{y_1}-p\partial_{y_2}$ であり，
+行列式は余次元一で計算できる．各特異値の小円板上で，
+稠密な一径数群から得る消えない相対場 $w$ を $\mathcal P$ の枠に補う．
+評価 $f^*\mathcal P\to\mathcal N$ は一つの共通な枠 $w$ をもち，その
+行列式は定理~\ref{period-action} により因子 $R$ をもつ．従って
+\begin{equation}\label{ramification-evaluation}
+ 0\to\mathcal N^\vee\to f^*F\to\OO_R\to0 .
+\end{equation}
+右端の同一視は円板ごとに枠を選んだものである．
+
+$H^0(F)\to H^0(\OO_R)$ の階数を $e$ とする．これは $\ell$ 個の相異なる
+点において各々一つの非零線形形式で評価する写像である．実際，$w$ と
+第二の枠に双対な後者の元が局所余核を生成し，$R_x$ 上の関数は定数である．
+$H^1(f^*F)=H^0(F)\smile\xi$ だから一次でも階数は $e$ である．特に
+\[
+ h^0(\mathcal N^\vee)=4-e,\qquad h^1(\mathcal N^\vee)=4+\ell-2e,
+ \qquad h^1(\mathcal N)=h^2(\mathcal N^\vee)=\ell-e .
+\]
+ここで $H^2(f^*F)=0$ は定理~\ref{pgone} と Leray による．
+$\ell\le2$ なら補間により $e=\ell$ である．三点の場合は後で示す．
+
+\textbf{二段の連結写像．}
+\[
+ 0\to\mathcal N\to T_X\to L\to L|_Z\to0,\qquad
+           H^0(L|_Z)\longrightarrow H^2(\mathcal N)
+\]
+を考える．後者の双対は
+\[
+ H^1(\mathcal N^\vee)\longrightarrow H^1(Z,\omega_Z\otimes L^{-1})
+\]
+であり，$\mathcal N^\vee$ から $\Omega_X^1$ の像で割る射が誘導する．
+実際，局所自由分解を双対化した最後の余核が
+$\mathcal E xt^2_X(L|_Z,\OO_X)=\omega_Z\otimes L^{-1}$ である．
+小円板の逆像ではこれを $L|_Z$ と同一視できる．
+$w$ により $(\mathcal N/\OO w)^\vee=L$ であり，流れの座標で
+$w$ を消す一形式の像はこの直線束の中で $(p,q)L$ となるからである．
+
+ここで合成
+\begin{equation}\label{rigid-injection}
+ H^0(\mathcal N^\vee)\xrightarrow{\ \smile\xi\ }H^1(\mathcal N^\vee)
+              \longrightarrow H^1(Z,\omega_Z\otimes L^{-1})
+\end{equation}
+が単射であることを示す．核の元 $\sigma$ は補題~\ref{jacobian-count}
+により，高々一つの例外的な節点曲線を除き局所的に正則一形式に持ち上がる．
+
+\textbf{例外曲線と対数極．}
+例外がなければ $B=0$，あればその値を $x_0$ として $B=f^*x_0$ とする．
+後者では $s=1$ だから $\ell\le2$ で，$B$ は既約被約正規交叉である．
+実際，$r_{x_0}=1$ で，節点曲線は一本のみである．
+$\sigma$ は $\Omega_X^1(\log B)$ に局所的に持ち上がる．節点では
+$t=y_1y_2$ として $d\log y_1$ が
+$y_1\partial_{y_1}-y_2\partial_{y_2}$ に一を与える．
+$\Omega_X^1(\log B)\to\mathcal N^\vee$ の核は $L^{-1}(B)$ である．
+実際，$B$ の外では $df$ を $R$ の局所方程式で割ったものが生成し，
+$B$ に沿っては $d\log t$ が生成する．
+
+$B=f^*B_0$ と書く．自然写像
+\[
+ H^1(f^*K_C(B_0))\longrightarrow H^1(L^{-1}(B))
+\]
+は同型である．層の余核は枠を選んで $\OO_R(R)=\omega_R$ であり，
+$H^0(\omega_R)=0$ で，$H^1(\omega_R)$ からの境界は単射である．
+実際，その双対は $H^1(f^*(T_C(-B_0)))\to H^1(\OO_R)$ であり，
+$\ell\le3-\deg B_0$ だから $H^0(T_C(-B_0))\smile\xi$ だけで全射となる．
+
+$B=0$ なら $H^1(f^*K_C)=H^1(C,K_C)$ は一次元で，$H^1(\Omega_X^1)$ への
+像は $\partial\xi$ で生成され，系~\ref{field-hodge} より非零である．
+ここで定理~\ref{general-field} の証明の加法的対数を使った．
+従って持ち上げの障害は零である．$B\ne0$ なら
+$K_C(B_0)=\OO_C(-1)$ だから $H^1(f^*K_C(B_0))=0$ であり，やはり
+大域的に持ち上がる．一方，$B$ の正規化を $\nu$ として留数列
 \[
  0\to\Omega_X^1\to\Omega_X^1(\log B)\to\nu_*\OO_{\widetilde B}\to0
 \]
-の右端の大域切断は定数のみである．$1$ の境界は符号を除き
-$\OO_X(B)=f^*\OO_C(1)$ の遷移関数の対数微分である．
-その適当な正冪の加法的対数は定理~\ref{general-field} の証明の
-$\xi$ を与え，系~\ref{field-hodge} より $\partial\xi\ne0$ である．
-従ってこの境界は非零である．また $H^0(\Omega_X^1)=0$ だから
-大域対数一形式は零で，$\sigma=0$ となる．
+の右端の大域切断は定数のみで，$1$ の境界は
+$\OO_X(B)=f^*\OO_C(1)$ の対数微分，従って $\partial\xi$ の非零倍である．
+いずれの場合も $H^0(\Omega_X^1)=0$ から $\sigma=0$ を得る．
 
-\textbf{一次変形と障害．}
-これで二段の連結写像は全射である．$H^2(\mathcal N)$ は双対により四次元，
-$D|_Z$ は各特異値の近傍で自明なので $h^0(D|_Z)=7$ である．
-従って連結写像の核は三次元の $H^0(D)$ の像に等しい．
-ここで $H^0(D)$ は少なくとも三つの特異値での評価で検出される．
-$H^1(\mathcal N)=0$ だから，二段の完全列を分けると
+\textbf{次元の一致．}
+$\ell=3$ なら式~\eqref{rigid-injection} の終域は双対性と
+補題~\ref{jacobian-count} により $7-2\ell=1$ 次元である．
+ゆえに $4-e\le1$ で，この場合も $e=\ell$ が従う．従って
+$H^1(\mathcal N)=0$ で，式~\eqref{rigid-injection} の第一の射は同型となり，
+二段の連結写像は全射である．その核の次元は
+$(7-2\ell)-(4-\ell)=3-\ell$ となる．
+
+$D'=f^*T_C$ と書く．$0\to L\to D'\to D'|_R\to0$ と
+式~\eqref{ramification-sections} から
 \[
-       H^1(T_X)\xrightarrow[\ df\ ]{\sim}
-       \ker\bigl(H^1(D)\to H^1(D|_Z)\bigr)
+ h^0(L)=3-\ell,\qquad H^1(L)\hookrightarrow H^1(D'),\qquad
+ h^1(L)=4-\ell .
 \]
-となる．実際，$H^1(\mathcal I_ZD)$ への持ち上げは
-$H^0(D|_Z)/H^0(D)$ の元を一意に加えて $H^2(\mathcal N)$ への像を零にできる．
-$H^0(D)\smile\xi$ の制限も単射である．例外があれば $s=1$ で
-$\sum r_x=7$，各 $r_x\le2$ だからその値以外に三値以上あり，
-例外がない場合も三値以上で $\xi$ の制限が非零だからである．
-$H^1(D)=H^0(C,T_C\otimes R^1 f_*\OO_X)$ は四次元で，
-系~\ref{field-hodge} が下界一を与えるので $h^1(T_X)=1$ である．
-非零の $\mu$ に対して $df(\mu)$ の
-$T_C\otimes(R^1f_*\OO_X/\OO_C)$ 成分は非零である．
+実際，零次と一次の制限はともに底上の二次式の補間で全射である．
+$H^0(L)$ は非被約な値で消える底のベクトル場に一致する．
+さらに被約な特異値で，少なくとも一本の臨界曲線に $\xi$ が非零に
+制限される値を加えると，合計三値以上になる．例外なしなら
+系~\ref{bzerofibres} による．例外があっても $s=1,\ \sum r_x=7$，
+$r_x\le2$ なので四値以上から一値を引けばよい．
+従って $H^0(L)\to H^0(L|_Z)$ および
+$H^0(L)\smile\xi\to H^1(L|_Z)$ は単射である．
+ここで被約な値では $L$ は局所的に底からの自明束である．
 
-以下は定理~\ref{ncrigid} の証明の末尾と共通である．
-$\mu\lrcorner\Omega$ の一般トーラスへの制限は非零であるから，
-三次のコホモロジーが $\Omega,\bar\Omega$ で尽くされることにより
-$\partial[\mu\lrcorner\Omega]\ne0$ である．一方，$\partial\xi$ は底の
-$H^1(K_C)$ の生成元の引き戻しの非零倍で，$df(\mu)$ の上の成分と
-掛ければ $\mu\lrcorner\partial\xi\ne0$ を得る．従って別稿
-\texttt{s3xs3.tex} 補題8.1の障害計算から標準束は一次で非自明となり，
-$\mu$ は二次まで延びない．これで倉西環が決まる．
+二段の連結写像の核はこれで $H^0(L)$ の像に等しい．従って
+\[
+ H^1(T_X)\simeq\ker\bigl(H^1(L)\to H^1(L|_Z)\bigr)
+                     \ \subset H^1(D')
+\]
+で，右への合成は元の $df$ である．実際，$H^1(\mathcal I_ZL)$ への
+持ち上げは $H^0(L|_Z)/H^0(L)$ の元を一意に加えて $H^2(\mathcal N)$
+への像を零にできる．したがって $h^1(T_X)\le(4-\ell)-(3-\ell)=1$ で，
+系~\ref{field-hodge} により等号である．また $H^1(L)$ の中で
+$H^0(D')\smile\xi$ に入る部分はちょうど $H^0(L)\smile\xi$ である．
+よって非零の $\mu$ に対し $df(\mu)$ の
+$T_C\otimes(R^1f_*\OO_X/\OO_C)$ 成分は非零となる．
+
+\textbf{二次障害．}
+$\mu\lrcorner\Omega$ の一般トーラスへの制限は非零である．
+$\partial[\mu\lrcorner\Omega]=0$ なら代表を $(3,0)$ 形式で補って閉じた
+三形式にできるが，三次のコホモロジーは $\Omega,\bar\Omega$ で尽くされる．
+従って制限は完全となり，トーラスの Hodge 分解に反する．また
+$\partial\xi$ は底の $H^1(K_C)$ の生成元の引き戻しの非零倍で，
+$df(\mu)$ の上の成分と掛ければ $H^1(C,R^1f_*\OO_X)=H^2(X,\OO_X)$ で
+$\mu\lrcorner\partial\xi\ne0$ を得る．従って別稿
+\texttt{s3xs3.tex} 補題8.1により標準束は一次で非自明となり，
+$\mu$ は二次まで延びない．接次元は一なので倉西環が決まる．
 \end{proof}
