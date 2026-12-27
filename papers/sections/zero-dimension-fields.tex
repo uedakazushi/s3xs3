@@ -70,3 +70,575 @@ $D\phi(0)b=e^{-T}\lambda^n b$ を得る．この固有値の絶対値は $|\lamb
 小さく矛盾する．これで $h^{0,1}>0$ が従う．最後に指数列と
 $H^1(X,\Z)=H^2(X,\Z)=0$ を使えばよい．
 \end{proof}
+
+\subsection{体積形式を保つジェットと一次変形}\label{zd-jet-section}
+
+ここからは大域場のない場合を扱う．$X$ は引き続き $S^3\times S^3$
+に微分同相な複素三次元多様体とする．正則体積形式を $\Omega$ とし，
+\begin{equation}\label{zd-standing}
+ K_X\simeq\OO_X,\qquad H^0(T_X)=H^1(\OO_X)=0
+\end{equation}
+を仮定する．$H^1(\OO_X)=0$ だけで指数列より $\Pic(X)=0$ なので，
+実は標準束の自明性と $a(X)=0$ は自動的に従う．
+以下の結果はこの仮定を満たす $X$ の存在を主張しない．
+
+\begin{lemma}\label{zd-middle}
+$t=h^{1,1}$ とおくと，Dolbeault コホモロジーの次元は四隅が一，
+中央の四項が全て $t$，残りが零である．特に $t=h^1(T_X)$ で，
+\[
+ d_1^{1,j}:H^j(\Omega_X^1)\xrightarrow{\ \sim\ } H^j(\Omega_X^2)
+       \quad(j=1,2).
+\]
+従って $t=0$ と $\partial\bar\partial$ 補題は同値である．
+\end{lemma}
+\begin{proof}
+$h^{2,0}=h^0(T_X)=0$ より $h^{1,0}=0$．
+Serre 双対性と $\chi(\Omega_X^1)=-\chi_{\mathrm{top}}(X)/2=0$ から次元を得る．
+$E_2^{1,1}$ からの第二微分の行き先は $\C\Omega$ であるが，
+$\int_X\Omega\wedge\bar\Omega\ne0$ によりこの直線は最後まで残る．
+従って $b_2=0$ から $E_2^{1,1}=0$ で，第一の同型が従う．
+第二の同型はその双対である．$t=0$ なら第一頁で退化し，
+三次の濾過は $[\Omega],[\bar\Omega]$ により対向するので
+\cite[Corollary~1.6]{Friedman} が適用できる．逆は $b_2=0$ による．
+\end{proof}
+
+特に，$d$ 閉な $(1,1)$ 形式の Dolbeault 類は必ず零になる．
+これに対し，$H^2(T_X)\simeq H^2(\Omega_X^2)$ の類は
+$H^1(T_X)$ の線形汎関数として使える．実際，$x\in H^1(T_X)$ に対し
+\[
+ [\alpha_x]=(d_1^{1,1})^{-1}[\iota_x\Omega]\in H^1(\Omega_X^1)
+\]
+とすれば，$H^2(\Omega_X^2)$ と $[\alpha_x]$ の Serre 対が完全対である．
+そこで接束の Atiyah 類の二乗を調べる．
+
+\paragraph{体積座標と表現}
+$V=\C^3$ に標準体積形式を固定し $G=\mathrm{SL}(V)$ とする．
+原点を保つ局所体積保存正則同型の $k$ 次ジェット群を
+$G_k=G\ltimes N_k$ と書く．$N_k$ は一次部分が恒等な元からなる．
+$X$ の体積座標の逆写像の $k$ 次ジェットを枠とする主束を $P_k$，
+有限次元代数表現 $M$ の付随束を $F_k(M)$ と書く．
+体積座標は $\Omega$ の係数を一変数で積分して得られる．
+$F_k(V)=T_X$ であり，低い次数の表現は射影 $G_k\to G_j$
+で引き戻して使う．$G$ に関する最高ウェイト $(a,b)$ の既約表現を
+$V_{a,b}$ とし，$V_{1,0}=V$ とする．
+\[
+ \mathfrak n_k=\operatorname{Lie}N_k=\bigoplus_{j=2}^k U_j,\qquad
+ U_j=\ker\bigl(S^jV^*\otimes V\xrightarrow{\mathrm{div}}S^{j-1}V^*\bigr)
+       \simeq V_{1,j}.
+\]
+実際，斉次項は発散零の多項式場であり，その流れで各次数を実現できる．
+既約性は Pieri 則と発散の全射性による．括弧は多項式場の括弧を
+$k$ 次で打ち切ったものと符号を除いて一致する．
+$[U_2,U_{j-1}]=U_j$（$3\le j\le k$）である．これは
+$z_1^2\partial_{z_2}$ と $z_2^{j-1}\partial_{z_3}$ の括弧が非零であることと
+既約性から従う．特に $k\ge2$ でアーベル化は $U=U_2$ となる．
+
+$\mathcal U=F_1(U)$ とし，二次項を Hessian で規格化する．
+体積座標ごとの平坦接続の差は対称かつ跡零で，
+\[
+ A=\operatorname{At}(T_X)\in H^1(\mathcal U)
+\]
+を表す \cite[\S1.3]{zdKap}．これは $P_2$ の二次項が与える類である
+（差の向きはこれに合わせる）．$A=0$ なら大域的な正則接続があり，
+捩れの半分を引けば無捩れとなり正則射影接続を与える．
+\cite[Theorem~17]{zdBDproj} に反するので $A\ne0$ である．
+
+\begin{proposition}\label{zd-full}
+任意の $k\ge1$ と $M$ に対し，標準写像
+$M^{G_k}\to H^0(X,F_k(M))$ は同型である．
+従って $F_k$ は完全忠実な完全関手で，一次拡大上単射を誘導する．
+\end{proposition}
+\begin{proof}
+まず $T_X$ に階数一または二の連接部分層があれば，
+その行列式の二重双対は自明だから，余次元二を越えて延長して
+$T_X$ または $\bigwedge^2T_X\simeq\Omega_X^1$ の非零切断を得る．
+従って $T_X$ は任意の Gauduchon 計量に関して安定である．
+\cite[Lemma~3.1 の証明]{zdBDaff} の Hermitian--Yang--Mills 接続をとる．
+平均曲率は零で，全ての正則混合テンソルはこの接続で平行である．
+特に $\Omega$ も平行である．ホロノミーの閉包 $K$ は単連結性から
+連結で，平行部分束が正則となるため既約に作用し，$\mathrm{SU}(3)$ に入る．
+ここで使うのは接束をベクトル束とみた接続である．
+
+$K$ の連結中心はスカラーなので自明である．階数一なら複素化した
+Lie 環は $\mathfrak{sl}_2$，三次元既約表現は非退化対称形式を保つ．
+平行移動して正則計量を得るとその Levi-Civita 接続が正則で矛盾する．
+階数二なら対角極大トーラスを含むようにとれる．複素化した Lie 環に
+属する根空間 $E_{ij}$ は共役転置で対になり，既約性から三頂点を
+連結するので括弧で全根空間を生成する．従って $K=\mathrm{SU}(3)$．
+$G$ の表現は混合テンソルの直和因子となり，$K$ は $G$ に
+Zariski 稠密なので $k=1$ の主張を得る．
+
+$k\ge2$ として表現の次元で帰納する．$M_0=M^{N_k}$ は $M\ne0$ なら
+非零である．$M_0=M$ の場合は既に示した．切断の $M/M_0$ への像は
+帰納法から不変元で，その $G$ 不変な持ち上げ $v\in M$ をとる．
+$n\mapsto nv-v$ は $N_k$ から $M_0$ への加法的写像で，
+$G$ 同変写像 $\delta:U\to M_0$ を与える．元の切断が存在するから，
+局所的な持ち上げ $v$ の差が表す障害 $\delta_*A$ は零である．
+$\delta\ne0$ なら $U$ の既約性と $G$ の完全可約性から分裂単射となり，
+$A\ne0$ に反する．従って $v$ は $G_k$ 不変で，これを引けば
+$M_0$ に帰着する．完全忠実性は内部 Hom に適用すればよい．
+束で分裂する拡大は表現でも分裂するので最後の主張も従う．
+\end{proof}
+
+$P,Q\in U$ を対称双線形写像とみて $P_v=P(v,-)$ とおく．交代写像
+\[
+ b:\bigwedge^2 U\longrightarrow\bigwedge^2 V^*\simeq V,\qquad
+ b(P,Q)(v,w)=\operatorname{tr}(P_v Q_w-P_w Q_v)
+\]
+は $P=e_1\otimes(e^2)^2,\ Q=e_2\otimes(e^1)^2$ で非零である．
+$\Omega$ で同定して
+\[
+ \tau=b_*(A\smile A)=\operatorname{tr}(A^2)\in H^2(T_X)
+            \simeq H^2(\Omega_X^2)
+\]
+と書く．ここで二乗には形式部分の外積と自己準同型の合成を使う．
+Chern 曲率 $F$ による表示は，全複体の積の規約による符号を除き
+$\operatorname{tr}(F\wedge F)$ である．比較には消滅と生成する直線だけを使う．
+
+\begin{theorem}\label{zd-ext}
+$k\ge2$ とし，$\operatorname{Ext}_{G_k}$ を有限次元代数表現の Yoneda 拡大とする．
+\[
+\begin{array}{c|cc}
+ M & \operatorname{Ext}^1_{G_k}(\mathbf1,M)
+   & \operatorname{Ext}^2_{G_k}(\mathbf1,M)\\ \hline
+ V & 0 & \C\\
+ V^* & 0 & 0
+\end{array}
+\]
+付随束をとったときの右上の像は $\C\tau$ である．より一般に，
+任意の表現 $M$，$i=1,2$，正則な有限階の $\C$ 線形微分作用素
+$D:F_k(M)\to T_X$ または $\Omega_X^1$ について，
+$\operatorname{Ext}^i_{G_k}(\mathbf1,M)$ から得た類に $H^i(D)$ を
+施した像も同じ表の対応する像に含まれる．
+\end{theorem}
+\begin{proof}
+$L=V,V^*$ とする．一次拡大では $1$ の $G$ 不変な持ち上げへの
+$\mathfrak n_k$ の作用は $\operatorname{Hom}_G(\mathfrak n_k,L)=0$
+より零である．二次拡大
+\[
+ 0\longrightarrow L\longrightarrow B\xrightarrow{p}C
+       \longrightarrow\mathbf1\longrightarrow0
+\]
+では $1$ の $G$ 不変な持ち上げ $w\in C$ をとる．
+$x\mapsto xw$ の $B$ への $G$ 同変な持ち上げ $a$ は完全可約性により存在し，
+先の Hom の消滅により一意である．
+\[
+ r(x,y)=xa(y)-ya(x)-a([x,y])
+ \quad\in L\qquad (x,y\in\mathfrak n_k)
+\]
+は $w$ を $w+p(e)$，$e\in B^G$ に替えても変わらない．実際，
+$a(x)$ の変化は $xe$ である．拡大の間の射と両立し，
+直和，対角への引き戻しと和による押し出しで加法的であるから，
+二次拡大から $\operatorname{Hom}_G(\bigwedge^2\mathfrak n_k,L)$ への
+線形写像を得る．これは単射である．実際，$r=0$ なら
+$B\oplus\C$ 上に $x(e,s)=(xe+s a(x),0)$ で Lie 環が作用する．
+冪零行列の指数で $N_k$ の代数的作用に積分でき，$G$ と両立する．
+$(e,s)\mapsto p(e)+sw$ により後半の一次拡大が $B$ に持ち上がるので，
+Yoneda 積は零になる．
+
+$U_i\otimes U_j\to L$ の候補は $L\otimes V_{j,1}$ 内の $V_{1,i}$
+から判定できる．Pieri 則で
+\[
+\begin{aligned}
+ V\otimes V_{j,1}&=V_{j+1,1}\oplus V_{j-1,2}\oplus V_{j,0},\\
+ V^*\otimes V_{j,1}&=V_{j,2}\oplus V_{j+1,0}\oplus V_{j-1,1}.
+\end{aligned}
+\]
+$i,j\ge2$ なので第一行の $i=j=2$ が唯一の可能性であり，
+実際に $b$ がある．$G_2$ の表現
+\[
+ E=V\oplus U,\quad C=U\oplus\C,\qquad
+ n(v,u)=(v+b(n,u),u),\quad n(u,s)=(u+sn,s)\quad(n\in N_2=U)
+\]
+を用い，$E\to C$ を $(v,u)\mapsto(u,0)$ とする．
+この二次拡大を任意の $G_k$ に引き戻しても $r|_{\wedge^2 U}=2b$ である．
+付随束での後半の拡大類は $A$，前半は $b(A,-)$ だから積は $\tau$ となる．
+
+最後に $D$ の階数を $s$ とする．局所分裂する拡大に正則ジェット
+$J^s$ を施すと完全で，座標変換の連鎖律から各項と射は
+$G_{k+s}$ の表現と射で与えられる．右端を定数ジェット
+$\OO_X\to J^s\OO_X,\ 1\mapsto j^s1$ に沿って引き戻し，
+左端を $D$ の線形化 $J^sF_k(M)\to F_1(L)$ に沿って押し出す．
+前者は表現の射であり，後者も命題~\ref{zd-full} で表現の射である．
+定数ジェットの $\OO_X$ 線形な射 $f\mapsto f j^s1$ と，$\C$ 線形な層写像
+$j^s$ は大域切断 $1$ 上で一致する．後者に関する連結準同型の自然性を使えば，
+この拡大の像は元の類に $H^i(D)$ を施したものである．
+\end{proof}
+
+\begin{corollary}\label{zd-lift}
+上の階数十八の束 $\mathcal E=F_2(E)$ に対し，
+\[
+ \mathcal L_A=\{\eta\in H^1(\mathcal E)\mid
+                    \eta\mapsto A\in H^1(\mathcal U)\}
+\]
+は $\tau\ne0$ のとき空，$\tau=0$ のとき $H^1(T_X)$ のトーサーである．
+従って $\mathcal L_A$ が一点であることは $\partial\bar\partial$ 補題と同値である．
+さらに全ての $k\ge2$ について
+\[
+ \operatorname{Ext}^1_{G_k}(\mathbf1,E)=0,\qquad
+ h^1(\mathcal E)\ge h^1(\mathcal U)\ge1 .
+\]
+$\mathcal E$ から $T_X$ への正則線形微分作用素は全て零である．
+\end{corollary}
+\begin{proof}
+$H^0(\mathcal U)=0$ なので，
+$0\to T_X\to\mathcal E\to\mathcal U\to0$ の長完全列で
+$H^1(T_X)$ は単射で入り，次の連結写像は $A$ を $\tau$ に送る．
+$h^1(T_X)=h^2(T_X)=t$ より次元評価が従う．特に $t=0$ なら
+$\tau=0$ である．表現の拡大で $1$ の $G$ 不変な持ち上げに
+$\mathfrak n_k$ を作用させた写像は $U_2\to U$ のスカラー倍 $\lambda$
+以外零である．$U_2$ の二元の括弧を作用させると $2\lambda b=0$
+だから分裂する．微分作用素の正次数 $s$ の主記号は
+命題~\ref{zd-full} により
+$\operatorname{Hom}_G(V\oplus U,S^sV\otimes V)$ に入る．
+$S^sV\otimes V=V_{s+1,0}\oplus V_{s-1,1}$ よりこれは零であり，
+零階でも $E\to V$ の射影は $N_2$ と両立しない．
+\end{proof}
+
+\begin{remark}\label{zd-cdo}
+ここでの持ち上げは閉形式による持ち上げと区別する．
+$\Omega_X^{2,\mathrm{cl}}$ を閉正則二形式の層とすると
+$0\to\Omega_X^{2,\mathrm{cl}}\to\Omega_X^2\xrightarrow{d}K_X\to0$ より
+\[
+ H^2(\Omega_X^{2,\mathrm{cl}})\simeq H^2(\Omega_X^2),\qquad
+ 0\to\C\Omega\to H^1(\Omega_X^{2,\mathrm{cl}})\to H^1(\Omega_X^2)\to0 .
+\]
+従って \cite[Theorem~3]{zdGMS} のカイラル微分作用素の障害
+$2\operatorname{ch}_2(T_X)$ は規格化定数を除き $\tau$ に対応するが，
+消滅時の同型類のトーサーは次元 $1+t$ である．
+\end{remark}
+
+\begin{proposition}\label{zd-cube}
+縮約を行う前の $A^{\smile3}$ 自体が
+$H^3(\bigwedge^3\mathcal U)$ で零である．
+\end{proposition}
+\begin{proof}
+Serre 双対性と命題~\ref{zd-full} により，調べるべき線形汎関数は
+$\bigwedge^3 U\to\bigwedge^3 V^*$ の $G$ 同変写像である．
+これはスカラー行列の重みも一致するため $\mathrm{GL}(V)$ 同変である．
+$U$ は $S^2V^*\otimes V$ の直和因子なので，混合テンソルの不変式の
+第一基本定理により，三つの上添字を三つの下添字に縮約して残りを
+交代化する写像で張られる．同じ因子から二つの下添字を残すと対称性で零，
+自己縮約は跡零性で零となる．従って縮約は三巡回二通りだけで，
+三因子の交代化後は符号を除いて一致する．
+$\operatorname{tr}(P\wedge Q\wedge R)$ の交代化は
+$P=e_2\otimes(e^1)^2,\ Q=e_3\otimes(e^2)^2,\ R=e_1\otimes(e^3)^2$
+で非零だから，この一つで十分である．
+$A$ の通常の自己準同型値の像に Chern 曲率を使うと
+\cite[Proposition~1.3.1]{zdKap}，この対は
+$\int_X\operatorname{tr}(F^3)$ の定数倍である．Chern--Weil 理論で
+$c_1=0,\ \int_Xc_3=\chi_{\mathrm{top}}(X)=0$ から零となる．
+ここでは最上次数で積分しており，二次の $\tau$ の消滅は従わない．
+\end{proof}
+
+\subsection{三次の周期と形式倉西環}\label{zd-periods}
+仮定~\eqref{zd-standing} を保つ．以下で形式変形は剰余体 $\C$ の局所
+Artin $\C$ 代数上で中心ファイバーを固定する．$\widehat R$ を倉西局所環の
+完備化，$H=H^1(T_X)$，$I=\int_X\Omega\wedge\bar\Omega$ とする．
+
+\begin{theorem}\label{zd-potential}
+$H$ 上の三次以上の形式冪級数 $W$ と同型
+\[
+ \widehat R\simeq\C[[H^*]]/(\partial_1 W,\ldots,\partial_t W)
+\]
+が存在する．ここで $\C[[H^*]]$ は対称代数の完備化である．
+$x$ を $\iota_x\Omega=\partial\alpha_x,\ \bar\partial\alpha_x=0$
+を満たす代表で書くと
+\[
+ W_3(x)=\frac16\int_X(\iota_x^3\Omega)\wedge\Omega .
+\]
+普遍形式変形上の体積形式 $\Omega_x$ を
+$\int_X\Omega_x\wedge\bar\Omega=I$ と規格化すると，中心の微分可能な
+自明化による周期は非被約方向も含めて
+\begin{equation}\label{zd-period-equality}
+ [\Omega_x]=[\Omega]-\frac{2[W]}{I}[\bar\Omega]
+      \quad\text{in }H^3(X,\C)\otimes\widehat R
+\end{equation}
+となる．右辺の $[W]$ は $\widehat R$ の極大イデアルの四乗に入る．
+\end{theorem}
+
+\begin{proof}
+\textbf{完全な二形式による部分複体．}
+滑らかな形式を $\mathcal A^{p,q}$ とし，$\bar\partial$ に関して
+$Z^p=\ker\partial\subset\mathcal A^{p,*}$，
+$B^p=\partial\mathcal A^{p-1,*}$ と書く．
+$Z^0=\C\oplus\C\bar\Omega$（次数零，三）であり，
+$\mathcal A^{0,*}$ への包含は擬同型である．従って
+$B^1$ は全ての次数でコホモロジーが零である．
+$Z^1/B^1$ は $\partial$ コホモロジー上で $\bar\partial$ を作用させたものだから，
+補題~\ref{zd-middle} の二つの同型の共役によりこれも完全である．
+よって $Z^1$ は完全であり，
+\[
+ \mathcal A^{1,*}\xrightarrow{\partial}B^2
+       \hookrightarrow\mathcal A^{2,*}
+\]
+の第一射はコホモロジー上で同型を与える
+（$\partial$ は $\bar\partial$ と反可換なので標的の微分を反転して読む）．
+合成も補題~\ref{zd-middle} により同型を与える．
+
+$D=\bar\partial$ とし，$u=\sum u^i\otimes\partial_{z_i}$ に対し
+$\iota_u=\sum u^i\wedge\iota_{\partial_{z_i}}$，$u'=\iota_u\Omega$ とおく．
+Kodaira--Spencer 微分次数付き Lie 環の部分複体
+\[
+ L^q=\{u\in\mathcal A^{0,q}(T_X)\mid u'\in B^{2,q}\}
+\]
+は括弧で閉じている．実際，次数付き交換子で
+$[[\iota_u,\partial],\iota_v]=\iota_{[u,v]}$ は関数と
+$dz_i,d\bar z_i$ に作用させて分かる．$u',v'$ が $\partial$ 閉なら
+$[u,v]'$ は符号を除き $\partial\iota_u\iota_v\Omega$ で，
+特に次数一の二元では
+\[
+ [u,v]'=-\partial\iota_u\iota_v\Omega
+\]
+である \cite[Lemma~4.4]{vsPSU}．包含は上で示した擬同型であり，
+\cite[Corollary~V.52, Theorem~V.55]{zdMan} により $L$ が全形式変形を支配する．
+
+\textbf{作用と完全対．}
+$u\in L^2,\ v\in L^1$ に対して
+\[
+ P(u,v)=\int_X u'\wedge a_v,\qquad \partial a_v=v',\quad a_v\in\mathcal A^{1,1}
+\]
+とおく．$u'$ が $\partial$ 完全だから原始形式の選択にはよらない．
+$Dv=0$ なら $Da_v\in Z^1$ は $D$ 閉で，$Z^1$ の完全性により
+$a_v$ を $D$ 閉に選べる．$P$ はコホモロジーに降り，
+$H^2(L)\times H^1(L)$ 上で補題~\ref{zd-middle} の直後の完全対となる．
+実際，第一変数の境界は $D$ 閉な原始形式と対をとれば零で，
+第二変数が境界なら原始形式を $D$ 完全にとれる．
+次数一の $u,v,w$ に対し Stokes の公式と縮約の Leibniz 則で
+\[
+ \begin{aligned}
+ P(Du,v)&=\int_X u'\wedge Da_v=P(Dv,u),\\
+ P([u,v],w)&=-\int_X(\iota_u\iota_v\Omega)\wedge w'
+              =\int_X(\iota_u\iota_v\iota_w\Omega)\wedge\Omega .
+ \end{aligned}
+\]
+最終項は三変数に対称である．従って
+\[
+ S(U)=\tfrac12P(DU,U)+\tfrac16P([U,U],U),\qquad
+ F(U)=DU+\tfrac12[U,U]
+\]
+とおけば $\delta S=P(F(U),\delta U)$ である．
+
+\textbf{有限次元への制限．}
+各次数で $L$ をコホモロジーの代表，境界，閉元の補空間の直和に分ける．
+代表の包含を $i$，射影を $p$，境界に対し補空間からの $D$ の逆をとり
+他で零とする写像を $h$ とする．$Dh+hD=1-ip$ である．
+形式変数 $x\in H$ に対し
+\[
+ U=ix-\tfrac12h[U,U],\qquad f=pF(U),\qquad W(x)=S(U(x))
+\]
+と次数ごとに一意に定める．$hU=hF(U)=0$ であり，
+$DF(U)=-[U,F(U)]$ より
+\[
+ F(U)=(1+h[U,-])^{-1}i f .
+\]
+従って $f=0$ が $hU=0$ 上の Maurer--Cartan 方程式である．
+任意の Artin 環上の解は極大イデアルの各段で境界成分を次数零の
+ゲージ作用で消してこの形にできる．この形の二解を移すゲージの
+対数の最初の非零項を $a$ とすれば $Da$ は境界で $hDa=0$，
+従って $Da=0$ となる．$H^0(L)=0$ かつ負次数がないので $a=0$ で矛盾する．
+よって成分 $f$ が完備倉西環の定義イデアルを生成する．
+一方
+\[
+ \partial_j W=P\bigl((1+h[U,-])^{-1}i f,\partial_j U\bigr).
+\]
+右辺の $f$ にかかる行列は定数項が完全対の行列で可逆である．
+このため勾配と $f$ は同じイデアルを生成する．三次項については
+$Dix=0$ と $P(Du,v)=P(Dv,u)$ を使えばよい．ここでは級数の収束も
+$h$ の対称性も必要としない．
+
+\textbf{体積形式の周期．}
+$\Omega_x=e^{-\iota_U}\Omega$ とおく．これは
+$dz_i-U^i$ の外積に局所的な体積係数を掛けたもので，
+変形した $(0,1)$ 方向を消す．
+$[D,\iota_U]=\iota_{DU}$ と上の交換子公式から
+$e^{\iota_U}d e^{-\iota_U}\Omega=-\iota_{F(U)}\Omega$ を得る．
+従って $\widehat R$ 上で $\Omega_x$ は閉じており，規格化も満たす．
+規格化による一意性は Artin 環の各段で正則関数が定数であることによる．
+ゲージ作用の無限小形 $\delta U=[v,U]-Dv$，$v\in L^0$ に沿って
+$\delta\Omega_x=[d,\iota_v]\Omega_x$ だから周期は不変である．
+$F(U)=0$ を使うと
+\[
+ W=-\tfrac1{12}P([U,U],U),\qquad
+ \int_X\Omega_x\wedge\Omega=-\tfrac16\int_X(\iota_U^3\Omega)\wedge\Omega=2W .
+\]
+$b_3=2$ より二つの積分で周期が決まり，\eqref{zd-period-equality} を得る．
+最後に $\sum x_j\partial_j W=0$ を極大イデアルの四乗を法として読むと $3[W_3]\equiv0$ が従う．
+\end{proof}
+
+\begin{corollary}\label{zd-yukawa}
+$x$ が二次まで延びる必要十分条件は $dW_3(x)=0$ である．
+$dW_3$ の零点が原点だけなら $\widehat R$ は長さ $2^t$ の完全交叉で，
+同じ仮定の下で $t\le3$ なら非被約方向を含めて周期は一定である．
+\end{corollary}
+\begin{proof}
+双対数の元 $x\epsilon$ を $\epsilon^3=0$ まで延ばすとき，
+方程式の二次項だけが残る．後半の仮定の下では $t$ 個の先頭二次式が
+斉次パラメータ系，従って正則列である．一つずつ商をとると
+先頭式が非零因子なので各段で積の位数は加法的であり，
+随伴次数環は先頭式による商となる．従って Hilbert 級数は
+$(1+z)^t$ である．最後は \eqref{zd-period-equality} による．
+\end{proof}
+
+\subsection{第二 Chern 指標と体積形式の一次変分}
+$\tau$ が定める一次変形上の汎関数を，規格化した三形式の積分で表す．
+以下の積分と微分は各 Artin 商上で係数ごとにとる．
+
+\begin{theorem}\label{zd-cs}
+仮定~\eqref{zd-standing} の下で，$\Omega$ の選択に対し
+完備倉西環の極大イデアルに元 $\Phi$ が自然に定まり，
+その一次項は
+\[
+ d_0\Phi(x)=-\int_X\operatorname{tr}(F_0\wedge F_0)\wedge\alpha_x
+\]
+となる．$F_0$ は $T_X$ の任意の Hermitian 計量の Chern 曲率である．
+特に $d_0\Phi\ne0$ と $\mathcal L_A=\varnothing$ は同値である．
+\end{theorem}
+\begin{proof}
+中心で Chern 接続 $\nabla_0$ をとる．$b_4=0$ より滑らかな三形式 $C_0$ で
+\[
+ dC_0=\operatorname{tr}(F_0\wedge F_0),\qquad
+ \int_X C_0\wedge\Omega=\int_X C_0\wedge\bar\Omega=0
+\]
+となるものがある．実際，任意の原始形式に $\Omega,\bar\Omega$ の
+線形結合を足して一意に規格化でき，$b_3=2$ より残る自由度は完全形式である．
+
+中心で恒等な滑らかな同一視で変形後の接束を固定し，
+その正則構造と両立し $\nabla_0$ を延ばす接続 $\nabla_x$ をとる．
+具体的には変形した $(0,1)$ 部分束に沿う微分を正則構造で指定し，
+補空間上は任意に延ばす．従って $F_x^{0,2}=0$ である．
+二接続の線分 $\nabla_s=\nabla_a+s(\nabla_b-\nabla_a)$ に対し
+\[
+ Q(\nabla_b,\nabla_a)=2\int_0^1
+ \operatorname{tr}\big((\nabla_b-\nabla_a)\wedge F_s\big)\,ds,\qquad
+ C_x=C_0+Q(\nabla_x,\nabla_0),\qquad
+ \Phi=\int_X C_x\wedge\Omega_x .
+\]
+$Q$ の外微分は曲率二乗の跡の差であり，三接続に対して完全形式を
+除き加法的である．実際，接続の線分または三角形と $X$ の積上で
+曲率二乗の跡に Stokes の公式を使えばよい．同じ理由で線分を任意の
+滑らかな道に替えられる．$\nabla_x$ を替えたとき，差は新しい型で
+$(1,0)$，線分上の各曲率は $(0,2)$ 部分が零なので $Q$ の差は
+$\Omega_x$ と掛けると積分で消える．中心の計量を替えたときは
+計量の道の Chern 接続を使えば $Q$ は完全形式を除いて $(2,1)$ 型である．
+従って $C_0$ にこれを加えたものは変更後の二つの規格化を満たす．
+
+滑らかな同一視の変更についても確認する．中心で恒等な変更を
+形式的な同位で結び，束に持ち上げる．引き戻した接続の微分は
+$\iota_v F+d_\nabla b$ の形である．ここで $v$ は底の生成場，
+$b$ は束上の生成場の垂直成分であり，この式は接続形式への Cartan の公式である．
+従って $Q$ の変化率は Bianchi 恒等式により完全形式を除き
+$\iota_v\operatorname{tr}(F\wedge F)$ となる．これは $dC=\operatorname{tr}(F\wedge F)$
+を満たす $C$ の引き戻しの微分と完全形式を除き一致する．
+純粋な束の同一視では $v=0$ とする．以上から積分は変わらない．
+変形の表示を与えるゲージの変更もこの同位で扱える．
+中心で恒等な変更は各 Artin 商で冪零なパラメータをもつ指数の積で
+与えられ，以上の計算は形式的にも有効である．
+
+一次での $Q$ の変分は $2\operatorname{tr}(\delta\nabla\wedge F_0)$
+だから $\Omega$ との積が零である．一方，分解で選んだ代表 $ix$ に対して
+$D\alpha_x=0,\ \partial\alpha_x=\iota_{ix}\Omega$ ととれば
+$\delta\Omega_x=-\partial\alpha_x=-d\alpha_x$ なので
+Stokes の公式で主張の一次項を得る．曲率表示と補題~\ref{zd-middle} により，
+この一次項の消滅は $\tau=0$ と同値である．
+\end{proof}
+
+
+実はこの変分によって，厚みをもつ底の上でも接束の二次の類を回収できる．
+$\widehat\Omega^1_{\widehat R/\C}$ は連続微分の加群とし，
+$\widehat R$ から局所 Artin 環 $B$ への局所準同型を固定する．
+誘導される変形を $X_B$ とし，相対接束を $T_B$，相対微分形式の層を
+$\Omega_B^p$，相対体積形式を $\omega$ と書く．
+
+\begin{theorem}\label{zd-relative}
+体積形式による同定を使うと自然な同型
+\[
+ H^2(X_B,\Omega_B^2)\ \simeq\
+ \widehat\Omega^1_{\widehat R/\C}\otimes_{\widehat R} B
+ \ \simeq\ \operatorname{coker}\bigl(\operatorname{Hess}(W):B^t\to B^t\bigr)
+\]
+があり，第一の同型は $[\operatorname{tr}(F_B\wedge F_B)^{2,2}]$ を
+$-d_{\widehat R}\Phi\otimes 1$ に送る．ここで $F_B$ は定理~\ref{zd-cs}
+でとった相対接続の曲率である．特に相対 Atiyah 類の二乗の跡が消える
+必要十分条件は，$\Phi$ の任意の持ち上げの勾配が $B$ 上で
+$\operatorname{Hess}(W)$ の像に入ることである．
+\end{theorem}
+\begin{proof}
+有限 $B$ 加群 $M$ をとる．以下，層と $M$ のテンソル積は $B$ 上でとる．
+相対 Dolbeault 複体は局所的に自明な変形の複体であり，
+$M$ について項別に完全である．
+組成列に沿う長完全列と補題~\ref{zd-middle} により
+\[
+ H^2(\OO_{X_B}\otimes M)=0,\qquad
+ d_1:H^j(\Omega_B^1\otimes M)\xrightarrow{\sim}
+             H^j(\Omega_B^2\otimes M)\quad(\text{全ての } j)
+\]
+を得る．ここでは $d_1$ を与える $\partial$ の反可換性に合わせ，
+片方の Dolbeault 微分の符号を反転して比較する．
+
+また Kodaira--Spencer 写像は
+\[
+ \operatorname{Der}_{\C}(\widehat R,M)\xrightarrow{\sim}
+                  H^1(T_B\otimes M)
+\]
+を与える．実際，左辺は固定した準同型の自明平方零拡大
+$B\ltimes M$ への持ち上げを，自明な持ち上げを原点として記述する．
+変形側で自明な持ち上げとの局所同型を選ぶと，相違は
+$T_B\otimes M$ の一次コサイクルで，逆にこのようなコサイクルで貼れる．
+中心上恒等な $X_B$ の自己同型は $H^0(T_X)=0$ から各段で自明なので，
+$B$ 上の同一視を固定しても類の集合は変わらない．これは
+定理~\ref{zd-potential} の表現可能性により左辺と一致する．
+
+$M=B^\vee=\operatorname{Hom}_\C(B,\C)$ とすると，
+\[
+ H^2(\Omega_B^2)\times H^1(\Omega_B^1\otimes B^\vee)
+ \longrightarrow\C,\qquad
+ (\xi,\alpha)\longmapsto\left(\int_X\xi\wedge\alpha\right)(1)
+\]
+は完全対である．実際，一般の有限加群 $N$ とその $\C$ 双対を両側の
+係数に入れた相補次数の対について，短完全列と双対短完全列の
+連結写像は Stokes の公式により符号を除き双対である．従って
+剰余体上の Serre 双対性から長さの帰納法で従う．
+先の二同型と体積形式による縮約を合わせ，導分の双対をとれば
+第一の同型を得る．ここで $\operatorname{Hom}_B(-,B^\vee)$ は
+$1$ での評価により $\C$ 双対である．第二の同型は
+$\widehat R$ の勾配による表示を微分したものである．
+
+最後に導分 $\delta:\widehat R\to M$ による変分を調べる．
+ここで $\delta\omega,\delta\nabla_B$ は $B$ 自身への導分を用いず，
+$\widehat R\to B\ltimes M,\ r\mapsto (r|_B,\delta r)$ に沿って
+引き戻した体積形式と接続の $M$ 成分を表す．
+$\delta W=0$ なので \eqref{zd-period-equality} から
+$\delta\omega=d_X\beta$ と書ける．$H^2(\OO_{X_B}\otimes M)=0$
+より，$\beta$ の $(0,2)$ 部分は $d_X$ 完全な補正で消せる．
+実際，体積形式を局所的な三つの一形式の積として微分すると
+$\delta\omega$ の型は $(3,0),(2,1)$ のみである．従って
+$\beta^{0,2}$ は $\bar\partial_B$ 閉であり，これを消した後は
+$\beta^{1,1}$ が $\bar\partial_B$ 閉となる．
+変形した $(0,1)$ 方向との縮約が零という式を微分すれば
+\[
+ d_1[\beta^{1,1}]=[(\delta\omega)^{2,1}]
+              =-[\iota_{\mathrm{KS}(\delta)}\omega].
+\]
+$Q$ の変分は完全形式を除き $2\operatorname{tr}(\delta\nabla_B\wedge F_B)$
+なので $\omega$ との積分は零である．$F_B$ の $(0,2)$ 部分が零で
+$\operatorname{tr}(F_B\wedge F_B)$ に残る型は $(2,2)$ と $(3,1)$ である．
+前者は Bianchi 恒等式から $\bar\partial_B$ 閉で，後者は
+$\beta^{0,2}=0$ より積分に寄与しない．従って
+\[
+ \delta\Phi=\int_X\operatorname{tr}(F_B\wedge F_B)\wedge\beta^{1,1}.
+\]
+これが主張の符号を与える．相対 Atiyah 類の曲率表示は
+局所接続との差に $\bar\partial_B$ を施す同じ計算で成り立つ．
+持ち上げを替えたときの勾配の差は $B$ 上で Hessian の像に入る．
+\end{proof}
+
+\begin{remark}\label{zd-open}
+問題 C を否定するためには，\eqref{zd-standing} の下で $t>0$ を示せばよい．
+$A\ne0$ にもかかわらず，有限ジェットの表現から来る一次類は
+定理~\ref{zd-ext} の方法でこれを示せない．二次では $\tau\ne0$ が十分であり，
+$\tau=0$ でも $\Phi\ne0$ なら倉西環が $\C$ でないため十分である．
+定理~\ref{zd-relative} の余接加群は，底 $B$ 自身の微分加群とは異なる．
+特に $B=\C$ でも中心の一次項を保持する．
+$t=0$ なら $W=\Phi=0$ で，この同時消滅から矛盾を得る段階が残る．
+\end{remark}

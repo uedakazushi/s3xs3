@@ -1,12 +1,14 @@
 # 研究ノート　球面の積と変形同値類
 
-2026-12-28 / v1.2　[研究方針](PLAN.md)・[構成稿](../papers/s3xs3.tex)・[分類稿](../papers/classification.tex)
+2026-12-28 / v1.3　[研究方針](PLAN.md)・[構成稿](../papers/s3xs3.tex)・[分類稿](../papers/classification.tex)
 
 $M_1=S^3\times S^3$ とする。数学的な詳細は課題別に更新する。研究の共通部分と接触形式・極限の検証点を以下に置く。
 
 - [課題2　局所同型な族、実周期、直線束の変形、既知例と Brauer 群](tasks/construction.md)
 - [課題3　代数的簡約の正則性、多重ファイバー、七特異値型](tasks/positive-dimension.md)
-- [課題4　代数次元零の Hodge 数、一次変形と大域場](tasks/zero-dimension.md)
+- [課題4　代数次元零の Atiyah 類、一次変形と大域場](tasks/zero-dimension.md)
+
+**代数次元零での判定。** [分類稿 9.33–9.43](../papers/sections/zero-dimension-fields.tex) は $H^0(T_X)=H^1(\mathcal O_X)=0$ の下で $H^1(T_X)$ の非消滅を問う。9.35 の表現からの像と 9.36 の解析的な拡大の差が重要である。9.39 の $W$ は非被約な底の周期を、9.41–9.42 の $\Phi$ は接束の二次類を検出する。いずれも非消滅の結論はまだない。専用ノートに三形式の原始形式、他の位相型との比較、抽象的な Jacobian 環の反例を置いた。
 
 ## 構成例と分類問題の接点
 

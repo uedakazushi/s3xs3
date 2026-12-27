@@ -39,7 +39,7 @@
 \title{第二 Betti 数零の複素三次元多様体と\\
 \texorpdfstring{$S^3\times S^3$}{S3 × S3} 上の複素構造の変形}
 \author{}
-\date{2026年12月28日\quad v1.2\quad 研究草稿}
+\date{2026年12月28日\quad v1.3\quad 研究草稿}
 \begin{document}
 \maketitle
 
@@ -102,7 +102,7 @@ $X$ の代数的簡約を与える正則なトーラス族である．$S^3\times
 有無で判定できる．
 非剛な場合には正則接触形式を手がかりに具体的な族を構成し，その族から
 到達できる変形同値類を記述する．代数次元零の場合の制約は
-命題~\ref{zero-dimension-fields} で扱う．
+命題~\ref{zero-dimension-fields} から注意~\ref{zd-open} で扱う．
 
 \paragraph{本稿の構成と参照}
 \href{https://github.com/uedakazushi/algebraic-specialization/blob/main/papers/algebraic-specialization.tex}{「代数次元の特殊化と正規な中心」}（v1.0）の第1節から第8節までを
@@ -244,6 +244,36 @@ Milnor ファイバーの一次の指標を比較する．非被約な値では�
 代数次元零では命題~\ref{zero-dimension-fields} が別の制約を与える．
 $S^3\times S^3$ 上で Picard 群が零なら，二つの独立な正則ベクトル場が
 存在する可能性を，閉軌道の周りの形式曲線を使って排除できる．
+
+\paragraph{大域場のない場合の一次変形}
+$S^3\times S^3$ 上で正則体積形式があり $\partial\bar\partial$ 補題が成り立てば，
+$H^0(T_X)=H^1(\OO_X)=0$ である．この二消滅の下では
+$H^1(T_X)=0$ が同補題と同値になる．このとき代数的簡約は点であり，
+変形の非消滅をファイバーの幾何から導くことはできない．
+そこで，まず体積座標の有限ジェットが与える束と拡大を調べる．
+Biswas--Dumitrescu の平行性と正則射影接続の非存在
+\cite[Lemma~3.1 の証明]{zdBDaff}\cite[Theorem~17]{zdBDproj}
+から出発し，接束の Atiyah 類により各次数の付随束関手の完全忠実性を示す．
+Gorbounov--Gwilliam--Williams \cite[Corollary~2.39]{zdGGW} の
+第二 Chern 指標のコサイクルを原点で二次の場に適用すると，
+符号を除き下の交代写像 $b$ となる．定理~\ref{zd-ext} は
+体積保存ジェットの全次数で接束と余接束を係数とする一次・二次の
+像を決める．系~\ref{zd-lift} で表現の拡大から来ない一次類を得る．
+
+一方，Popovici--Stelzig--Ugarte \cite[Definition~1.1, Theorem~1.2]{vsPSU}
+が用いる第二頁の $E_2^{2,1}$ はここでは零になる．同定理の二重縮約の
+条件は仮定しない．Bershadsky--Cecotti--Ooguri--Vafa
+\cite[\S5, (5.14)--(5.15)]{zdBCOV} の作用を使い，
+$\partial$ 完全な縮約をもつ部分 Lie 環だけで全形式変形を記述する．
+定理~\ref{zd-potential} では障害のイデアルと非被約方向を含む周期を
+同じ関数で与える．さらに定理~\ref{zd-cs} は第二 Chern 指標を，
+接束の接続から得る積分の一次項として検出する．定理~\ref{zd-relative} は
+これを任意の局所 Artin 底に拡張し，相対的な二乗の跡をポテンシャルの
+Hessian の余核における勾配で表す．
+正則体積形式と Chern--Simons 形式を用いる変形理論には
+\cite[\S3]{zdHet} がある．ここでは Hull--Strominger 系の解を仮定せず，
+$b_3=2$ によって原始形式の自由度を除く．
+これらは $\partial\bar\partial$ 補題を満たす構造の存在問題を残す．
 
 \paragraph{正規交叉の場合の剛性}
 別稿の長さ二という結論は個々の貼り合わせによらない．定理~\ref{ncrigid} では
