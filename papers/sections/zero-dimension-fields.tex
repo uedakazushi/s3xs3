@@ -926,10 +926,11 @@ $\partial u+\bar\partial\bar u$（$u$ は $(0,1)$ 型）で，逆も成り立つ
 
 \begin{lemma}\label{zd-parabolic}
 正則体積形式 $\Omega$ をもつコンパクト複素三次元多様体上で
-$B$ を滑らかな実完全二形式とし，$\chi=B^{1,1}\ge0$ とする．
+$B$ を滑らかな実閉二形式で $\int_X B^3=0$ を満たすものとし，
+$\chi=B^{1,1}\ge0$ とする（特に実完全二形式なら積分条件は自動的である）．
 $\nu=B^2$ は半正値な $(2,2)$ 形式である．
 $U=\{\nu\ne0\}$ 上で $\ker B$ は正則な複素直線分布を定め，
-各葉の普遍被覆は $\C$ となる．
+各葉は自然な完備平坦計量をもち，$\C$，$\C^*$ または楕円曲線である．
 \end{lemma}
 \begin{proof}
 $\sigma=B^{2,0}$ とする．
@@ -954,7 +955,9 @@ $dB=0$ より核は可積分で，各葉は複素曲線である．
 従って葉上で $|d\log\rho|_{h_0}$ は有界である．
 $h_0$ で長さ有限の道は $h$ でも長さ有限で，$\rho$ が零に近づかない．
 その極限は $U$ にあり，極限点の葉箱で道の末尾は一枚の局所葉に入る．
-従って $h_0$ は完備である．
+実際，末尾の横断座標は一定で，その値は極限点での値だから，
+葉が閉じていなくても葉の内在的な距離で収束する．
+従って $h_0$ とその普遍被覆への引き戻しは完備である．
 
 \textbf{葉上の正則な商．}
 一つの葉の普遍被覆 $\Sigma$ に移る．実法束は葉箱の横断座標の
@@ -990,16 +993,24 @@ $\nu$ は横断の固定体積形式だから，正の定数 $c$ により
 \[
  |\nu(m_1,m_2,\bar m_1,\bar m_2)|=c\,|D|\,|\det R|^2=c'/|D|
 \]
-となる．葉方向とこの横断枠で $\rho$ を評価すれば
-$h_0=c''|D|\,|\vartheta|^2$ を得る．よって $|\vartheta|^2$ も完備である．
-$\Sigma$ は単連結なので $\vartheta$ の積分による平坦な局所等長写像は
-$\Sigma\simeq\C$ を与える．Liouville の定理により $Z$ は定数となる．
+となる．葉に接する $\ell\ne0$ とこの横断枠で評価すれば
+\[
+ \rho=c_1\frac{h(\ell,\ell)}{|D|\,|\vartheta(\ell)|^2},\qquad
+ h_0=c_2|D|\,|\vartheta|^2\le C|\vartheta|^2 .
+\]
+特に $h_0$ は補助計量によらない．$|D|$ の正の下界を用いずに
+$|\vartheta|^2$ の完備性が従う．この完備計量から $\C$ への
+$\vartheta$ の積分による局所等長写像は被覆だから，
+$\Sigma\simeq\C$ である．Liouville の定理により $Z$ は定数となる．
+従って $D$ も一定で $h_0$ は平坦である．被覆変換は不動点をもたない
+正則等長変換または恒等変換だから平行移動であり，葉の分類を得る．
 
-従って横断の複素構造は葉に沿って平行である．これは核が正則な
+また横断の複素構造は葉に沿って平行である．これは核が正則な
 直線部分束であることを含意する．実際，葉に接する $(1,0)$ 場 $v$ と
 任意の $(0,1)$ 場 $w$ に対し，$[v,w]$ の法束での像は $w$ の像の
 葉方向平坦微分だから $(0,1)$ 型である．従って $[w,v]^{1,0}$ は
-葉に接し，求める正則性が従う．
+葉に接する．局所正則枠で $v$ の一成分を一に直すと，各反正則偏微分は
+$v$ の倍数でその成分が零だから消える．これで正則性が従う．
 \end{proof}
 
 \begin{lemma}\label{zd-line-extension}
@@ -1008,28 +1019,32 @@ $\Sigma\simeq\C$ を与える．Liouville の定理により $Z$ は定数とな
 なければ，この直線は有理型に延びる．ここで主張は局所的である．
 \end{lemma}
 \begin{proof}
-局所正則枠で列を $v_j$ とする．$S_n$ を
-$\partial_z^\alpha\partial_{\bar z}^\beta v_j$ が
-$|\alpha|<n$，任意の $\beta,j$ について消える点の閉集合とする．
-$S_1$ の外ではある $\partial_{\bar z}^\beta v_j$ が非零である．
-元の共通零集合の外ではこの列も同じ直線に入るので，
-稠密性によりその射影化は正則である．
+正則座標 $x$ と局所正則枠で列を $v_j$ とし，
+$G_{j,\beta}=\partial_{\bar x}^{\beta}v_j$ を全ての多重指数について考える．
+いずれかの $G_{j,\beta}$ が非零となる開集合を $D$ とする．元の列の共通零集合の
+補集合は仮定から稠密で，そこでは各列は同じ正則生成元の滑らかな関数倍である．
+従って $G_{j,\beta}$ の射影化は定義される限り一致して正則である．
+この一致と正則性は $D$ に及ぶ．実際，射影座標で比の反正則微分が
+稠密開集合で零になるからである．
 
-$S_n$ の外まで有理型に延びたとし，$p\in S_n\setminus S_{n+1}$ をとる．
-座標を $(z,w)$，$z\in\C$ ととり直し，ある列
-$\partial_{\bar z,\bar w}^{\beta}v_j$ の成分 $f$ に対し
-$\partial_z^n f(p)\ne0$ とできる．
-$\partial_z^{n-1}f$ は $S_n$ で消え，そこで $\bar z$ 微分も零なので
-陰関数定理より $S_n$ は局所的に滑らかなグラフ $z=\psi(w)$ に含まれる．
-$S_n$ の各点を中心に $z$ だけで展開すると $f$ は
-$c(w)(z-\psi(w))^n+O(|z-\psi(w)|^{n+1})$ となり，$c(w)\ne0$ である．
-従って $p$ を原点にとり，底 $w$ を縮めれば
-円環 $r<|z|<R$ と底の積で $f$ は零にならない．
-同じ列の他の成分 $g$ との比 $g/f$ はこの積で正則である．
+任意の点を原点にとり，ある $G_{j,\beta}$ の正則方向の偏微分が
+そこで非零となる最小の次数を $n$ とする．仮定により $n$ は有限である．
+線形座標 $(z,w)$ を選び，ある列 $G_{j,\beta}$ の成分 $f$ が
+$\partial_z^n f(0,0)\ne0$ を満たすようにできる．
+反正則微分を全て含めたので $f(z,0)=cz^n+O(|z|^{n+1})$，$c\ne0$ である．
+積近傍を縮めて全域で $\partial_z^n f\ne0$ とし，共通の円環 $r<|z|<R$ と
+底の積で $f\ne0$ とする．同じ列の他の成分 $g$ との比 $g/f$ はそこで正則である．
 
-各 $w$ を固定した円板上にこの比は有理型に延びる．実際，
-$S_n$ の外では既に有理型で，円環で値が定まるので円板は極集合に
-含まれない．$S_n$ の点があれば上の展開によりその近くで比は有界である．
+各 $w$ を固定する．円板上の各点 $z_0$ で，ある列 $G=G_{j,\beta}$ について
+$\partial_z^mG(z_0,w)\ne0$ となる最小の $m$ は $n$ 以下である．
+ここでも $\bar z$ 微分を含む $m$ 次以下の項は最小性により消え，
+\[
+ G(z,w)=a(z-z_0)^m+O(|z-z_0|^{m+1}),\qquad a\ne0
+\]
+となる．従って穿孔近傍は $D$ に入り，$a$ の非零成分でとった
+射影座標は有界である．除去可能特異点定理により直線は各円板上で
+正則に延びる．特に円環上の比 $g/f$ は各円板上で有理型に延びる．
+
 同時延長も確認する．円環での Laurent 級数の負の部分を
 $\sum_{m\ge0}a_m(w)z^{-m-1}$ とする．各円板で内側の極は有限個だから，
 その主要部を引けば負の部分は消える．従って各 $w$ で
@@ -1037,9 +1052,11 @@ $(a_{i+j})_{i,j\ge0}$ は有限階数である．階数の上限を固定する�
 小行列式の消滅で閉だから，Baire の定理と一致の定理で一様な上限がある．
 底の有理型関数体上でも列は有限次元空間を張る．最初の一次従属関係
 $\sum_{j=0}^d c_j a_{i+j}=0$（全ての $i\ge0$）をとれば，
-$\sum_{j=0}^d c_j z^j$ を掛けると負の部分が消える．分母を払って
-所要の延長を得る．各比の延長は稠密開集合で一致するので貼り合わさる．
-$S_n$ は減少し，共通部分が空であることから結論を得る．
+$\sum_{j=0}^d c_j z^j$ を掛けると負の部分が消える．$c_d=1$ とし，最初の $d$ 列の非零な $d$ 次小行列式で
+分母を払えば，積近傍で正則な分子と分母が得られる（$d=0$ なら分母は一）．
+各円板で $D$ の補集合は離散的で共通の円環があるため，この積近傍内で
+$D$ は連結である．よって延長した比が定める射影値写像は $D$ 上で
+元の直線に一致し，これらの局所表示は貼り合わさる．
 \end{proof}
 
 $\Omega$ と $\bar\Omega$ による縮約を逆に使い，$(2,2)$ 形式を
@@ -1093,10 +1110,14 @@ Bianchi 恒等式から
  \frac{d}{dt}\operatorname{tr}(F\wedge F)
        =2\bar\partial\partial\operatorname{tr}(sF)
 \]
-である．また $\tau=0$ なら系~\ref{zd-frame-real} の後の実類の議論から
-$\operatorname{tr}(F\wedge F)$ は $\partial\bar\partial$ 完全である．
-具体的には $dH=-\operatorname{tr}(F\wedge F)$ かつ
-$H=d(B')^{2,0}+\partial(B')^{1,1}$ ととれる．
+である．また $\tau=0$ なら $\nu=\operatorname{tr}(F\wedge F)$ は
+$\partial\bar\partial$ 完全である．枠束を経由しない証明を記す．
+$\nu=\bar\partial\lambda$ と書くと，$h^{3,1}=0$ より
+$\partial\lambda=\bar\partial\alpha$ となる．$\alpha$ から
+$\Omega$ の定数倍を引いて $\alpha=\partial\eta$ とできるので，
+$\lambda$ を $\lambda+\bar\partial\eta$ に替えて $\partial$ 閉にできる．
+実形式 $\nu$ は $\partial$ 完全でもあるから，$[\lambda]_\partial$ は
+補題~\ref{zd-middle} の $d_1^{1,2}$ の共役の核に属し，従って零である．
 従って積分の狭義正値性が定理の残りを含意する．
 滑らかな $\chi$ について $x_\chi=0$ なら，完全形式 $B$ との積に
 代えて積分は零となるから，定理~\ref{zd-semi} の第二の場合も従う．
@@ -1109,7 +1130,8 @@ $\Omega$ の長さを一に固定した $T_X$ の Hermitian 計量 $h$ で
 Chern 曲率 $F$ が $i\Lambda_\gamma F=0$ を満たすものをとる．
 $\gamma$ は Gauduchon 計量に共形変更してよい．平均曲率零の条件は
 変わらず，行列式の平坦計量は定数倍の調整で指定できる．
-$\operatorname{At}(T_X)\ne0$ なので $F$ は恒等的に零でない．しかも無限位数の零点はない．
+もし $F$ が恒等的に零なら単連結性から正則平行枠を得て $H^0(T_X)=0$ に反する．
+さらに $F$ は無限位数の零点をもたない．
 実際，原始 $(1,1)$ 形式の公式 $*F=-F\wedge\gamma$ と Bianchi 恒等式により
 $d_\nabla F=0$，$d_\nabla^*F=*(F\wedge d\gamma)$ である．全次数の
 自己準同型値形式上で $d_\nabla+d_\nabla^*$ に零次項を加えた
@@ -1168,13 +1190,18 @@ $\mu(\{r<r_1\})>0$ なので，十分大きい $k$ で積分が正となり矛�
 \textbf{滑らかさと階数の決定．}
 補題~\ref{zd-hym-density} より，$\nu$ に対応する行列 $Y$ は
 $U$ の各点で双対錐の非零境界点である．従って $U$ 上で
-$\chi$ は滑らかな跡一の形式 $A$ と非負の分布の積となる．
-ここで $A$ は $(\operatorname{tr}Y)I-Y$ を跡一に直したものである．
-$A$ は階数二以上だから，実スカラー関数を
-$v\mapsto\partial\bar\partial(v A)$ に送る微分作用素は単射な主記号をもつ．
-実際，非零の実余接ベクトルに対する記号は，その $(1,0)$ 部分と
-共役との外積をさらに $A$ と掛けるもので零でない．
-形式随伴を左から合成して楕円正則性を使えば，$\chi$ は $U$ 上滑らかである．
+$\chi=v_0 A$ と書ける．ここで
+\[
+ A=\frac{(\operatorname{tr}Y)I-Y}{2\operatorname{tr}Y},\qquad
+ v_0=\frac{\chi\wedge\gamma^2/2}{dV_\gamma}
+\]
+であり，後者は当初は非負の分布である．
+$i\partial\bar\partial(v_0A)\wedge\gamma=0$ はスカラー楕円方程式である．
+実際，跡一の $A$ に対し主記号の絶対値は補題~\ref{zd-hym-density} と同じく
+$(1-1/\sqrt2)|\xi^{1,0}|_\gamma^2$ の正定数倍以上である．
+従って $v_0$ は滑らかである．さらに主部の符号を正にとり，零次係数の
+正の部分を捨てると $v_0$ は優解となる．強最小値原理と全台性から
+$v_0>0$ である．
 
 $A$ が正定値の開集合があれば，その中で $\chi$ が正定値の小球を選べる．
 この小球内で逆計量を $\gamma^{-1}$ と $\chi^{-1}$ の凸結合に替え，
@@ -1184,15 +1211,15 @@ $A$ が正定値の開集合があれば，その中で $\chi$ が正定値の�
 強一意接続性に反する．よって $U$ で $A$ は階数二である．
 
 $L=\ker A$ とし，$\gamma$ のユニタリ枠で $A$ の固有値を
-$(a,a,0)$ と並べる．曲率の各実成分 $f$ について
+$(a,a,0)$ と並べる．曲率の各実成分
+$f=i\sum f_{j\bar k}e^j\wedge\bar e^k$ について
 \[
  -f^2\wedge A=2a\bigl(|f_{2\bar3}|^2+|f_{3\bar1}|^2+
                             f_{3\bar3}^2\bigr)dV_\gamma
 \]
 だから $\iota_L F=0$ である．従って $\nu$ は $U$ 上で横断の正の
 四形式である．$d\nu=0$ からその核 $L$ は可積分で，葉は複素曲線である．
-さらに $\chi$ は $U$ の稠密開集合 $D=\{\chi|_U\ne0\}$ で
-同じ核をもつ．ここから $L$ の正則性を示す必要がある．
+さらに $\chi$ は $U$ 上で同じ核をもつ．ここから $L$ の正則性を示す必要がある．
 
 \textbf{葉方向の微分．}
 葉を $y=0$ とする正則座標 $(z,y_1,y_2)$ をとり，
@@ -1211,8 +1238,9 @@ $\nu=k(i\theta_1\wedge\bar\theta_1)\wedge(i\theta_2\wedge\bar\theta_2)$
  \partial_z\log k=-\operatorname{tr}P,\qquad
  \partial_z\partial_{\bar z}\log k=\operatorname{tr}(Q\bar Q)
 \]
-を得る．$D$ の計算点で $H=I,\ P=0$ とできる．実際，
-横断座標の $z$ に正則に依存する線形変換の値と一次微分を指定すればよい．
+を得る．$U$ の計算点で $H=I,\ P=0$ とできる．実際，
+横断座標を $G(z)y$ に替えると $P$ は $(G'+GP)G^{-1}$ に移るので，
+正則行列 $G$ の値と一次微分で順に二条件を実現できる．
 以下，$\Delta=\partial_z\partial_{\bar z}$ とする．
 $\partial\bar\partial\chi=0$ の $z,\bar z,y_a,\bar y_a$ 成分を足し合わせると
 \[
@@ -1225,19 +1253,23 @@ $\operatorname{tr}(\partial_{\bar z}P)+\overline{\operatorname{tr}(\partial_{\ba
 $z,\bar z$ 成分 $\sum H_{a\bar b}f^a\bar f^b$ の横断二階微分の跡が
 $|Q|^2$ となる．最後に行列式の対数をとる際 $|H_z|^2$ を引く．
 
-$U$ 上で $b=\sqrt{\chi^2/\nu}$ とおく．$\chi$ は $A$ の非負の
-滑らかな関数倍なので $b$ は零点でも滑らかである．
-$D$ では $b^2=2\det H/k$ より
+$U$ 上で $b=\sqrt{\chi^2/\nu}$ とおく．$b$ は滑らかで正である．
+$b^2=2\det H/k$ より
 \[
  \Delta\log b=-\tfrac14|Q-Q^{\mathsf t}|^2-\tfrac12|H_z|^2,\qquad
  |\partial_z\log b|^2=\tfrac14|\operatorname{tr} H_z|^2
                          \le\tfrac12|H_z|^2 .
 \]
-従って $\Delta b\le0$ であり，稠密性から $U$ 全体で成り立つ．
+従って $\Delta b=b(\Delta\log b+|\partial_z\log b|^2)\le0$ である．
 
 \textbf{零集合を越える積分．}
-$w=b/(1+b)$ とおく．$i\partial\bar\partial w\wedge\nu\le0$ であり，
-等号なら葉方向の $b$ の微分は零である．補題~\ref{zd-parabolic} と同様に
+$w=b/(1+b)$ とおくと
+\[
+ \Delta w=(1+b)^{-2}\Delta b-2(1+b)^{-3}|\partial_z b|^2\le0 .
+\]
+従って $i\partial\bar\partial w\wedge\nu\le0$ で，等号なら葉方向の
+$b$ の微分は零である．ここでは補題~\ref{zd-parabolic} の一意化は使わず，
+同じ補助関数の評価だけを使う．
 $\rho=(\nu\wedge\omega_h)/(i\Omega\wedge\bar\Omega)$ とする．
 ここで $h$ は接束の平均曲率零の計量である．
 $\rho$ は $X$ 上滑らかで非負，正値集合は $U$ である．
@@ -1250,19 +1282,22 @@ $\eta_\epsilon=\eta(\rho/\epsilon)$ と書くと
 \]
 実際，$w$ は有界で，$|\nu|\le C\rho$，$|d\rho|^2\le C\rho$ より右辺の
 被積分形式は一様有界で，台は $\epsilon\le\rho\le2\epsilon$ に入る．
-従って $b$ は葉に沿って一定で，$D$ の上記の枠で $Q$ は対称である．
+この帯の指示関数は各点で零に収束する．左辺は非正で，任意の相対コンパクトな
+開集合上で十分小さい $\epsilon$ に対し $\eta_\epsilon=1$ となるから，
+$\Delta w=0$ が従う．よって $b$ は葉に沿って一定で，$\Delta\log b=0$
+から上記の枠で $Q$ は対称，$H_z=0$ となる．
 
 葉上で $\rho$ は $k|v|_h^2$ と消えない正則関数の絶対値の二乗の比の
 定数倍である．$F$ は葉上零なので，局所平坦なユニタリ正則枠で
 正則ベクトル $v$ を書けば $\Delta\log |v|_h^2\ge0$ となる．従って
-$D$ の計算点で
+$U$ の計算点で
 \[
  \Delta\log\rho=\operatorname{tr}(Q\bar Q)+\Delta\log |v|_h^2
        \ge |Q|^2 .
 \]
 ゆえに $i\partial\bar\partial\rho\wedge\nu$ は全域で非負であり，
 積分は零だから恒等的に零となる．$Q=0$ が従い，
-$\bar v f=0$ と合わせて $L$ は $D$ 上，従って $U$ 上で正則である．
+$\bar v f=0$ と合わせて $L$ は $U$ 上で正則である．
 ここで $Q=0$ は横断の反正則方向に沿う $v$ の微分の法成分の消滅である．
 
 $\nu$ を $T_X\otimes\bar T_X$ の切断とみると，その列は $U$ 上で
@@ -1289,6 +1324,543 @@ $\gamma^2$ の定数倍で任意の形式を上下から抑えられるので位
 定数倍を加えればよい．内部にあることは，$(2,2)$ 形式自体の正定値性までは含意しない．
 \end{proof}
 
+\subsection{Balanced 計量と接束の曲率の変分}\label{zd-balanced}
+
+\eqref{zd-standing} の下で $D=i\partial\bar\partial$ と書き，
+\[
+ \mathcal B_0=\{\Xi=D\zeta>0:\ \zeta\text{ は滑らかな実 }(1,1)\text{ 形式}\}
+\]
+を考える．実 $(2,2)$ 形式の正定値性は前小節の行列表現での正定値性を指す．
+$\Xi=\omega^2$ を満たす正の $(1,1)$ 形式 $\omega$ は一意である．
+実際，局所枠で $\Xi/2$ の行列は $\omega$ の余因子行列であり，
+その行列式の平方根と逆行列から $\omega$ が滑らかに復元される．
+$d\omega^2=0$ なのでこれは balanced 計量である．
+$t=0$ なら補題~\ref{zd-middle} と $b_4=0$ から全ての balanced 計量が
+このように得られる．$\mathcal B_0\ne\varnothing$ なら非零の正の
+$\partial\bar\partial$ 閉 $(1,1)$ カレントは $\Xi$ との対が正かつ零となって
+存在しない．逆にこのようなカレントがなければ系~\ref{zd-dual} と同じ分離で
+$\mathcal B_0\ne\varnothing$ となる．この場合には接束の計量を変分する．
+
+$\Omega$ の長さを一に固定した束計量 $h$ の Chern 曲率を $F_h$，
+$P_h=\operatorname{tr}(F_h\wedge F_h)$ と書く．
+$\Xi\in\mathcal B_0$ に対し，$F_h\wedge\Xi=0$ を満たす計量を $h_\Xi$ とする．
+ここで $\omega$ と $h_\Xi$ は別個の計量である．
+
+\begin{proposition}\label{zd-minimum}
+$\tau=0$ とする．
+\[
+ I_\Xi(h)=\int_X\zeta\wedge P_h,\qquad m(\Xi)=\min_h I_\Xi(h)
+\]
+は $\zeta$ の選び方によらず，最小点は $h_\Xi$ のみである．
+$m$ は滑らかで一次斉次かつ凹である．$\Xi+r\Psi$，$\Psi=D\eta$ に沿って
+$r=0$ で微分し，$h=h_\Xi$，$s=h^{-1}\dot h$，$F=F_h$ と書くと
+\begin{align}
+ m'&=\int_X\eta\wedge P_h,\qquad
+ (\bar\partial\partial_hs)\wedge\Xi=-F\wedge\Psi,\label{zd-mfirst}\\
+ -m''&=2i\int_X\operatorname{tr}(\partial_hs\wedge\bar\partial s)\wedge\Xi
+          \le C_\Xi\|\eta\|_{H^1}^2 .\label{zd-msecond}
+\end{align}
+$m''=0$ と $F\wedge\Psi=0$ は同値である．
+\end{proposition}
+\begin{proof}
+$P_h$ の $D$ 完全性は定理~\ref{zd-positive} の直後に示した．これで
+原始形式の選択によらない．$h_r=h_0\exp(ra)$，$a$ は $h_0$ 自己共役で
+跡零とする．$\dot F_{h_r}=\bar\partial\partial_{h_r}a$ と $d\Xi=0$ より
+\[
+ \frac{d}{dr}I_\Xi(h_r)=2i\int_X\operatorname{tr}(aF_{h_r})\wedge\Xi,\qquad
+ \frac{d^2}{dr^2}I_\Xi(h_r)=
+ 2i\int_X\operatorname{tr}(\partial_{h_r}a\wedge\bar\partial a)\wedge\Xi .
+\]
+第二式は非負で，等号なら $a$ は正則，従って命題~\ref{zd-full} から零である．
+任意の二計量をこの道で結べるので，平均曲率零の計量が唯一の最小点である．
+$m$ は線形汎関数の下限だから凹で一次斉次である．
+
+依存性を明示する．固定した $h=h_\Xi$ に対し $h\exp(a)$ の方程式を
+$iF_{h\exp(a)}\wedge\Xi'/dV_\omega$ に $\exp(a/2)$ による共役を施して
+$h$ 自己共役跡零の空間に移す．$(0,\Xi)$ での $a$ に関する微分は
+\[
+ Ls=i(\bar\partial\partial_hs)\wedge\Xi/dV_\omega,\qquad
+ dV_\omega=\omega^3/6 .
+\]
+これはスカラー主記号をもつ自己共役楕円作用素である．実際，
+上の第二変分の半分がその二次形式で，双線形化は部分積分と
+$[F_h,s]\wedge\Xi=0$ により対称である．核が零だから
+$C^{k+2,\alpha}\to C^{k,\alpha}$ で同型となる（$0<\alpha<1$）．
+陰関数定理により $h_\Xi$ は滑らかに依存する．この議論には
+$\tau=0$ を要しない．最小点で束計量方向の一階微分が消えるので
+\eqref{zd-mfirst} を得る．さらに
+\[
+ m''=2i\int_X\operatorname{tr}(sF)\wedge\Psi
+       =-2\int_X\operatorname{tr}(sLs)\,dV_\omega .
+\]
+右端の絶対値は $c\|s\|_{H^1}^2$ 以上である．実際，自己共役性より
+$\bar\partial s$ は全共変微分のノルムを制御し，平行な跡零切断はない．
+中央の式で一度部分積分すると絶対値は $C\|s\|_{H^1}\|\eta\|_{H^1}$ 以下となる．
+これで \eqref{zd-msecond} と等号条件を得る．
+\end{proof}
+
+\paragraph{曲率の張る空間}
+$iF_{h_\Xi}$ を $(1,1)$ 方向に縮約する実線形写像を $R_x$ とする．
+具体的には，実 $(2,2)$ 形式 $\Psi$ に対応する Hermitian 行列 $A$ を
+$\alpha\wedge\Psi=\operatorname{tr}(\alpha A)dV_\omega$ で定め，
+\[
+ R_x(A)=iF_{h_\Xi}\wedge\Psi/dV_\omega,\qquad
+ R_x:\operatorname{Herm}(T_xX,\omega)\to
+              \operatorname{Herm}_0(T_xX,h_\Xi)
+\]
+とする．添字 $0$ は跡零を表す．$R_x(I)=0$ である．
+
+\begin{theorem}\label{zd-rank}
+$\mathcal B_0\ne\varnothing$ とする．
+$X$ の稠密開集合で $\operatorname{rank}_\R R_x=8$ となる実解析的な $\Xi$ は
+$\mathcal B_0$ で $C^\infty$ 稠密である．この階数条件を満たす滑らかな
+$\Xi$ の集合は可算個の開稠密集合の交わりである．
+
+さらに $\tau=0$ なら，この集合の各 $\Xi$ で $m$ の Hessian の核は
+$\R\Xi$ に等しく，$\Xi'$ が $\Xi$ に比例しない限り
+$m(\Xi+\Xi')>m(\Xi)+m(\Xi')$ となる．
+\end{theorem}
+\begin{proof}
+\textbf{最大階数の選択．}
+$\mathcal B_0$ の空でない任意の開集合と全ての $x$ での最大階数を $r$ とする．
+曲率は連続に依存するから，$r$ を実現する $\Xi$ を実解析的にとれる．
+実際，Grauert の実解析的埋め込み定理
+\cite[Theorem~3]{zdGrauert}（\cite[Theorem~1]{zdWink} も参照）で
+$X$ を実 Euclid 空間に埋め込み，$\zeta$ を近傍に滑らかに延長し，
+台を切って Gaussian との畳み込みで近似する．制限して実 $(1,1)$ 部分を
+とってから $D$ を施せばよい．
+
+このとき $h=h_\Xi$ も実解析的である．局所的な説明を与える．体積枠で
+行列式一の正定値行列を未知数とし，小座標球で境界値を固定する．
+上の $L$ は零境界条件でも部分積分により核がなく Dirichlet 同型を与える．
+球の内部で局所平行移動 $x\mapsto x+\chi(x)t$ を用いる．ここで $\chi$ は
+中心近くで一，境界近くで零である．方程式をこの写像で引き戻すと，
+未知の行列は移動後の関数として扱われ，係数には実解析的な既知の係数を
+$x+\chi(x)t$ で評価したものと写像の微分・逆微分だけが現れる．
+従って固定した Hölder 空間で方程式は $t$ と未知行列に実解析的である
+（係数の Taylor 級数は小さい $t$ で各固定次数のノルムで収束する）．
+標的を自己共役行列に直すときは固定した $h(x)$ を基準にできる．
+解析的陰関数定理と局所一意性より $h(x+\chi(x)t)$ は $t$ に実解析的である．
+中心で評価すればよい．
+
+$0<r<8$ と仮定する．下限は非平坦性による．階数 $r$ の小球で
+$W=\operatorname{im}R$，$\pi$ をその直交補への射影とし，
+$B_u w=\pi\nabla_u w$ を $W$ の第二基本形式とする．$A$ を
+$\ker R$ の非零な跡零局所切断にとる．$i\bar\partial\partial_h s$ を
+$A$ で縮約する作用素を $L_A$ と書く．$\Xi$ を $D\eta$ 方向に動かすと
+\[
+ \pi L_A s=0,\qquad Ls=-iF_h\wedge D\eta/dV_\omega\in W
+ \quad\text{（小球上）}.
+\]
+実際，階数は各点で小変分に対し一定なので，核の元を動かして微分すれば
+曲率の変分による項は像に入る．定義域を固定するには $(2,2)$ 形式を，
+値域を固定するには複素化した自己準同型束を使えばよい．
+$L=2L_I$ である．
+
+\textbf{一つ下の次数の計算．}
+実線形座標関数 $\phi$ をとり，$\partial\phi$ の計量双対を $\xi\ne0$ とする．
+$A$ による縮約の主記号は $q_A=\langle A\xi,\xi\rangle/|\xi|^2$ 倍の
+$L_I$ の主記号である．次を示す．
+\begin{equation}\label{zd-symbol}
+ B_{(A-q_AI)\xi}\,R(vv^*)=0\qquad(v\perp_\C\xi).
+\end{equation}
+ここで複素接ベクトルを対応する実接ベクトルと同一視する．
+線形化を複素化し，球内に台をもつ $\eta_0$ に対し
+$\eta=N^{-2}e^{iN\phi}\eta_0$ とする．$Ls$ の右辺は
+$e^{iN\phi}\sum_{j=0}^2N^{-j}g_j$ で，$g_j$ は $W_\C$ に値をとる．
+$D\eta$ の最高次の係数は $-i\partial\phi\wedge\bar\partial\phi\wedge\eta_0$
+なので，その行列は $\xi^\perp$ 上の任意の Hermitian 行列に指定できる．
+実際，$\partial\phi$ を第一余枠にとると残りの二次正方行列に関する
+可逆な余因子写像になる．
+
+$L$ の逆を作用させた解は
+\[
+ s=e^{iN\phi}\sum_{j=0}^7 N^{-2-j}s_j+O_{C^2}(N^{-4}),
+ \qquad s_0=g_0/(2|\xi|^2).
+\]
+ここでは $\partial\phi$ に対応する $L_I$ の主記号を $|\xi|^2$ とした．
+実際，代入して各次数で $2|\xi|^2$ で割り，球内に台をもつ係数を順に作ると，
+残差は $e^{iN\phi}$ を除き $O(N^{-8})$ で，$H^4$ ノルムは $O(N^{-4})$
+となる．$L$ の逆の楕円評価と $H^6\subset C^2$ から表示を得る．
+$\pi(L_A-q_AL_I)s=0$ で $N^{-1}$ の係数をとると，$s_1$ の項は相殺し，
+$s_0$ のスカラー倍は射影で消える．残るのは
+$B_{(A-q_AI)\xi}s_0$ の非零定数倍である．実際，点でユニタリな座標を使うと，
+$C=A-q_AI$ に対し二階項 $-\sum C^{j\bar k}\nabla_{\bar k}\nabla_j$
+から，位相を一度微分した
+$-i\sum C^{j\bar k}(\phi_j\nabla_{\bar k}+\phi_{\bar k}\nabla_j)s_0$
+が残る．$s_0$ が $W_\C$ の切断であることから \eqref{zd-symbol} を得る．
+
+\textbf{平行性．}
+点を固定する．一般の $v$ について $Av\notin\C v$ であり，
+$A$ の $v^\perp$ への圧縮はスカラーでない．実際，後者の例は
+異なる二固有値の固有ベクトルを含む平面であり，二条件とも開稠密である．
+実線形写像 $\ell(u)=B_u R(vv^*)$ は $v^\perp$ 上で
+\[
+ |\xi|^2\ell(A\xi)=\langle A\xi,\xi\rangle\ell(\xi)
+\]
+を満たす．四実変数で $|\xi|^2$ は既約，右辺の二次式はそれに比例しないので，
+成分ごとに $\ell|_{v^\perp}=0$，従って $\ell|_{A(v^\perp)}=0$ である．
+$A$ は自己共役で $Av\notin\C v$ だから $A(v^\perp)\not\subset v^\perp$ であり，
+両者の和は全空間となる．よって $\ell=0$．連続性と $vv^*$ の生成性から
+$B=0$ となる．
+
+よって $W$ への直交射影は局所平行である．実解析接続なので，
+座標球内の一点から放射状に平行移動すると，元の射影と開集合で一致する
+実解析的延長を得る．その共変微分も一致の定理で零である．
+球を連ねて任意の道に沿い延長でき，単連結性から大域平行射影を得る．
+これは命題~\ref{zd-full} の証明で得た $\mathrm{SU}(3)$ の随伴表現の
+実既約性に反する．実際，$\operatorname{Herm}_0$ は $i$ 倍で
+$\mathfrak{su}(3)$ に移り，不変部分空間はこの単純 Lie 環のイデアルとなる．
+ゆえに $r=8$ である．
+
+実解析的な場合，一点で階数八なら稠密開集合でそうなる．従って
+可算開基の各元に階数八の点が存在するという開条件はそれぞれ稠密である．
+最後に $F_h\wedge\Psi=0$ なら稠密開集合で $\Psi=f\Xi$，
+跡をとれば $f$ は全域で滑らかに定まり，等式も全域で成り立つ．
+$df\wedge\omega^2=0$ より $f$ は定数である．命題~\ref{zd-minimum} から
+核の主張を得る．凹性による和の不等式で等号なら，和の最小点が
+各項も最小にするので $F_h\wedge\Xi'=0$ となり，同じ議論で比例する．
+\end{proof}
+
+\paragraph{曲率の二次までの変分と一次変形}
+ここで $\tau=0$ と $\Xi\in\mathcal B_0$ の制限をともに外す．
+任意の balanced 計量 $\omega$ と $\Xi=\omega^2$ に対し，
+$\Xi+D\eta>0$ の範囲で $h_{\Xi+D\eta}$ は上と同じ条件で一意に定まり，
+滑らかに依存する．実際，二つの解を指数の道で結ぶと
+$2i\int_X\operatorname{tr}(aF_{h_r})\wedge(\Xi+D\eta)$ は両端で零であり，
+その導関数の正値性から解は一致する．
+
+実ベクトル空間
+\[
+ \mathcal Q=\mathcal A^{1,1}_\R(X)/
+ \{\partial u+\bar\partial\bar u:\ u\in\mathcal A^{0,1}(X)\}
+\]
+を考える．$[\chi]\in\mathcal Q$ に対し
+\[
+ J_\chi(\Xi')=\int_X\chi\wedge P_{h_{\Xi'}},\qquad
+ \Xi'=\Xi+D\eta>0
+\]
+とおく．$P$ は閉なのでこれは代表によらない．
+全ての $\Psi=D\eta$ について $J_\chi(\Xi+r\Psi)$ の原点での一階微分が
+消える類の空間を $K_1(\Xi)$，さらに二階微分も消えるものを $K_2(\Xi)$ とする．
+
+\begin{theorem}\label{zd-response}
+\eqref{zd-standing} の下で任意の balanced 計量に対し，
+\[
+ K_1(\Xi)=\{[\chi]:F_{h_\Xi}\wedge D\chi=0\},\quad
+ K_2(\Xi)=H_A^{1,1}(X,\R)
+     \xrightarrow{\ \sim\ } H^1(T_X)_\R .
+\]
+最後の写像は $[\chi]\mapsto[\partial\chi]$ と $\Omega$ による同定の合成で，
+右辺は複素ベクトル空間を実ベクトル空間とみたものである．さらに $[\chi]\in K_1(\Xi)$ のとき，
+全ての方向での二階微分の非負性は $D\chi\ge0$ と同値である．
+
+$\Xi=D\zeta\in\mathcal B_0$ で定理~\ref{zd-rank} の階数条件を満たすなら
+\[
+ K_1(\Xi)=K_2(\Xi)\oplus\R[\zeta],\qquad
+ \dim_\R K_1(\Xi)=2t+1 .
+\]
+従って balanced 計量がある場合，問題 C の解であることは，
+ある balanced 計量で $\dim_\R K_1(\Xi)=1$ となることと同値である．
+\end{theorem}
+\begin{proof}
+$h=h_\Xi$，$F=F_h$ とおく．$s=h^{-1}\dot h$ は上と同じく
+$Ls=-iF\wedge\Psi/dV_\omega$ を満たす．変分式は
+\[
+ J_\chi'=2i\int_X\operatorname{tr}(sF)\wedge D\chi .
+\]
+$\Psi=D\chi$ とすれば右辺は $-2\int_X\operatorname{tr}(sLs)dV_\omega$
+となるので，$K_1$ の記述を得る．特に $K_1$ では $\dot s$ を含む項が
+点ごとに消え，$dD\chi=0$ より
+\[
+ J_\chi''=2i\int_X\operatorname{tr}(\partial_hs\wedge\bar\partial s)\wedge D\chi .
+\]
+$D\chi\ge0$ のときこれは非負である．
+
+逆に $D\chi$ に負の方向があれば，$F\ne0$ の稠密性より，そのような点で
+$F\ne0$ としてよい．近くの小球上の実線形座標関数 $\phi$ に対し
+$K=i\partial\phi\wedge\bar\partial\phi$ とおく．
+$K\wedge D\chi<0$ かつ $F\wedge K\ne0$ とできる．後者を破る方向は
+代数的な真部分集合である．実際，全ての $K$ と掛けて零なら偏極により
+$F$ は全ての $(1,1)$ 形式と掛けて零で，$F=0$ となる．
+実 $(1,1)$ 形式 $\eta_0$ をこの小球内に台をもち
+$F\wedge K\wedge\eta_0$ が恒等的には零でないように選ぶ．
+$\Psi_N=D(N^{-2}\cos(N\phi)\eta_0)$ とすると定理~\ref{zd-rank} の
+証明中の展開の実部により
+\[
+ \partial_hs_N=-N^{-1}\sin(N\phi)\partial\phi\,s_0+O(N^{-2}),\qquad
+ s_0=\frac{iF\wedge K\wedge\eta_0}{2|\partial\phi|_\omega^2dV_\omega}.
+\]
+この展開自体には階数条件も実解析性も不要である．従ってこの方向では
+\[
+ \lim_{N\to\infty}N^2 J_\chi''=
+ \int_X\operatorname{tr}(s_0^2)K\wedge D\chi<0 ,
+\]
+ここで $s_0$ は自己共役である．よって非負性の逆も成り立つ．
+両符号に適用すれば $K_2$ は $D\chi=0$ の類，すなわち実 Aeppli 群である．
+
+$[\chi]\mapsto[\partial\chi]$ の単射性は定理~\ref{zd-semi} の直前で示した．
+全射性には補題~\ref{zd-middle} の $d_1^{1,1}$ を使う．
+任意の目標の元を $[\partial\alpha]$，$\bar\partial\alpha=0$ と書き，
+$\chi=\alpha+\bar\alpha$ とすればよい．ここに $b_3=2$ が効く．
+
+最後に階数条件の下で $F\wedge D\chi=0$ なら
+$D\chi=c\Xi$（$c$ は実定数）である．従って直和分解を得る．
+$t=0$ なら全ての balanced 計量の二乗が $\mathcal B_0$ に入り，
+定理~\ref{zd-rank} により一次元となるものがある．逆に $t>0$ なら
+どの balanced 計量でも $K_1$ は実次元 $2t\ge2$ の $K_2$ を含む．
+\end{proof}
+
+実際，$K_2$ 上に制限した $J_\chi$ の値も変形論的に読める．
+上の $\chi=\alpha+\bar\alpha$ に対し
+\[
+ J_\chi=2\operatorname{Re}\int_X\alpha\wedge P_{h_\Xi} .
+\]
+従って定理~\ref{zd-cs} の規約で
+$J_\chi=-2\operatorname{Re}d_0\Phi(x_\chi)$ であり，
+これが $K_2$ 上で恒等的に零となることは $\tau=0$ と同値である．
+実際，$\alpha$ と $i\alpha$ を使えば Serre 対の実部と虚部をともに検査できる．
+
+\paragraph{二つの計量での一階変分}
+$\mathcal B_0\ne\varnothing$ とする．定理~\ref{zd-rank} の階数条件を満たす
+比例しない二つの $\Xi_1,\Xi_2\in\mathcal B_0$ を任意に近くにとれる．
+このとき
+\[
+ K_1(\Xi_1)\cap K_1(\Xi_2)=H_A^{1,1}(X,\R)\simeq H^1(T_X)_\R .
+\]
+従って一次変形は，二つの計量での一階変分だけからも復元できる．
+実際，小球に台をもつ $D\eta\ne0$ を足して，比例しない元を任意に近くに作れる．
+比例しない条件は開だから定理~\ref{zd-rank} を適用できる．
+共通の元 $[\chi]$ では $D\chi$ が両方に比例し，零となる．逆は明らかである．
+
+\begin{corollary}\label{zd-estimate}
+上の二つの $\Xi_j$ を実解析的にとり，$P(\Xi)=P_{h_\Xi}$ とする．
+\[
+ \mathcal T\chi=\sum_{j=1}^2 dP_{\Xi_j}(D\chi),\qquad
+ E(\chi)=-\int_X\chi\wedge\mathcal T\chi\ge0 .
+\]
+滑らかな閉実 $(2,2)$ 形式の $H^{-2}$ 完備化の中で
+$\operatorname{im}\mathcal T$ の閉包の実余次元は $2t$ である．
+
+さらに $\delta u=\partial u+\bar\partial\bar u$ とし，固定した背景計量で
+$\delta^*\chi=0$ と規格化する．このとき $t=0$ と，ある $C>0$，
+$0<\theta<1$ により全ての規格化した滑らかな実 $(1,1)$ 形式で
+\begin{equation}\label{zd-power}
+ \|\chi\|_{H^1}\le C\, E(\chi)^{\theta/2}\|\chi\|_{H^2}^{1-\theta}
+\end{equation}
+が成り立つことは同値である．
+\end{corollary}
+\begin{proof}
+各 $j$ で $h_j=h_{\Xi_j}$，$M_j U=iF_{h_j}\wedge U/dV_{\omega_j}$ と書く．
+定理~\ref{zd-response} の最初の計算から
+\[
+ E(\chi)=2\sum_j\langle L_j^{-1} M_jD\chi,M_j D\chi\rangle_{L^2_j}
+        \asymp \sum_j\|M_j D\chi\|_{H^{-1}}^2 .
+\]
+比較は $L_j$ の二次形式と $H^1$ ノルムの二乗の比較を双対化したものである．
+この計算は $\chi\in H^2$ にも連続に延びる．
+$M=(M_1,M_2)$ は稠密開集合で単射である．実際，両方で階数八の点では
+それぞれの核は $\Xi_j$ の直線で，二つの直線は実解析性と非比例性から
+稠密開集合で異なる．実解析的な背景計量で
+$a=\det(M^*M)$ とすると，ある $b>0$ に対し
+\[
+ \operatorname{vol}\{a\le\epsilon\}\le C\epsilon^b
+ \qquad(0<\epsilon<1).
+\]
+実際，零点では有限次数のある方向微分の絶対値が近傍で正の下界をもつ．
+その次数を $k$ とすると，方向に沿う区間で劣位集合の長さは
+$O(\epsilon^{1/k})$ である．長さを $l>0$ とすれば，集合内から
+間隔が $l/(2k+2)$ 以上の $k+1$ 点を選べ，その差商は
+$O(\epsilon l^{-k})$ である一方，平均値定理で絶対値に正の下界がある．
+横断方向に積分し有限被覆を使えばよい．
+
+$\mathcal T$ の像を消す $H^2$ 試験形式 $\chi$ は，滑らかに近似して
+$E(\chi)=0$ を満たす．よって $M D\chi=0$ で，$D\chi\in L^2$ と上の評価から
+$D\chi=0$ である．逆も $\mathcal T$ の値が $D$ 完全なので従う．
+代表を滑らかに直すため，実 $(1,1)$ 形式上の
+$A_0=D^*D+(\delta\delta^*)^2$ を使う．これは非零実余接ベクトルで
+$\ker\sigma D=\operatorname{im}\sigma\delta$ となるので四階楕円的である．
+実際，$\partial$ の記号を第一余枠にとると，核は第一行・第一列だけに
+成分をもつ Hermitian 行列である．$D\delta=0$ と一般逆による直交分解で，
+$D$ 閉な $H^2$ 形式は $\delta$ の像を除き $\ker A_0$ の滑らかな元となる．
+この核は $H_A^{1,1}(X,\R)$ を表す．その元が全ての閉形式を消すなら，
+$\bar\partial$ 閉な $(1,2)$ 形式 $\rho$ に対し $\partial\rho$ の実部と
+虚部も消すので，Serre 双対性から $[\partial\chi]=0$ である．
+従って定理~\ref{zd-response} により核の元は零である．
+$H^{-2}$ 完備化上の連続汎関数は $H^2$ 試験形式で表せるから余次元を得る．
+
+$t=0$ なら $\ker A_0=0$ で，$\delta^*\chi=0$ のとき楕円評価から
+$\|\chi\|_{H^1}\le C\|D\chi\|_{H^{-1}}$ となる．
+$U=D\chi$ とおき，余因子行列を使うと
+$\|aU\|_{H^{-1}}\le C\|MU\|_{H^{-1}}$ である．
+$a\ge2\epsilon$ で一，$a\le\epsilon$ で零となるカットオフを $a/\epsilon$
+の関数としてとる．これを $a$ で割った乗数の $C^1$ ノルムは $O(\epsilon^{-2})$，
+残りの部分は $H^1\subset L^3$ と劣位集合の体積評価で抑えられるので
+\[
+ \|U\|_{H^{-1}}\le C\bigl(\epsilon^{-2} E(\chi)^{1/2}
+                     +\epsilon^{b/6}\|\chi\|_{H^2}\bigr).
+\]
+二項を釣り合わせれば $\theta=b/(12+b)$ で \eqref{zd-power} を得る
+（$E^{1/2}\ge\|\chi\|_{H^2}$ なら自明）．
+逆に $t>0$ なら $\ker A_0$ の非零元が \eqref{zd-power} に反する．
+\end{proof}
+
+\paragraph{体積で規格化したときの鞍点}
+以下では再び $\tau=0$，$\Xi\in\mathcal B_0$ を仮定する．
+$d\mu=i\Omega\wedge\bar\Omega$，$v=dV_\omega/d\mu$ とし，
+実数 $p\ge1$ に対し
+\[
+ V_p(\Xi)=\int_X v^p\,d\mu,\qquad
+ R_p(\Xi)=m(\Xi)V_p(\Xi)^{-2/(3p)}
+\]
+とおく．$V_1$ は通常の体積であり，$V_2$ の被積分関数は
+$\Xi$ の行列式に比例する．$R_p$ は正の定数倍で不変である．
+
+\begin{theorem}\label{zd-saddle}
+$\tau=0$ とする．$\mathcal B_0$ における $R_p$ の臨界方程式は
+\begin{equation}\label{zd-critical}
+ P_{h_\Xi}=\frac{m(\Xi)}{6V_p(\Xi)}D(v^{p-1}\omega)
+\end{equation}
+である．臨界点では $m(\Xi)>0$ であり，$V_p$ を固定しても
+Hessian の正指数と負指数はともに無限大である．特に局所極値はない．
+\end{theorem}
+\begin{proof}
+$L_\omega\alpha=\omega\wedge\alpha$ と書く．$\Psi=D\eta$ に沿い
+$2L_\omega\dot\omega=\Psi$ であるから
+\[
+ V_p'=\frac p4\int_X v^{p-1}\omega\wedge\Psi,\qquad
+ 8V_p''=p\int_X v^{p-1}\Psi\wedge L_\omega^{-1}\Psi
+       +8p(p-1)\int_X v^{p-2}\dot v^2\,d\mu .
+\]
+第一式と \eqref{zd-mfirst} より臨界方程式を得る．
+$d\omega^2=0$ より $\partial\omega$ は原始的で
+\[
+ D\omega\wedge\omega=-i\partial\omega\wedge\bar\partial\omega
+                    =|\partial\omega|_\omega^2dV_\omega .
+\]
+$\omega$ は閉でない（$\int_X\omega\wedge D\zeta>0$）．
+\eqref{zd-critical} に $\omega$ を掛けて積分すると
+\[
+ 0<\int_X |F_{h_\Xi}|^2dV_\omega
+   =\frac{m(\Xi)}{6V_p(\Xi)}
+        \int_X v^{p-1}|\partial\omega|_\omega^2dV_\omega ,
+\]
+従って $m>0$ である．$V_p'=0$ の方向では
+\[
+ V_p^{2/(3p)}R_p''=m''-\frac{2m}{3pV_p}V_p'' .
+\]
+
+\textbf{正方向と $p>1$ の負方向．}
+一点でユニタリ余枠 $e^1,e^2,e^3$ を選び，$E_j=ie^j\wedge\bar e^j$ とする．
+この点で $\xi=\partial\phi=e^1$ となる実線形座標関数 $\phi$ を選び，
+$K=i\xi\wedge\bar\xi$ とする．小球内の非零の実カットオフ $\chi$ と
+実 $(1,1)$ 形式 $\beta$ に対し
+\[
+ \eta=\chi\cos(k\phi)\beta,\qquad
+ \Psi=-k^2\chi\cos(k\phi)K\wedge\beta+O(k)
+\]
+とする．点で $\beta=E_2-E_3$ と指定すれば，
+$L_\omega^{-1}(K\wedge\beta)=\beta$，
+$K\wedge\beta^2=-2dV_\omega$，$\omega\wedge K\wedge\beta=0$ である．
+従って $8V_p''$ の $k^4\chi^2\cos^2(k\phi)$ の係数は点で負となる．
+台を縮め，振動の二乗の平均が $1/2$ に収束することを使うと
+$V_p''\le-ck^4$ を得る．一方 \eqref{zd-msecond} より $|m''|\le Ck^2$ である．
+逆に $\beta=\omega$ なら $L_\omega^{-1}(K\wedge\beta)=K$ で第一項の
+最高次は消え，$\omega^2\wedge K>0$ より $p>1$ では第二項が
+$V_p''\ge ck^4$ を与える．このとき $m''\le0$ で十分である．
+
+\textbf{通常の体積での負方向．}
+$p=1$ では消えた最高次の代わりに捩れを使う．$\partial\omega\ne0$ の点で
+\[
+ \partial\omega=\sum_{\mathrm{cyc}}\lambda_1
+              e^2\wedge e^3\wedge\bar e^1
+\]
+とできる．実際，$\bigwedge^2$ を体積余枠で双対化すると
+$\omega\wedge\partial\omega=0$ は係数行列の対称性である．
+複素対称行列のユニタリ合同による対角化を使えば，体積余枠の変化による
+共通の位相を除いてこの表示になる．三つの $E_j\wedge D\omega$ の和が
+正なので，番号を替えて $E_1\wedge D\omega>0$ とする．
+上と同様に $\xi=e^1$ となるよう選ぶと，この点で
+\[
+ C=i(\xi\wedge\bar\partial\omega-\bar\xi\wedge\partial\omega)
+       =K\wedge\beta
+\]
+を満たす実 $(1,1)$ 形式 $\beta$ がある．実際，上の表示では
+左辺の非零項は $e^1,\bar e^1$ をともに含む．$\beta$ を近傍に延ばし，
+\[
+ f=\chi\cos(k\phi),\qquad
+ \eta=f\omega-k^{-1}\chi\sin(k\phi)\beta,\qquad
+ E=\Psi-L_\omega Df
+\]
+とおく．$\int_X Df\wedge\Psi=0$ を用いて平方を展開し，部分積分すると
+\begin{align*}
+ 8V_1''&=-\int_X\omega\wedge(Df)^2+\int_X E\wedge L_\omega^{-1}E\\
+       &=\int_X i\partial f\wedge\bar\partial f\wedge D\omega
+                    +\int_X E\wedge L_\omega^{-1}E ,\\
+ E&= k\chi\sin(k\phi)(K\wedge\beta-C)+O(1).
+\end{align*}
+従って $k^2\chi^2\sin^2(k\phi)$ の係数は選んだ点で
+$K\wedge D\omega>0$ となる．十分小さい台で $V_1''\ge ck^2$ が従う．
+
+各符号について互いに交わらない小球を任意個とって同じ構成を行う．
+$V_p''$ と $\|\eta\|_{H^1}^2$ は台ごとに加法的であり，
+$m''$ 自体の加法性を使う必要はない．各有限次元空間で $k$ を十分大きくして
+$V_p'=0$ に制限しても次元は高々一しか落ちない．
+$V_p$ は動径方向に微分が非零で，臨界点では制限した Hessian は
+接空間への制限に一致する．これで両指数の主張を得る．
+\end{proof}
+
+\paragraph{異常流に沿う制約}
+$\widetilde\omega=v\omega$ とおくと
+$\|\Omega\|_{\widetilde\omega}\widetilde\omega^2=\Xi$ である．
+ここでは $\|\Omega\|_{\widetilde\omega}^2=d\mu/dV_{\widetilde\omega}$ とする．
+Phong--Picard--Zhang \cite[(1.1), Theorem~1]{zdPPZ} の傾き零の異常流は
+\[
+ \frac{d}{dr}\Xi=D(v\omega)
+\]
+であり，$\mathcal B_0$ から出発すると滑らかな解の存在区間ではここにとどまる．
+$g$ は固定した滑らかな背景計量とする．
+
+\begin{proposition}\label{zd-anomaly}
+$\tau=0$ なら流れに沿い
+\[
+ \frac{d}{dr}m(\Xi)=\int_X v|F_{h_\Xi}|^2\,dV_\omega>0 .
+\]
+また $\tau$ の仮定によらず，$\Xi(0)\in\mathcal B_0$ から出る解が
+全ての $r\ge0$ で存在するなら，$\kappa=|\Xi|_g/v^{2/3}$ に対し
+\[
+ \int_0^\infty \|\kappa(r)\|_{L^3(d\mu)}^{-3}\,dr<\infty .
+\]
+従って点ごとの共形倍を除いた歪みがこのノルムで一様有界な解は
+有限時間しか存在できない．
+\end{proposition}
+\begin{proof}
+最初の式は \eqref{zd-mfirst} と原始曲率の公式による．後半には
+$\mathcal H(\Xi)=\int_X\zeta\wedge\Xi$ を用いる．これは $D$ の部分積分により
+$\zeta$ の選択によらず，
+\[
+ \frac{d}{dr}\mathcal H=2\int_X v\omega^3=12V_2,\qquad
+ \frac{d}{dr}V_1=\frac14\int_X v|\partial\omega|_\omega^2dV_\omega\ge0 .
+\]
+特に $V_2\ge V_1(0)^2/\int_Xd\mu>0$ なので，大域解なら有限時間以降
+$\mathcal H>0$ である．
+
+背景計量で $\|\zeta\|_{L^3}\le C\|\Xi\|_{L^{3/2}}$ となる原始形式を選べる．
+実際，$(2,2)$ 形式上で $T=\partial^*\partial+\bar\partial^*\bar\partial$ とし，
+$DD^*+T^2$ の一般逆を $G$ とする．これは四階楕円作用素の一般逆である．
+非零実余接ベクトルで $T$ の記号の核はその $(1,0)$ 部分と共役を
+ともに因子にもつ形式で，$D$ の記号の像に等しいからである．
+$TD=0$ なので二つの項の像は直交し，$\Xi\in\operatorname{im}D$ から
+$\Xi=DD^*G\Xi$ となる．$\zeta=D^*G\Xi$ に対し楕円評価と
+六実次元の $W^{2,3/2}\subset L^3$ を使う．従って
+\[
+ |\mathcal H|\le C\|\Xi\|_{L^{3/2}}^2
+             \le C'\|\kappa\|_{L^3}^2 V_2^{2/3}.
+\]
+$\mathcal H>0$ で $-(\mathcal H^{-1/2})'\ge c\|\kappa\|_{L^3}^{-3}$
+を積分すればよい．
+\end{proof}
+
 \begin{remark}\label{zd-open}
 問題 C を否定するためには，\eqref{zd-standing} の下で $t>0$ を示せばよい．
 $A\ne0$ にもかかわらず，有限ジェットの表現から来る一次類は
@@ -1300,4 +1872,8 @@ $t=0$ なら $W=\Phi=0$ で，この同時消滅から矛盾を得る段階が�
 定理~\ref{zd-semi} と定理~\ref{zd-positive} はこの場合に許されない半正値形式と
 カレントを与える．これらの存在は示していない．特に階数一の密度はどの計量の
 錐 $\mathcal C_\gamma$ にも入らず，任意の正のカレントへの適用はできない．
+balanced 計量がある仮想解では定理~\ref{zd-rank} の階数条件が必要となる．
+定理~\ref{zd-response} で $K_2\ne0$ を導くことはなお未解決である．
+定理~\ref{zd-saddle} は臨界点の存在を，命題~\ref{zd-anomaly} は
+長時間存在や歪みの上界を保証しない．いずれからも現段階で矛盾は出ていない．
 \end{remark}
