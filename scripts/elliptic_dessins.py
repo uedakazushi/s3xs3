@@ -1,4 +1,6 @@
-"""Genus-zero modular coverings, with optional elliptic points.
+"""Genus-zero three-point coverings, with optional elliptic points.
+
+Support also one or more 2-cycles over 0 (non-modular).
 
 Right permutation action: S over 1728, R^{-1} over 0, T = S^{-1}R
 at the cusps. Matrices are tuples of four entries in row order.
@@ -80,14 +82,15 @@ def rooted(r, s, root):
     )
 
 
-def coverings(degree, fix_r=0, fix_s=0):
+def coverings(degree, fix_r=0, fix_s=0, double_r=0):
     """One representative up to relabeling. Include all automorphisms."""
-    assert (degree - fix_r) % 3 == (degree - fix_s) % 2 == 0
-    target = 2 + degree - (degree + 2 * fix_r) // 3 - (degree + fix_s) // 2
+    triples, rem = divmod(degree - fix_r - 2 * double_r, 3)
+    assert triples >= 0 and rem == (degree - fix_s) % 2 == 0
+    target = 2 + degree - (triples + fix_r + double_r) - (degree + fix_s) // 2
     r = []
     s = []
 
-    def visit(triangles, singles, ends):
+    def visit(triangles, singles, ends, doubles):
         if not r:
             i = -1
         elif -1 in s:
@@ -95,10 +98,10 @@ def coverings(degree, fix_r=0, fix_s=0):
             for j in range(i if ends else i + 1, len(s)):
                 if s[j] == -1:
                     s[i], s[j] = j, i
-                    yield from visit(triangles, singles, ends - int(i == j))
+                    yield from visit(triangles, singles, ends - int(i == j), doubles)
                     s[i] = s[j] = -1
         else:
-            if not (triangles or singles or ends):
+            if not (triangles or singles or ends or doubles):
                 c = cycles([r[x] for x in s])
                 if len(c) != target:
                     return
@@ -113,7 +116,7 @@ def coverings(degree, fix_r=0, fix_s=0):
                 assert aut[0] == tuple(range(degree))
                 yield (*base, c, aut)
             return
-        for count, a in ((triangles, 3), (singles, 1)):
+        for count, a in ((triangles, 3), (singles, 1), (doubles, 2)):
             if count == 0:
                 continue
             j = len(s)
@@ -121,13 +124,15 @@ def coverings(degree, fix_r=0, fix_s=0):
                 s[i] = j
             s.extend([i] + [-1] * (a - 1))
             r.extend([j + (b + 1) % a for b in range(a)])
-            yield from visit(triangles - (a == 3), singles - (a == 1), ends)
+            yield from visit(
+                triangles - (a == 3), singles - (a == 1), ends, doubles - (a == 2)
+            )
             del r[j:]
             del s[j:]
             if i >= 0:
                 s[i] = -1
 
-    yield from visit((degree - fix_r) // 3, fix_r, fix_s)
+    yield from visit(triples, fix_r, fix_s, double_r)
 
 
 def orbits(cusps, aut):
@@ -160,12 +165,13 @@ def based_loops(r, s, cusps):
     seen = set()
     tree = set()
     for x in range(len(s)):
-        if x == r[x]:
-            length += 1
-            rw[x] = length
         if x in seen:
             continue
-        seen.update([x, r[x], r[r[x]]])
+        orbit = {x, r[x], r[r[x]]}
+        if len(orbit) < 3:
+            length += 1
+            rw[max(orbit)] = length
+        seen.update(orbit)
         # The discovery edge enters this vertex at its first dart.
         if x:
             assert s[x] < x
@@ -177,7 +183,11 @@ def based_loops(r, s, cusps):
             if y != x:
                 sw[y] = -length
     assert (
-        length == len(cusps) + sum(x == y for g in (r, s) for x, y in enumerate(g)) - 1
+        length
+        == len(cusps)
+        + sum(bool(x) for x in rw)
+        + sum(x == y for x, y in enumerate(s))
+        - 1
     )
     data = {}
 
@@ -201,6 +211,8 @@ def based_loops(r, s, cusps):
                 put(("S", x), S, (sw[x],))
             if r[x] == x:
                 put(("R", x), inv(R), (-rw[x],))
+            elif r[r[x]] == x and rw[x]:
+                put(("R2", x), power(R, -2), (-rw[x],))
             visit(s[x], mul(P, inv(S)), reduce_word(w + (-sw[x],)))
             P = mul(P, T)
             w = reduce_word(w + (-sw[x], rw[s[x]]))
