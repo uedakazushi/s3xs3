@@ -1,6 +1,6 @@
 # $S^3\times S^3$ 上の正則体積形式と変形
 
-2026-12-30 / v1.52　[研究方針](research/PLAN.md)・[研究ノート](research/NOTES.md)・[作業指示](AGENTS.md)・[文献](papers/references.bib)
+2026-12-30 / v1.53　[研究方針](research/PLAN.md)・[研究ノート](research/NOTES.md)・[作業指示](AGENTS.md)・[文献](papers/references.bib)
 
 正則な標準束が自明な $M_1$ の双正則同型類と変形同値類を分類する。$M_1=S^3\times S^3$、$M_N=\#_N(S^3\times S^3)$ とする。問題 C は $M_1$ 上で標準束自明かつ $\partial\bar\partial$ 補題を満たす複素構造の存在問題である。 代数次元が正なら問題 C の解にはならない。構成稿の公表、正の代数次元の分類と実現、代数次元零での存在問題を独立の課題として進める。
 
@@ -51,6 +51,8 @@
 **半安定な場合の分類**　[半安定稿 定理1.1–1.2・6.1](papers/semistable.tex)。$K_X$ 自明、整数 $H^2=H^4=0$、$a(X)>0$ で、代数的簡約が全て被約正規交叉で可約な値 $y$ をもつ場合を扱う。対応する極大楕円 K3 の Mordell–Weil 群が $y$ の成分群に単射で、各非零切断が少なくとも三点で非単位成分に会うことが実現の必要十分条件。全て標準積で、双有理型と双正則同型類が一致する。特異値を指定した K3 は800同型類、固定楕円曲線商は386同型類、乗法環の判別式は122種。定理5.1で幅一での相対周期の非消滅を一様に示す。個々の基底での分類は合同式と実相対周期を使う。証明は研究草稿で、有限列挙を二通りで照合した。
 
 **射と標準束の変形**　[射の変形稿 定理1.1–1.3・2.1、系5.1–5.3](papers/deforming-pencils.tex)。第二 Betti 数零のコンパクト複素三次元多様体で $K_X$ が自明、$a(X)>0$ なら、全ての小変形で標準束の自明性と代数次元一が保たれる。非被約な底では、体積形式、代数的簡約、非捩れ直線束の延長条件は一つの二乗零の方程式である。このような点を一つ含む滑らかな固有な族で底が被約既約なら、どの点も $\partial\bar\partial$ 補題を満たさない。研究草稿。
+
+**重み付き次数の無限遠での絡み数**　[座標比稿 定理1.1–1.2、6.1](papers/ratio-matrices.tex)。Mondal の予想1.9で、任意の正の有理数の配置に対し可逆となる範囲を決定した。三次元では六本、四次元以上では四本が最小反例。どの方向の近くでも座標比の一致を全て避けたまま、核の次元をいくらでも大きくできる。四本以上で階数三が実現する必要十分条件は本数が次元以下であること。
 
 **任意標数での正規部分環の交わり**　[交わり稿 定理1.1–1.3・命題2.3、4.1](papers/nonfinite-intersections.tex)。任意の体上の四変数多項式環で、二つの正規な有限生成部分環の交わりが有限生成でない例を与えた。体の乗法群に無限位数の元があれば三変数でも成り立つ。有限体の代数拡大上では共通の正の次数付けを保ち交わりの超越次数が三以下なら必ず有限生成である。また個別の次数環が有限生成の正の半次数二つでも、最大値の次数環は任意の体で三次元の正規整域上と四変数多項式環上で有限生成でないことがある。Mondal の正標数の問いに対する研究草稿。外部検証は未了。
 
@@ -221,6 +223,7 @@ latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/divisor-lattices.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/calabi-eckmann.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/anticanonical-rings.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/surface-degrees.tex"
+latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/ratio-matrices.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/nonfinite-intersections.tex"
 ```
 
@@ -266,6 +269,7 @@ python3 scripts/five_reflections.py
 python3 scripts/five_reflections.py --start 10000 --through 10099
 python3 scripts/cubic_periods.py
 python3 scripts/anticanonical_rings.py --through 6
+python3 scripts/ratio_matrices.py
 python3 scripts/nonfinite_intersections.py --through 4
 python3 scripts/reflection_bounds.py
 python3 scripts/angle_change.py
@@ -303,6 +307,7 @@ python3 scripts/zero_dimension.py
 | [affine_e8.py](scripts/affine_e8.py) | 二重・三重稿 §§4,6,10。拡大 $E_8$ の部分図、巡回群での指標、メリディアンと基底、重複度の交換。Python 3.8 以上の標準ライブラリのみ |
 | [elliptic_fields.py](scripts/elliptic_fields.py) | 固定商稿 §6 の35例を島田・張の表2と小平型からの上界に照合。Python 3.8 以上の標準ライブラリのみ |
 | [elliptic_cm.py](scripts/elliptic_cm.py) | 分類稿定理 9.10・系 9.11 の小平型の整数列挙。Python 3.8 以上の標準ライブラリのみ |
+| [ratio_matrices.py](scripts/ratio_matrices.py) | 座標比稿 §§3–7。62個の小行列式、36例の核と座標比の相違を保つ摂動、90例の指定階数を有理数で検算。Python 3.8 以上の標準ライブラリのみ |
 | [nonfinite_intersections.py](scripts/nonfinite_intersections.py) | 交わり稿 §§2–3、6–7。有理数体と八つの素体で局所条件の280行列と積の階数を検算。11の素体で三次曲線束の基点の条件、整数で1000本の切断の交点を照合。Python 3.8 以上の標準ライブラリのみ |
 | [anticanonical_rings.py](scripts/anticanonical_rings.py) | 反標準環稿 §§2–5。実次数72まで導分の核の各二重次数を直接計算。反標準束の $l$ 乗の切断環の第 $k$ 次で $lk\le6$ の積の階数と最小生成元の個数を照合。Python 3.8 以上の標準ライブラリのみ |
 | [cubic_periods.py](scripts/cubic_periods.py) | 三次微分稿 §§2–4、7。外積と双対式、座標変換、共鳴条件、次元差、体積積分の遷移と符号を検算。Python 3.8 以上と SymPy |

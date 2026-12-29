@@ -1,0 +1,548 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{\par\addvspace{0.5\baselineskip}%
+  \noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\DeclareMathOperator{\Pic}{Pic}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\el}{\mathcal L}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\TT}{\operatorname{Tor}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\hH}{\mathfrak H}
+\newcommand{\Bext}{\mathcal B}
+\newcommand{\Eff}{\mathcal E}
+\newcommand{\N}{\mathbb Z_{\ge0}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ee}{\mathbf e}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\fr}{\mathfrak m}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\ddc}{dd^{\,c}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Vol}{\operatorname{vol}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\cyc}{\mathcal C}
+\newcommand{\Cstar}{\C^*}
+\newcommand{\HHol}{\mathscr H}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\ssym}{\mathfrak S}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Proj}{\operatorname{Proj}}
+\newcommand{\cB}{\mathbf B}
+\newcommand{\vdeg}{\deg_v}
+\newcommand{\lead}{\operatorname{lc}_v}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\kk}{\mathbb k}
+\newcommand{\aff}{\mathbb A}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\Norm}{\operatorname{Norm}}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\ordr}{\operatorname{ord}}
+\title{座標比の最大から作る行列の可逆性\\
+\large 重み付き次数の無限遠での絡み数}
+\author{}
+\date{2026年12月30日\quad v1.0\quad 研究草稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+正の $n$ 次元ベクトル $k$ 本のうちどの二本も比例しないとする．
+第 $(i,j)$ 成分を第 $j$ ベクトルの各座標を第 $i$ ベクトルの
+対応する座標で割った比の最大値とする行列を考える．
+この行列は二次元では常に可逆だが，三次元では六本以上，
+四次元以上では四本以上で特異になりうる．
+有理数でも同じ境界となり，Mondal の可逆性予想に反例を与える．
+三次元での下界には，核のベクトルの正負の成分が
+それぞれ三つ以上必要であることを用いる．
+各次元で特異な例を任意の方向の近くに，座標比の一致を避けてとれる．
+また次元を固定したまま零化次数を任意に大きくできる．
+\end{abstract}
+
+\section{可逆性の境界}
+$n\ge2,\ k\ge1$ とし，第 $i$ 行が $v_i=(v_{i1},\ldots,v_{in})$
+である $k\times n$ 行列を $V$ とする．以下
+\[
+ v_{im}>0,\qquad v_i\notin\R v_j\quad(i\ne j)
+\]
+を仮定し，実数上で通常の行列式と階数を考える．
+\begin{equation}\label{matrix}
+ L=L(V),\qquad L_{ij}=\max_{1\le m\le n}\frac{v_{jm}}{v_{im}} .
+\end{equation}
+第 $i$ 行を変数の重みとして多項式の重み付き次数を
+$\delta_i$ とすれば，$L_{ij}$ は非定数多項式 $f$ にわたる
+$\delta_j(f)/\delta_i(f)$ の上限である．上からの評価は単項式に
+帰着し，等号は変数の一つで達成される．特に正の整数の重みに対して
+$L$ は無限遠での絡み数の行列になる．
+
+Mondal \cite[Corollaries 1.8, 6.7]{fgMon} は，アフィン曲面の
+コンパクト化の境界曲線の交点行列との関係から，
+$n=2$ で有理数の重みに対する可逆性を得た．
+同論文の Conjecture 1.9 はこの結論を任意次元に予想する．
+本稿はこの問題を次元と本数の双方について決定する．
+
+\begin{theorem}\label{main}
+次の三条件は同値である．
+\begin{enumerate}
+\item 任意の実数行列 $V$ に対し $(-1)^{k-1}\det L>0$．
+\item 任意の有理数行列 $V$ に対し $L$ は可逆．
+\item $n=2$，または $n=3,\ k\le5$，または $n\ge4,\ k\le3$．
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}\label{local}
+$n\ge3$，$s=6$（$n=3$）または $s=4$（$n\ge4$）とし，$k\ge s$ とする．
+任意の正のベクトルの任意の近傍内に全行をとる有理数行列 $V$ で，
+以下を同時に実現できる．
+\begin{enumerate}
+\item 指定した $1\le r\le\lfloor k/s\rfloor$ に対し $\dim\ker L=r$．
+$i\ne j$ ごとに \eqref{matrix} の $n$ 個の比が全て異なる．
+\item 適当な $r$ 個の重みを独立に動かすと，その近傍で
+\[
+ \det L=C\prod_{j=1}^r (t_j-t_j^0),\qquad C\ne0
+\]
+となる．$t_j$ は三次元では重み，四次元以上では重みの逆数で，
+$t_j^0$ はその初期値である．従って両方の符号も有理数で実現できる．
+\end{enumerate}
+\end{theorem}
+
+これに対し，重みの比を一つの有理数の整数冪に限ると，
+どの次元と本数でも可逆である（命題~\ref{cyclic}）．
+最後に階数が小さい配置の本数を論じる．
+以下で用いる操作のうち，$V$ の各列の正数倍は $L$ を変えず，
+各行の正数倍は $L$ の対角行列による共役に対応する．
+従って有理数の重みは行ごとに分母を払ってもよい．
+
+\section{核の符号条件}
+基本的な不等式は
+\begin{equation}\label{tri}
+ L_{ii}=1,\qquad L_{ij}\le L_{ih}L_{hj},\qquad
+ L_{ij}L_{ji}>1\quad(i\ne j)
+\end{equation}
+である．最後の式は二行の座標比が一定でないことによる．
+
+\begin{proposition}\label{signs}
+$0\ne z\in\ker L$ とする．成分が正の添字も負の添字も
+それぞれ二つ以上ある．$n=3$ なら，いずれも三つ以上ある．
+同じことが左核でも成り立つ．
+\end{proposition}
+
+\begin{proof}
+成分が零の添字を除いた主小行列を考えればよい．
+$L$ の成分が正なので両符号が現れる．正の添字が $A$ だけなら，
+負の成分を $-d_j$ として $z_A=\sum_j d_j L_{Aj}$．
+負の添字 $i$ を選ぶと，\eqref{tri} より
+$L_{iA}z_A>\sum_j d_j L_{ij}$ となる．項 $j=i$ で不等号が厳しい．
+
+$n=3$ とし，正の添字が $A,B$ だけであると仮定する．
+列と行の正数倍と列の並べ替えにより，対応する二行を
+\[
+ v_A=(1,1,1),\qquad v_B=(1,b,c),\qquad 1\le b\le c,\quad c>1
+\]
+とする．以下 $z$ は変換後の核のベクトルとする．
+負の添字 $j$ に対し
+\[
+ P_j=L_{Aj},\qquad Q_j=L_{Bj},\qquad
+ Q_j=s_j+t_j,\quad P_j=s_j+c t_j
+\]
+とおく．$Q_j\le P_j\le c Q_j$ より $s_j,t_j\ge0$．
+$L_{AB}=c,\ L_{BA}=1$ なので，第 $A,B$ 行の式を解くと
+\begin{equation}\label{sol}
+ z_A=\sum_j d_j s_j,\qquad z_B=\sum_j d_j t_j .
+\end{equation}
+
+中間の座標に注目し，$v_{j2}/Q_j$ を最大にする負の添字 $i$ を一つ選ぶ．
+\[
+ U=L_{iA}=1/\min_m v_{im},\qquad W=L_{iB},\qquad U\le W\le cU .
+\]
+このとき全ての負の添字 $j$ について
+\[
+ \frac{v_{j1}}{v_{i1}}\le Q_jU,\qquad
+ \frac{v_{j2}}{v_{i2}}\le \frac{Q_j}{Q_i}\le Q_jU,\qquad
+ \frac{v_{j3}}{v_{i3}}\le P_jW/c .
+\]
+中央の最後の評価には $Q_i\ge v_{i1}\ge1/U$ を使った．従って
+\begin{equation}\label{strict}
+ L_{ij}\le\max\{Q_jU,P_jW/c\}\le s_j U+t_j W .
+\end{equation}
+特に $j=i$ では両端に等号はありえない．実際
+$1\le Q_iU\le s_iU+t_iW$ で，等号なら
+$Q_i=1/U$ かつ $t_i=0$ または $W=U$ となる．
+前者では $P_i=1/U$ で $v_i$ は $v_A$ に比例する．
+後者では $Q_i v_B\ge v_i\ge v_B/W$ が座標ごとに等号であり，
+$v_i$ は $v_B$ に比例する．いずれも仮定に反する．
+よって \eqref{sol}, \eqref{strict} より $Uz_A+Wz_B>\sum_j d_j L_{ij}$，
+これも矛盾である．
+
+$-z$ にも適用すれば負の成分の個数の評価を得る．
+全座標を逆数にすると $L$ は転置されるので左核にも適用できる．
+\end{proof}
+
+\begin{proof}[定理~\ref{main} の (3) から (1) の証明]
+$n=2$ のとき $v_i=(1,x_i),\ x_1<\cdots<x_k$ とできる．
+第 $i$ 行から第 $i-1$ 行を引く操作を $i=k,k-1,\ldots,2$ の順に行うと
+上三角になり
+\[
+ \det L=\prod_{i=2}^k(1-x_i/x_{i-1}) .
+\]
+$n\ge3$ では命題~\ref{signs} より (3) の範囲で行列式は消えない．
+最初の列を全て $1$ にすると配置空間は正の $(n-1)$ 次元象限の相異なる
+$k$ 点の空間で弧状連結である．実際，有限個の点を避けて一つずつ
+共通の仮配置へ動かせる．二次元の例に $1$ の列を補った配置と
+比較すれば符号も従う．
+\end{proof}
+\section{最小の特異行列}
+後で複数の配置を接続するため
+\begin{equation}\label{attach}
+ Lz=0,\qquad V^{\mathsf T}z=0
+\end{equation}
+を同時に満たす例を作る．$\mathbf1_d$ は全ての成分が $1$ の
+$d$ 次列ベクトル，$J_d=\mathbf1_d\mathbf1_d^{\mathsf T}$ とする．
+
+\begin{lemma}\label{seed}
+定理~\ref{local} の $n,s$ に対し，$s$ 行の有理数行列で
+$\rk L=s-1$，かつ \eqref{attach} を満たす $z\ne0$ がある．
+全成分を $1$ 以上で $1$ にいくらでも近くとれる．
+\end{lemma}
+
+\begin{proof}
+\proofstep{三次元}
+$1<a<b$ とし，最初の三行 $A_i$ は第 $i$ 座標だけ $a$ で他を $1$，
+次の三行 $B_i$ は第 $i$ 座標だけ $1$ で他を $b$ とする．$J=J_3$ として
+\[
+ L=\begin{pmatrix}
+ (1-a)I+aJ& bJ\\
+ (a-1)I+J&(1-b)I+bJ
+ \end{pmatrix}.
+\]
+各三成分の定数部分と和零部分で行列式をとると
+\begin{align}
+ \det L&=(a-1)^2(b-1)^2\big((1+2a)(1+2b)-3b(a+2)\big)\notag\\
+       &=(a-1)^2(b-1)^2(ab+2a-4b+1).\label{pol}
+\end{align}
+従って有理数 $1<a<4$ に対して
+\[
+ b=\frac{1+2a}{4-a},\qquad b-a=\frac{(a-1)^2}{4-a},\qquad
+ z=\binom{-3b\,\mathbf1_3}{(1+2a)\,\mathbf1_3}
+\]
+とすれば \eqref{attach} が成り立つ．
+$V^{\mathsf T}z$ の各成分も \eqref{pol} の最後の因子である．
+$a\downarrow1$ とすればよい．
+
+\proofstep{四次元以上}
+$h>1,\ p=2h-1$ とし
+\begin{equation}\label{four}
+ V_0=\begin{pmatrix}
+ 1&p&h&h\\ p&1&h&h\\ h&h&1&p\\ h&h&p&1
+ \end{pmatrix}
+\end{equation}
+に必要なら $1$ の列を補って $V$ とする．$p<h^2$ より
+$i\ne j$ では第 $i$ 座標だけで最大になるので $L=V_0$．
+$z=(1,1,-1,-1)^{\mathsf T}$ に対し \eqref{attach} が成り立つ．
+有理数 $h$ を $1$ に近づける．
+
+両場合とも，どの一行と対応する一列を除いても主小行列は
+前節により可逆である．
+\end{proof}
+
+例えば三次元では，上記の対称性を課さない次の小さい例もある．
+\[
+ V=\begin{pmatrix}
+ 2&1&2\\3&3&1\\1&3&3\\3&2&1\\1&1&2\\1&3&1
+ \end{pmatrix},\qquad
+ z=(-1,-1,-1,1,2,1)^{\mathsf T},\qquad Lz=0 .
+\]
+二種類の正の数だけでは特異にならないことを後に示す．
+
+\section{零化次数と符号の制御}
+まず補題~\ref{seed} において
+\[
+ D=\{1,2,3\}\quad(n=3),\qquad D=\{1,2,3,4\}\quad(n\ge4)
+\]
+とする．各 $m\in D$ に対し，ある行 $i=i(m)$ から他の全ての行への
+比で第 $m$ 座標が厳密に最大である．四次元以上なら第 $m$ 行，
+三次元なら $B_m$ がその行である．実際，$B_m$ を分母にすると，
+分子が $A_l,\ l\ne m$ でも $1>a/b$ である．この性質は摂動しても
+保たれ，$v_{im} L_{ij}=v_{jm}$ は $j=i$ も含めて成り立つので
+\begin{equation}\label{needed}
+ Lz=0\quad\Longrightarrow\quad
+ \sum_j v_{jm}z_j=0\quad (m\in D)
+\end{equation}
+を得る．
+
+\begin{lemma}\label{simple}
+補題~\ref{seed} の各配置にいくらでも近い有理数の特異な配置で，
+\eqref{needed} を保ち，相異なる二行の全ての座標比が異なり，
+第 $(1,1)$ 成分 $x$ またはその逆数について $\det L$ が
+傾きの消えない一次式になるものがある．
+\end{lemma}
+\begin{proof}
+他の成分をわずかに摂動しても行列式が $x$ または $1/x$ の
+一次式になることを確認する．
+
+\proofstep{三次元}
+$x=a$ のとき，第 $1$ 行と他のどの行を比べても，
+第 $1$ 座標の比は他の比のいずれとも等しくない．
+実際，第 $1$ 行を分母とすれば他の行について第 $1$ 座標の比は
+$1/a$ または $b/a$，他の二つは $1,a,b$ のいずれかである．
+$b/a$ の場合は他の二つは $1,b$ である．
+第 $1$ 行を分母とすると常に別の座標で最大になるので，
+$L$ の第 $1$ 列だけが $x$ に依存し，その依存性はアフィンである．
+行列式の $x$ 微分は，三つの $A_i$ の対称性から
+\eqref{pol} で $b$ を固定した $a$ 微分の三分の一，
+すなわち $(a-1)^2(b-1)^2(b+2)/3\ne0$ である．
+実際，各 $A_i$ の大きい座標を独立に動かしても，それに関わる
+比較は厳密であるから微分できる．
+
+\proofstep{四次元以上}
+第 $1$ 行を分母とすれば他の行に対して
+第 $1$ 座標で厳密に最大である．従って逆向きでは厳密に最小になる．
+$L$ で $x$ に依存するのは第 $1$ 行の非対角成分だけで，
+全て $1/x$ の定数倍である．行列式は $x=1$ で零，
+$1/x$ の定数項は第 $1$ 行と第 $1$ 列を除いた主小行列式で非零である．
+
+\proofstep{摂動}
+いずれも一次の係数は非零で，連続である．従って残りの成分を少し
+変えても，行列式を $0$ にする $x$ が連続に定まり，有理数入力には
+有理数を返す．その際，$x$ に関わる座標比の相違と最大・非最大の
+判定は保たれる．$x$ に関わらない比どうしの一致は有限個の真の
+代数的条件なので，残りの成分を有理数で選ぶとき全て避けられる．
+\end{proof}
+
+\begin{proof}[定理~\ref{local} の証明]
+全成分が $1$ のベクトルの近くで証明すれば，列ごとに正の有理数を
+掛けて任意の近傍での結論を得る．補題~\ref{simple} の配置を $r$ 組，
+全成分が $1$ の一行だけの配置を $k-rs$ 組，この順に並べる．
+共通の有理数倍により各成分を $[1,H]$ に入れ，
+$H$ を十分 $1$ に近くする．$0,\ldots,n-1$ の並べ替え
+$(e_1,\ldots,e_n)$ を $e_2=n-1,\ e_3=0$ となるようにとり，
+第 $j$ 組（$j=1,2,\ldots$）で
+\[
+ \text{第 $m$ 座標を } R^{(j-1)e_m}\text{ 倍}
+\]
+とする．$R>H^2$ なら，先の組の行に対する後の組の行の比の最大は
+第 $2$ 座標で，逆向きは第 $3$ 座標で達成される．組をまたぐ
+二行の座標比は全て異なる．同じ組の内部では $L$ は変わらない．
+
+各 $s$ 行の組で第 $(1,1)$ 成分を少し動かし，三次元ではその成分，
+四次元以上では逆数を $t_j$ とする．ここでは $R$ の冪を掛ける前の
+値を使う．定数倍なので結論は変わらない．異なる組にまたがる
+$L$ の成分は $t_j$ によらない．従って行列式は各 $t_j$ について
+高々一次である．しかも，どれか一つでも $t_j=t_j^0$ にとどまれば，
+その組の核のベクトルを他の組で零としたものが全体の核に入る．
+実際，外からこの組の列を見た行は，第 $2$ 列または第 $3$ 列の
+座標値に比例するので \eqref{needed} が使える．
+これで所望の積表示を得る．
+
+係数 $C$ は $R^{n-1}$ の多項式である．実際，組の番号 $j<l$ に対して
+$(j,l)$ ブロックに因子 $R^{(n-1)(l-j)}$ が付き，
+$(l,j)$ ブロックは一定である．形式的に定数項をとるとブロック下三角
+行列になるから，$C$ の定数項は各組での一次の係数の積で，非零である．
+有限個の例外を避けて有理数 $R$ を $H^2$ より大きく十分近く選べば
+$C\ne0$ であり，全行を所望の近傍に入れられる．
+初期値では $r$ 本の独立な核のベクトルがあり，行列式の消滅次数は
+ちょうど $r$ である．零化次数がそれより大きければ，定数の基本変形で
+初期値において $r+1$ 行を零にでき，行列式は少なくとも $r+1$ 次で
+消えるので矛盾する．
+\end{proof}
+
+以上で定理~\ref{main} の (2) から (3) が従い，(1) から (2) は明らかで
+ある．
+
+\section{乗法群の階数}
+行と列の正数倍によらない量として
+\[
+ G(V)=\left\langle
+ \frac{v_{im}v_{jl}}{v_{il}v_{jm}}: i,j,m,l
+ \right\rangle\subset\R_{>0}
+\]
+を考える．第一行と第一列を $1$ に正規化すると，残りの成分が
+この群の生成系になる．
+
+\begin{proposition}\label{cyclic}
+有理数行列 $V$ で $G(V)$ が巡回群なら $L$ は可逆である．
+定理~\ref{local} の本数と零化次数は，座標比の相違を課さなければ
+$G(V)$ の階数がちょうど二の例でも実現できる．
+\end{proposition}
+\begin{proof}
+$k=1$ なら自明なので $k\ge2$ とする．巡回の場合は正規化して
+$v_{im}=q^{e_{im}}$，$e_{im}\in\Z,\ e_{i1}=0$，$q>1$ は有理数
+と書ける．$M_{ij}=\max_m(e_{jm}-e_{im})$ は非負の整数で，
+$M_{ij}=0$ は第 $j$ 行の指数が第 $i$ 行の指数以下であることをいう．
+相異なる指数ベクトルを成分和の昇順に並べると
+$(T^{M_{ij}})$ は $T=0$ で対角成分が $1$ の下三角行列になる．
+従ってその行列式は定数項が $1$ の整数係数多項式で，
+有理根の分子は $\pm1$ に限る．$q>1$ は根にならない．
+
+補題~\ref{seed} の例の成分は $a,b$ または $h,2h-1$ の二数が生成する群に
+入る．既に特異なのでその群は階数二である．二つの生成元の対数の
+比は無理数であり，生成する乗法群は正の実数の中で稠密である．
+従って組を接続するとき $R$ も同じ群から選べる．ここでは
+補題~\ref{simple} の摂動をせず，補題~\ref{seed} の例をそのまま用いる．
+一次の係数が消えないことと \eqref{needed} はこの場合にも成立する．
+\end{proof}
+
+一つの正の実数の整数冪まで許すと巡回性だけでは足りない．
+例えば \eqref{four} で $q=(1+\sqrt5)/2,\ h=q^2$ とすれば
+$p=q^3$ であり，三次元の \eqref{pol} では $a=q,\ b=q^2$ に対し
+$q^3-4q^2+2q+1=0$ の $3$ と $4$ の間の根を使える．
+
+\begin{corollary}
+$V$ の全成分が二種類なら実数でも $L$ は可逆である．
+三種類なら定理~\ref{main} (3) の範囲外で，三次元の六行と
+四次元以上の四行で既に特異になりうる．
+\end{corollary}
+\begin{proof}
+二種類を $1,q$，$q>1$ としてよい．第 $j$ 行が第 $i$ 行以下で
+あるとき $Z_{ij}=1$，他は $0$ とすれば $L=qJ_k-(q-1)Z$．
+$Z$ は添字を並べ替えれば単三角行列になる．
+$Lz=0,\ z\ne0$ なら $\mathbf1_k^{\mathsf T}z\ne0$ で，
+$Z^{-1}$ を作用させて和をとると
+$\mathbf1_k^{\mathsf T} Z^{-1}\mathbf1_k=(q-1)/q$．
+左辺が整数なので不可能である．三種類の例は補題~\ref{seed} で与えた．
+\end{proof}
+
+\section{最小階数の配置}
+$k\ge3$ ならどの三つの添字の主小行列も可逆であり，階数は
+三以上である．この評価の等号の場合を決める．
+
+\begin{theorem}\label{rankthree}
+$k\ge4$ のとき，階数三の $L$ が存在するための必要十分条件は
+$k\le n$ である．この場合，階数 $3,4,\ldots,k$ を全て正の整数の
+重みで実現できる．
+\end{theorem}
+
+\begin{proof}
+\proofstep{平面の凸多角形}
+$\rk L=3$ とする．第 $j$ 列を $X_j$，三次元の列空間上で第 $i$ 成分を
+とる線形形式を $\ell_i$ とする．全成分の和を $1$ とする平面上に，
+正の半直線 $\R_{>0}X_j$ とこの平面の交点 $P_j$ をとる．
+$P_j$ は全て凸包の頂点である．実際，
+\[
+ \sum_{i\ne j}\left(\ell_j-\frac{\ell_i}{L_{ij}}\right)
+\]
+は \eqref{tri} より $X_j$ で零，他の $X_l$ では $i=l$ の項が
+正で他は非負である．よって平面に凸 $k$ 角形を得る．
+
+\proofstep{対角線の数え上げ}
+一つの座標 $m$ を固定する．
+$i\ne j$ で $L_{ij}=v_{jm}/v_{im}$ のとき $i$ から $j$ へ矢印を引く．
+同じ二頂点の間に逆向きの矢印も引かれることはない．
+さらに二本の矢印の内部は交差しない．実際，
+\[
+ Y_i=X_i/v_{im},\qquad h_i=v_{im}\ell_i
+\]
+とすると $h_i(Y_j)\ge1$ で，等号は $i=j$ または $i$ から $j$ へ
+矢印があるときに限る．相異なる四頂点で
+$i\to j,\ a\to b$ が内部で交差すれば，交点から
+\[
+ uY_i+vY_j=wY_a+tY_b,\qquad u,v,w,t>0
+\]
+を得る．$h_i$ と $h_a$ を作用させると両方の不等式から
+$u+v=w+t$．特に $h_i(Y_a)=1$ かつ $h_a(Y_i)=1$ となり矛盾する．
+
+よって各座標で辺を除いた対角線の本数は高々 $k-3$ である．
+全ての対角線は両向きとも少なくとも一つの座標で現れるから
+\[
+ k(k-3)\le n(k-3)
+\]
+となる．
+
+\proofstep{実現}
+$k\le n$ とする．$M_{ij}=1+4(i-j)^2$ とおき，$M$ に $1$ の列を
+補って $V$ を作る．相異なる $i,j,l$ について
+$M_{ij}<M_{il}M_{lj}$ である．実際 $x=i-l,\ y=l-j$ とおくと
+右辺と左辺の差は $8xy(2xy-1)>0$．従って $L=M$ である．
+各列が $i$ の二次多項式なので階数は三．
+
+$3\le r\le k$ に対し，第 $4$ 行から第 $r$ 行までの対角成分だけに
+微小な有理数 $\epsilon>0$ を足す．得られた行列を $M'$ とすると
+階数は高々 $r$ で，先頭 $r$ 次の主小行列式は
+$\epsilon^{r-3}$ ともとの先頭三次の主小行列式の積である．
+各行をその対角成分で割ると，対角は $1$，非対角は $1$ より大きく，
+厳密な不等式も保たれる．この行列に $1$ の列を補えば同様に
+階数 $r$ の例を得る．分母を払えばよい．
+\end{proof}
+
+一般の階数にも本数に依存する下界がある．
+
+\begin{proposition}\label{bound}
+$r=\rk L$ とすると $k\le r^{n-1}$ である．
+\end{proposition}
+\begin{proof}
+各座標 $m$ で $i\preceq_m j$ を $L_{ij}=v_{jm}/v_{im}$ と定める．
+\eqref{tri} によりこれは半順序である．鎖の順に添字を並べ，
+第 $m$ 座標が $1$ になるよう各行を正規化する．鎖に対応する
+主小行列は対角を含む上三角部分が全て $1$，下側は全て $1$ より
+大きい．最後の行から順に一つ前の行を引けば，第一行を除く行で
+最後の非零成分は対角の一つ左にある．従って可逆で，
+鎖の長さは高々 $r$ である．
+各添字に，その添字で終わる最長の鎖の長さを最初の $n-1$ 個の
+半順序について並べて対応させる．任意の二行で座標比の最大と
+最小は異なるから，そのいずれかは最初の $n-1$ 座標で達成される．
+そこで二添字は比較可能で，鎖の長さが違う．よってこの対応は単射である．
+\end{proof}
+\section{検算と残る問題}
+以上の証明に探索は不要である．
+付属の \texttt{scripts/ratio\_matrices.py} は，成分が $1,2,3$ の
+六行の例と空でない真の主小行列式全 $62$ 個を有理数で確認する．
+さらに $n=3,4,5,8$，零化次数 $1,2,3$，追加の一行の組の個数
+$0,1,3$ で計 $36$ 例について，摂動前に核を確認し，
+摂動後に比の相違，符号変化，積表示の値と各組の変数を
+一つずつ動かしたときの階数を検算した．
+定理~\ref{rankthree} の構成は $4\le k\le15,\ 3\le r\le k$
+の全 $90$ 組で照合した．
+
+$n$ を固定して $k$ を増すときの最小階数について，
+命題~\ref{bound} の下界と定理~\ref{local} の例の間には開きがある．
+特に三次元でこの最小階数が $k$ に比例する下界をもつか，
+また乗法群の階数を二としたままでどこまで比の一致を避けられるかが残る．
+
+\footnotesize
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}
