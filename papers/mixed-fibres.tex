@@ -1,0 +1,756 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{\par\addvspace{0.5\baselineskip}%
+  \noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\DeclareMathOperator{\Pic}{Pic}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\el}{\mathcal L}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\TT}{\operatorname{Tor}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\hH}{\mathfrak H}
+\newcommand{\Bext}{\mathcal B}
+\title{可約な節点型と既約な多重ファイバーが共存する\\
+\texorpdfstring{$S^3\times S^3$}{S3 × S3} 上の複素構造}
+\author{}
+\date{2026年12月29日\quad v1.0\quad 研究草稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+標準束が自明で正の代数次元をもつ球面の積のうち，代数的簡約に
+被約正規交叉の可約ファイバーと，少なくとも一つの非被約ファイバーが
+あるものを分類する．多重度の最小公倍数が二，三，六のいずれでも
+可約な値における一次の局所系は整数分裂する．既約な多重の端では，
+底で一周する閉路とノルム写像が与える積トーラスを整数で計算する．
+可約な値を指定した核の極大楕円 K3 曲面は二百三十三同型類，
+固定商の楕円曲線は百二十八同型類である．
+\end{abstract}
+
+\section{分類の範囲と結果}
+$X$ は $S^3\times S^3$ に微分同相なコンパクト複素三次元多様体で，
+$K_X\simeq\OO_X,\ a(X)>0$ とする．
+分類稿 \cite[定理9.22，9.1，9.8，9.10]{eqClassification} により
+代数的簡約は正則な射 $f:X\to C=\PP^1$ となり，一般ファイバーは
+二次元複素トーラスである．可約な値があればただ一つでその成分数は二，
+一般トーラスは核が連結な固定楕円曲線商 $E$ をもち，
+核は原点つき極大楕円 K3 曲面 $g:S\to C$ で与えられる．
+
+以下では次の二条件を課す．
+\begin{enumerate}
+\item 可約な値 $y$ があり，そこでのファイバーは被約正規交叉である．
+\item 非被約なファイバーがある．
+\end{enumerate}
+$d$ を $y$ 以外の値での重複度の最小公倍数とする．
+\begin{theorem}\label{main}
+一次ホモロジーの局所系を $W$（核），$B$（一般トーラス），
+$\Lambda_X$（固定商）とすると，
+\[
+     0\longrightarrow W\longrightarrow B\xrightarrow{p}\Lambda_X
+           \longrightarrow0
+\]
+は $y$ の周りで整数分裂する．$d=2,3,6$ の三通りであり，
+二重は既約な節点型，三重は滑らかな台をもつ．
+可能な $(g,y)$ と $E$ の同型類の数は次の通りである．
+\[
+\begin{array}{c|rrrr}
+ d& (g,y)&\text{うち $y$ で幅一}& E &\text{乗法環の判別式}\\\hline
+ 2&108&34&74&34\\
+ 3&117&36&69&40\\
+ 6&8&2&7&6\\\hline
+ \text{合併}&233&72&128&60
+\end{array}
+\]
+各 $(g,y)$ で双有理型は無限個あり，双有理なものは双正則同型である．
+全て局所剛で，自己同型群は自明である．
+\end{theorem}
+
+分類稿 \cite[定理10.10]{eqClassification} での整数分裂の障害は
+$d$ で消える．半安定稿 \cite[定理1.1，6.1]{esSemistable} では
+$d=1$ を使った．固定商稿 \cite[定理1.2]{smQuotients} では
+$d=2$ で $g$ の切断群が自明，$y$ での幅が二以上の一族を構成した．
+本稿では，多重の端を埋めるときの二次ホモロジーの関係を全て求める．
+その結果，局所分裂が必要となり，分裂後は半安定稿で残った
+二次ホモロジーの捩れも多重度に伴う合同式だけで消える．
+個別の同型類を定理~\ref{parameters} に記す．
+
+\begin{theorem}\label{union}
+可約な値 $y$ でのファイバーが被約正規交叉である場合全体では
+固定商は $459$ 同型類，乗法環の判別式は $133$ 種，虚二次体は $35$ 種である．さらに，可約な値で
+$2D_0+2D_1$ となり台が正規交叉である場合を加えると，固定商の
+同型類は $479$ 個であり，判別式と虚二次体の集合は変わらない．後者も合わせた範囲で有効半群を
+Picard 群の複素線形同型まで指定したとき，双有理型の最大個数は $63$ である．
+\end{theorem}
+
+\section{許される核と局所格子}\label{shape}
+$U$ を正則値の集合，$j:U\hookrightarrow C$ とし，$x$ の正周回を $M_x$
+と書く．$M_x$ は必要に応じて $W,B$ のいずれにも使う．
+
+\begin{lemma}\label{types}
+核の型は次の三通りに限る．$y$ は乗法型の一つであり，
+$I_1^*,IV^*$ の値をそれぞれ $w,z$ とする．
+\begin{equation}\label{list}
+\begin{array}{c|c|c}
+d& \text{特異ファイバー}&\text{幅の和}\\\hline
+2&I_1^*, I_{n_1}, I_{n_2}, I_{n_3}, I_{n_4}&\sum n_i=17\\
+3&IV^*, I_{n_1}, I_{n_2}, I_{n_3}, I_{n_4}&\sum n_i=16\\
+6&I_1^*, IV^*, I_{n_1}, I_{n_2}&\sum n_i=9
+\end{array}
+\end{equation}
+乗法型での $f$ のファイバーは被約正規交叉で，$w$ では節点型の
+二重，$z$ では滑らかな台の三重である．$g$ と $f$ の特異値は一致する．
+\end{lemma}
+\begin{proof}
+\cite[定理9.15，9.24，9.28，9.29]{eqClassification} により，
+$y$ では閾値一で対数項があるから $I_N$，$N>0$ となる．
+他の値は既約台で，非被約なら滑らかな台の二重，三重または節点型の
+二重である．滑らかな台の二重は \cite[命題1.3]{sdDouble} により
+可約な値が $II^*$ となるので除かれる．三重は $IV^*$ に対応する．
+節点型二重は $I_m^*$，$m>0$ に対応する．各多重度は高々一度現れる
+（\cite[命題9.14]{eqClassification}）．
+
+節点型二重の値で $M=M_w$ と書く．$W$ 上では
+$Mk=-k,\ Mb=-b-mk$ となる基底をとれる．不変格子 $I=B^M$
+は $p$ により $\Lambda_X$ に入り，
+\[
+          \Lambda_X/I\hookrightarrow W/(M-1)W
+\]
+がある．左辺は \cite[定理9.29]{eqClassification} により巡回位数四で，
+右辺の位数も四である．従って $m$ は奇数，かつ $W$ の $B/I$ への像の
+指数は四である．$(M-1)B=W$ でもある．従って
+$(M^2-1)B=(1+M)W=m\Z k$ となる．同定理の証明末尾で被覆上の
+この像が原始的と分かるので $m=1$ となる．
+
+残る加法型の候補は $II,III,IV$ である．各個数を $a,b',c$，
+$I_1^*,IV^*$ の有無を $\epsilon,\eta\in\{0,1\}$ とする．
+$J=j(g)/1728$ は非定数で，極の数と次数は
+\[
+ p_0=6-\epsilon-2(\eta+a+b'+c),\qquad
+ D=24-6\epsilon-8\eta-2a-3b'-4c
+\]
+となる．これは Euler 数二十四と根の階数十八の差から従う．
+\cite[補題2.3]{fcStar} と同じく Riemann--Hurwitz により
+\[
+     D+2\le p_0+(D+2a+c+2\eta)/3+(D+b')/2=D+2-(a+b'+c).
+\]
+従って $a=b'=c=0$，かつ分岐の評価は等号である．
+乗法型の値は閾値一で，被約正規交叉となる．実際，局所で二変数の
+方程式であり，重複度三以上と二次部が平方の特異点は閾値が一未満である．
+また核の乗法型のモノドロミーは非自明で，$f$ の滑らかな値では生じない．
+逆に $g$ の滑らかな値で $f$ に節点があれば対数項を生じるので不可能である．
+\end{proof}
+
+\paragraph{周回での持ち上げ}
+$D_x=\TT(W/(M_x-1)W)$ とする．局所の連結写像を
+$r_x:\Lambda_X\to D_x$ と書く．実際，拡大は局所有理分裂する
+（\cite[定理9.10の証明]{eqClassification}）．
+$I_x=B^{M_x}$ とすると $p(I_x)=\ker r_x$ である．
+乗法型の値では $D_x=\Z/n_x$ を原始な消滅円 $k_x$ で表示し，
+\[
+ (M_x-1)W=n_x\Z k_x,\qquad
+ (M_x-1)B=c_x\Z k_x,\qquad c_x=n_x/|r_x(\Lambda_X)|
+\]
+と書く．$c_x=1$ は $x\ne y$ で成立する．これは
+\cite[定理9.13]{eqClassification} によるほか，
+\cite[定理1.1，命題1.2，系1.3]{mfCycles} の一成分の場合からも従う．
+また $w$ で $r_w$ は位数四の群に全射，$z$ では
+\cite[定理9.29]{eqClassification} から $r_z$ は位数三の群に全射である．
+
+$H_1(f^{-1}U,\Z)$ は全ての素成分の正メリディアンを基底とする．
+これは $H_1(X)=H_2(X)=0$ より Thom 同型で分かる．
+底の一次への射の核は $H_0(U,B)$ で，階数二の自由群だから
+$\Lambda_X$ への全射によりこれと同定される．$y$ で二本を $\mu_0,\mu_1$，
+$x\ne y$ での一本を $\mu_x$，その重複度を $m_x$ として
+\begin{equation}\label{uv}
+           u=\mu_1-\mu_0,\qquad
+           v=d\mu_0+\sum_{x\ne y}(d/m_x)\mu_x
+\end{equation}
+は $\Lambda_X$ の基底である．実際，底の全周回の和が零という関係を
+各重複度に合わせて原始的に持ち上げれば後者になる．各境界の基本群は
+$B\rtimes\langle\delta_x\rangle$ で，$\delta_x$ は底の正周回の
+任意の持ち上げである．
+$x=w,z$ において $\mu_x=a_x\delta_x^{m_x}$ とすれば
+\begin{equation}\label{mod}
+                 v\equiv (d/m_x)p(a_x)\pmod{m_x\Lambda_X}.
+\end{equation}
+実際，底の一次の自由群への射を一度分裂し法 $m_x$ でとれば，
+他の項は全て消え，$p(a_x)$ は持ち上げによらない．
+
+\section{既約な多重の局所同型}\label{local}
+\begin{lemma}\label{multiple}
+$x=w,z$ で $m=m_x$ とし，$t=s^m$ の基底変換を正規化する．
+これは全空間でエタールである．穿孔部の線形な周期を指定すると，
+局所模型は
+\[
+       p(a_x)\bmod m\Lambda_X\in
+          (p(I_x)+m\Lambda_X)/m\Lambda_X
+\]
+の非零元で分類され，どの元も実現する．特に
+\begin{equation}\label{condition}
+  r_w(v)\in 2D_w\quad(2\mid d),\qquad
+                       r_z(v)=0\quad(3\mid d)
+\end{equation}
+を得る．
+\end{lemma}
+\begin{proof}
+\proofstep{被覆}
+$w$ では補題~\ref{types} から $(M^2-1)B=\Z k$ である．
+従って \cite[定理1.1，命題1.2]{mfCycles} により被覆の一成分の
+模型は平行移動を除いて一意である．$z$ では被覆は滑らかな族であり，
+切断を選べば周期と格子の商である．いずれも自由な局所の $m$ 乗根で
+被覆するので全空間でエタールである．
+線形な降下を $\sigma_0$ とする．$z$ では $s\mapsto\zeta s$ と
+核の方向での $\zeta^{-1}$ 倍を使う．ここで $\zeta$ は原始三乗根であり，
+核の良い還元の座標は \cite[第4節]{fcStar} の通りにとる．
+$w$ では \cite[補題4.1，第4節]{smQuotients} のモデルを使う．
+具体的には $p(e),p(\mu)$ が $\Lambda_X$ の基底で
+$(M-1)e=b,\ (M-1)\mu=0$ となるようにとれる．これは
+$r_w$ が全射であることによる．$e+b/2-k/4$ は不変なので，
+$k,b$ の核の周期を $1,2\ell_s$，
+$\ell_s=\log s/(2\pi\ii)$ とするとき $e$ の核方向の座標は
+$-\ell_s+1/4$ と正則奇関数の和である．
+従って $s$ の反転と核方向の反転が線形な降下であり，
+一成分の鎖の両端を交換して延びる．
+
+\proofstep{平行移動}
+$\Gamma=B^{M_x^m}$，$T_m=1+M_x+\cdots+M_x^{m-1}$ とする．
+降下の生成元と $\sigma_0$ の差は平行移動で，被覆の中心の
+滑らかな部分が一つの開軌道だから，そこで時間の局所逆を使って
+正則な対数をとれる．その巡回和は $-a\in I_x$ の周期となる．
+平均を除いた部分は加法的な巡回群作用で余境界となり，
+平行移動で共役にすれば $-a/m$ の移動だけが残る．
+対数を周期だけ変える自由は $T_m\Gamma$ による $a$ の変更である．
+商から線形な族への穿孔部の同型で $\ell_s a$ の移動を使うと，
+法円は $a\delta_x^m$ に移る．このように選んだ $\delta_x$ に対して
+$a_x=a$ である．
+
+$z$ では $\Gamma=B$，$p(T_m\Gamma)=3\Lambda_X$ である．
+$w$ では上の基底で
+\[
+ \Gamma=\langle k,2e+b,\mu\rangle,\quad
+ (M-1)\Gamma=\Z k,\quad
+ I_w=\langle4e+2b-k,\mu\rangle,\quad
+ T_2\Gamma=\langle4e+2b-k,2\mu\rangle .
+\]
+よって両方で
+\[
+                  p(T_m\Gamma)=p(I_x)\cap m\Lambda_X
+\]
+である．$p(a)\bmod m\Lambda_X$ が零なら線形な降下となり，零切断の
+中心が固定されてしまう．非零なら固定商への射影で位数 $m$ の
+平行移動となる．この射影は中心でも定義される．実際，$w$ の鎖では
+核の座標を忘れればよく，周期 $e,\mu$ が固定商の格子を与える．
+従って自由な作用であり，体積形式も保つ．\eqref{mod} によって
+\eqref{condition} が得られる．
+\end{proof}
+
+\section{整数分裂を強制する第二ホモロジー}\label{split}
+$U$ の端を切った曲面を $\Sigma$ とし，$P=f^{-1}\Sigma$ とする．
+必要なら滑らかな一点も除く．次の計算では
+\begin{equation}\label{hyp}
+        H^0(U,B)=0,\quad H_0(U,B)=\Lambda_X,\quad H^1(C,j_*B)=0
+\end{equation}
+を用いる．実際，最初の等式は \cite[定理9.24，9.28]{eqClassification}
+から，第二は \eqref{uv} の直前の議論から従う．最後は
+$R^3 f_*\Z\to j_*B$ の核と余核が有限台で，始域の一次コホモロジーが
+Leray により $H^4(X,\Z)=0$ の部分商であることから従う．
+
+\begin{proposition}\label{hom}
+$y$ の二本のメリディアンを交点の近くでとり，
+$n=\mu_1\mu_0^{-1}\in I_y$ とする．このとき
+\begin{equation}\label{wedge}
+   H_2(X,\Z)=\bigl(\textstyle\bigwedge^2 B\bigr)_{\pi_1(U)}
+                    \big/\langle n\wedge I_y\rangle .
+\end{equation}
+この等式は，\eqref{hyp}，正メリディアンが $H_1(P)$ の基底をなすこと，
+第\ref{shape}節と第\ref{local}節の局所条件だけで成り立つ．
+特に本稿の $X$ では $r_y=0$ である．
+\end{proposition}
+\begin{proof}
+\proofstep{境界の一次}
+二重曲線を除いても $H_2(X)$ は変わらない．従って対の完全列と
+Thom 同型により，$H_2(X)$ は $H_2(P)$ を正メリディアンと
+法円周束の閉路との積トーラスで割ったものである．
+一方，$\Sigma$ はグラフのホモトピー型をもち，\eqref{hyp} により
+境界から $H_1(\Sigma,B)$ への射は同型だから
+\begin{equation}\label{serre}
+ 0\longrightarrow K_B=\bigl(\textstyle\bigwedge^2 B\bigr)_{\pi_1(U)}
+   \longrightarrow H_2(P)\longrightarrow\bigoplus_x I_x\longrightarrow0
+\end{equation}
+を得る．境界の同型には対の完全列と双対性を使った．
+
+一つの正メリディアンを $\mu$ とし，境界の基本群での中心化群を
+$Z(\mu)$ とする．法円周束の閉路は中心化群に入る．境界の普遍被覆は
+可縮なので，積トーラスの類は二元で決まり，第二変数で
+$H_1(Z(\mu))/\Z[\mu]$ を経由する．実際，群準同型
+$\Z\times Z(\mu)\to\pi_1(\partial_x P)$ で第一生成元を
+$\mu$ に送ればよい．また被約な端では，中心化群は
+$I_x\times\langle\mu\rangle$ である．全ての $I_x$ の元について
+実トーラスの作用で法円板を動かせるから積は埋まり，それらは
+\eqref{serre} の $I_x$ に同型に写る．
+
+\proofstep{多重の端}
+補題~\ref{multiple} の表示 $\mu=a\delta_x^m$ を使う．
+$Z(\mu)=\Gamma\rtimes\langle\delta_x\rangle$ であり，
+$H_1(Z(\mu))$ の第一項 $\Gamma/(M_x-1)\Gamma$ は
+$p$ により $p(\Gamma)$ に同型に写る．$w$ では同補題の計算，
+$z$ では $(M_z-1)B=W$ による．
+$\Gamma$ の全ての元は被覆上で法円板を動かして得られる．
+さらに被覆の中心の滑らかな部分が連結なので，法円周束の閉路に
+底で一周するものがある．実際，基底変換による $m$ 枚被覆は
+周回数を法 $m$ でとる被覆で，法円周束上でも連結だから
+一を法 $m$ で実現できる．$\mu$ の冪で調整すればよい．
+従って中心化群の全ての元との積が埋まる．
+
+これらの積の像を $p$ で書くと
+\begin{equation}\label{norm}
+       p(\Gamma)\oplus\Z\longrightarrow p(I_x),\qquad
+                  (\gamma,j)\longmapsto m\gamma-jp(a)
+\end{equation}
+である．これは底の $m$ 周を一周ずつに切って
+$T_m$ をとり，$\delta_x$ との積は二つの可換元 $a,\delta_x$ で
+計算したものである．補題~\ref{multiple} と \eqref{mod} により
+像は $p(I_x)$ 全体である．実際，$m p(\Gamma)$ は $p(I_x)$ で指数 $m$，
+$p(a)$ はその商を生成する．核は $(p(a),m)$ すなわち $[\mu]$ だけである．
+従って一つの多重の端からは，\eqref{serre} の右辺の項と同型になる
+関係しか生じない．
+
+\proofstep{残る関係}
+$y$ の二本から来る同じ $\gamma\in I_y$ との積は差をとると
+$n\wedge\gamma$ になる．実際 $\gamma$ は境界の基本群の中心にある．
+これで \eqref{serre} から \eqref{wedge} を得る．右辺は
+\[
+      \bigwedge^2\Lambda_X\big/\bigl(u\wedge p(I_y)\bigr)
+\]
+に全射する．$p(n)=u$ は基底元で $p(I_y)$ に入るので，この群の位数は
+$[\Lambda_X:p(I_y)]$ である．$H_2(X)=0$ より $p(I_y)=\Lambda_X$，
+すなわち $r_y=0$ を得る．
+\end{proof}
+
+\section{分類のデータ}\label{data}
+\eqref{list} の原点つき極大楕円 K3 曲面と乗法型の値 $y$ をとり，
+$N=n_y$ とする．
+\[
+\begin{gathered}
+ W_c=H_0(U,W),\quad A=H^1(U,W),\qquad
+ r_x:A\to W/(M_x-1)W,\\
+ A_D=\{a\in A:r_x(a)\in D_x\ (\forall x)\},\qquad
+ L=\ker\bigoplus r_x,\qquad \Lambda=A_D\cap\ker r_y
+\end{gathered}
+\]
+とおく．$r_x$ は制限である．連結写像を経由するとこれまでの
+$r_x$ となる．$H$ を Mordell--Weil 群とする．
+
+\begin{proposition}\label{mw}
+次の二条件を満たす $(g,y)$ を許容と呼ぶ．
+\begin{enumerate}
+\item $H$ は $y$ の成分群 $D_y$ に単射する．
+\item $H$ の非零切断は少なくとも三か所で単位成分を外れる．
+\end{enumerate}
+これは $\Lambda$ が自由で，全ての $x\ne y$ で
+$r_x(\Lambda)=D_x$，さらに $W_c$ が $x\ne y$ の $D_x$ の自然な像で
+生成されることと同値である．
+$X$ からは許容な組が得られ，$\Lambda_X=\Lambda$ となる．
+逆に許容な組で包含 $\Lambda\subset A$ を連結写像とする拡大 $B$ は
+\eqref{hyp} を満たす．
+\end{proposition}
+\begin{proof}
+\cite[補題2.1，命題2.2]{esSemistable} の整数格子の議論を使う．
+$L$ は超越格子，$A_D/H=L^\#$ であり，$H=\TT A$ は
+$W_c$ の双対群である．加法型の値でも，零切断に会う成分の座標を
+除いた成分の交叉行列を使う同じ証明が成り立つ
+（\cite[第3節]{fcStar}）．特に加法型では $M_x-1$ が有理可逆で，
+$H=H^0(U,W_\Q/W)$ は $D_x$ に単射し，
+$W\to W_c$ は $D_x$ を経由する．
+乗法型では $D_x$ による評価は $k_x$ による評価である．
+従って単位成分を外れるのは対応する指標が $D_x$ の像で非自明なとき
+である．$\Lambda$ の捩れは $H\to D_y$ の核になる．境界への制限の
+余核が $W_c$ なので $r(\Lambda)$ は
+$\bigoplus_{x\ne y}D_x\to W_c$ の和の核である．
+各因子への全射性はその因子を除いた和の全射性と同値である．
+ここでは加法型が一つ以上あるので，全因子の和は全射である．
+第一条件の下で，残る条件はどの非零指標も $y$ のほかに少なくとも
+二か所で非自明ということである．
+
+命題~\ref{hom} により $X$ から来る連結像は $\Lambda$ に入り，
+$H^0(U,B)=0$ から $\Lambda_X\to A$ は単射である．さらに
+\[
+   H^1(C,j_*B)=\ker(H^1(U,B)\to H^1(\partial\Sigma,B))
+                        =\Lambda/\Lambda_X .
+\]
+実際，端で消える一次類は定数係数 $\Lambda_X$ に写して零であり，
+$A$ から来て，局所制限が各 $r_x(\Lambda_X)$ に入る．よって
+\eqref{hyp} から等号を得る．逆もこの計算と，$W_c$ が各周回差の
+持ち上げで生成されることから従う．
+\end{proof}
+
+\paragraph{線形な周期と角度}
+$G=H^2(S,\OO_S)$，$\rho:L_\R\to G$ を $(0,2)$ 成分への射影とする．
+$\rho$ は実同型で，$\Lambda$ の向きを定める．
+$E=G/\rho(\Lambda)$ とする．$B$ の正則な周期は
+\cite[第3節]{esSemistable} および \cite[第3節末]{fcStar} と同じく，
+$\HH=R^1g_*\OO_S=\OO(-2)$ として，連結写像が $-\mathrm{id}_G$ の拡大
+\[
+        0\longrightarrow\HH\longrightarrow\calP
+               \longrightarrow G\otimes\OO_C\longrightarrow0
+\]
+を使う．$L$ の各元 $\lambda$ のコサイクルと，拡大のコサイクルの
+$\rho(\lambda)$ での値との和の原始コチェインが，商の周期を持ち上げた
+ときの核の座標を与える．$H^0(C,\HH)=0$ だから一意で，
+$\Lambda/L$ は有限だから整数倍から全ての周期が決まる．
+逆向きには $\calP=f_*T_{X/C}$ の不変周期を用いる．
+固定商への射影と核の $\HH$ への同定は乗法型で消滅円，$w,z$ では
+基底変換後の消えない周期のそれぞれ $s,s^2$ 倍による．これは
+極小方程式の相対微分に対するスケールである
+（\cite[第4節]{smQuotients}，\cite[第4節]{fcStar}）．
+従ってこの拡大は $G$ の座標の選び方を除いて強制される．
+体積形式は核の K3 の二形式と固定商の一形式から得られる．
+
+$y$ で $k=k_y$ の符号を選び，$I_y$ の中心での周期の実空間の
+最大複素直線を核とし，$k$ で一をとる実線形形式を $\theta$ とする．
+\cite[式(3.2)の計算]{esSemistable} のように，核の $k$ の周期を
+一とし，向きつき基底 $u,v$ の持ち上げの周期を
+$(1,U(t)),(\tau,V(t))$ とすると，$u$ のこの持ち上げ $e_1$ で
+\[
+      \theta(e_1)=\frac{\Ima(\tau U(0)-V(0))}{\Ima\tau},\qquad
+                 \tau=\frac{\rho(v)}{\rho(u)}
+\]
+となる．$\Theta_y:\Lambda\to\R/\Z$ は $\theta$ の値を法一で
+とった準同型とする．
+
+\begin{theorem}\label{parameters}
+双正則同型類と双有理型はともに，許容な $(g,y)$ の同型類につき
+次のデータを $\Aut(g,y)$ で割った集合の直和となる．
+\begin{enumerate}
+\item $\Lambda$ の正の基底 $(u,v)$ で \eqref{condition} を満たすもの．
+\item $\bar n\in I_y/N\Z k$ で
+$p(\bar n)=u$，$\R/N\Z$ において $\theta(\bar n)\ne0$ となるもの．
+\end{enumerate}
+同型は底の同型を許し，$g$ の零切断と $y$ を保つ．
+$\Aut(g,y)$ は恒等と反転である．各基底に対する第二項の数は
+$N-\mathbf1_{\Theta_y(u)=0}$ である．
+\end{theorem}
+
+\section{構成と分類の証明}\label{construction}
+\begin{proof}[定理~\ref{parameters} の証明]
+\proofstep{局所の選択}
+$X$ から来る場合，\eqref{uv} で成分を交換すると基底は
+$(-u,v+du)$ に移る．従って向きで順序を決められる．$y$ で正メリディアンの
+差を局所余不変群にとると $\bar n$ が得られる．
+\cite[定理1.1，命題1.2]{mfCycles} により，中心の二本の円は
+$n,Nk-n$ で，$n$ は $\bar n$ の $0<\theta(n)<N$ となる代表である．
+実際，最初の頂点から次の頂点への向きを定めたとき，円の符号は
+座標の正周回で決まる．逆にこの不等式を満たす代表は一意であり，
+二本は $\Lambda$ に原始元として写るからともに原始的である．
+従って条件は必要十分で，数も従う．
+$y$ 以外の乗法型の値は，$c_x=1$ より同じ定理の一成分の模型を使う．
+
+\proofstep{貼り合わせ}
+多重の各値で \eqref{mod} を満たす $a_x\in I_x$ をとる．
+\eqref{condition} により可能で，$p(a_x)$ は法 $m_x$ で非零となる．
+補題~\ref{multiple} に従って埋める．
+零切断によって底の周回を持ち上げ，乗法型の各値で $\delta_x$，
+$y$ でもう一本 $n\delta_y$，多重の値で
+$a_x\delta_x^{m_x}$ をメリディアンとする．
+残る量は
+\[
+          q=\frac1d\left(v-\sum_{m_x>1}(d/m_x)p(a_x)\right)
+                             \in\Lambda
+\]
+である．実際，分子は各 $m_x$ で割れる．
+正則値 $o$ で，$q$ の $B$ への持ち上げ $e_q$ を使い
+$\ell_t e_q$ の平行移動で貼る．$\ell_t=\log t/(2\pi\ii)$ とした．
+$o$ を加えた式 \eqref{uv} の二つの和が所定の $u,v$ となる．
+こうして標準束の自明なコンパクト複素三次元多様体 $X'$ を得る．
+
+\proofstep{第二ホモロジーの消滅}
+$H_1(P)=\Lambda\oplus H_1(\Sigma)$ において，メリディアンは底を
+生成する．実際，底で残るのは高々二本の周回で，総和零の関係と
+互いに素な重複度の関係がある．\eqref{uv} と階数から基底となる．
+基本群を $B$ の像で割っても同じく，底の積の関係と各冪の関係で
+自明となる．従って基本群は可換，よって $X'$ は単連結である．
+
+命題~\ref{hom} が使える．\eqref{wedge} の右辺の $\mathbf F_\ell$ 値の
+指標を $B$ の不変交代形式 $\alpha$ とみる．$W$ 上の制限が非零なら
+法 $\ell$ の直交補により拡大が分裂し，$\Lambda\subset \ell A$ となる．
+これは $A_D$ が $A$ で飽和し，$A_D/\Lambda$ が巡回であることに
+反する．実際，$A_D/\ell A_D$ の次元は二以上である．
+従って $W$ 上零となり，混合項は $W_c\times\Lambda$ を経由する．
+
+$W_c$ は $k_y$ の像で生成される巡回群である．その位数を $h$ とし，
+$\ell\mid h$ のときだけ考えればよい．$W_c$ は多重の値の $D_x$ の商で
+あるから，$\ell=2$ で $x=w$ または $\ell=3$ で $x=z$ を選べる．
+$\chi:W_c\to\mathbf F_\ell$ を非零指標とすると
+$\alpha(w',e)=\chi(\bar w')l(p(e))$ と書ける．
+ここで $w'\in W,\ e\in B$，$l$ は一次形式である．$\alpha(k,n)=0$ より $l(u)=0$ となる．
+$u,v$ の持ち上げの対に対する $M_x$ 不変性から
+\[
+                  \chi(r_x(u))\,l(v)-\chi(r_x(v))\,l(u)=0
+\]
+を得る．局所全射性と \eqref{condition} より $r_x(u)$ は $D_x$ を
+生成するから $l(v)=0$ である．
+従って $\alpha$ は $\Lambda$ から来るが，$n$ と $I_y$ の
+$v$ の持ち上げで消えるので零である．全ての素数でこれが成り立ち，
+$H_2(X',\Z)=0$ である．
+
+\proofstep{滑らかな型と代数的簡約}
+全ファイバーの Euler 数は零である．実際，被約正規交叉の端では
+実三トーラスと直線の積および楕円曲線への分解，多重の端では
+被覆上でこれと同じ分解またはトーラスを使える．
+従って $X'$ は二連結で第三 Betti 数は二，
+Wall \cite[Theorems~1--2]{Wall} によって標準の球面の積に微分同相となる．
+水平な素因子があれば一般トーラス上で Chern 類零の非零有効因子となり
+矛盾する．従って $f$ は代数的簡約である．
+
+\proofstep{局所から大域へ}
+与えられた $X$ は，同じデータで構成した $X'$ と各値の近傍で
+同型である．その差は原点を合わせる平行移動にあり，重なりが正則値の上に
+ある被覆をとって
+\[
+            H^1(C,\calP/j_*B)=H^2(C,j_*B)=H_c^2(U,B)=\Lambda
+\]
+の類を得る．最初の同型には $\calP\simeq\OO(-1)^{\oplus2}$ を使う．
+類が零なら同型である．実際，特異値の円板でも $\calP$ の流れは
+全空間上で正則に定義される．$U$ 上では一つの同型をとれるので，
+差の類は各端の円環での固定商への巻き数の総和である．
+これは $\Lambda$ への射影と円環での境界写像で得られる
+（\cite[第6節]{fcStar}）．一方，\eqref{uv} の $v$ の差はその総和の
+$d$ 倍だから零となり，貼り合わせも一致する．
+
+双有理写像は共通解消上での体積形式の比較により余次元一での同型であり，
+代数的簡約の底を同定する．特異値は非自明な局所モノドロミーにより
+検出できる．従って $U$ 上の局所系と一般点での Hodge 構造を同定し，
+余不変群への射影の核とその相対極小曲面として $g$ を復元できる
+（\cite[定理6.1の証明]{esSemistable}）．正メリディアンが対応するので
+\eqref{uv} と局所の差 $\bar n$ も同定される．逆は既に示した．
+
+\proofstep{自己同型}
+$\Aut(g,y)$ での底の作用は $J$ を保つ．$w$ があれば唯一の星つきの極
+$w$ を固定し，なければ $IV^*$ の値 $z$ を固定する．
+$w$ は単純極，$z$ は補題~\ref{types} の分岐数の等号により単純零点
+なので，いずれも $J$ はそこで局所同型である．よって底の作用は自明で，
+$\Aut(g,y)$ は恒等と反転である．反転は $\Lambda$ に $-1$ で作用する．
+従って $X$ の自己同型は底を固定する．そのような群は
+\cite[定理1.1]{fcStar} により自明である．局所剛性も
+\cite[定理9.24，9.31]{eqClassification} による．
+\end{proof}
+
+\section{幅一での実現}\label{nonzero}
+\begin{proposition}\label{exists}
+許容な組は全て実現し，それぞれ無限個の双有理型をもつ．
+\end{proposition}
+\begin{proof}
+$2\mid d$ なら法二で $r_w\bmod 2D_w$，$3\mid d$ なら法三で
+$r_z$ が非零の一次形式を与える．各法でその核の外にある二元からなる
+行列式一の基底をとれる．中国剰余定理と初等行列によりこれらを
+$\Lambda$ の正の基底に持ち上げる．どちらも第一元 $u$ に採用でき，
+その後で $v$ に $u$ の倍数を足して \eqref{condition} を満たせる．
+さらに $v$ に $du$ の倍数を足してもよい．従って $N\ge2$ なら
+定理~\ref{parameters} により主張を得る．
+$N=1$ なら $H=0,\ \Lambda=L^\#$ で，$\Theta_y$ が零写像でない
+ことを示せば，いま選んだ基底の少なくとも一方に非零値をとる．
+
+\proofstep{隣接するカスプ}
+\cite[定理5.1]{esSemistable} の偶性と積分の証明を適用する．
+加法型がある場合に必要な変更を説明する．
+補題~\ref{types} の等号から，$J$ は次数 $D=18,16,10$ の三点上分岐で，
+一の逆像の分岐指数は二，零の逆像では $z$ があればそこで一，
+他は三である．よって $\PSL_2(\Z)$ の指数 $D$ の部分群による
+モジュラー被覆であり，$z$ は位数三の楕円点となる．
+$w$ のカスプでは $\SL_2(\Z)$ への持ち上げは負の冪単，$z$ の
+楕円点では位数三である．$y$ を無限遠にとり，
+$S_0:t\mapsto-1/t$ で隣接するカスプを $x$ とする．
+$x$ の幅 $n$ は二以上である．実際，幅一の半辺を $S_0$ が保てば
+分岐指数二に反し，別の幅一に移せば $S_0$ と $t\mapsto t+1$ の
+軌道の長さが二となって推移性に反する．$w$ は幅一なので
+$x$ は通常の $I_n$ の値である．
+
+\proofstep{偶性とノルム}
+正則二形式を $\sigma=F(t)dt\wedge d\zeta$ と書く．$\zeta$ は
+$\C/(\Z+t\Z)$ の座標である．$w$ の平方根座標では相対微分の
+一位の極が底の微分と消し合い，$F$ の展開は半整数次数 $1/2$ で
+始まる．$z$ の三乗根座標では同様に二位の極が消え，$F$ は楕円点で
+正則である．実際，$J$ の零が単純なので三乗根は上半平面での
+局所座標になる．よって
+\[
+ A_\sigma=\int_S(\Rea\sigma)^2=2\int |F(t)|^2\Ima t\,d\Rea t\,d\Ima t
+\]
+が同じく基本領域上で成り立つ．
+$\gamma$ を虚軸上で周期 $t$ を運び，$x$ の最初の節点でつぶす相対二鎖とする．
+$y$ では $I_1$ の一次の生成元が境界になる．$x$ 以外の根格子の
+成分との交点は零である．虚軸内部は位数三の楕円点を通らない．
+実際，標準基本領域内では明らかで，残りは $S_0$ で移して分かる．
+
+$\Theta_y=0$ なら \cite[補題5.2]{esSemistable} の証明により
+\[
+         \left|\int_\gamma\sigma\right|^2/A_\sigma
+                                  \equiv (n-1)/n\pmod {2\Z}
+\]
+である．同証明では，零切断とファイバーの直交補が偶ユニモジュラーで，
+$\gamma$ の根格子への射影の平方が $-(n-1)/n$，かつ $A$ が
+捩れなしであることを使う．他の根格子は交点零で，それらの
+台付きの有理類を除く操作は $y$ での整数持ち上げを変えない．
+加法型でも命題~\ref{mw} の同定によりこれらの条件は満たされる．
+他方 \cite[補題5.3]{esSemistable} の積分評価は，二つの幅 $1,n$ の
+帯での通常の Fourier 展開だけを使う．高さ $1/2$ 以上の二帯の
+重複度は基本領域のほとんど全ての点で高々三で，楕円点は積分に
+影響しない．同補題の記号で
+\[
+          \left|\int_\gamma\sigma\right|^2/A_\sigma
+                     \le 3\bigl(C(1,1)+C(n,0)\bigr)<(n-1)/n
+\]
+となり矛盾する．
+\end{proof}
+
+\section{有限列挙と有効半群}\label{count}
+\begin{proof}[定理~\ref{main} の証明の完結]
+分岐被覆を \cite[第8節]{fcStar} の方法で列挙する．
+具体的には，$D$ 個の半辺上の置換 $s,r$ により $1,0,\infty$ の
+周回を $s,r^{-1},s^{-1}r$ と表示する．$s$ は対の積，$r$ は
+$\eta$ 個の固定点と三巡回の積である．ここで $\eta=1$ は三重がある
+ことを示し，他は零である．推移性と極の個数 $6-\epsilon-2\eta$
+を課し，$\epsilon=1$ すなわち二重があれば長さ一の極を一つ $w$ として
+指定する．同時共役を除く．極の因子に $6w,8z$ を存在するときだけ足し，
+その因子をもつ次数二十四の斉次式 $\Delta$ をとると
+$J\Delta=P^3,\ (J-1)\Delta=Q^2$ と書ける．従って
+$Y^2=X^3-3PX+2Q$ から極小解消して元の $g$ が得られ，
+逆に列挙の全ての被覆から所定の型の原点つき極大楕円 K3 曲面が得られる．
+$\epsilon=0$ でも $6w$ を省くだけである．
+$J$ の自己同型で指定を保つものは定理~\ref{parameters} の証明の通り
+恒等だけである．従って $y$ を残る極の上で一つずつとればよい．
+
+周回は同稿の半辺での探索を用い，$w$ の行列に負号を付け，
+$z$ の行列を位数三の方にとる．整数計算は \cite[第8節]{mfCycles}
+の六変数の表示で，$a_y\in N\Z k_y$，他の乗法型で $a_x\in\Z k_x$，
+加法型で $a_x\in W$ とする．すなわち $P_i=M_1\cdots M_i$ として
+$\sum_i P_{i-1}a_i=0$ を課し，余境界で割る．
+加法型を一つ選びその周回差の有理逆行列で余境界を引いて階数二の
+像を求め，核の中で整数余境界の指数を計算する．
+命題~\ref{mw} の三つの格子条件を調べると次の表になる．
+除外は順に捩れ，局所像不足であり，大域の生成条件は自動的である．
+\[
+\begin{array}{c|rrrr|rrrr}
+ & & & & & \multicolumn{4}{c}{\text{残る組での $|H|$}}\\
+ d&g&(g,y)&\text{捩れ}&\text{局所}&1&2&3&4\\\hline
+ 2&32&128&18&2&92&14&0&2\\
+ 3&32&128&10&1&108&0&9&0\\
+ 6&4&8&0&0&8&0&0&0
+\end{array}
+\]
+
+相対カップ積 \cite[式(8.2)]{fcStar} により $L,\Lambda$ の Gram 行列を
+求める．全ての値を走る積 $P_D=\prod |D_x|$ について
+\[
+                 \det(L)|H|^2=P_D,\qquad \det(\Lambda)P_D=N^2
+\]
+を検査する．第二式は許容な場合のもので，
+$[\Lambda:L]=P_D/(N|H|)$ による．
+型，$|H|$，向きを忘れた $L$ の組の集合は四十八件であり，
+\cite[Table~2]{adSZ} の $D_5,E_6$ が高々一つずつで少なくとも一方が
+現れ，残りが $A$ 型の該当行と照合した．ここでは各組に属する
+楕円曲面の個数は三点上分岐の列挙から求めている．
+$\Lambda$ の交叉形式は $\rho$ による平面上の相似類を定めるので，
+分母を払って原始化し，両方の向きで被約二元形式をとる．
+複素共役でもう一方の向きも現れるから，これで固定商の集合が得られる．
+命題~\ref{exists} と合わせ定理の表を得る．
+\end{proof}
+
+\begin{proposition}\label{effective}
+ファイバーを一としたとき有効半群は
+\begin{equation}\label{gens}
+        1+\tau/d,\quad-\tau/d,\qquad 1/2\ (2\mid d),\quad 1/3\ (3\mid d)
+\end{equation}
+で生成される．この範囲で一つの半群を与える双有理型の数は
+$d=2,3,6$ の順に $14,24,8$ 以下である．
+\end{proposition}
+\begin{proof}
+\eqref{uv} の二元での因子 $a_0D_0+a_1D_1$ の巻き数は
+$a_1-a_0,d a_0$ である．\cite[命題9.5]{cpConstruction} より
+有効因子の類は $a_0-\tau(a_1-a_0)/d$ で，多重の分を足せばよい．
+半群の二つの端の最小元の和を一とする．内部の既約元から $d$，
+端の虚部の符号から $\tau$ が復元できる．
+
+原始正定値二元形式 $f=[a,b,c]$ は $-a<b\le a\le c$，
+$a=c$ なら $b\ge0$ の被約代表とする．
+$\tau_f=(b+\ii\sqrt{4ac-b^2})/(2a)$ として
+\[
+       \tau=\frac{C'+D'\tau_f}{A'+B'\tau_f},\qquad A'D'-B'C'=1
+\]
+と表示する．定理~\ref{parameters} で角度を全て許すと過大に数えてよい．
+各 $(g,y)$ において原始化した $\Lambda$ の形式を $f$ にする基底
+$l,m$ を向きを問わず同時符号まで全てとり，
+$v=C'l+D'm$ が \eqref{condition} を満たすものだけを数える．
+それぞれの重みを $N/2$ として足す．
+$1/2$ は複素共役が基底の向きを逆転するためである
+（\cite[第2節]{sdSemiCount}）．
+基底を全てとるには，一度被約にすれば
+\cite[第6節]{sdSemiCount} と同じく係数が $0,\pm1$ の行列の
+検査で足りる．第二列は法 $d$ で原始なものを同時符号までとる．
+各基底で \eqref{condition} はこの列を一つだけ許す．
+実際，各素数で核は一つの直線であり，$d=2,3,6$ の単元は符号に尽きる．
+和の最大値とその全ての引数は
+\[
+\begin{array}{c|rcl}
+ d&\text{最大値}&f&(C',D')\bmod d\\\hline
+ 2&14 &[5,\pm4,12]&(0,1)\\
+ 3&24 &[8,8,11]&(1,1)\\
+ 6&8  &[7,\pm6,15]&(3,1)
+\end{array}
+\]
+である．この表だけから等号の実現は従わない．
+\end{proof}
+
+\begin{proof}[定理~\ref{union} の証明]
+$y$ で被約正規交叉で，他に非被約ファイバーがなければ
+補題~\ref{types} の証明で $\epsilon=\eta=0$ とでき，全て乗法型となる．
+従って \cite[定理1.2]{esSemistable} の $386$ 同型類と本稿の
+$128$ 同型類の和集合をとると $459$ 個である．
+さらに \cite[定理8.1]{mfCycles} での $420$ 同型類に本稿の固定商の
+うち五十九種を加えると後半の個数となる．どちらも重複を除いて
+$4ac-b^2$ が百三十三種，その平方因子を除いたものが三十五種となる．
+\eqref{gens} は既存のいずれの半群とも重ならない．
+実際，同稿で端の和を一としたとき，内部の既約元はないか $2/3$ のみである．
+よって同稿の最良上界と命題~\ref{effective} より結論が従う．
+\end{proof}
+
+\paragraph{検算}
+リポジトリ直下で Python 3.8 以降の標準ライブラリにより
+\begin{verbatim}
+python3 scripts/mixed_fibres.py
+\end{verbatim}
+を実行する．分岐被覆と周回，整数核と局所制限，交叉形式と半群の表を
+得る．独立に \eqref{wedge} について，$\Lambda$ の二元を $y$ で不変に
+持ち上げて $B$ の周回を四次行列で作る．六つの外積への作用の差の列と
+$n\wedge I_y$ の列で生成する格子の指数を求める．
+第一ベクトルの法 $d$ での各許容方向で，$k$ の係数を法 $N$ で全て
+走らせた $2606$ 通りの表示で指数一を確認する．
+
+\small
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}

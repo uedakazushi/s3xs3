@@ -36,6 +36,7 @@ def primitive(A):
 
 def local(seq):
     z = []
+    N = 0
     for kind, M in seq:
         D = minus(M, ONE)
         if kind == "I*":
