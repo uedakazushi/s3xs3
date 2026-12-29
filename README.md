@@ -1,6 +1,6 @@
 # $S^3\times S^3$ 上の正則体積形式と変形
 
-2026-12-30 / v1.54　[研究方針](research/PLAN.md)・[研究ノート](research/NOTES.md)・[作業指示](AGENTS.md)・[文献](papers/references.bib)
+2026-12-30 / v1.55　[研究方針](research/PLAN.md)・[研究ノート](research/NOTES.md)・[作業指示](AGENTS.md)・[文献](papers/references.bib)
 
 正則な標準束が自明な $M_1$ の双正則同型類と変形同値類を分類する。$M_1=S^3\times S^3$、$M_N=\#_N(S^3\times S^3)$ とする。問題 C は $M_1$ 上で標準束自明かつ $\partial\bar\partial$ 補題を満たす複素構造の存在問題である。 代数次元が正なら問題 C の解にはならない。構成稿の公表、正の代数次元の分類と実現、代数次元零での存在問題を独立の課題として進める。
 
@@ -59,6 +59,8 @@
 **曲面の半次数と同時有限生成**　[半次数稿 定理1.1–1.3・系1.4・命題6.1、7.1](papers/surface-degrees.tex)。正規アフィン曲面の非負の半次数で各々の環が有限生成なら、有限個の上界を独立に課した多重次数環も有限生成。任意標数で二変数多項式環への多項式代入による非負の重み付き次数に適用できる。複素三変数では次数二の有限平坦射でも破れる。写像稿の多項式作用の範囲で、全切断環が有限生成でない最小の複素次元は五である。五以上では次元を固定して球面の組を動かし、同じ切断環と標準束をもつが相互の非定数写像がない例を得た。研究草稿。
 
 **有限生成でない反標準環**　[反標準環稿 定理1.1–1.2・命題4.2・定理6.1・系6.2](papers/anticanonical-rings.tex)。$S^3\times S^7$ 上で $\operatorname{Pic}=\mathbb C$、有効半群 $\mathbb N+i\mathbb N$、代数次元三の例を構成した。$h^0(-kK)=4k^3+6k^2+3k+1$ で、最小斉次生成元は次数一で14個、二で3個、以後は各次数で2個。射影スペクトルは一点を除き有限型で、その有限型の部分には直線に沿う横断型 $A_2$ の特異点がある。有効指標 $a+ib$ の切断環が有限生成でないのは $0<a\le2b$ のときに限る。全ての安定基点集合も求めた。研究草稿。計算は有限範囲の検算。
+
+**支配的写像と直積分解**　[支配写像稿 定理1.1–1.4・系6.3・命題9.1](papers/dominant-maps.tex)。全ての一元集合が面である複素モーメントアングル多様体では、同次元の支配的有理型写像は有限正則。存在条件は複体の同型で対応する重みが、複素線形同型と個別の正の有理数倍で一致すること。任意の複素直積分解、力学次数、最大エントロピー測度の全体を決定した。$S^3\times S^3$ の通常の Calabi–Eckmann 型で $\tau=i+2n$ は全自己同型群が同型でも相互に非定数写像がない。Taroyan 第1版の系8.3.2への反例と正規化群の区別を §9 に記した。
 
 **複素モーメントアングル多様体の力学**　[力学稿 定理1.1–1.2・系1.3・定理1.4–1.5](papers/moment-dynamics.tex)。開集合を $\mathbb C^m$ で割る構成で、作用の時間を $\lambda>1$ 倍する多項式写像の第 $j$ 力学次数は $\lambda^{j+\min(j,m)}$。最大エントロピー測度は一意で、逆像の等分布の例外集合、固定点数と反発周期点の等分布を得る。単体複体ごとに可能な倍率を決定し、全固定点数とエントロピーを保つ高次元化を与えた。Calabi–Eckmann 稿の次数二以上の自己写像全てに適用できる。
 
@@ -224,6 +226,7 @@ latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/link-monodromy.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/divisor-lattices.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/calabi-eckmann.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/moment-dynamics.tex"
+latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/dominant-maps.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/anticanonical-rings.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/surface-degrees.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/ratio-matrices.tex"

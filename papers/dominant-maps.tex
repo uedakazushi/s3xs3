@@ -1,0 +1,874 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{\par\addvspace{0.5\baselineskip}%
+  \noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\DeclareMathOperator{\Pic}{Pic}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\el}{\mathcal L}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\TT}{\operatorname{Tor}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\hH}{\mathfrak H}
+\newcommand{\Bext}{\mathcal B}
+\newcommand{\Eff}{\mathcal E}
+\newcommand{\N}{\mathbb Z_{\ge0}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ee}{\mathbf e}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\fr}{\mathfrak m}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\ddc}{dd^{\,c}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Vol}{\operatorname{vol}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\cyc}{\mathcal C}
+\newcommand{\Cstar}{\C^*}
+\newcommand{\HHol}{\mathscr H}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\ssym}{\mathfrak S}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Proj}{\operatorname{Proj}}
+\newcommand{\cB}{\mathbf B}
+\newcommand{\vdeg}{\deg_v}
+\newcommand{\lead}{\operatorname{lc}_v}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\kk}{\mathbb k}
+\newcommand{\aff}{\mathbb A}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\Norm}{\operatorname{Norm}}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\ordr}{\operatorname{ord}}
+\newcommand{\Gg}{\mathcal G}
+\newcommand{\Kc}{\mathcal K}
+\newcommand{\js}{\mathcal J}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\hv}{h_{\mathrm{top}}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\eu}{\omega_{\mathrm e}}
+\newcommand{\evv}{\boldsymbol\varepsilon}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\cll}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\Rpos}{\R_{>0}}
+\newcommand{\Qpos}{\Q_{>0}}
+\title{複素モーメントアングル多様体の支配的有理型写像と直積分解}
+\author{}
+\date{2026年12月30日\quad v1.0\quad 研究草稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+全ての一元集合が面である複素モーメントアングル多様体の間で，
+同次元の支配的有理型写像を分類する．
+写像は有限正則全射であり，存在の必要十分条件は
+二つの複体が同型で，対応する重みが複素線形同型のもと
+個別の正の有理数倍を除いて一致することである．
+全ての写像を多項式で与え，可能な位相次数を記述する．
+重みの直和分解により，任意のコンパクト複素多様体を因子として
+許しても一意な直積分解を得る．
+支配的自己写像は反復すれば各因子で正整数倍の作用を誘導する．
+力学次数と位相的エントロピーを計算し，最大エントロピー測度の
+全体を自己同型となる因子上の不変測度に帰着する．
+\end{abstract}
+
+\section{分類定理}
+ここで扱う複素モーメントアングル多様体
+\cite[構成3.1，定理3.3]{cePUV} のデータを明記する．
+\begin{itemize}
+\item $\Kc$ は $[d]=\{1,\ldots,d\}$ 上の単体複体で，
+全ての一元集合が面である．空集合も面とする．
+\item $w=(w_i)_{i=1}^d:\C^m\to\C^d$ は複素線形で，
+$\Rea w$ は単射である．$m>0$，
+$G=\Rea w(\C^m)\subset\R^d,\ s=d-2m$ とする．
+\item $\R^d/G$ で標準基底の像 $a_i$ が $\Kc$ に沿って完備単体的扇を
+定める．すなわち各面 $I$ の生成ベクトルは一次独立，
+その非負錐 $\sigma_I$ が全空間を覆い，
+$\sigma_I\cap\sigma_J=\sigma_{I\cap J}$ である．
+\end{itemize}
+記法を
+\begin{gather*}
+ U=\{z\in\C^d:\{i:z_i=0\}\in\Kc\},\qquad
+ \Phi_t(z)=(e^{w_i(t)} z_i)_i,\\
+ \pi:U\longrightarrow X=U/\C^m,\qquad E=(\C^m)^\vee
+\end{gather*}
+とする．$\pi$ は正則主束で $\dim X=N=d-m$ である．
+各 $w_i\in E$ を重みと呼ぶ．別のデータにはプライムを付ける．
+扇の有理性も，凸多面体から来るという仮定も置かない．
+
+\begin{theorem}\label{exist}
+$\dim X=\dim X'$ とする．次の三条件は同値である．
+\begin{enumerate}
+\item 支配的有理型写像 $X\dashrightarrow X'$ がある．
+\item 両方向に有限正則全射がある．
+\item $d=d',\ m=m'$ で，単体複体の同型 $\rho:\Kc'\to\Kc$ と
+複素線形同型 $B:E'\to E$ があり
+\begin{equation}\label{ray}
+            Bw'_j=q_j w_{\rho(j)}\qquad(q_j\in\Qpos)
+\end{equation}
+となる．
+\end{enumerate}
+(1) の写像は全て有限正則である．双有理型なら双正則であり，
+この場合の存在条件は (3) で全ての $q_j$ を一にできることである．
+\end{theorem}
+
+正の有理数倍まで考える条件を「有理半直線が一致する」と表現する．
+同じ実半直線上の重みでも，その比が無理数なら区別する．
+$\Pic X=E$ の同定は第2節で示す．
+
+\begin{theorem}\label{all}
+定理~\ref{exist} の (3) の $B$ を固定する．
+$f^*=B$ を誘導する支配的写像の存在条件は
+\begin{equation}\label{hall}
+ \#\{j:Bw'_j\in\textstyle\sum_{i\in I}\N w_i\}\ \ge |I|
+                  \qquad(\varnothing\ne I\subset[d])
+\end{equation}
+である．そのような写像の位相次数は $\prod_j q_j$ であり，
+全て次の多項式写像 $F:\C^d\to\C^d$ から得られる．
+\begin{equation}\label{poly}
+   F_j\text{ の各単項式の重みは }Bw'_j,\qquad F^{-1}(0)=\{0\}.
+\end{equation}
+重みは $\wt(z^b)=\sum b_i w_i$ とする．同じ写像を与える違いは
+標的の $\Phi'_t$ を合成することだけである．
+\end{theorem}
+
+\begin{theorem}\label{prod}
+重みの最も細かい直和分解
+\[
+             E=\bigoplus_{b\in\cll} E_b,\qquad
+       E_b=\Span_\C\{w_i:i\in I_b\},\qquad [d]=\coprod_b I_b
+\]
+が定める分割に沿い，$X=\prod_b X_b$ と同種の多様体の積に分解する．
+任意の連結コンパクト複素多様体への直積分解は，
+この積の因子をまとめ，それぞれ同型で置き換えたものである．
+同次元の支配的有理型写像は，この最小因子どうしの有限正則全射の
+直積と置換になる．
+\end{theorem}
+
+\begin{theorem}\label{dyn}
+任意の支配的有理型自己写像 $f$ に対し，ある正整数 $l$ で
+$f^l=\prod_b f_b$ となり，$f_b$ の $\Pic X_b$ への作用は正整数
+$L_b$ 倍である．$d_b=|I_b|,\ m_b=\dim E_b,\ \lambda_b=L_b^{1/l}$
+とする．次の多重集合を降順に $\delta_1,\ldots,\delta_N$ と並べる．
+\[
+ \coprod_b\{\underbrace{\lambda_b^2,\ldots,\lambda_b^2}_{m_b},
+       \underbrace{\lambda_b,\ldots,\lambda_b}_{d_b-2m_b}\}.
+\]
+任意の Hermite 形式 $\omega>0$ に対し
+\[
+ d_j(f)=\lim_{n\to\infty}
+    \left(\int_X(f^n)^*\omega^j\wedge\omega^{N-j}\right)^{1/n}
+      =\prod_{i=1}^j\delta_i,\qquad
+ \hv(f)=\log\deg f=\sum_b d_b\log\lambda_b .
+\]
+$L_b=1$ の因子を集めて $X_0$，残りを $X_+$ とすると
+$f=f_+\times f_0$，$f_0$ は自己同型である．
+$f_+$ の最大エントロピー測度 $\mu_+$ は一意で，
+$f$ の最大エントロピー測度の全体は
+\begin{equation}\label{max}
+          \{\mu_+\otimes\nu_0:\nu_0\text{ は }f_0
+                   \text{ の任意の不変確率測度}\}
+\end{equation}
+である．空の直積は一点とする．
+\end{theorem}
+
+\paragraph{従来の結果との関係}
+石田 \cite[定理1.10--1.11，8.2，8.5]{dmIshida} は最大トーラス作用を
+もつコンパクト複素多様体について，同変写像の圏と非同変の
+双正則同型類を扇と複素部分空間で記述した．本稿の双正則同型の
+判定はその特殊な場合である．実際，座標回転トーラスは実次元 $d$，
+極大面での固定部分群は次元 $s$，$d+s=2N$ である．
+全ての一元集合が面なので，座標の扇の格子同型は標準基底の置換となる．
+Taroyan \cite[定理8.3.1，命題9.1.4]{ceTaroyan} は有理な場合の
+自己同型群，特に Calabi--Eckmann 多様体の自己同型群を扱った．
+本稿では任意の支配的写像を対象にし，正の有理数倍と
+整数半群の条件がどのように現れるかを示す．
+仮定に座標トーラスへの同変性は含めない．
+
+二つの球面の積については \cite[定理1.1--1.3]{acCE} が
+可換な冪零部分も含めて非定数写像を扱う．一般の積では射影を含む
+非定数の非支配的自己写像があるので，ここでは支配性を課す．
+\cite[定理1.1--1.2]{dmMoment} は主束の時間を一様に実数倍する場合の
+力学を扱う．定理~\ref{dyn} では異なる倍率と自己同型の混在を許す．
+\section{主束の類と Picard 群}
+$G$ には全成分が正の元がある．実際，$-\sum a_i$ を一つの錐内で
+非負結合に書けばよい．以下，そのような $h=\Rea w(t_0)$ を固定する．
+従って各 $w_i$ は非零で，重みを固定した単項式は有限個である．
+
+\begin{lemma}\label{vanish}
+$H^1(U,\OO)$ の $\C^m$ 不変部分は零である．
+\end{lemma}
+\begin{proof}
+各極大面 $I$ について $I$ 外の座標が非零である開集合で被覆する．
+有限交叉は Stein で，各交叉で正規収束する Laurent 級数に展開できる．
+指数 $u\in\Z^d$ を固定し，$J=\{i:u_i<0\}$ とする．
+この指数が交叉に現れることができるのは，対応する極大面全ての
+共通部分が $J$ と交わらないときである．
+よって係数の \v Cech 複体は，極大面を頂点とする単体 $\Delta$ と
+\[
+      L_J=\bigcup_{i\in J}
+         \{\text{$i$ を含む極大面全ての張る単体}\}
+\]
+との相対複体である．$J=\varnothing$ または $L_J$ が連結なら
+一次は零である．これらの判定は級数について有効である．
+実際，負となる添字集合による有限分解の各部分は正規収束し，
+各 $J$ の有限次元の係数複体における像上の線形な右逆を用いて
+原始コチェインをとれる．このとき Laurent 級数の各部分は，
+負の添字以外については座標ゼロまで延びる．
+
+不変な類の非零係数類では $\sum u_iw_i=0$ を要する．
+従って $u$ は $G$ を消し，ある実線形形式 $\ell$ で $u_i=\ell(a_i)$．
+$J$ が空でないとき，$\Kc$ の $J$ 上の誘導部分複体は連結である．
+実際，$\ell=-1$ のアフィン空間で各点を含む錐の非負係数表示をとる．
+$\ell(a_i)\ge0$ の項を捨て残りの係数を和一に直すと，面の貼り合わせで
+連続な写像になり，誘導部分複体の幾何学的実現へ全射になる．
+$\{i,j\}\in\Kc$ の二頂点は共通の極大面をもつから，
+これで $L_J$ も連結になる．
+\end{proof}
+
+\begin{proposition}\label{pic}
+主束の類と指標によって
+\[
+ E\xrightarrow{\ \sim\ }H^1(X,\OO_X)\xrightarrow{\ \sim\ }\Pic X,
+ \qquad \chi\longmapsto \chi_*[\pi]\longmapsto L_\chi,
+\]
+ここで $L_\chi$ は $\Phi_t$ と同時にファイバーに $e^{\chi(t)}$ を
+作用させた束である．積をこの指標で選ぶと
+\[
+          \bigoplus_{\chi\in E}H^0(X,L_\chi)
+                  =\C[z_1,\ldots,z_d],\qquad \deg z_i=w_i .
+\]
+\end{proposition}
+\begin{proof}
+補集合の複素余次元は二以上である．一般位置により
+$U$ は二連結で，$\pi$ は可縮なファイバーをもつ．従って
+$H^1(X,\Z)=H^2(X,\Z)=0$ であり，指数写像の主張を得る．
+
+任意の正則主 $\C$ 束を $U$ に引き戻すと，類は不変なので
+補題~\ref{vanish} から自明になる．自明化を選ぶと降下データは
+正則な加法コサイクル
+\begin{equation}\label{cocycle}
+     c(t+t',z)=c(t,z)+c(t',\Phi_t z)
+\end{equation}
+である．これは Hartogs によって全ての $z$ に延びる．
+$t_0$ 方向の無限小作用を $W$，この方向に $t=0$ で
+$c$ を微分した関数を $b(z)$ とする．
+\[
+ g(z)=\int_0^\infty (b(\Phi_{-u t_0}z)-b(0))\,du
+\]
+は正の $h$ による指数減衰から整関数で，$Wg=b-b(0)$．
+$c$ から $g(\Phi_t z)-g(z)$ を引けば，$t_0$ 方向の微分は定数となる．
+\eqref{cocycle} で順序を入れ替えて微分すると，各 $t$ で
+$W_z c(t,z)=0$ である．収縮により $c(t,z)=c(t,0)$，これは $t$ の
+複素線形形式である．逆に余境界は $z=0$ で消えるから一意である．
+最後に切断は $U$ 上の等変関数であり，やはり原点まで延び，
+指定された重みの項だけの多項式となる．
+\end{proof}
+
+\section{有限写像の持ち上げ}
+\begin{proposition}\label{lift}
+支配的有理型写像 $f:X\dashrightarrow X'$ で $\dim X=\dim X'$ とする．
+$f$ は有限正則であり，$m=m',d=d'$ で，$B=f^*:E'\to E$ は複素線形同型である．
+$A=B^\vee$ とすると
+\[
+       F\Phi_t=\Phi'_{At}F,\qquad F|_U:U\to U',\qquad
+                         \pi' F=f\pi
+\]
+となる有限多項式写像 $F:\C^d\to\C^d$ があり，
+$F^{-1}(U')=U,\ F^{-1}(0)=\{0\}$ である．
+\end{proposition}
+\begin{proof}
+\proofstep{正則性と両側の次元}
+$\PP^1$ から $X'$ への写像は $H^1(\PP^1,\OO)=0$ により
+$U'$ に持ち上がるから定数である．従って不定性の解消に使う
+滑らかな中心のブローアップを最後から順に戻せる．各段階で
+射影空間のファイバー上定数であることと正規性を使う．
+よって $f$ は正則である．
+
+$f^*:H^1(X',\OO)\to H^1(X,\OO)$ は単射である．実際，
+Dolbeault 代表を引き戻し，カレントとして押し出すと
+一般次数倍になり，カレントで計算した Dolbeault コホモロジーは
+同じである．よって $A:\C^m\to\C^{m'}$ は全射である．
+主束の類の等式 $A_*[\pi]=f^*[\pi']$ により等変な $F:U\to U'$ が
+存在する．違いは $X$ 上の正則 $\C^{m'}$ 値関数だから定数である．
+Hartogs と $h$ から各成分は $Bw'_j$ の重みの多項式である．
+
+もし $0\ne t\in\ker A$ なら，$F$ の各単項式の指数は
+$w(t)$ と直交し，同時に $\overline{w(t)}$ とも直交する．
+よって全座標が非零の所で $F$ の微分は
+$(\overline{w_i(t)}z_i)_i$ を消す．このベクトルは $\pi$ の
+鉛直方向に入らない．実際 $w(\C^m)\cap\overline{w(\C^m)}=0$ である．
+そうでなければ共役で安定な交わりが実非零ベクトルを含み，
+その $\ii$ 倍が $\Rea w$ の単射性に反する．
+これは $f$ の一般点での局所同型性に反する．ゆえに $A$ は同型で，
+$d=d'$ も従う．
+
+\proofstep{境界を越えるモニックな式}
+主束の時間を $A$ で同定すれば $F|_U$ は $f$ の $\pi'$ による
+底変換である．従って固有であり，$U\subset\C^d$ 内のコンパクト解析集合は
+有限なので $F|_U$ と $f$ はともに有限である．
+$F^{-1}U'=U$ も従う．実際，補集合の点が $U'$ に写れば，
+$U$ から近づく列が固有性に反する．
+
+$d$ 次元空間全体での有限性には座標ごとに
+\[
+      \prod_{\substack{F(z)=y\\ z\in U}}(T-z_i)
+            =T^D+\sum_{j=1}^D c_{ij}(y)T^{D-j}
+               \qquad (y\in U',\ D=\deg f)
+\]
+をとる．重複度を含む積で，正則値上の対称式は固有性から局所有界で
+分岐値を越えて延びる．さらに Hartogs で全空間に延びる．
+等変性により $c_{ij}$ の重みは $j B^{-1}w_i$，
+従って標的の正の重みで見れば多項式である．
+$y=F(z),T=z_i$ とした式は全空間で消え，各座標が整である．
+よって $F$ は有限である．$F(0)=0$ で，原点の逆像は
+$\Phi$ で不変な有限集合だから原点だけである．
+\end{proof}
+\section{重みの有理半直線}
+\begin{lemma}\label{weights}
+命題~\ref{lift} のもとで，ある全単射 $\rho:[d]\to[d]$ が
+\eqref{ray} を満たし，$D=\prod_j q_j$ である．
+\end{lemma}
+\begin{proof}
+$\Gamma=\sum_i\Z w_i$ とし，$u_j=Bw'_j\in\Gamma$ とおく．
+各 $u_j$ は単項式の重みである．
+$\Gamma$ は自由可換であり，$\Gamma$ 次数を使って
+$R=\C[z_1,\ldots,z_d]$ の商 $Q=R/(F_1,\ldots,F_d)$ を考える．
+正則列なので，形式変数 $T^\chi$ に関し
+\begin{equation}\label{hilbert}
+     \prod_i(1-T^{w_i})
+        \sum_{\chi\in\Gamma}(\dim Q_\chi)T^\chi
+                   =\prod_j(1-T^{u_j})
+\end{equation}
+である．これは正の $h$ による評価で次数を切って正則列の完全列を使えば
+得られる．$Q$ は有限次元で，その次元は $D$ である．実際，
+有限写像の原点の逆像は原点だけで，そこでの局所次数は正則列の
+商の長さに等しい．
+
+$\ell\in\Hom(\Gamma,\R)$ に対し $T^\chi=\exp(-t\ell(\chi))$ とし，
+$t^d$ の係数を比較すると
+\begin{equation}\label{first}
+                D\prod_i\ell(w_i)=\prod_j\ell(u_j)
+\end{equation}
+となる．全ての加法的な $\ell$ を使えることが重要である．
+$\Gamma$ の基底で整数係数の一次式の積を比較し，一意分解から
+添字の全単射 $\rho$ と
+$u_j=q_j w_{\rho(j)},\ q_j\in\Q^*$ を得る．
+$\ell(\chi)=\Rea\chi(t_0)$ では各因子が正だから $q_j>0$，
+\eqref{first} は $D=\prod_j q_j$ を与える．
+\end{proof}
+
+\begin{lemma}\label{open}
+$B:E'\to E$ が複素線形同型で，添字の全単射 $\rho$ と
+\eqref{ray} を満たすとする．\eqref{poly} を満たす $F$ に対して
+\[
+ F^{-1}U'=U\quad\Longleftrightarrow\quad
+                   \rho:\Kc'\longrightarrow\Kc\text{ は同型}
+\]
+である．
+\end{lemma}
+\begin{proof}
+標的の極小非面 $J'$ と $J=\rho(J')$ をとる．
+極小非面とは，全ての真部分集合が面である非面をいう．
+$Y_J=\{z_i=0\ (i\in J)\}$ と書く．主張の鍵は
+\begin{equation}\label{primitive}
+                         F^{-1}Y'_{J'}=Y_J
+\end{equation}
+である．\cite[補題3.1 の証明]{dmMoment} の分離の議論を記す．
+$\sum_{i\in J'}a'_i$ を一つの錐の中で非負結合に書き，
+両辺の共通項を相殺する．もし左辺の項が一つでも消えれば，
+残る左辺の台も面となり，互いに素な面の非負結合の等式となる．
+扇の条件からこの等式は両辺の全係数が零でなければならないが，
+もとの右辺の面は $J'$ を含めない．従って
+\[
+ \alpha'=\Rea w'(t')\in G',\qquad
+ \alpha'_j>0\ (j\in J'),\quad\alpha'_j\le0\ (j\notin J')
+\]
+を得る．$A=B^\vee$ として $\alpha=\Rea w(A^{-1}t')$ は
+$\alpha'_j=q_j\alpha_{\rho(j)}$ を満たす．
+
+各 $F_j$ は $\alpha$ に関して $\alpha'_j$ 次である．
+従って $F(Y_J)\subset Y'_{J'}$．また $J$ の変数を $x$，
+他を $y$ とすれば，$F(x,0)$ のうち $J'$ 外の出力は零である．
+よって $F_{J'}(x,0)$ は $x\ne0$ で消えない．
+$F_{J'}(x,y)=0$ で $y$ が有界なら $x$ も一様に有界である．
+さもなければ正の $h$ による縮小で $\max_{i\in J}|x_i|^{1/h_i}=1$
+にして極限をとり，$F_{J'}(x,0)$ の非零の根を得る．
+一方，$x\ne0$ であれば $\exp(t\alpha),\ t\to+\infty$ の作用で
+$y$ は有界のまま $x$ は非有界になる．これで \eqref{primitive} が従う．
+補集合を定める極小非面の族は一意だから，補題を得る．
+\end{proof}
+
+\begin{proof}[定理~\ref{exist}，\ref{all} の証明]
+定理~\ref{exist} の (1) から (3) は命題~\ref{lift} と
+補題~\ref{weights}，\ref{open} で示された．
+逆に (3) を仮定し，正整数 $a$ で $a q_j$ を全て整数にすると，
+$F_j=z_{\rho(j)}^{a q_j}$ は $aB$ に関して等変であり，有限全射を
+誘導する．同じことを $B^{-1}$ と逆の置換で行えば (2) を得る．
+
+\eqref{poly} を満たす $F$ は有限である．実際，
+$\exp(th)$ によるスケーリングで各出力の実重みは正で，
+原点以外に共通零点がないから，単位球面での下界によって
+無限遠で $|F|$ は無限大に発散する．よって全射となる．
+補題~\ref{open} によって $U$ から $U'$ への有限正則全射を得る．
+各主束のファイバーでは同型となるので，商での次数も
+補題~\ref{weights} で与えられる．
+
+条件 \eqref{hall} は，各 $\C^I$ 上で原点のみを共通零点とするため
+高さ定理から必要である．十分性には各成分で許される単項式を
+全て使う．非零座標集合が $I$ の一点で消えることは，係数について
+左辺の個数の独立な一次条件となる．$\Phi$ で非零座標を一つ
+$1$ に固定できるので，これらの点との入射集合の次元は係数空間の
+次元に満たない．従って一般の係数が同時に全ての条件を満たす．
+これで定理~\ref{all} が従う．
+
+最後に双有理型なら一般次数一の有限正則写像だから同型である．
+持ち上げ $F$ も次数一の有限写像で同型なので，原点での線形部から
+重みが重複度を含めて一致する．この対応で補題~\ref{open} を適用する．
+逆に全ての $q_j$ が一なら置換で同型を得る．
+\end{proof}
+
+\section{直積分解}
+\begin{proof}[定理~\ref{prod} の証明]
+\proofstep{重みからの分解}
+重みは複素線形空間 $E$ を張る．重みの中から基底を選び，
+一つの重みの展開で同時に現れる基底元を結ぶ．
+このグラフの連結成分ごとに基底をまとめると，
+全ての重みがどれか一つの成分に入る．どんな直和分解でも
+同時に現れる基底元は分けられないから，これが唯一の最も細かい
+分解である．
+
+双対空間も分解し $G=\bigoplus G_b,\ G_b\subset\R^{I_b}$ である．
+$\R^d/G=\bigoplus\R^{I_b}/G_b$ において各ブロック内の面の錐が
+その空間を覆うことは射影から従う．さらに
+$\Kc$ は誘導部分複体 $\Kc_b$ の結合である．
+実際，各 $\Kc_b$ の任意の面を一つずつ選び，錐の相対内部の点を足して，
+その和を含む全体の面の錐をとる．各成分に射影して扇の条件を使うと，
+選んだ各面は全体のその面に含まれる．よって $U=\prod U_b$，
+$X=\prod X_b$ である．
+
+\proofstep{任意の直積の一意性}
+$X=Y\times Z$ を連結コンパクト複素多様体の分解とする．
+両因子も二連結で，K\"unneth の式から
+$\Pic X=\Pic Y\oplus\Pic Z$，各直線束は外積である．
+ゼロ次コホモロジーもテンソル積である．
+命題~\ref{pic} の全切断環で，非零次数の部分の和を $\fr$ とすると，
+これは $(z_1,\ldots,z_d)$ である．両因子の次数をともに非零にもつ
+切断は全て $\fr^2$ に入る．実際，外積の各純テンソルが両方の
+引き戻し切断の積になるからである．
+従って $\fr/\fr^2$ の各重み $w_i$ は $\Pic Y$ または $\Pic Z$ の
+一方に属する．これらは $E$ を張るので，二つの Picard 群は
+最も細かい分解の因子の和である．
+
+$\Pic Y$ に対応する因子 $X_b$ への射影は各 $\{y\}\times Z$ 上で
+主束の類を零に引き戻す．実際，全ての成分でこれは Picard 群の
+引き戻しである．よってこの制限は $U_b$ に持ち上がり，定数となる．
+残りの因子も同様である．直積間の同型がこのように二つの写像の
+直積なので，各々が同型になる．
+
+\proofstep{写像の分解}
+定理~\ref{exist} の $B$ は最も細かい分解の間の対応を与える．
+$Bw'_j$ が $E_b$ に入れば，これを重みとする単項式は $I_b$ 以外の
+変数を含まない．他の因子の寄与が零となるには，正の $h$ での評価により
+その指数が全て零でなければならない．よって $F$ も因子ごとに分かれる．
+\end{proof}
+\section{次数と写像空間}
+\begin{proposition}\label{degrees}
+$X,X'$ を固定する．同次元の支配的写像の位相次数の集合は，
+有限個の
+\begin{equation}\label{degreeset}
+    \left\{c\prod_{b\in\cll}n_b^{d_b}:
+          n_b\in M_b\right\},\qquad c\in\Qpos
+\end{equation}
+の和集合である．各 $M_b$ は正整数の最終的に周期的な集合で，
+ある正整数の倍数を全て含む．これらは \eqref{ray} の置換ごとに
+整数関係と有限個の半群で指定できる．特に指定した次数に対して
+現れる $f^*$ は有限個である．
+\end{proposition}
+\begin{proof}
+\eqref{ray} の一つの解 $B_0$ を固定する．同じ置換を与える別の解
+$B$ に対し，$BB_0^{-1}$ は全ての重みを固有ベクトルにもち，
+固有値は正の有理数である．従って各 $E_b$ ではスカラーとなる．
+逆に各因子を個別に正の有理数倍できる．
+
+$\Gamma_b=\sum_{i\in I_b}\Z w_i$ とし，
+$t B_0 w'_j\in\Gamma_b$ を対応する全ての $j$ に課す．
+$t\in\Q$ の解は分母を払ってみれば階数一の格子である．
+最小の正の解で $B_0$ を因子ごとに規格化した後，
+残りの倍率 $n_b$ は正整数に限られる．
+\eqref{hall} は因子ごとに独立である．その中の各条件
+\[
+              n_b B_0w'_j\in\sum_{i\in I}\N w_i
+\]
+を満たす $n_b\ge0$ の集合は $\N$ の加法的部分モノイドである．
+これは有限生成で，非零なら十分先ではある整数の倍数に一致する．
+実際，最小正元を法として現れる各剰余類の最小元を取ればよい．
+生成元は $\Gamma_b$ の基底で書いた整数一次方程式の非負整数解を
+射影しても得られる．この解モノイドは有理多面錐を単体錐に分け，
+整数の辺ベクトルと基本平行多面体の格子点で生成できる．
+従って有限個の条件を組み合わせた \eqref{hall} は最終的に周期的である．
+\eqref{ray} の分母を払う倍数は全て許される．最後に
+定理~\ref{all} で次数を求めると \eqref{degreeset} となる．
+\end{proof}
+
+\begin{proposition}\label{hom}
+定理~\ref{all} の空でない各 $B$ に対し，対応する写像空間は
+連結かつ滑らかで，複素次元は
+\[
+               \sum_j\dim_\C\C[z]_{Bw'_j}-m
+\]
+である．非被約な底での写像の変形でも $B$ は一定である．
+ここで始域と終域の複素構造は固定する．
+\end{proposition}
+\begin{proof}
+係数空間 $\bigoplus_j\C[z]_{Bw'_j}$ の中で，原点以外に共通零点が
+ない条件は Zariski 開である．実際，各成分の単項式が同じ次数を
+もつような正の実重みは $h$ により与えられ，これらの斉次条件は
+整数係数なので，正の整数重みもある．通常の射影空間に座標の
+冪代入で移して共通零点の条件を射影すればよい．
+得られる開集合 $\Omega_B$ は連結である．$\C^{m'}$ の標的での作用は
+$\Omega_B$ に自由かつ固有に作用する．固定した $z\in U$ での
+評価が $U'$ への等変写像だからである．従って商は所望の次元の
+複素多様体になる．
+
+この商が族についても写像を表すことを確認する．
+複素空間の芽 $(S,0)$ を底とする写像 $X\times S\to X'$ で，
+中心が所与の写像であるものをとる．
+定積族では
+\[
+          H^1(X\times S,\OO)=H^1(X,\OO_X)\otimes_\C\OO_{S,0}
+\]
+である．左辺は近傍での直極限を表す．これは点への固有射の
+コヒーレントコホモロジーの平坦底変換を用いればよい．
+従って主束の引き戻しから $\OO_{S,0}$ 上の行列 $B_S$ を得て，
+主束の同型により族を $U\times S$ に持ち上げられる．
+時間の変更は $B_S^\vee$ である．
+各成分を $z$ について展開し，$z^\alpha$ の係数を $c_{\alpha j}$ とすると
+\[
+          (\wt(z^\alpha)-B_Sw'_j)c_{\alpha j}=0 .
+\]
+展開は全座標非零の積領域での Laurent 展開で足りる．
+各座標だけを零にできるので負の指数は現れず，
+係数は Cauchy 積分により底の局所環に値をもつ．
+非被約な底でも局所的に埋め込んで係数をその定義イデアルで
+割るか，局所環の各 Artin 商で同じ等式をとれる．
+各 $j$ で中心で非零の係数があるから，それは単元で
+$B_Sw'_j=Bw'_j$ が従う．重みが張るので $B_S=B$ で，
+指定された有限個の項以外は零である．
+二つの持ち上げの違いは底だけに依存する $\C^{m'}$ 値関数である．
+逆に商への写像を局所的に持ち上げれば所望の族を得る．
+\end{proof}
+
+\begin{corollary}\label{normal}
+$H=\Phi(\C^m)$ とし，$U$ の代数的自己同型群での正規化群を $N(H)$ とする．
+複素 Lie 群の完全列
+\[
+           1\longrightarrow H\longrightarrow N(H)
+                        \longrightarrow\Aut X\longrightarrow1
+\]
+がある．$\Aut X$ の連結成分群は
+\[
+ \Pi=\{B\in\GL(E): B w_j=w_{\rho(j)}
+               \text{ となる }\rho\in\Aut\Kc\text{ がある}\}
+\]
+に同型であり，$\Aut X\to\Pi$ は分裂する．
+\end{corollary}
+\begin{proof}
+正規化群の元は商に降り，$H$ との共役が時間の複素線形同型を与える．
+逆にどの自己同型も定理~\ref{all} によって多項式同型に持ち上がる．
+核は持ち上げの一意性による．これらは命題~\ref{hom} の表示により
+複素 Lie 群の射である．$f\mapsto(f^{-1})^*$ の像は $\Pi$ で，
+核が連結であることも同命題による．
+重みごとに添字を番号付けし，$B$ の置換を同じ番号を対応させて
+持ち上げる．同じ重みをもつ添字の任意の置換は複体を保つ．
+実際，極小非面の分離に用いた $\alpha$ はそのような添字で
+同値をとり，両者は常に同時に極小非面に属する．
+従ってこの持ち上げが分裂を与える．
+\end{proof}
+
+\section{反復と力学次数}
+\begin{lemma}\label{iterate}
+$f$ のある正の反復の Picard 群への作用は各 $E_b$ 上で正整数倍である．
+その倍率が同じ因子の積は，もとの写像 $f$ でも一つの因子となる．
+\end{lemma}
+\begin{proof}
+\eqref{ray} の置換の位数 $l$ をとると，$(f^*)^l$ で全ての $w_i$ は
+正の有理数の固有値をもつ．$\Gamma$ を自身に写すから，これらの数は
+整数である．実際，$\Gamma$ の基底で書いた整数行列上でも $w_i$ は
+同じ有理数を固有値にもつ．各直和因子ではその倍率は一つだけである．
+$f^*$ は自身の冪と可換で，因子を置換するので後半も従う．
+\end{proof}
+
+\begin{lemma}\label{unit}
+$\Pic X$ に恒等的に作用する支配的自己写像 $g$ は自己同型である．
+任意の $0\le n_1,\ldots,n_N\le n$ について
+\begin{equation}\label{slow}
+        c\le\int_X\bigwedge_j(g^{n_j})^*\omega
+                        \le C(1+n)^{2N}
+\end{equation}
+であり，$\hv(g)=0$ である．
+\end{lemma}
+\begin{proof}
+定理~\ref{all} により置換を恒等，$q_i=1$ にとれて，次数は一である．
+持ち上げを $P$ とし，$\pi$ の滑らかな切片 $b$ をとる．
+$\C^m$ は可縮だからこの切片がある．
+$P b(x)=\Phi_{a(x)} b(gx)$ とすれば，$P^j$ に対応する平行移動は
+$j$ 個の $a$ の和なので $O(j)$ である．$K\Subset U$ に対し
+$P^j z$ を $b(X)$ に戻す対角変換の係数 $c_i$ は
+$|c_i|^{1/(1+j)}\le C_K$ を満たす．
+従って \cite[補題5.2]{dmMoment} と同様に
+\[
+      (P^j)^*\pi^*\omega\le C_K(1+j)^2\ddc v_j,\qquad
+      v_j=\sum_i |P_i^j|^{2/(1+j)}
+\]
+が成分の零集合を除いて成り立つ．ここで $P_i^j$ は $P^j$ の
+第 $i$ 成分を表す．実際，
+$|c_i P_i^j|\le C_K$ から $|c_i|\le C'_K |P_i^j|^{1/(1+j)-1}$
+となることを，その点での微分の評価に使う．
+$v_j$ も $U$ の各コンパクト上一様有界である．
+
+積分は $|\tau|\le1$ の管 $\Phi_\tau b(X)$ に引き戻し，
+Euclid 形式の $m$ 乗を掛けて上から抑えられる．各ファイバーで
+この形式の積分が一様に正だからである．コンパクトな少し広い管で
+有界な $v_j$ に対して，滑らかに近似してからカットオフに一つずつ
+$\ddc$ を移すと \eqref{slow} の上界となる．下界は
+\cite[命題2.3]{dmMoment} の計算を使う．そこでは主束の時間を
+$L$ 倍するとき，横断方向の基本二形式に $L$ 倍，葉の二形式に
+$L^2$ 倍が現れる．基本完全形式は積分で消え，極大面に対応する
+座標因子の交わりで非零になる．この議論は $L=1$ にもそのまま使える．
+
+長さ $n$ の軌道グラフの積計量での体積は \eqref{slow} によって
+$n$ の多項式で抑えられる．従って位相的エントロピーは零である．
+実際，軌道距離での分離点ごとに，積座標で小さい一定半径の
+交わらない Euclid 球がとれる．複素解析集合の体積単調性で各球内の
+グラフの体積は一様に正である．積座標の計量の比較定数は
+$n$ によらず，積分する複素次元も $N$ で一定である．
+\end{proof}
+
+\begin{proof}[定理~\ref{dyn} の力学次数，エントロピーの証明]
+補題~\ref{iterate} を用い，$f^l$ に対し積計量で計算する．
+$L_b>1$ の因子では \cite[定理1.1--1.2]{dmMoment} により
+第 $j$ 力学次数が $L_b^{j+\min(j,m_b)}$，エントロピーが
+$d_b\log L_b$ である．$L_b=1$ の因子では補題~\ref{unit} が使える．
+積の第 $j$ 次の積分を展開すると，各因子への $j$ の分配に対応する
+正の項の和である．従って指数増大率はそのうちの最大値，
+すなわち $\delta_i^l$ の大きい方から $j$ 個の積になる．
+計量の取り替えは定数倍の範囲で，$n$ が $l$ の倍数でないときも
+前後の倍数の積分による上下界がある．実際，後に合成する
+$l$ 回未満の引き戻しは一様に $\omega$ の定数倍以下である．
+エントロピーは直積で加法的，反復で回数倍なので主張を得る．
+\end{proof}
+\section{最大エントロピー測度}
+\begin{proof}[定理~\ref{dyn} の証明の完了]
+$X_+$ が一点なら明らかなので，そうでないとする．
+まず $f^l$ を考え，
+\[
+       P=\prod_{L_b>1}P_b,\qquad
+       a=\sum_{L_b>1}d_b,\qquad
+       u=f_0^l,\qquad D=\prod_{L_b>1} L_b^{d_b}
+\]
+とする．$P_b$ は $f_b$ の多項式持ち上げである．
+$u$ は補題~\ref{unit} の自己同型である．
+\cite[補題4.1，定理1.2，第6--7節]{dmMoment} により
+$\C^{d_b}$ に $f_b$ と $P_b$ を共役にする全不変なコンパクト切片
+$S_b$ があり，その上の平衡測度を $\mu_b$ とする．
+$S=\prod S_b$，$\eta=\bigotimes\mu_b$ と書く．
+次を使う．
+\begin{enumerate}
+\item $\mu_b$ は真の代数的部分集合に質量を与えない．
+\item 各 $S_b$ 上，真の代数的部分集合 $Z_b$ の外で
+正規化した全逆像の測度が $\mu_b$ に収束する．
+\end{enumerate}
+従って各成分が $Z_b$ の外であれば
+$D^{-n}(P^n)^*\delta_y\to\eta$ が成り立つ．
+
+$S\times X_0$ 上の $T=P\times u$ に対する最大エントロピー測度の
+全体が，$\eta\otimes\nu_0$（$\nu_0$ は任意の $u$ 不変確率測度）
+であることを示す．この形なら最大であることは積のエントロピーから従う．
+
+\proofstep{逆像の条件付き確率}
+エルゴード的な最大エントロピー測度を $\nu$ とする．
+各 $S_b$ への射影は $\mu_b$ に等しい．実際，直積上の測度の
+エントロピーは各周辺測度のエントロピーの和以下である．
+これは各空間の有限分割の積についての同じ不等式から従う．
+従って各周辺測度は最大であり，個々の一意性が使える．
+特に $P$ の臨界値集合は $\nu$ の第一成分について零集合である．
+
+$T^*\nu=D\nu$ を示す．これが成り立たなければ，
+\cite[補題8.2]{dmMoment} の議論により，
+$\C^a\times X_0$ の開集合 $O$ で $T$ が単射かつ微分が可逆であり，
+$\nu(O)>1/D$ のものがある．実際，一様でない条件付き確率が
+正の測度で現れるから，各ファイバーの最大の確率の点を一つ選んだ
+可測集合が $1/D$ より大きな測度をもつ．そのコンパクト部分集合から
+$O$ を作ればよい．$1/D<\sigma<\nu(O)$ とし，エルゴード定理により
+正の測度の集合 $Y$ で，十分大きい全ての $n$ に対し
+最初の $n$ 回に少なくとも $\sigma n$ 回 $O'\Subset O$ を訪れるように
+できる．
+
+\proofstep{積の軌道グラフ}
+長さ $n$ の軌道グラフを，多項式成分が各時刻で共通の大きい球に入る
+部分に限る．その体積を時刻ごとの引き戻しの積に展開する．
+各項で多項式ブロック $b$ に $d_b$ 個の時刻，
+自己同型部分には $\dim X_0$ 個の時刻が割り当てられる．
+自己同型部分の積分は補題~\ref{unit} により多項式増大である．
+多項式ブロックで時刻 $i_1,\ldots,i_{d_b}$ の項は
+$C L_b^{i_1+\cdots+i_{d_b}}$ 以下である
+\cite[補題5.1]{dmMoment}．各成分の普通の次数が $O(L_b^i)$
+なので，変数変換と B\'ezout による評価である．
+
+$1/D<\sigma'<\sigma$ とし，$\theta<1$ を一に十分近くとって
+$q=\lfloor\theta n\rfloor$ とする．$O$ を $\sigma n$ 回以上訪れる
+グラフの部分に限ると，最初の $q$ 回での訪問数は少なくとも
+$\sigma'q$ となる．逆向きに一様に枝を選ぶと，一歩ごとの条件付き
+訪問確率は高々 $1/D$ なので，このような逆像は高々
+$D^q e^{-c q}$ 個である．実際，指数モーメントを使えば
+小さい $t>0$ に対して
+$e^{-c}=e^{-t\sigma'}(1+(e^t-1)/D)<1$ とできる．
+
+多項式成分に $q$ 未満の時刻があれば，その項は $D^n(\min_{L_b>1}L_b)^{-(n-q)}$ の多項式倍以下である．
+それ以外は $T^q$ で変数変換する．多項式成分では残りの
+$n-q$ 回による $D^{n-q}$ の定数倍で抑えられる．
+自己同型部分では負の時刻も生じるが，その全積分は
+時刻を一斉に $q$ 進めても変わらないのでやはり多項式増大である．
+逆像数と合わせて $D^n e^{-cq}$ の多項式倍以下となる．
+項数も多項式である．
+
+従って $Y$ の分離数の指数増大率は $\log D$ 未満である．
+ここでは補題~\ref{unit} と同じ体積単調性を使い，$O'\Subset O$ により
+分離点のまわりの球が訪問条件を保つようにする．
+これは正の測度の集合での Brin--Katok の下界
+\cite[定理1.7.7]{mdDS} に反する．
+
+\proofstep{独立性}
+$T^*\nu=D\nu$ が従ったので，連続関数 $\varphi,\psi$ に対し
+\[
+ \int\varphi(y)\psi(x)\,d\nu(y,x)
+    =\int\left\langle D^{-n}(P^n)^*\delta_y,\varphi\right\rangle
+                           \psi(u^{-n}x)\,d\nu(y,x) .
+\]
+括弧は $\nu$ のほとんど至るところ $\int\varphi\,d\eta$ に収束し，
+一様有界である．従って右辺でその極限に置き換えた誤差は零に近づく．
+第二周辺測度 $\nu_0$ は $u$ 不変なので $\nu=\eta\otimes\nu_0$ を得る．
+エントロピーのエルゴード分解で一般の場合も従う．
+
+最後に $f_+^l$ の一意な最大エントロピー測度 $\mu_+$ は
+$f_+$ でも不変である．実際 $f_+$ で押し出すと，$f_+^l$ についての
+測度エントロピーは因子への射により増えず，$l$ 回後に元に戻るので
+一定である．従って一意性が使える．$f$ 不変測度の中で最大であることは
+$f^l$ について最大であることと同値であり，\eqref{max} を得る．
+\end{proof}
+
+\section{同型と有限写像の差}
+通常の Calabi--Eckmann 多様体の $p$ 個と $q$ 個の重みを
+$1,\tau$（$\Ima\tau>0$）とする．同じ $p,q\ge2$ でパラメータを
+$\tau'$ としたものへの支配的写像が存在する必要十分条件は
+$\tau'/\tau\in\Qpos$ であり，同型の必要十分条件は $\tau=\tau'$ である．
+実際，第一の組と第二の組を入れ替えれば $\tau\tau'\in\Qpos$ が必要で，
+上半平面の二つの数では不可能である．残る場合は
+定理~\ref{exist} をそのまま適用できる．
+
+この例は \cite[系8.3.2]{ceTaroyan} の判定について注意を要する．
+同論文の第1版では，同じ有理扇について商トーラス
+$G_\Sigma/H_\Sigma$ が複素 Lie 群として同型なら全空間も
+双正則と述べられている．ここで扇を
+$\PP^{p-1}\times\PP^{q-1}$ の扇とすると，その商トーラスは
+\[
+           (\Cstar)^2/\{(e^t,e^{\tau t})\}
+                 \simeq \C/(\Z+\tau\Z)
+\]
+である．特に $\tau=\ii,\ \tau'=\ii+2$ で同じ楕円曲線になるが，
+支配的写像すら存在しない．
+さらに \cite[定理1.2]{acCE} により，これらの間の有理型写像は
+定数に限る．
+これは商トーラスの抽象的同型から主束の同型が従わないためである．
+
+ここで降下に必要な正規化群も区別できる．
+\cite[定義5.1.2，系4.3.2，定理8.3.1]{ceTaroyan} の第1版の記法では，
+$\widetilde{\Aut}(\Sigma)$ は $G_\Sigma$ の正規化群である．
+$p=q=2$ では二組の座標を交換する元が
+$G_\Sigma=(\Cstar)^2$ を正規化するが，$H_\Sigma$ は正規化しない．
+実際，時間の直線 $(1,\tau)$ が $(\tau,1)$ に移るので，
+保存には $\tau^2=1$ を要する．従ってこの元は商に降りず，
+そのままでは同定理の完全列の核が正規部分群にならない．
+この例では $N(H_\Sigma)$ は二つの一般線形群の積で連結，
+$N(G_\Sigma)$ には二組の置換による別の成分がある．
+前者の記述は次の証明，後者は二つのスカラーに対する
+重み空間を保つか交換することによる．
+系~\ref{normal} では実際に商に用いた $H$ を正規化する条件を使った．
+
+特に $p=q=2$ では自己同型群の抽象的な複素 Lie 群としての
+同型を求めても同じ問題が起きる．
+
+\begin{proposition}\label{samegroup}
+$\tau_n=\ii+2n$（$n\in\Z$）による $S^3\times S^3$ の複素構造は
+どの二つの間にも非定数の有理型写像がないが，
+双正則自己同型群は全て複素 Lie 群として同型である．
+\end{proposition}
+\begin{proof}
+前半は既に示した条件による．定理~\ref{all} と命題~\ref{hom} によれば
+各自己同型群は
+\[
+        (\GL_2(\C)\times\GL_2(\C))/
+                        \{(e^t\Id,e^{\tau_n t}\Id):t\in\C\}
+\]
+である．実際，重みの交換はなく，それぞれの出力は同じ組の
+一次式である．これは \cite[命題9.1.4]{ceTaroyan} とも一致する．
+二つの $\SL_2(\C)$ とスカラー部分の楕円曲線
+$T_n=\C/(\Z+\tau_n\Z)$ の直積からこの群への自然な全射をとる．
+スカラー $(e^{2\pi\ii u},e^{2\pi\ii v})$ の $T_n$ での値を
+$[v-\tau_n u]$ とする．すると全射の核は
+\[
+       (-\Id,\Id,[\tau_n/2]),\qquad
+       (\Id,-\Id,[-1/2])
+\]
+で生成される．格子も二つの指定点も $n$ によらない．
+\end{proof}
+
+\footnotesize
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}
