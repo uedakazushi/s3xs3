@@ -1,0 +1,816 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{\par\addvspace{0.5\baselineskip}%
+  \noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\DeclareMathOperator{\Pic}{Pic}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\el}{\mathcal L}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\TT}{\operatorname{Tor}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\hH}{\mathfrak H}
+\newcommand{\Bext}{\mathcal B}
+\newcommand{\Eff}{\mathcal E}
+\newcommand{\N}{\mathbb Z_{\ge0}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ee}{\mathbf e}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\fr}{\mathfrak m}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\AutC}{\operatorname{Aut}_C}
+\newcommand{\AutZ}{\operatorname{Aut}_{\Z}}
+\newcommand{\AutH}{\operatorname{Aut}_{\#}}
+\newcommand{\db}{\bar\partial}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Def}{\operatorname{Def}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\sg}{\varepsilon}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\vphi}{\varphi}
+\newcommand{\disk}{\mathcal D}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\Sing}{\operatorname{Sing}}
+\newcommand{\Kc}{K_C}
+\newcommand{\vol}{\varpi}
+\newcommand{\Del}[1]{\cE_{#1}}
+\newcommand{\kt}{\mathbf k}
+\newcommand{\ea}{\mathbf a}
+\newcommand{\eb}{\mathbf b}
+\newcommand{\ec}{\mathbf c}
+\newcommand{\ed}{\mathbf d}
+\newcommand{\HHt}{\mathscr H}
+\newcommand{\Hil}{\mathcal H}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Op}{\mathcal T}
+\newcommand{\diskU}{\mathbb D}
+\newcommand{\xx}{\mathbf X}
+\newcommand{\yy}{\mathbf Y}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cAcal}{\mathcal A}
+\newcommand{\cTcal}{\mathcal T}
+\newcommand{\cDr}{\mathcal D}
+\newcommand{\Wr}{\mathcal W}
+\title{二次元トーラスの族に現れる任意種数の曲線と\\
+\texorpdfstring{$S^3\times S^3$}{S³×S³} 上の楕円曲線の変形}
+\author{}
+\date{2026年12月30日\quad v1.0\quad 研究草稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+二次元複素トーラスの一変数族において，
+周期の Plücker 像が超平面に入らないとする．
+このとき一般のファイバーは曲線を含まないが，任意の正整数 $g$ に対し，
+種数 $g$ の滑らかな曲線を含むファイバーの集合は稠密である．
+$g\ge2$ では偏極の型を $(1,g-1)$ に固定でき，
+その偏極で測った楕円曲線の最小次数に任意の下界を課せる．
+証明には階数二の交代形式に沿う整数の列と，
+楕円曲線が出現する整数の密度の評価を使う．
+次に七つの特異値をもつ球面の積の複素構造に適用し，
+剛な場合に楕円曲線を隣のファイバーへ動かす方向の長さを五以下に抑える．
+反射構成の一つのトーラスで，二本の楕円曲線の周期の漸近式と，
+それぞれを全空間と同時に変形する局所環を求める．
+\end{abstract}
+
+\section{主結果}
+連結な滑らかな複素曲線 $U$ 上の固有滑らかな正則族
+$f:\XX\to U$ で，各ファイバー $T_z$ が二次元の複素トーラスであるものを考える．
+原点は指定しない．局所的に $B=H_1(T_z,\Z)$ を固定し，周期の核を
+\[
+        P_z=\ker\big(B_\C\to H^0(T_z,\Omega^1)^\vee\big)
+                       \ \in\Gr(2,B_\C)
+\]
+とする．$P_z,\bar P_z$ は互いに補空間である．
+$\theta\in\bigwedge^2 B_\C^\vee$ に対し
+$L_\theta(z)=\theta|_{\wedge^2 P_z}$ と書き，
+次の非退化性を仮定する．
+\begin{equation}\label{span}
+                L_\theta\equiv0\quad\Longrightarrow\quad \theta=0 .
+\end{equation}
+一つの座標円板で調べればよい．実の $\theta$ では，
+$L_\theta(z)=0$ は $\theta$ が $(1,1)$ 型であることをいう．
+
+\begin{theorem}\label{dense}
+\eqref{span} の下で，次が成り立つ．
+\begin{enumerate}
+\item 可算集合の外で $\NS(T_z)=0$ である．一方，各 $g\ge1$ に対し，
+種数 $g$ の滑らかな連結曲線 $D$ を含み，$L_{[D]}$ が単純に消える
+$z$ は $U$ に稠密である．
+\item $g\ge2$ のとき，$\OO(D)$ が型 $(1,g-1)$ の偏極を与え，
+$T_z$ 上の全ての楕円曲線 $E$ に対し $D\cdot E>b$ となることを課してもよい．
+ここで $b$ は任意に指定した定数である．
+\item 上の $D$ の $\XX$ 内での埋め込み変形は滑らかで次元 $g$，
+全て $T_z$ 内の変形である．
+\end{enumerate}
+\end{theorem}
+
+有理な実交代形式で近似するだけでは，自己交叉数の制御がない．
+本稿ではまず楕円曲線の現れる点を求め，その近くで
+$\theta_N=N\rho+\beta$ が $(1,1)$ 型となる点をとる．
+$\rho$ は楕円曲線の類で，$\beta$ は $\rho$ と直交する．
+偏極の次数は一定である．特に主偏極の場合には，
+積偏極が近似列にどれだけ含まれるかを調べる必要がある．
+第\ref{density}節では，次数が有界な楕円曲線が現れる $N$ の集合の
+自然密度が零であることを示す．
+
+次の適用では $X$ はコンパクト複素三次元多様体で
+\begin{equation}\label{hyp}
+ X\simeq_{\rm diff}S^3\times S^3,\qquad
+ K_X\simeq\OO_X,\qquad a(X)>0
+\end{equation}
+を満たすものとする．代数的簡約は正則写像 $f:X\to\PP^1$ で
+一般ファイバーは二次元トーラスである \cite[定理9.1，9.22]{eqClassification}．
+ここで次の仮定をおく．
+\begin{equation}\label{seven}
+  \text{全ファイバーは被約正規交叉で，特異値は七つある．}
+\end{equation}
+整数表現と周期による記述 \cite[定理1.1--1.4]{rtThree} を用いる．
+以下の変形環は局所 Artin $\C$ 代数を底とする変形の完備局所環である．
+同時変形では中心の同一視を保って全空間を変形し，その中で
+曲線を平坦な閉部分空間として変形する．
+
+\begin{theorem}\label{bound}
+\eqref{hyp}，\eqref{seven} の下で，正則値集合 $U$ 上で
+\eqref{span} が成り立つ．さらに $H^0(X,T_X)=0$ なら次を得る．
+\begin{enumerate}
+\item 定理~\ref{dense} の $g\ge2$ の曲線の同時変形では
+$X$ は自明にしか変形できない．
+\item 滑らかなファイバーに含まれる任意の楕円曲線 $E$ に対して
+$X$ 内での埋め込み変形環は
+\[
+           \C[[x,y]]/(y^m),\qquad
+           m=\ord_z L_{[E]}\le5
+\]
+である．$x$ は平行移動，$y$ は底の局所座標である．
+各 $T_z$ で $m>1$ となる方向は平行移動を除き二つ以下であり，
+$m\ge4$ は高々二つの正則値でしか起こらない．
+\end{enumerate}
+\end{theorem}
+
+七反射稿 \cite[定理1.1--1.2]{efSeven} では，
+$\eqref{hyp}$，$\eqref{seven}$ を満たす剛な $X$ を
+$d\equiv3\bmod70$，$d\ge 2\cdot10^9$ に対して構成し，
+無限個の変形同値類を得た．そこでの底の座標を $z$ とすれば，
+非自明な自己同型 $\iota$ は $z\mapsto 1/z$ を覆う対合で，
+$z=1$ は正則値である．次の定理では同稿の積分方程式による
+どの解を用いてもよい．
+
+\begin{theorem}\label{fixed}
+この系列で $d$ を十分大きくとる．$\iota$ の固定集合は
+$T_1$ 内の一本の楕円曲線 $E_+$ である．その一点を原点に選び，
+$\iota$ の反変部分の単位成分を $E_-$ とすると，
+和写像 $E_+\times E_-\to T_1$ の核は二等分点の間の同型のグラフである．
+\begin{enumerate}
+\item 二曲線の周期は次を満たすようにとれる．
+\[
+ \Rea\tau_+=\Rea\tau_-=\tfrac12,\qquad
+ \Ima\tau_+=\tfrac{35}{\pi}d\log d+O(d),\qquad
+ \Ima\tau_-=\tfrac1{2\pi}\log d+O(1).
+\]
+特に両者の間に同種写像があれば，その次数は $(70-o(1))d$ 以上である．
+\item $X$ 内での長さ $m$ は順に $3,1$ である．
+$X$ の倉西環 $\C[[t]]/(t^2)$ 上の同時変形環はそれぞれ
+\[
+       \C[[x,y,t]]/(y^3,ty,t^2),\qquad
+                    \C[[x]]\quad(t\mapsto0)
+\]
+である．前者の $t=y=0$ は固定ファイバー内の平行移動を表す．
+\end{enumerate}
+\end{theorem}
+特に $E_+$ の法束は自明だが，底方向の変形は二次までしか延びず，
+全空間の一次変形との混合項も消さなければならない．
+全空間が剛でも非被約な底上でこれらの条件を区別できる．
+
+\section{一定次数の偏極による近似}\label{density}
+\subsection{楕円曲線から出発する}
+指数完全列とトーラスのコホモロジーにより
+$\NS(T_z)=\ker L(z)\cap\bigwedge^2 B^\vee$ である．
+\eqref{span} より，可算個の離散集合の外では零となる．
+曲線があれば平坦な Kähler 形式との積が正だから，その類は非零である．
+
+任意の開集合で周期写像の微分が零でない点 $z_*$ をとる．
+$P=P_{z_*}$ とし，微分を $D:P\to\bar P$ と書く．
+$0\ne u\in P$ で $Du\notin\C\bar u$ となるものがある．
+実際，独立な二元，その和，および一つを $\ii$ 倍した和で試せばよい．
+$\langle u,\bar u\rangle$ を複素化とする実二平面 $H$ をとると，
+$\bigwedge^2 P_z$ の $\bigwedge^2(B_\C/H_\C)$ への射影は
+$z_*$ で単純に消える．これは $u$ の像の微分が
+$P+H_\C$ を法として零でないためである．
+従って $H$ を近くの有理平面に替えても，陰関数定理により
+近くに単純零点がある．ここではその点を $z=0$ とし，
+この平面と $B$ の交わりを $A$ と書く．
+$A$ は $T_0$ の楕円部分トーラスの格子であり，
+その Poincaré 双対 $\rho$ が $L_\rho(0)=0,\ L'_\rho(0)\ne0$ を満たす．
+
+\subsection{整数の列}
+$k=g-1\ge1$ とおく．$B=A\oplus F$ と分け，
+両因子を楕円曲線と商の複素向きにとる．
+$\rho$ は $F$ の面積形式の引き戻しである．
+$\beta$ は $A,F$ の各々への制限が零で，交差項の行列式が $-k$ である
+原始整数交代形式とし，
+\begin{equation}\label{beta}
+                \beta^2=2k,\qquad L_\beta(0)\ne0
+\end{equation}
+となるものを選ぶ．四次の類は基本類への値で書く．
+実際，交差項の行列に $\operatorname{diag}(1,-k)$ の左から
+$\SL_2(\Z)$ を掛けたものだけで行列空間を張る．
+また，$P_0$ は $A_\C$ 内の直線と，$F_\C$ への像が非零のベクトルで張られる．
+従って全ての交差項が $P_0$ 上で消えることはない．
+
+$L_\rho(z)+xL_\beta(z)=0$ の解を $z=z(x)$，$z(0)=0$ とする．
+$z'(0)\ne0$ で，
+\[
+                 z_N=z(1/N),\qquad \theta_N=N\rho+\beta
+\]
+とおけば，大きい正整数 $N$ に対し $L_{\theta_N}$ は $z_N$ で単純に消え，
+$\theta_N$ は原始的で $\theta_N^2=2k$ である．
+$N^{-1}\theta_N$ の極限 $\rho$ は非零半正値であり，
+$\theta_N$ は二乗が正の $(1,1)$ 形式だから正定値である．
+従って型 $(1,k)$ の偏極を得る．ここでトーラスの整 $(1,1)$ 類の
+直線束は指数完全列で得られ，曲率を平行な代表にとれる．
+例えば計量の曲率とその平均との差に対し $\partial\bar\partial$ 補題を使えばよい．
+
+\begin{lemma}\label{rare}
+固定した $b>0$ に対し，$T_{z_N}$ に $\theta_N$ での次数が $b$ 以下の
+楕円曲線が存在する正整数 $N$ の集合は自然密度零である．
+\end{lemma}
+\begin{proof}
+$B_\R$ の複素構造を $J_z$ とする．
+$G_N(u,v)=\theta_N(u,J_{z_N}v)$ に対し定数 $c>0$ があり，
+大きい $N$ で
+\begin{equation}\label{anis}
+              G_N(a+f,a+f)\ \ge\
+              c\big(N^{-1}|a|^2+N|f|^2\big),
+                      \quad a\in A_\R,\ f\in F_\R
+\end{equation}
+である．実際，$J_{z_N}=J_0+O(1/N)$ で $J_0$ が $A_\R$ を保つから，
+対角二ブロックはそれぞれ $O(1/N),O(N)$ である．
+$A$ で $\sqrt N$，$F$ で $1/\sqrt N$ を掛けて引き戻せば，
+正定値行列の跡は有界，行列式は $k^2$ なので下界を得る．
+
+楕円曲線は部分トーラスの平行移動であり，
+格子の基本平行四辺形の $G_N$ 面積が次数である．
+\eqref{anis} により，$F$ への射影の階数は二にならない．
+実際，整数二ベクトルの $F$ 上の面積が一以上なら
+$G_N$ 面積は $cN$ 以上である．零なら制限次数が零になるから，
+階数は一である．格子の向き付けた基底を $e,a+f$，$e,a\in A$，
+$0\ne f\in F$ とする．外積の交差項で \eqref{anis} を使えば
+$c|e||f|\le b$ となるので $e,f$ の候補は有限個である．
+その一つを固定し，$e\wedge f$ の双対を $\gamma$ と書く．
+曲線の双対は
+\[
+                      \gamma+n\rho,\qquad n\in\Z
+\]
+である．$\gamma$ の交差項は階数一なので
+$\rho,\beta,\gamma$ は複素線形独立である．
+
+従って該当する $N$ では
+\begin{equation}\label{intvalue}
+                n=N\,R(1/N),\qquad
+         R(x)=\frac{L_\gamma(z(x))}{L_\beta(z(x))}
+\end{equation}
+が成り立つ．$R$ は原点で正則であり，一次以下の多項式ではない．
+実際，$R(x)=r+s x$ なら $L_{\gamma-r\beta+s\rho}$ は恒等的に零となり，
+\eqref{span} に反する．
+このような $R$ に対し \eqref{intvalue} の成り立つ $N$ の上密度が正なら，
+ある一定の整数 $a_0>0$ を差とする二元 $N,N+a_0$ が無限組ある．
+これは隣り合う差が無限大に向かえば上密度零となることによる．
+$V(y)=yR(1/y)$ とすると $V(N+a_0)-V(N)$ はこれらの組で整数となり，
+$a_0 R(0)$ に収束する．よってこの差は無限にしばしば極限と等しい．
+差は無限遠で正則だから一定である．しかし $V(y)$ に
+$y^{-j}$ $(j>0)$ の最初の非零項があれば，
+差の $y^{-j-1}$ の係数が消えない．矛盾である．
+\end{proof}
+
+\subsection{滑らかな曲線を選ぶ}
+補題~\ref{rare} で $b$ を必要なら $2k$ まで上げる．
+条件を満たす楕円曲線がない $T=T_{z_N}$ において，
+$c_1(M)=\theta_N$ の直線束をとる．
+Kodaira 消滅と Riemann--Roch より $h^0(M)=k$ である．
+トーラスには有理曲線がなく，既約曲線の自己交叉は随伴公式により
+非負で，零なら滑らかな楕円曲線である．
+$|M|$ の成分で自己交叉が零のものは $M$ との交点数が $2k$ 以下となり得ない．
+従って全ての成分は豊富である．実際，類は正の二乗をもち，
+$M$ との積も正なので，平行な代表が正定値である．
+
+$k=1$ なら唯一の因子は既約被約で，算術種数二である．
+特異点があれば正規化は楕円曲線となり，トーラスへの写像の像は
+楕円部分トーラスの平行移動なので矛盾する．
+$k>1$ なら固定成分をもたない．あれば残りも豊富で，
+自己交叉が真に小さくなり，切断次元が減少するからである．
+$M$ を保つ平行移動の群は位数 $k^2$ である．
+実際，平行な曲率の接続で，$a$ による移動前後の差の平坦束の指標は，
+符号を除いて $u\mapsto\exp(2\pi\ii\theta_N(a,u))$ となる．
+平行四辺形に沿うホロノミーからこの式を得て，
+核は $\theta_N$ の双対格子を $B$ で割ったものとなる．
+従って基点があれば少なくとも $k^2$ 個あり，
+一般の二元の交点数 $2k$ 以下である．
+$k=2$ のときだけ等号の可能性があり，その場合は全基点で横断的に交わる．
+基点の外で Bertini の定理を使えば一般の元は滑らかである．
+異なる豊富な成分は交わるから連結でもある．随伴公式で種数は $k+1$ となる．
+
+\section{埋め込み変形と周期の次数}\label{embedded}
+$D\subset T_0\subset\XX$ を滑らかな連結曲線とし，
+$L_{[D]}$ の消滅次数を $m$ とする．
+任意の局所 Artin $\C$ 代数 $R$ 上に $D$ を $\XX$ の中で
+平坦に変形すると，その像は底の一つの $R$ 値点 $y$ の上にある．
+実際，この変形は滑らかで大域関数が $R$ だけである．
+後者は小拡大で，核の係数では中心上の大域関数をとることにより従う．
+従って $T_y$ に相対因子をもち，指数完全列より
+\begin{equation}\label{hodge}
+                              L_{[D]}(y)=0
+\end{equation}
+となる．Artin 底でもこの形を使えるのは，整数二次類の
+構造層の二次への写像が，局所的に $\bigwedge^2 P^\vee$ への
+制限によって与えられ，底変換と可換なためである．
+実際，滑らかな族で構造層のコホモロジーの次元は一定であり，
+一次は周期の核の双対で，二次はその外積である．
+
+\begin{lemma}\label{order}
+$D$ が楕円曲線で，$m<\infty$ なら埋め込み変形環は
+$\C[[x,y]]/(y^m)$ である．また $N_{D/\XX}$ は
+$\OO_D$ の $\OO_D$ による拡大で，$m\ge2$ のとき，かつそのときだけ分裂する．
+\end{lemma}
+\begin{proof}
+$A=H_1(D,\Z)\subset B$ とする．原点を局所的に選び，
+周期の写像 $B_\C\to B_\C/P_y$ を使う．
+\eqref{hodge} は $A$ の二つの基底元の像の行列式が消えることと等しい．
+中心で階数一だから，このとき二つの像は直和因子である直線を張る．
+これを $A$ の周期で割れば，$T_y$ に楕円部分トーラスの変形を得る．
+ここでは，局所的に原点を選んだ族を相対一形式の積分で
+$(B_\C/P)/B$ に同一視している．この写像は各点で同型であり，
+微分が可逆なので，その底変換も使える．
+
+平行移動以外の選択はない．実際，小拡大で同じ閉部分空間の二つの
+持ち上げの差は，局所的なグラフを引き算すれば
+$H^0(N_{D/T_0})=\C$ に拡大の核を掛けたものとなる．
+この差を全て平行移動で実現でき，部分トーラスによる移動を除けば一意である．
+従って帰納的に商トーラスの局所座標 $x$ が残る．
+\eqref{hodge} は $y^m=0$ であり，法束の列
+\[
+      0\to N_{D/T_0}\to N_{D/\XX}\xrightarrow{df}
+                  \OO_D\otimes T_0U\to0
+\]
+で最後の項の定数切断を持ち上げられるのが $m\ge2$ の場合である．
+\end{proof}
+
+\begin{proof}[定理~\ref{dense} の証明の完結]
+$g=1$ は補題~\ref{order} による．
+$g\ge2$ で $m=1$ なら \eqref{hodge} より $y=0$ である．
+$T_0$ 内の因子の変形は，$\Pic^0(T_0)$ での直線束の変更と，
+その切断の射影空間で与えられる．
+豊富な直線束の高次コホモロジーが消えるので，
+Artin 底でも切断は階数 $g-1$ の自由加群をなし，
+中心が非零の切断を単元で割ればよい．次元は $2+g-2=g$ である．
+\end{proof}
+
+\section{七点型への適用}\label{sevenapply}
+\subsection{外積二次の拡大}
+\eqref{hyp}，\eqref{seven} を仮定する．
+\cite[命題2.1--2.2]{rtThree} により
+\[
+                   0\to K\to B\xrightarrow{v}\Z\to0
+\]
+において $K_\C$ は既約で，拡大は複素数上でも分裂しない．
+$v$ は底の正の生成元に推移する不変一次類である．
+また $K$ の行列式は自明である．
+
+$\bigwedge^2 P_z$ が解析接続により張る周回不変部分空間を考える．
+\begin{equation}\label{wedge}
+    0\longrightarrow\bigwedge^2 K_\C\longrightarrow
+     \bigwedge^2 B_\C\xrightarrow{\iota_v} K_\C\longrightarrow0
+\end{equation}
+による射影は零でない．実の $v$ は $P_z$ を消さないからである．
+従って既約性により像は右辺全体となる．
+左辺も $K_\C^\vee$ と同型で既約だから，
+\eqref{wedge} の非分裂を示せば \eqref{span} を得る．
+$v(e)=1$ を選び，$u\mapsto e\wedge u$ で分けると，
+拡大のコサイクルは元のものを
+\[
+ K_\C\longrightarrow\operatorname{Hom}(K_\C,\textstyle\bigwedge^2 K_\C),
+                  \qquad a\longmapsto(u\mapsto a\wedge u)
+\]
+で送ったものである．この写像は体積形式で右辺を二次の共変テンソルと
+同一視すれば交代部分への同型であり，周回と可換な左逆をもつ．
+従って非分裂である．
+
+\subsection{全空間の一次変形}
+以下 $H^0(X,T_X)=0$ とする．
+\cite[定理10.8]{eqClassification} と \cite[定理1.1，1.3]{rdPencils}
+により全空間の倉西環は双対数環である．
+その非零接ベクトルを $\kappa$，
+$\xi\in H^1(X,\OO_X)$ を $f^*\OO(1)$ の対数とする．
+次の二点を明記する．
+\begin{enumerate}
+\item 相対標準束の一次変化は $\xi$ の非零倍であり，
+$\xi|_{T_z}$ は $v$ の構造層への像の非零倍である．
+\item 各滑らかな $T_z$ で
+\begin{equation}\label{cup}
+       \xi|_{T_z}\smile df(\kappa)|_{T_z}\ne0 .
+\end{equation}
+\end{enumerate}
+実際，底の正の生成元を表す二形式の引き戻しの原始一形式をとれば，
+その $(0,1)$ 部分が対数を，ファイバー上の制限が推移する類を表す．
+また \cite[定理10.8の証明]{eqClassification} において，
+$df(\kappa)$ を $T_{\PP^1}\otimes(R^1 f_*\OO_X/\OO_{\PP^1}\xi)$
+に写したものは非零定数である．
+これは $\partial\xi$ と $\kappa$ の縮約が非零となり，
+その Leray 積が底の一次類とこの射影との積であることからも従う．
+正則値ではトーラスの構造層の二次は一次の外積なので \eqref{cup} を得る．
+
+\begin{lemma}\label{liftzero}
+$D\subset T_z$ が滑らかな連結曲線で
+$df(\kappa)|_D\ne0$ なら，$D,X$ の同時変形では
+双対数環のパラメータ $t$ は零となる．
+\end{lemma}
+\begin{proof}
+ある Artin 底で $t\ne0$ とし，極大イデアルとの積を法として
+$t$ が小拡大の核を生成する場合にしてよい．
+$t$ を消した底では曲線の底への写像は定数であり，
+その値は自由に持ち上げられる．
+一方で全空間の変形を局所的に自明化して $f$ を用いると，
+曲線上のこれらの関数の差は一次で $df(\kappa)|_D$ を表す．
+定数の持ち上げを引けばこの差は $\OO_D$ 係数でコバウンダリだから矛盾する．
+\end{proof}
+豊富な $D$ では $H^1(\OO_{T_z})\to H^1(\OO_D)$ は
+Kodaira 消滅と双対性により単射である．従って \eqref{cup} と
+補題~\ref{liftzero} から定理~\ref{bound} の第一項を得る．
+
+\subsection{楕円曲線の長さ}
+\cite[第3節，補題4.1]{rtThree} により，平坦な枠で
+\[
+            P_z=\langle a(z),a'(z)\rangle,\qquad
+            v(a)=1,\qquad \lambda=da\in H^0(\PP^1,\Kc\otimes\Del K)
+\]
+と書ける．ここで $C=\PP^1$，$\Del K$ は冪単周回に対する標準延長である．
+$a',a''$ は全ての正則値で独立である．
+実際，$L=K^\vee$ とすると同稿補題4.1の写像
+\[
+             H^0(\Del L)\longrightarrow H^0(K_C^2(S)),
+                    \qquad s\longmapsto\langle\nabla s,\lambda\rangle
+\]
+は同型である．$S$ は特異値集合である．
+$s$ は $\lambda$ を消すので右辺の局所係数は $-s(a'')$ となる．
+もし $a''$ が $a'$ の倍ならその点は $\OO(3)$ の基点になってしまう．
+
+次の六次微分をとる．
+\begin{equation}\label{wr}
+             \Wr=\det\nolimits_K(a',a'',a''')\, (dz)^6 .
+\end{equation}
+これは恒等的に零ではない．零なら $a',a''$ の張る平面が平坦となり，
+$K_\C$ の既約性に反する．標準延長で接続が $d+N\,dz/z$，
+$N^2=0$，$\rank N=1$ のとき，
+$\lambda=h\,dz$ とすれば三列は
+\[
+             h,\qquad h'+Nh/z,\qquad h''+2Nh'/z-Nh/z^2
+\]
+となる．極のある項は同じ直線に入るので極の次数は二以下である．
+従って $\Wr$ は $K_C^6(2S)=\OO(2)$ の非零切断である．
+
+正則値を座標の原点とし $s=\ord_0\Wr$ とおく．
+一次形式 $l\in B_\C^\vee$ を $a$ に作用させた関数の四次元空間の
+消滅列は
+\[
+                            0,\quad1,\quad2,\quad3+s
+\]
+である．初めの三つは $a,a',a''$ の独立性から従い，
+最後は四本の Wronski 行列式の次数が消滅列の和から六を引いたものとなるためである．
+これは各列の先頭項を使うと次数の Vandermonde 行列式が出ることから分かる．
+
+$E$ の実平面を $H$ とする．$H_\C$ を消す二本の一次形式について
+消滅列を $i<j$ とすれば，$L_{[E]}$ はその二本の Wronski 行列式の
+非零定数倍であり，$m=i+j-1$ である．
+$i\ge2$ なら $H_\C=P_0$ となり，実平面から来ない．
+よって $m\le3+s\le5$ である．$m>1$ となるには
+$i=1$ または $j=3+s$ が必要である．すなわち
+\[
+        H_\C=\langle a,\bar a\rangle\quad\text{または}\quad
+        H_\C=Q\cap\bar Q,\qquad Q=\langle a,a',a''\rangle .
+\]
+後者で $Q\ne\bar Q$ は $P_0+\bar P_0=B_\C$ より従う．
+これらは各々高々一方向を与え，両方を満たすと $m=3+s$ である．
+$s>0$ の点数は二以下だから定理~\ref{bound} が従う．
+
+\section{対合の固有格子と周期}\label{eigen}
+\subsection{整数の反射}
+七反射稿 \cite[定理1.2，命題2.1]{efSeven} の記号を再掲する．
+$z=\exp(\ii w)$，$w=s+\ii y$ とし，$p=\pi/3$ とおく．
+\[
+  R=(d+2)/2,\qquad 1/R<\alpha<20/R,\qquad 2<\beta<17/8 .
+\]
+円周上の $I_A=(\alpha,\beta)$，$I_B=(\beta,2\pi-\beta)$，
+$I_C=-I_A$，$I_D=(-\alpha,\alpha)$ に順に
+\[
+     \ea=(2,2,1)^{\mathsf t},\quad \eb=(-9,2,2)^{\mathsf t},
+     \quad \ec=(2,1,2)^{\mathsf t},\quad \ed=(2,-d,-d)^{\mathsf t}
+\]
+を対応させ $\kt(s)$ と書く．$(-p,p),(p,\pi),(-\pi,-p)$ に
+順に $n_1,n_2,n_3$ を対応させる．$n_i$ は座標をとる行である．
+円板の写像 $A=\xx+\ii\yy$ は境界で
+$\xx_s=h\kt$，$n_i\yy=0$ を満たす．
+$h$ は正の偶関数で平均一である．
+
+階数四の格子に $v=e_4^\vee$ を用い，同稿命題2.1の表示をとる．
+$\alpha$ の直後から七区間を巡回順に $j=0,\ldots,6$ とする．
+それぞれの反射を
+\[
+        J_j=\begin{pmatrix}\kt n_i-I&b_j\\0&1\end{pmatrix}
+\]
+と書く．実の平行移動と定数倍で $a=(cA+x_0,1)$ としたとき，
+$J_j\bar a=a$ に現れる $b_j$ は次である．
+\begin{center}
+\begin{tabular}{clrrr}
+\toprule
+$j$&区間と行&\multicolumn{3}{c}{$b_j^{\mathsf t}$}\\
+\midrule
+0 & $A,1$ & $0$ & $-26d-4$ & $-17d-8$\\
+1 & $A,2$ & $26d+4$ & $0$ & $-4d-6$\\
+2,3,4 & $B,2\ \ B,3\ \ C,3$ & $-18d-62$ & $0$ & $0$\\
+5 & $C,1$ & $0$ & $9d+31$ & $18d+62$\\
+6 & $D,1$ & $0$ & $-26d-4$ & $-17d-8$\\
+\bottomrule
+\end{tabular}
+\end{center}
+実際，七つの隣接積 $J_jJ_{j+1}$ が指定の周回になることと
+$J_j^2=I$ は直接の積で分かる．
+七反射稿の実の拡大をこの整数表示に移すのは
+\cite[命題2.1の複体]{rtThree} により $K$ の実スカラー倍と実の平行移動でよい．
+同じ線形部分の別の反射による表示との差は，七つの反射で共通の
+平行移動を左から掛ける形になる．その移動ベクトルは
+全ての反射の線形部分で反転し，全周回で固定されるので零である．
+
+$P$ を第二，第三成分の交換とおく．
+$s\mapsto-s$ による反正則な対称性は
+\[
+         U_0=\begin{pmatrix}-P&(-35,-4d-6,-4d-6)^{\mathsf t}\\0&1\end{pmatrix}
+\]
+で与えられる．$U_0J_jU_0=J_{5-j}$（添字は法七），$U_0^2=1$ であり，
+実際の対称性との平行移動の差も全周回で固定されるからである．
+従って $w=0$ の近くで $a(-w)=T a(w)$，
+\begin{equation}\label{invol}
+       T=U_0J_6=
+       \begin{pmatrix}
+       -1&0&0&-35\\
+       d&0&1&13d+2\\
+       d&1&0&22d-2\\
+       0&0&0&1
+       \end{pmatrix}.
+\end{equation}
+これは $v$ を保つ持ち上げの一意性から $\iota$ の一次ホモロジーでの作用である．
+これらの積は \texttt{scripts/fixed\_elliptics.py} でも検査できる．
+
+\subsection{固定集合}
+二つの固有格子 $B^\pm$ の基底としてそれぞれ
+\begin{align*}
+ u_+&=(0,1,1,0)^{\mathsf t},& b_+&=(-35,4-9d,0,2)^{\mathsf t},\\
+ u_-&=(0,1,-1,0)^{\mathsf t},& b_-&=(1,0,-d,0)^{\mathsf t}
+\end{align*}
+をとれる．四列の行列式は $-4$ で，
+$(1\pm T)B=B^\pm$ である．例えば基底を並べた行列の逆の二倍は
+\[
+      \begin{pmatrix}
+         d&1&1&22d-2\\0&0&0&1\\
+         -d&1&-1&-13d-2\\2&0&0&35
+      \end{pmatrix}
+\]
+である．$T_1$ で適当に原点をとれば対合は $x\mapsto Tx+b$ の形である．
+$1+T$ の核は上の全射性により連結であり，$1-T$ の像に等しい．
+従って $(1+T)b=0$ より固定点がある．
+$1-T$ の核も連結だから固定集合は楕円曲線 $E_+$ となる．
+両固有格子が原始的で和の指数が四であることから，
+和写像の核は二等分点の同型のグラフとなる．
+
+他に固定点はない．実際，$\mathbf F_2$ 係数で固定集合の
+Betti 数の和は全空間のそれ以下である．この場合は対合に関する
+同変コホモロジーを十分高い一つの次数で比較すればよい．
+固定集合の管状近傍の外とその境界では作用が自由なので，
+その次数では固定集合への制限が同型となる．
+一方，群コホモロジーのスペクトル系列の第二項では各行の次元が
+対応する通常の Betti 数以下である．この上界四は $E_+$ で尽くされる．
+
+\subsection{二つの虚部}
+$w=0$ で $a_1(0)=-35/2$，$\Rea a_1(\alpha)=0$ となる．
+前者には \eqref{invol}，後者には $J_6J_0$ の固定点条件を用いる．
+従って七反射稿の質量の式により
+\begin{equation}\label{scale}
+         m_D=\int_{-\alpha}^\alpha h(t)\frac{dt}{2\pi}
+              =\frac{35}{44(R-1/4)},\qquad
+         c=\frac{35}{4\pi m_D}=\frac{11(R-1/4)}{\pi}.
+\end{equation}
+$J_6\bar a(0)=a(0)$ から
+\[
+           2a(0)=b_++\tau_+u_+,\qquad
+             \tau_+=d/2-8+2\ii cY_3(0)
+\]
+となる．また $\CT(t)=\cot(t/2)$ として，
+七反射稿のヒルベルト変換の式 $\yy_s=\Hil(\kt h)$ より
+\begin{align}
+ q(s)&=\tfrac12(Y'_3(s)-Y'_2(s))
+      =\frac12\int_\alpha^\beta
+       \big(\CT(t-s)+\CT(t+s)\big)h(t)\,\frac{dt}{2\pi}
+                       \qquad (|s|<\alpha), \label{qeq}\\
+ a'(0)&=2c h(0)(b_--\tau_-u_-),\qquad
+            \tau_-=d/2+\frac{\ii q(0)}{2h(0)} .\notag
+\end{align}
+ここで $a'$ は $w$ についての微分である．
+二つの固有空間で周期の核は順に $a(0),a'(0)$ で張られるので，
+$\tau_+,\tau_-$ は各曲線の周期であり，実部は整数を引けば $1/2$ になる．
+
+\cite[補題4.1，命題4.2]{efSeven} の解では
+$\|h\|_2$ は一様有界で，$0.23<h(0)<2$ である．
+さらに原点のある固定近傍で $h$ の二階までの導関数は一様有界である．
+実際，$g=\Hil h$ は同稿の第一行の式で
+$\beta<t<\pi$ に台をもつ積分の核が原点から離れた極しかもたないので，
+原点の複素近傍に一様有界に延びる．
+$h=1-\Hil g$ の積分を原点に近い小区間と残りに分け，
+近い部分では $g(t)-g(s)$ と $g(s)$ に分ける．
+差の項は核の極が消え，定数の項は区間の両端での対数の差である．
+遠い部分は $L^2$ 評価で足りる．これで主張を得る．
+
+従って $\alpha$ が $1/d$ と同じオーダーであることから
+\[
+                   q(0)=\frac{h(0)}{\pi}\log d+O(1).
+\]
+一方，$Y_3(\pi)=0$ なので，$\CT$ の原始関数により
+\[
+          Y_3(0)=2\int_{-\pi}^\pi
+             \log|\tan(t/2)|\,\kt_3(t)h(t)\frac{dt}{2\pi}
+               =2d m_D\log d+O(1)
+\]
+である．実際，$I_D$ 以外では対数も $h$ も $L^2$ であり，
+$I_D$ の積分では $\log|\tan(t/2)|+\log d$ の絶対値の積分が
+$O(1/d)$ である．\eqref{scale} を代入すると定理~\ref{fixed} の
+漸近式を得る．次数 $n$ の同種写像があれば，双対をとって
+$\tau_+$ を $\tau_-$ の行列式 $n$ の整数一次分数変換で書ける．
+分母の絶対値は一以上だから $\Ima\tau_+\le n\Ima\tau_-$ である．
+
+\subsection{接触の次数}
+\eqref{qeq} で $\CT''(t)>0$ $(0<t<\pi)$ であり，
+原点で $4/t^3$ と漸近する．$[\alpha,2\alpha]$ で積分すれば
+$q''(0)$ は正定数倍の $d^2$ 以上である．従って十分大きい $d$ では
+\[
+                h(0)q''(0)-h''(0)q(0)\ne0 .
+\]
+$a'''(0)$ は反変であり，$a'(0)$ の表示で $h(0),q(0)$ を
+$h''(0),q''(0)$ に替えたものだから，両者は独立である．
+$a(0),a''(0)$ は不変で独立であり，\eqref{wr} はここで零でない．
+$E_+$ の平面は $\langle a,\bar a\rangle$ であり
+$\langle a,a',a''\rangle$ に含まれる．従って $m=3$ である．
+$E_-$ については $a,a''$ の平面への射影，すなわち
+反変部分を法とした $a,a'$ の外積が一次で初めて非零となるので $m=1$ である．
+なお，両固有格子の各々で次数二の正の交代形式を取り直和にすると，
+二等分点のグラフ上で整となる．グラフを与える同型が法二の交代対を保つためである．
+これは $T_1$ 上に主偏極を与える．
+これに対し $L$ が単純に消えることも $a,a''$ の独立性から従う．
+
+この主偏極の次数一の楕円曲線はない．実際，
+$(1+T,1-T):T_1\to E_+\times E_-$ による積主偏極の引き戻しは
+この偏極の二倍である．次数一の楕円曲線があれば両射影の次数の和は二となり，
+それ自身は $E_\pm$ の平行移動でないので両方の次数が一となる．
+これは $\Ima\tau_+/\Ima\tau_-\to\infty$ に反する．
+従って主偏極の因子は滑らかな種数二の曲線である．実際，分解すれば
+交点数の総和から次数一の楕円曲線が必要で，
+既約な場合は第\ref{density}節と同じである．
+
+\section{二曲線と全空間の同時変形}\label{pairs}
+\begin{proof}[定理~\ref{fixed} の証明の完結]
+$H^0(X,T_X)=0$ なので，中心を固定した変形では全空間の
+無限小自己同型を考える必要がない．双対数環上の普遍変形を $X_1$ と書く．
+$v$ の固有格子への制限から
+\[
+                    \xi|_{E_+}\ne0,\qquad \xi|_{E_-}=0
+\]
+である．従って \eqref{cup} より $df(\kappa)|_{E_-}\ne0$ である．
+実際，$H^1(\OO_{T_1})$ から $H^1(\OO_{E_-})$ への制限の核は
+一次元である．補題~\ref{liftzero} と補題~\ref{order} で
+$E_-$ についての主張が従う．
+
+\proofstep{対合と平行移動}
+$E=E_+$ とおく．$\iota$ は $\xi$ を保ち，
+相対標準束の一次変化による
+$H^1(T_X)\to H^1(\OO_X)$ は自然な同型だから，
+$\iota$ は全空間の倉西環に自明に作用する．
+よって $X_1$ 上の対合に延びる．固定集合は，局所座標を平均して
+固有座標にとれば分かるように，$E$ の滑らかな持ち上げ $E_1$ を与える．
+
+この持ち上げは，平行移動のパラメータ $x$ とともにとることができる．
+実際，$p:T_1\to T_1/E$ を商とし，その各ファイバーの
+$X$ における法束をまとめた束を $\cN$ とすると
+\[
+                  0\to\OO_{T_1}\to\cN\to\OO_{T_1}\to0
+\]
+である．各ファイバーで分裂し，$R^1p_*\OO_{T_1}=\OO_{T_1/E}$
+なので $R^1p_*\cN$ も自明な直線束二つの拡大である．
+持ち上げの障害はこの束の大域切断である．具体的には
+$\kappa|_{T_1}$ を $\cN$ に射影して辺写像をとればよい．
+局所グラフの差がこの類を表し，$E$ で零である．
+商の直線束に射影してから部分直線束を見ると，コンパクト性より
+切断は恒等的に零である．底を小円板に制限すれば
+$H^1(p_*\cN)=0$ だから族として持ち上げられる．
+$p_*\cN$ も底変換と可換なので，その局所切断で調整して $x=0$ で
+指定した $E_1$ に一致させられる．
+
+\proofstep{二つの障害の方向}
+$N=N_{E/X}$ は自明である．
+$N_1=N_{E_1/X_1}$ の一次変化を $H^1(\OO_E)\otimes\End(\C^2)$ で表す．
+すなわち自明化を持ち上げたときの推移行列の一次部分である．
+この行列の平行移動方向の列は零である．
+上の $x$ に関する微分により，対応する法切断が持ち上がるからである．
+一方，随伴公式から
+\[
+                        \det N_1=K_{E_1}^{\rm rel}\otimes
+                                     (K_{X_1}^{\rm rel}|_{E_1})^{-1}
+\]
+の一次変化は $\xi|_E$ の非零倍である．
+楕円曲線の変形の相対標準束が自明なことは，
+$H^0(\OO)$ の底変換と双対性で相対一形式を持ち上げればよい．
+従って行列の跡は零でなく，底方向の法切断を持ち上げる障害は，
+$df$ により $H^1(\OO_E)\otimes T_1\PP^1$ に写しても非零である．
+これは $t^2=y^2=0$ の下で $ty$ に掛かる障害である．
+実際，$y$ で割った一次の持ち上げの問題は，
+$E_1$ の法束の切断を指定する問題そのものである．
+
+他方，$X$ を固定して $y^2$ までの変形を $y^3$ まで延ばす障害は非零であり，
+$df$ による射影は零である．前者は補題~\ref{order} と $m=3$ から従い，
+後者は，局所的には底座標を同じ $y$ に指定して曲線を持ち上げられるためである．
+従って二つの障害は $H^1(N)$ で独立である．
+
+\proofstep{局所環の決定}
+$S=\C[[x,y,t]]/(t^2)$，$I=(ty,y^3)$ とおく．
+$x,y$ による $X$ 内の族と，$x,t$ による族は $x$ 上で一致する．
+局所的にグラフの方程式をファイバー積で貼り合わせれば，
+\[
+      S/I=\C[[x,y]]/(y^3)\times_{\C[[x]]}\C[[x,t]]/(t^2)
+\]
+上の形式変形を得る．これを $S/\fr_S I$ 上へ持ち上げる障害は
+$H^1(N)\otimes I/\fr_S I$ にある．ここでは全空間は $t$ で指定し，
+各次数で局所グラフの持ち上げの差をとる．核が極大イデアルで消えるため
+差は中心の法束に値をとり，類が零なら局所グラフを補正して貼り合わせられる．
+$x=t=0$ と $x=y^2=0$ への制限は，それぞれ上で求めた
+$y^3,ty$ の障害を与える．
+
+任意の Artin 底の小拡大で，拡大前の座標を持ち上げ，
+$t$ は指定された全空間のものを使う．
+二つの関係式の値は小拡大の核に入り，障害は上の二つの類に
+その値を掛けた和である．従って実際に持ち上げがあれば両式は零である．
+そのとき持ち上げの差は $H^0(N)$ に核を掛けたもので，
+$x,y$ の補正により一意に吸収できる．帰納法により
+$S/I$ が同時変形を表す．
+\end{proof}
+
+\small
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}
