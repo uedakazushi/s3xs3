@@ -1,0 +1,882 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{\par\addvspace{0.5\baselineskip}%
+  \noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\rk}{\operatorname{rank}}
+
+\newcommand{\OO}{\mathcal O}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\vphi}{\varphi}
+\title{\texorpdfstring{球面の積の間の有理型写像と楕円曲線の同種写像\\
+\large 不変な一次サイクルがある場合の次数と支配関係の分類}
+{球面の積の間の有理型写像と楕円曲線の同種写像}}
+\author{}
+\date{2026年12月30日\quad v1.0\quad 研究草稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+正則体積形式をもち代数次元が正の $S^3\times S^3$ で，
+一般トーラスに大域不変な一次サイクルがあるものを考える．
+標準因子が捩れの正規コンパクト三次元空間からの支配的有理型写像を分類する．
+始域も同じクラスに入り，次数は一般ファイバーの巡回同種写像の次数である．
+一より大きい次数があるのは，二つのカスプと二つの多重値をもち，
+多重値の一方の台が滑らか，他方の台が加法型である場合に限る．
+四重と三重がある場合は，素因子が全て四を法として一の整数が，
+六重と五重がある場合は，三を法として一の素数の積とその三倍が，
+標的を動かしたときの次数の全体である．
+支配関係の各連結成分は，二本の鎖を始点で合わせた半順序集合を
+有限個と，長さ一の鎖を高々一つ用いた直積になり，その形と写像の次数は整数行列から復元できる．
+\end{abstract}
+
+\section{主結果}
+$Y$ を次の条件を満たすコンパクト複素三次元多様体とする．
+\begin{equation}\label{class}
+ Y\simeq_{\mathrm{diff}} S^3\times S^3,\qquad
+ K_Y\simeq\OO_Y,\qquad a(Y)>0,\qquad c(Y)=1 .
+\end{equation}
+ここで代数的簡約 $f:Y\to C=\PP^1$ は正則写像で，正則値の集合を $U$ として
+\[
+        B=H_1(f^{-1}t,\Z),\qquad V=B^\vee,\qquad
+        \pi=\pi_1(U,t),\qquad c(Y)=\rk B^\pi
+\]
+と書く．$f^{-1}t$ は二次元複素トーラスである
+\cite[定理9.1，9.22]{eqClassification}．
+全ての台は既約である．正則値以外で被約なファイバーをもつ点を
+通常の点と呼ぶ．これは節点を横断型とする．
+
+\begin{theorem}\label{degrees}
+$Z$ を正規連結なコンパクト複素三次元空間で
+$\omega_Z^{[k]}\simeq\OO_Z$ $(k>0)$ となるものとする．
+支配的有理型写像 $\phi:Z\dashrightarrow Y$ に対し次が成り立つ．
+\begin{enumerate}
+\item $Z$ も \eqref{class} を満たす多様体である．標的と次数を固定すると，
+写像は始域の同型を除き高々一つである．一般トーラスでは
+平行移動を除き核が巡回群の同種写像になる．
+\item 次数が一より大きければ，特異値は始域と標的で共通の四点である．
+二点は通常の点，残りの二点は次の表の同じ一行に従う．
+一方は滑らかな台をもち，他方の台の特異曲線は楕円曲線一本である．
+不定集合は始域のこの楕円曲線に一致する．
+\end{enumerate}
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+滑らかな台の重複度 $n$ & 他方の重複度 & 他方の横断型 & 可能な次数\\
+\midrule
+$3$ & $2$ & $D_4$ & $S_3$\\
+$4$ & $3$ & $A_3$ & $S_4$\\
+$6$ & $5$ & $A_2$ & $S_3\cup 3 S_3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+$S_j$ は全ての素因子が $j$ を法として一である正整数全体とする．
+最後の列は標的を動かしたときの正確な集合であり，
+どの次数もこの行で実現する．
+\end{theorem}
+
+\paragraph{有限半順序集合}
+\eqref{class} の同型類に，支配的有理型写像の存在によって矢印を入れる．
+向きを忘れた連結成分の中で，次数をつけた半順序を考える．
+素数 $p$ と正整数 $a$ に対し $F(p,a)$ を，それぞれ $a$ 辺の
+二本の有向鎖を始点だけで合わせたものとする．辺の次数は全て $p$ とし，
+道に沿って，また直積の各因子について次数を掛ける．
+二頂点の間に次数三の矢印が一本だけのものを $L(3)$ とする．
+
+\begin{theorem}\label{order}
+一点でない連結成分の全ては，表の一行を固定して得られる
+次の直積であり，これらは全て実現する．
+\begin{equation}\label{poset}
+             \prod_{p} F(p,a_p)\ \times\ L(3)^\epsilon .
+\end{equation}
+第一の積は $p\equiv1\bmod n$ の相異なる有限個の素数を使い，
+$a_p\ge1$ は任意である．$\epsilon\in\{0,1\}$ は $n=6$ のときだけ
+一を許す．
+与えられた $Y$ からの計算法は第\ref{compute}節に示す．
+特に固定した標的への次数は一つの整数の約数の全体である．
+\end{theorem}
+
+例えば，四重と三重で $F(5,2)$ をとれば，ある一つの同型類から
+次数五で二つの異なる同型類へ写り，それぞれからさらに次数五で
+別の二つへ写る．中央の同型類から一番外側の各同型類へは次数二十五である．
+従って自己写像が全て次数一または非支配的でも，対象を動かすと
+次数にも連結成分の大きさにも一様な上限はない．
+
+\paragraph{問題の背景}
+\cite[定理1.1--1.3]{ciRigidity} は最後の $c$ の条件を外しても，
+一つの標的に対し次数が有界で，連結成分が有限であることを示す．
+また全ての台が滑らかまたは正規交叉なら次数は一に限られる．
+非自明な次数について得られたのは有限体上の指標による必要条件であった．
+一方，\cite[定理1.1--1.3]{coFilling} は多重値の局所模型を
+接続つき加法群主束として構成し，\cite[定理1.1--1.3]{dtCone} は
+\eqref{class} の同型類を二枚の双曲曲面，整数局所系，二つの複素数で
+記述した．本稿では境界の周回を使って整数局所系の比較を階数二に移し，
+指標の存在から同種写像の構成までを行う．
+このとき，整数二次ホモロジーの消滅は，局所環上で動かせる格子が
+二方向以上に同時には縮まないことに対応する．
+
+\section{二つの円板と商格子}\label{disk}
+\subsection{用いる分類}
+$v$ を正メリディアンの原始関係で符号を決めた $B_\pi=\Z$ の双対基底，
+$\ell$ を $B^\pi=\Z$ の生成元とする．$v(\ell)=0$ であり，
+\[
+                  W=\ker(\ell:V\to\Z)/\Z v
+\]
+は行列式自明な階数二の局所系である．向きを選び，その行列式を
+$\omega$ と書く．以下，行列は特に断らない限り $V$ 上のもので，
+$B$ 上ではその反傾行列である．
+
+\cite[定理1.1，第2，3節]{dtCone} により，射影周期が実直線に入る円周が
+$C$ を二枚の円板に分ける．各側は通常の点が三つ，または通常の点と
+多重な点が一つずつである．多重な点では $W$ 上の半単純部分の位数を
+$n_i$，重複度を $m_i$ として，可能性は
+\begin{equation}\label{list}
+    (n_i,m_i)=(3,3),(4,4),(6,6),\quad
+                  (3,2),(4,3),(6,5),\quad (2,2)
+\end{equation}
+である．順に滑らかな台，表の加法型，節点型である．
+重複度は対ごとに互いに素である．多重な点がない場合は
+\cite[定理1.1]{abSix} を使う．
+
+両側に多重な点があるとき，$i=+,-$ を両側の添字とし，下側では
+負の周回を使って境界の増加する向きを合わせる．
+通常の点，多重な点の順に周回を $P_i,E_i$ とし，境界の周回を
+$G=P_i E_i$ とする．同じ記号を $W$ 上の行列に用いる．それぞれの側で
+原始元 $u_i\in W$ を第一とする向きつき基底があり
+\begin{equation}\label{trace}
+ \begin{gathered}
+    P_i=1+w_i u_i\omega(u_i,-),\qquad
+    t_i=\tr E_i=2\cos(2\pi/n_i),\quad \Delta_i=2-t_i,\\
+    c_i=\omega(u_i,E_i u_i)>0,\qquad
+                    T=\tr G=t_i+w_i c_i>2,\qquad w_i>0 .
+ \end{gathered}
+\end{equation}
+これは \cite[命題3.1]{dtCone} の表示である．$n_i=2$ では
+$-E_i$ は幅一の放物変換である．特に $c_i$ は平方数である．
+
+\subsection{シートの作用}
+$\phi$ を定理~\ref{degrees} の写像とする．
+\cite[命題2.2，3.1，定理6.1とその証明]{ciRigidity} の結論を使う．
+$h=f\phi$ は正則に延び，$h^{-1}U\to f^{-1}U$ は有限エタールである．
+その被覆に対し，基点でのトーラス格子の像を $B'\subset B$ とすると
+\[
+        Q=B/B',\qquad |Q|=\deg\phi,\qquad Q_\pi=0 .
+\]
+被覆のシートは $Q$ であり，$\pi_1(f^{-1}U)$ は
+周回を線形部分とするアフィン変換で作用する．
+$B$ は平行移動で作用し，正メリディアンは固定点をもつ．
+
+$p\mid |Q|$ なら $p$ は奇素数で，$Q/pQ$ の単純商は非自明な
+一次元指標である．実際，$\ker v$ から全射され，不変な $\ell$ の
+像は零だから $W^\vee/p W^\vee$ の商であり，二次元であれば
+行列式一となり同定理の証明で除かれている．
+通常の点で指標値は一だから両側に多重な点が必要であり，
+$E_+,E_-$ で同じ非自明な値をとる．従って
+\begin{equation}\label{cong}
+       T\equiv t_+\equiv t_-\not\equiv2\pmod p .
+\end{equation}
+実際，$G$ でも指標値が同じであり，各行列式は一である．
+\eqref{list} と重複度の互いに素性より，可能性は
+\begin{enumerate}
+\item $n_+=n_-=n=3,4,6$ のいずれかで定理~\ref{degrees} の表の一行，
+\item $p=3,\ \{n_+,n_-\}=\{2,6\}$ で重複度が二と五
+\end{enumerate}
+のみである．後者は第\ref{exception}節で除く．
+
+\section{境界の周回で分けた整数行列}\label{matrices}
+二枚の円板がそれぞれ二点をもち，奇素数 $p$ が \eqref{cong} を満たすとする．
+$\mathfrak o=\Z_{(p)}$ で計算する．分母が $p$ と互いに素な有理数を使う．
+$\ord_p$ を $p$ 進付値とする．
+
+\subsection{有理分解とその整性}
+$V$ 上で境界の周回を $\widehat G$ と書く．
+$(X-1)^2$ と $X^2-TX+1$ の終結式は $(T-2)^2$ で単元だから，
+対応する二つの直和因子への射影は $\widehat G$ の
+$\mathfrak o$ 係数多項式である．第二の因子を射影によって $W$ と同定する．
+第一で $\ell(e)=1$ なる $e$ をとり
+\begin{equation}\label{split}
+     V_{\mathfrak o}=\mathfrak o e\oplus W_{\mathfrak o}\oplus\mathfrak o v,
+      \qquad \widehat G e=e+q_Gv,\quad\widehat G|_W=G .
+\end{equation}
+表記を簡単にするため，以下では係数の添字を適宜省略する．
+
+$V$ 上の原始不変交代形式を $H$ とする．
+\cite[定理1.1]{coFilling} と \cite[第4，5節]{dtCone} より，
+符号を指定して
+\begin{equation}\label{form}
+     H(v,e)=g,\qquad H|_W=d\,\omega,\qquad
+             d=\prod_{\text{滑らかな台の多重}} h_x,\quad h_x\mid\Delta_x
+\end{equation}
+である．ここで $h_x$ は不変格子と有理不変部分への射影格子の間の指数である．
+実際，同稿の $B$ 上の原始交代形式を，外積と行列式により $V$ 上の
+原始交代形式に移すと，$\ell$ による縮約の係数が $W$ 上の係数となる．
+$H$ は非退化，二つの直和因子は $\widehat G$ の固有値から直交し，
+$d$ は単元である．また
+\begin{equation}\label{modform}
+    \dim_{\FF_p}\big(\textstyle\bigwedge^2(V/pV)\big)^\pi=1 .
+\end{equation}
+実際，\cite[式(5.1)]{dtCone} の局所で消す群 $K_0$ はこの素数で
+零である．滑らかな台では $\Delta_x$，節点型二重では二で消えるからである．
+整数外積の余不変群の双対を法 $p$ でとり，行列式を使えばよい．
+
+\subsection{四つの周回}
+添字 $i$ を省略し，$l=\omega(u,-)$ と書く．
+\begin{lemma}\label{shape}
+$\widehat P,\widehat E$ は次の形になる．
+\begin{equation}\label{lift}
+ \widehat P=
+ \begin{pmatrix}1&0&0\\a u&P&0\\q&b l&1\end{pmatrix},\qquad
+ \widehat E=
+ \begin{pmatrix}1&0&0\\-a u&E&0\\-abc/\Delta&-b l E&1\end{pmatrix},
+ \qquad
+      a=\frac{g}{d}b,\quad q=\frac{ab}{w}.
+\end{equation}
+さらに
+\begin{equation}\label{shear}
+            q_G=-\frac{T-2}{\Delta}q .
+\end{equation}
+両側とも $q$ は単元であり，少なくとも一方で $b$ は単元である．
+\end{lemma}
+\begin{proof}
+$\widehat P-1$ の階数が一で，$\widehat P$ は $H$ を保つので
+第一の表示を得る．積が \eqref{split} であることから第二の表示の
+中央下と左中が決まる．左下は $\widehat E-1$ が階数二なので
+$ab\, l E(E-1)^{-1}u$ である．
+$E+E^{-1}=t$ より $E(E-1)^{-1}=(1-E)/\Delta$ だから
+\eqref{lift} が従う．積の左下は $q-abc/\Delta$ なので
+\eqref{shear} も分かる．
+
+$g/d\in\mathfrak o$ より，両側で $b$ が非単元なら法 $p$ で
+二つの直和因子がともに全周回で保たれる．両方で行列式一なので
+\eqref{modform} に反する．次に $q_G$ が非単元と仮定する．
+両側で $q$ が非単元だから，$b$ が単元の側で $g$ は非単元となる．
+よって両側で $a$ は非単元となり，法 $p$ で $e$ は全ての周回に
+固定される．$B_\pi=\Z$ より $V/pV$ の不変次元は一であるから
+矛盾する．
+\end{proof}
+
+\section{被覆が与える格子と例外の排除}\label{exception}
+\subsection{一つの上限格子}
+有理空間 $W_\Q$ の中で
+\begin{equation}\label{D}
+   s_i=b_i l_i,\qquad
+   \cD=\{z\in W_\Q:s_i z,\ s_i G z\in\mathfrak o\quad(i=+,-)\}
+\end{equation}
+とおく．これは $W_{\mathfrak o}$ を含む $G$ 安定な格子である．
+$G$ は跡 $T>2$ の整数双曲行列で有理固有直線はないから，
+零でない $s_i$ と $s_i G$ だけでも双対空間を張る．
+$G^2=TG-1$ より安定である．
+\begin{lemma}\label{quot}
+$p\mid |Q|$ とする．$V'=(B')^\vee$ は $\mathfrak o$ 上で
+\[
+           \mathfrak o e\oplus W'\oplus\mathfrak o v,\qquad
+              W_{\mathfrak o}\subset W'\subset\cD
+\]
+となる．$W'/W_{\mathfrak o}$ は巡回群で，両側の $P_i$ はこれに
+自明に作用する．$Q$ も巡回群である．
+\end{lemma}
+\begin{proof}
+$Q_\pi=0$ より $v(B')=\Z$ である．$B'$ も \eqref{split} の双対で
+分解される．第一因子で $v$ の値が一の元をとると，境界周回との差は
+$-q_G\ell$ である．補題~\ref{shape} より $q_G$ は単元なので，
+$B'$ は第一因子全体を含む．双対に移ると上記の形となり，
+$\widehat P_i$ と $\widehat G$ での安定性から $W'\subset\cD$ である．
+$b_i$ が単元の側で $s_i$ は原始的だから，
+$\cD/W_{\mathfrak o}$ は巡回群である．
+\begin{equation}\label{P}
+          r_i=a_i u_i,\qquad P_i-1=r_i s_i/q_i
+\end{equation}
+だから $(P_i-1)\cD\subset W_{\mathfrak o}$ である．
+$W'/W_{\mathfrak o}$ は $Q$ の $p$ 部分の双対であり，最後の主張も従う．
+\end{proof}
+
+\subsection{節点型二重と五重の組}
+\begin{proposition}\label{mixed}
+\eqref{list} のうち $n_i=2,6$ の組では次数は一である．
+\end{proposition}
+\begin{proof}
+次数が一より大きければ $p=3$ を用いる．
+$W'/W_{\mathfrak o}$ の位数三の部分群により
+$W/3W$ に一本の直線 $A$ を得る．すなわち $z/3\in W'$ となる
+$z\in W_{\mathfrak o}$ の剰余をとる．$A$ は $G$ で安定で，
+$s_i$ の両方で消える．
+$b_i$ が単元なら $A$ は $u_i$ の直線なので $3\mid c_i$ である．
+非単元なら $w_i=(g/d)b_i^2/q_i$ より $9\mid w_i$ となる．
+
+添字を $n_i$ で書く．$c_2$ は平方数なので，いずれにしても
+$9\mid w_2 c_2=T+2$ である．従って $\ord_3(T-1)=1$ であり，
+$b_6$ は単元で，$3\nmid w_6,\ \ord_3 c_6=1$ となる．
+ここで
+\begin{equation}\label{scalar}
+                           G\equiv-1\pmod3
+\end{equation}
+を示す．$u_6$ を第一とする枠で $G$ の左下は $c_6$ である．
+法三の二重固有値は $-1$ だから $G+1$ の対角成分は三の倍数である．
+$\det(G+1)=T+2$ は九の倍数，左下の付値が一なので右上も三の倍数となる．
+
+$-E_2$ は幅一だから法三で恒等でない．従って \eqref{scalar} より
+$P_2$ も法三で恒等でなく $b_2$ は単元である．
+よって $u_2,u_6$ は同じ $A$ を張る．ところが
+$(G+1)/3$ を法三で見ると $u_2$ は固有ベクトルであり，
+$u_6$ はそうでない．実際，$\omega(u_i,(G+1)u_i/3)=c_i/3$ で，
+$c_2$ は九の倍数，$c_6$ は九の倍数でない．これは矛盾である．
+\end{proof}
+
+\subsection{同じ位数の組}
+以下，両側で $n_i=n>2$ とし $t=t_i,\ \Delta=\Delta_i$ とする．
+考えるべき素数を
+\begin{equation}\label{primes}
+ \cP=\{p:p\mid T-t,\ p\equiv1\bmod n\}
+             \ \cup\ \{3:n=6,\ 3\mid T-1\}
+\end{equation}
+とする．第二項は条件を満たすときだけ三を含むものとする．
+実際，$E_i$ の固有値は $X^2-tX+1=\Phi_n(X)$ の根なので，
+第\ref{disk}節の非自明な指標の存在から $p\in\cP$ となる．
+逆にこれらの素数では \eqref{cong} が成り立つ．
+以下 $p\in\cP$ の各々について \eqref{D} を使い，
+必要なら $\cD_p$ と記す．
+
+\section{許容格子と有限半順序集合の計算}\label{compute}
+\subsection{格子を動かす条件}
+有理分解 \eqref{split} を固定し，$p\in\cP$ ごとに中央の
+$W_{\mathfrak o}$ を別の格子 $L$ に取り替える．
+$L$ 上の体積一の交代形式を $\omega_L$ とし，
+$H(v,e)=g_L,\ H|_L=d\omega_L$ となるようこの節では $H$ を
+有理数倍で規格化し直す．$\omega_L$ の選択による単元倍は問わない．
+従って $L\subset\cD$ なら
+\begin{equation}\label{index}
+           \ord_p g_L=\ord_p g_{\cD}-\ord_p[\cD:L],
+        \qquad \ord_p g_{\cD}=\ord_p g+\ord_p[\cD:W_{\mathfrak o}] .
+\end{equation}
+実際，もとの基底の行列式の $L$ における値が
+$[L:W_{\mathfrak o}]$ となる $L\supset W_{\mathfrak o}$ では，
+$g_L$ は単元倍を除き $g$ のこの指数倍である．
+一般の場合は共通部分を使えばよい．
+
+\begin{proposition}\label{allow}
+$A_p=\ord_p g_{\cD}$ とする．$V$ のうち
+\eqref{split} の中央だけを動かしたとき，分類の整数条件が保たれる
+必要十分条件は次である．
+\begin{equation}\label{criterion}
+  GL=L,\qquad L\subset\cD,\qquad L\not\subset p\cD,\qquad
+                        [\cD:L]\le p^{A_p}.
+\end{equation}
+この変更で，多重な点の $B_\Q$ 上の不変格子 $I$ と
+それへの射影格子 $\Pi$ は変わらない．
+\end{proposition}
+\begin{proof}
+\eqref{D} の定義に使った $G,s_i$ は境界の有理分解で決まる．
+$e$ に $v$ の倍を加えても変わらない．
+必要性を示す．$G$ 安定性と $s_i L\subset\mathfrak o$ から
+$L\subset\cD$ である．補題~\ref{shape} の単元条件から
+少なくとも一つの $s_i$ は $L$ 上で原始的なので $L\not\subset p\cD$ となる．
+$g_L$ の整性は \eqref{index} で最後の条件を与える．
+
+逆に \eqref{criterion} とする．$s_i$ は $L$ 上整数値であり，
+両方とも非原始的だと $G$ 安定性から $L\subset p\cD$ になる．
+$H$ の保存による
+\[
+                   d\,\omega_L(r_i,-)=g_L\,s_i
+\]
+から $r_i\in L$ を得る．\eqref{P} と $q_i$ の単元性から
+$\widehat P_i$ は格子を保ち，$\widehat E_i=\widehat P_i^{-1}\widehat G$ も
+格子を保つ．階数一の差は $q_i$ が単元なので原始的，
+階数二の差は $\Delta$ が単元なので像が飽和している．
+
+$\widehat G-1$ とその転置だけで，それぞれの像が
+$\ker\ell,\ker v$ となる．従って一次の余不変群とその捩れについての
+\cite[第4節]{dtCone} の条件が成り立つ．
+$\widehat G$ を保つ法 $p$ の交代形式は二つの直和因子を直交させる．
+これは両因子の特性多項式が互いに素だからである．各因子上に
+一つずつある係数を $g',d'$ とすると，$\widehat P_i$ の保存から
+\[
+                       d'\omega_L(r_i,-)=g' s_i
+\]
+となる．一つの $s_i$ は法 $p$ で非零なので不変空間は一次元である．
+よって外積の余不変群に $p$ 捩れはなく，縮約の係数は単元である．
+実際，$d$ が単元なので上記の規格化で $H$ は原始的である．
+
+多重な点では $\Delta$ が単元だから，有理不変部分と周回差の
+有理像とに格子が分裂する．$\widehat E_i$ の左中と中央下を
+\eqref{lift} のまま使うと，双対の不変格子は $\ell$ と
+\[
+                   \big(0,\ b_i l_i E_i (E_i-1)^{-1},\ 1\big)
+\]
+で生成される．実際，これは $\widehat E_i$ を右から掛けて
+変わらない行で，$b_i l_i=s_i$ は $L$ 上整数値である．
+従って $I=\Pi$ は $\mathfrak o$ 上で不変であり，局所条件は変わらない．
+
+以上は変更した各素数での確認である．整数格子は，指定した有限個の
+素数でこれらの格子，他で元の格子となる有理元全体で与える．
+これは二つの有限指数の格子の間で剰余の各素数部分を選べば得られる．
+外積条件と原始形式の縮約の係数の等式は，全素数での付値と符号により
+従う．よって \cite[第4，5節]{dtCone} の整数条件が全て保たれる．
+\end{proof}
+
+\subsection{二方向または一方向}
+\begin{proposition}\label{fork}
+\eqref{criterion} の格子を逆包含で順序づける．
+$A_p=0$ なら一点，$A_p>0$ なら
+\[
+            F(p,A_p)\quad(p\equiv1\bmod n),\qquad
+                   L(3)\quad(n=6,\ p=3)
+\]
+になる．辺の指数は次数の指定と一致する．
+\end{proposition}
+\begin{proof}
+最初の素数では $X^2-TX+1$ は法 $p$ で異なる二根をもつ．
+$k=1,\ldots,A_p$ に対し，法 $p^k$ でも根は二つであり，
+各々前の根の一意な持ち上げである．テイラー展開の一次係数が
+単元であることによる．
+$\cD/p^k\cD$ は $G$ の二本の固有直和因子に分かれ，
+各々 $\Z/p^k$ 上自由階数一である．
+実際，二つの根の差で割って射影が書ける．
+$\cD/L$ は $L\not\subset p\cD$ より巡回群だから，位数 $p^k$ なら
+$G$ はその一つの根で作用し，他方の因子を消す射でしか得られない．
+逆にそのどちらでもよい．従って二本の鎖は $\cD$ でだけ交わる．
+
+$n=6,\ p=3$ では $\cD$ 自身に補題~\ref{shape} と同じ式を使う．
+$A_3>0$ と仮定する．両側とも $3\mid w_i$ となる．
+$E_i$ の左上を $r$，左下を $c_i$ とすると
+$c_i\mid r^2-r+1$ が局所環で成り立つ．
+\[
+                    4(r^2-r+1)=(2r-1)^2+3
+\]
+なので $\ord_3 c_i\le1$ である．$G$ が法三でスカラーなら
+$G\equiv-1$ であり，$9\mid T+2$ だから $\ord_3(T-1)=1$ となる．
+一方 $3\mid c_i$ も必要となり $T-1=w_i c_i$ に反する．
+従って法三の不変直線は一本であり，指数三の格子は一つである．
+$A_3\ge2$ のときでも $9\mid w_i$ より $T\equiv1\bmod9$ となり，
+上の恒等式から法九で $X^2-TX+1$ の根はない．
+巡回商はこれ以上大きくできない．
+\end{proof}
+
+従って計算は，各 $p\in\cP$ で行 \eqref{D} を作り，
+\eqref{index} によって $A_p$ を求めるだけでよい．
+今いる点は $W_{\mathfrak o}$ 自身の位置である．
+特に $\cD_p/W_{\mathfrak o}$ の位数を全ての $p\in\cP$ で掛ければ，
+その点に写り込む最大の次数を得ることになる．この幾何的な意味を以下で示す．
+
+\section{端での同種写像の延長}\label{extension}
+\subsection{比較する二つの模型}
+命題~\ref{allow} の格子を用い，有理局所系の中で
+\[
+                 V_Y\subset V_X,\qquad B_X\subset B_Y
+\]
+とする．有理空間上の $v,\ell$ と周期 $b$ は固定する．
+ここで $b$ は \cite[第2，6節]{dtCone} の規格化された一形式の周期で，
+$b(\ell)=1$，周期平面は $\langle b,\partial_t b\rangle$ である．
+この節では添字なしの $b$ はこの周期だけを表す．
+各多重な点で $M$ を $B$ 上の正周回とし，
+\[
+     I=B^M,\qquad N=B\cap(M-1)B_\Q,\qquad
+                 \Pi=\operatorname{pr}_{I_\Q}(B)
+\]
+をとる．命題~\ref{allow} より $I,\Pi$ は両格子間で一致する．
+正メリディアンで定まる局所の剰余 $\lambda_x\bmod m_x\Pi$ も
+同じものにとる．これは $I$ から来る \cite[定理1.3]{coFilling}．
+
+\begin{proposition}\label{extend}
+この条件の下で，局所模型の間に，穿孔上で指定した格子の包含による
+同種写像を平行移動を除いて与える有理型写像がある．
+通常の点と滑らかな台の多重な点ではエタールであり，
+加法型でも台の滑らかな部分では局所同型である．
+\end{proposition}
+\begin{proof}
+\proofstep{通常の点}
+$M-1$ の像は両格子とも階数一の原始部分群である．この二つの像は
+同じである．実際，変更した素数では \eqref{P} と
+\eqref{lift} により $\widehat P_i-1$ の像を生成する列が
+$\widehat P_i e-e$ であり，行の原始生成元は
+\[
+                      (1,\ s_i/q_i,\ 0)
+\]
+である．よって反傾行列の差の像は同じ行で生成される．
+他の素数では格子自体が等しい．
+
+その像の生成元を $k$ とし，$(M-1)a=k$ となる $a\in B_X$ を選ぶ．
+この同じ $k,a$ を用いて \cite[第6節]{abSix}，
+\cite[補題2.1]{mfCycles} の節点模型を作る．
+$B^M/\Z k$ で割る前の座標は $xy=t,\ z\in\C$ の形で共通であり，
+次の基本領域への貼り合わせは $a$ による．
+従って有限指数の部分格子から大きい格子への商がエタール写像を与える．
+交曲線の上でも $B^M/\Z k$ の作用は $z$ への格子の平行移動なので自由である．
+
+\proofstep{楕円曲面}
+多重度を $m$ とし，$s^m=t$ とおく．
+\cite[補題4.1，4.2，第5節]{coFilling} の局所模型を使う．
+穿孔部で周期 $\partial_s b(N)$ をもつ原点つき楕円曲線を延長した
+滑らかな相対極小楕円曲面を $J$ とする．
+楕円曲線の加法座標を $z$ とすれば
+$\eta=ds\wedge dz$ は全域で消えない．
+中心は，$m=n$ では滑らか，$m=n-1$ では $n=3,4,6$ の順に
+$IV,III,II$ である．包含 $N_X\subset N_Y$ は
+$\eta$ を保つ同種写像 $J_X^*\to J_Y^*$ を与える．
+星印は穿孔部を表す．これは $J_X\dashrightarrow J_Y$ に延びる．
+
+実際，$m=n$ なら良い還元で，周期格子の包含は中心まで延びる．
+一般の場合も，$\Lambda_X\subset\Lambda_Y$ をこの二つの周期格子と書けば
+\[
+ \wp_{\Lambda_Y}(z)=\wp_{\Lambda_X}(z)
+   +\sum_{0\ne a\in\Lambda_Y/\Lambda_X}
+           \big(\wp_{\Lambda_X}(z+a)-\wp_{\Lambda_X}(a)\big) .
+\]
+両辺の主要部と原点での定数項を比べれば分かる．
+右辺とその導関数は楕円曲線の加法公式で有理式となり，係数には
+有限個の捩れ点の座標しか追加しない．それらは円板上の有理型関数体の
+有限拡大に入る．実際，短い Weierstrass 方程式の係数が中心で正則で，
+捩れ点は除法方程式を満たす．有限基底変換で各項が有理型となり，
+和は一価だから有理型である．最小解消に移して主張が従う．
+中心の台の滑らかな点でこの写像は正則である．その点を通る局所切断と
+その像をとれば，像は有理型切断なので正則に延び，滑らかな点を通る．
+両側で $\iota_D\eta=-ds$ の場の流れを使うと，時間を保って
+切断の近くに正則な延長を得る．
+
+\proofstep{加法群の主束}
+$J$ 上の加法群 $\C$ の主束を $\cL$ と書く．穿孔部の記述は
+\[
+      (x,z)\sim(x+b(a),z+\partial_s b(a))\quad(a\in N),\qquad
+                   \beta=dx-z\,ds,\qquad d\beta=\eta .
+\]
+$\beta$ は全域で正則な接続である．
+楕円曲面の写像のグラフを穿孔部を変えずに解消して
+\[
+                        J_X\xleftarrow{\alpha} R
+                                \xrightarrow{\gamma} J_Y
+\]
+とする．この上で $\alpha^*\cL_X$ と $\gamma^*\cL_Y$ は
+曲率が一致するから差が平坦である．穿孔部では $(x,z)$ をそのまま使う
+写像によって差の水平切断がある．これは全域に延びる．
+実際，小単連結開集合で接続の差を原始関数で消し，その中で
+中心を除いた開集合が連結であることを使えばよい．従って
+$\cL_X\dashrightarrow\cL_Y$ が得られる．
+左側へは固有な双有理型射による引き戻しなので，主束の非固有性は
+問題にならない．
+
+\proofstep{降下}
+$\Pi$ は $a\in B$ への持ち上げを選んだ同じ周期の加算で作用する．
+この持ち上げを $B_X$ でとる．$\lambda_x\in I$ を共通の代表元とすれば，
+$\lambda_x/m$ は，$\zeta=\exp(2\pi\sqrt{-1}/m)$ として
+\[
+             (s,x,z)\longmapsto(\zeta s,x,\zeta^{-1}z)
+\]
+と $\lambda_x/m$ の周期による移動の合成で作用する．
+よって写像は共通の被覆変換群 $\Pi+\Z\lambda_x/m$ と可換である．
+これは稠密開集合で確認すればグラフ全体で成り立つ．
+両側で自由かつ固有不連続な作用による商であるから，始域の小開集合で
+持ち上げを選んで写像を定義し，それらを貼れる．
+本来の多重値上での有理型写像を得た．
+\end{proof}
+
+\section{大域化と全ての写像の決定}\label{global}
+\subsection{周期と貼り合わせ}
+\eqref{class} を満たし表の一行に入る一つの $Y$ を固定する．
+第\ref{compute}節の全素数で許される格子を独立に選び，それ以外では
+格子を変えない．この格子全体を $\mathcal V$ とする．
+各々に同じ $v,\ell$，同じ局所剰余 $\lambda_x$ を使える．
+周期 $b$ と，その局所一形式の貼り合わせを表す
+$\lambda\in H^1(C,K_C)$ も固定する．
+
+\begin{lemma}\label{glue}
+$\mathcal V$ の各格子に，これらのデータをもつ多様体が
+標識を保つ同型を除き一つずつある．
+$V_Y\subset V_X$ なら $X\dashrightarrow Y$ となる
+支配的有理型写像があり，次数はこの指数である．
+\end{lemma}
+\begin{proof}
+整数条件は命題~\ref{allow} により成り立つ．
+有理データは同一であり，\cite[第6節]{dtCone} の周期の積分条件，
+境界での横断性と開帯の不等式には変化がない．実際，$H(v,e)=1$ と
+規格化し直せば $H$ も同じになり，$b$ とその導関数の張る平面は
+格子を変えても実部分と交わらない．よって同稿の定理1.2と第7節を
+適用できる．貼り合わせのパラメータは，局所一形式 $\beta_i$ を
+$\ell$ が与える場での値が一となるようにとり，
+\[
+          \beta_j-\beta_i=f^*\gamma_{ij},\qquad
+                            \lambda=[\gamma_{ij}]
+\]
+としたものである \cite[補題7.3]{ciRigidity}．これで存在と一意性を得る．
+
+写像の存在には，初めに $X$ を作り，その貼り合わせを標的に移す．
+正則値上と各端で原点を選ぶ．正則値全体 $U$ 上でも
+原点がとれる．実際，Stein 性と格子局所系の二次の消滅により，
+平行移動の層の一次が消える．各端の穿孔部との貼り合わせは
+ある切断による平行移動だから，その切断を同種写像で送ったもので
+標的側を貼る．命題~\ref{extend} の写像はこれで大域的になる．
+得られた標的では正メリディアンが始域から対応するため，
+巻き数の条件 \cite[式(4.4)]{dtCone} は保たれる．
+従って同じ整数条件から標的も \eqref{class} を満たす．
+局所一形式のクラスは引き戻しで保たれる．実際，正則値上での周期は
+同じ $b$ であり，標的の局所一形式は不定集合を越えて始域上正則に延びる．
+周期と差の類の一意性は \cite[補題7.3]{ciRigidity} による．
+従ってこの標的は指定した $Y$ である．
+\end{proof}
+
+\subsection{任意の始域の回収}
+\begin{proposition}\label{all}
+標的 $Y$ への定理~\ref{degrees} の全ての写像は，補題~\ref{glue} のものと
+始域での同型の合成である．各次数についてこの意味で一つしかない．
+\end{proposition}
+\begin{proof}
+$B'\subset B_Y$ から得られる $V'$ は $\mathcal V$ に入る．
+実際，変更する各素数は \eqref{primes} に入り，
+補題~\ref{quot} は $W_{\mathfrak o}\subset W'\subset\cD$ を与える．
+\eqref{criterion} はもとの格子が満たすので，それを含む $W'$ にも成り立つ．
+また $\cD/W_{\mathfrak o}$ は巡回群なので，指数が決まれば
+$W'$ は一意である．
+
+$Q$ と射影 $B_Y\to Q$ が決まれば正則値上の被覆自体も一意である．
+実際，$P_i$ の $Q$ 上の線形作用は補題~\ref{quot} より自明であり，
+通常の点の正メリディアンは固定点をもつので全シートで恒等である．
+二つのアフィン作用の平行移動部分の差は，$B_Y$ で消えるから
+$\pi$ 上の $Q$ 値一次コサイクルである．
+それは二つの通常の点の周回で消えるので，二つの多重な点だけを
+除いた球面の基本群 $\Z$ の上のコサイクルである．
+その生成元 $E$ に対し $E-1$ は $Q$ 上可逆である．
+実際 $Q_\pi=0$ で，線形作用もこの $\Z$ を経由するからである．
+従って差は余境界，すなわちシートの原点の変更で消える．
+
+補題~\ref{glue} により同じ被覆を与える $X\dashrightarrow Y$ がある．
+\cite[補題3.2の証明]{ciRigidity} のグラフのファイバー積により，
+$Z\dashrightarrow X$ が双有理型となる．
+\cite[系10.7]{eqClassification} を適用するとこの写像は同型である．
+\end{proof}
+
+\subsection{異なる格子と連結成分}
+$\mathcal V$ の外の点との矢印や，異なる格子の同一視が起こらないことを示す．
+$\cP$ が空なら，次数は一であり主張は明らかなので，
+以下 $\cP$ は空でないとする．
+一般に，この集合の点に入る，またはここから出る支配的写像を
+\eqref{class} の中で考える．
+\cite[補題7.1]{ciRigidity} により底と有理局所系を写像で同定し，
+$v$ の符号は共通にとれる．両端での局所位数が変わらないことは
+周回の有理同型から分かる．
+補題~\ref{quot} により全ての素数で $\ell$ の直線上の格子が同じなので，
+$\ell$ の符号を合わせ，正規化された $b$ と $\lambda$ も引き戻しで合わせる．
+多重点の $\Pi$ も同じで，正メリディアンの対応から
+$\lambda_x\bmod m_x\Pi$ は変わらない．
+$\cD$ と $A_p$ は有理分解と $s_i,G$，および $\cD$ 自身の上の
+交代形式から決まるので，同じ $\mathcal V$ が得られる．
+従って順逆にたどってもこの集合から出ない．
+
+さらにこのように標識した二点の間に支配的写像があれば，
+底の同型は恒等である．実際，射影周期の実円周を保ち，重複度の違う
+二点をそれぞれ保つ．従って各円板に一つずつの通常の点も保つ．
+四点を固定するので恒等となる．
+$V$ の有理同型は全周回と可換で $v$ を保つ．
+\eqref{split} の二つの因子は保たれ，$W$ 上ではスカラーである．
+実際，非自明な放物変換 $P_i$ とその固定直線を動かす $E_i$ の
+共通中心化群はスカラーだけである．
+$q_G\ne0$ より $e$ は $e+jv$ に移る．
+$s_i\ne0$ と可換性により $W$ 上のスカラーは一である．
+あとは $b$ の規格化と $\ell(b)=1$ から $j=0$ を得る．
+従って矢印は格子の包含のときに限り，異なる格子の点は同型にならない．
+
+\begin{corollary}\label{finite}
+各連結成分は \eqref{poset} の形であり，各点に写り込む次数は
+$\prod_{p\in\cP}[\cD_p:W_{\Z_{(p)}}]$ の約数の全体である．
+\end{corollary}
+\begin{proof}
+$V$ は矢印に対し反変なので逆包含の順序になる．
+命題~\ref{fork}，補題~\ref{glue} と命題~\ref{all} を使えばよい．
+\end{proof}
+
+\paragraph{不定集合}
+次数が一より大きいとき正則ではあり得ない．体積形式により局所同型となり，
+標的が単連結だからである．命題~\ref{extend} より不定集合は
+加法型の台の特異曲線に含まれる．これは楕円曲線一本である．
+実際，$J_X$ の中心は一点にだけ特異点をもち，その上の加法群の軌道を
+被覆変換群で割って得られる．構成した有理型写像はその加法群の作用と
+可換なので，不定集合はこの一本の曲線全体である．
+一般の写像については命題~\ref{all} を使う．
+
+\subsection{写像全体とシートの置換}
+\begin{corollary}\label{autom}
+異なる同型類の二点 $X,Y$ の間に矢印 $X\to Y$ があるとする．
+この二点の間の支配的有理型写像全体には，
+始域と標的の自己同型群がそれぞれ単純推移的に作用する．
+特に，写像を不変にする始域の自己同型は恒等だけである．
+\end{corollary}
+\begin{proof}
+前節により次数 $D$ は一定で，命題~\ref{all} より始域の群は
+推移的である．正則値上の被覆の置換群は
+\[
+                    (\Z/D)\rtimes\langle r\rangle
+\]
+である．実際，平行移動全体が入り，線形部分は多重な点一つの周回
+$r$ で生成される．$r-1$ は単元で，$r^2-tr+1=0\bmod D$ である．
+後者は $\mathcal V$ の差である巡回商の双対への作用と
+$E_i$ の特性多項式から従う．
+従って $r$ の位数は $n$ であり，ただし $(n,D)=(6,3)$ のときは二である．
+平行移動全体と可換な置換は平行移動であり，その中で $r$ と可換なものは
+恒等だけである．従って被覆変換は自明である．
+
+標的の群の作用は支配性から自由である．一つの写像を固定して
+始域の群と比較する．底の自己同型が恒等であることは既に見た．
+\cite[定理6.1]{coFilling} より両方とも $\C^*$ と
+$\bigoplus_x\operatorname{Tor}B_{M_x}$ の直積である．
+有限部分の位数は等しい．実際，滑らかな台の多重の $m_x,h_x$ だけで
+決まる．連結成分の $\C^*$ の流れは共通の $\ell$ によるので，
+写像はこれらの作用と可換である．よって標的の群の軌道も全体となる．
+\end{proof}
+
+\begin{corollary}\label{deformations}
+一点でない連結成分で異なる二点は，固有滑らかな正則族の鎖でも同値ではない．
+各点をそれぞれの変形同値類で動かすと，同じ支配関係が
+同じ円環と複素直線の積でパラメータ付けられる．
+\end{corollary}
+\begin{proof}
+\cite[定理1.2，1.3，第7節]{dtCone} の変形同値の分類を用いる．
+異なる二点が同じ変形同値類なら，境界と射影周期，周回を保つ底と
+格子の同型を得る．底はやはり恒等で，格子の同型は高々
+$e\mapsto e+jv$ の違いしかなく，$W$ の格子が等しくなる．
+従って初めから同じ点である．
+
+一方，$b$ を $b+\sigma v$ に動かせる開帯は同じである．
+同稿補題4.1の整数移動の周期 $J$ は各多重点の
+$m_x,h_x$ と型だけで決まり，底の群も自明だから，
+共通の円環と $\lambda$ の直線を得る．
+共通の剰余と一つの標識を用いて各点の変形同値類をこの積と
+同一視すれば，補題~\ref{glue} で同じパラメータの点どうしが対応する．
+他の対応はない．実際，底を固定した格子の有理同型は上で見た形に限られ，
+両格子の $e,v$ の因子が同じ変更素数では $j$ は局所整数，
+それ以外でも $v,\ell$ の原始性から整数である．
+さらにメリディアンを保つので $j\in J\Z$ であり，
+$\lambda$ は変わらない．
+\end{proof}
+
+\section{次数と連結成分の実現}\label{examples}
+\begin{proof}[定理~\ref{degrees} と定理~\ref{order} の証明の完了]
+次数一なら \cite[系10.7]{eqClassification} による．
+残るのは実現である．$n=3,4,6$ の一つを選び，
+$t=2\cos(2\pi/n)$，$\Delta=2-t$ とする．
+\eqref{poset} の表示から
+\[
+              d_0=3^\epsilon\prod_p p^{a_p},\qquad
+      w=\begin{cases}d_0&n=4,\\2d_0&n=3,6\end{cases}
+\]
+とおく．$\gcd(w,\Delta)=1$，$w-\Delta$ は奇数である．
+一点でない成分なら $w>\Delta$ である．
+\cite[第9節]{dtCone} の跡三の構成を，次の幅に対して行う．
+
+\proofstep{鏡映と周期}
+\[
+                P=\begin{pmatrix}1&w\\0&1\end{pmatrix},
+         \qquad E=\begin{pmatrix}0&-1\\1&t\end{pmatrix},
+              \qquad G=PE
+\]
+で $\tr G=T=w+t>2$ である．\cite[命題3.1]{dtCone} の円板を
+境界で鏡映して二重化する．上側の多重点には滑らかな台，下側には
+加法型を指定する．$V=\Z e\oplus W\oplus\Z v$ とし，
+\eqref{lift} で $u=(1,0)^{\mathsf t}$，
+\[
+ (a_+,b_+)=(w,\Delta),\quad (a_-,b_-)=(-w,-\Delta),\qquad
+            H(v,e)=w,\qquad H|_W=\Delta\omega
+\]
+とする．直和因子は直交するものとする．
+両方の積は \eqref{split} で $q_G=-(T-2)$ だから周回の関係が成立する．
+
+鏡映での積分と符号の議論は \cite[第9節]{dtCone} と同じである．
+幅によらない点を確認する．射影周期の直線に値をとる一形式
+$\alpha_0$ は同稿第6節の延長で消えない大域切断をもち，定数倍を除き一意である．
+共役と鏡映の合成で符号が変わるようにとり，
+境界周回が線形となるようにその積分 $z_0$ をとる．
+$G-1$ は有理可逆なので，積分定数は一意で境界上で $z_0$ は純虚となる．
+上側の平行移動項は $\kappa u,-\kappa u$ であり，下側は
+$-\bar\kappa u,\bar\kappa u$ である．
+$\Re(q\kappa)=0$ とし，$X_0=\Re(qz_0)$ とすると，上側で
+$\beta=\omega(X_0,\alpha_0)$ は一価である．
+$\alpha_0=A(\tau)(\tau,1)^{\mathsf t}d\tau$ と書けば
+\[
+     d\beta=2\bar q\,\Im\tau\, |A(\tau)|^2\,
+                         d\Re\tau\wedge d\Im\tau .
+\]
+境界で $\Re\beta=0$，通常の点と円錐点で小円の積分は零に収束する．
+これはそれぞれ対数増大と $O(|t_{\mathrm{loc}}|^{1/n})$ の積分による．
+密度は正で積分可能だから $\Re q=0$ であり，
+$\kappa$ は非零実数である．よって実数倍で平行移動項を
+$\pm w u$ に合わせられる．
+境界で $z_0,\alpha_0$ が純虚であることから
+\cite[式(2.1)，(6.2)，第9節]{dtCone} の実関数 $\vphi$ は境界で一定，
+上側で優調和，下側で劣調和である．端で連続で，内部の各側で
+厳密な符号の差があり，境界では Hopf の補題が使える．
+これで横断性と開帯の条件を得る．
+
+\proofstep{整数条件}
+$\widehat P_i-1$ は列 $(0,w,0,\pm\Delta)^{\mathsf t}$ と
+行 $(\pm1,0,1,0)$ の積で，両方とも原始的である．
+$\widehat E_i-1$ の二次小行列式には符号を除き $\Delta$ と $w$ がある．
+従って両周回差の像は飽和しており，$h_x=\Delta$ である．
+実際，$N/(M-1)N$ の位数は $\Delta$ であり，全体の像が
+$N$ を尽くすときその位数は $[\Pi:I]$ となる．
+$b_i=\pm\Delta$ より命題~\ref{allow} の不変行は整数で，
+$v(I)=\Z$ が分かる．従って各多重点で所要の剰余を指定できる．
+
+任意の素数 $l$ に対し，$l\nmid T-2$ なら
+$\widehat G-1$ とその転置の像が三次元である．
+また $\widehat G$ により法 $l$ で不変交代形式に混合項はなく，
+$\widehat P_i$ により残る二係数の比も決まる．
+$w,\Delta$ が同時に消えないからである．
+$l\mid T-2=w-\Delta$ なら $l$ は奇数で，$w,\Delta$ はどちらも単元である．
+二つの $\widehat P_i-1$ の像で $u$ と $v$ が得られ，
+$\widehat E_i$ で $W$ の第二基底元 $u'$ も得られる．
+$H$ は法 $l$ で非退化なので，双対の余不変群も一次元である．
+
+この最後の場合の法 $l$ の不変交代形式を $H'$ とする．
+$\widehat P_i$ の不変性から $H'(u,v)=0$，
+$\widehat E_i$ から $H'(u',v)=0$ を得る．
+さらに $H'(wu\pm\Delta v,-)$ はそれぞれ
+$(\pm1,0,1,0)$ に比例するから
+\[
+                H'(u,e)=0,\qquad
+               w H'(u,u')=\Delta H'(v,e).
+\]
+$\widehat E_i$ の不変性でもう一つの混合項 $H'(u',e)$ も消える．
+従って全ての標数で不変交代形式が一次元である．
+これは両方の一次の余不変群の整数条件と合わせて，
+外積の余不変群が無限巡回で，原始元からの縮約の係数が
+$\Delta$ となることを示す．以上で \cite[定理1.2]{dtCone} を適用できる．
+
+\proofstep{二本の鎖の長さ}
+\eqref{primes} の素数では $s_+=\Delta(0,1)$，
+$s_+G=\Delta(1,t)$ だから $\cD_p=W_{\Z_{(p)}}$ である．
+$g=w$ なので $A_p=\ord_p w$ であり，ちょうど指定した
+\eqref{poset} が得られた．また指定した次数が一より大きければ
+$d_0$ をその次数にとり，この始点から各因子で鎖の端まで進めばよい．
+次数一の実現には各行の一つの例の恒等写像を使う．
+\end{proof}
+
+\paragraph{計算例}
+$n=4,\ w=25$ では $T=25$ で，$G$ の法五の二根は $2,3$，
+法二十五では $7,18$ となる．従って二本の鎖の上で指数五，
+二十五の四格子を得る．$n=6,\ w=42$ では $T=43$，
+$L(3)\times F(7,1)$ の六点となり，次数二十一の写像が存在する．
+\texttt{scripts/cusp\_isogenies.py} ではこれらと三重，二重の組を含め，
+格子ごとに一次と外積の整数条件を検算する．
+既定の八例で四十格子，この構成の条件を満たす幅三百以下で
+三百九十八例，九百六十四格子について，上三角基底の列挙と二次方程式の根から
+得る格子の一致，および全ての包含で指数と巡回性を確かめた．
+これらは整数部分の検算であり，積分や有理型延長の証明には用いない．
+
+\footnotesize
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}
