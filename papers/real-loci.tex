@@ -1,0 +1,705 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{\par\addvspace{0.5\baselineskip}%
+  \noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\DeclareMathOperator{\Pic}{Pic}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\el}{\mathcal L}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\TT}{\operatorname{Tor}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\hH}{\mathfrak H}
+\newcommand{\Bext}{\mathcal B}
+\newcommand{\Eff}{\mathcal E}
+\newcommand{\N}{\mathbb Z_{\ge0}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ee}{\mathbf e}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\fr}{\mathfrak m}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\AutC}{\operatorname{Aut}_C}
+\newcommand{\AutZ}{\operatorname{Aut}_{\Z}}
+\newcommand{\AutH}{\operatorname{Aut}_{\#}}
+\newcommand{\db}{\bar\partial}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Def}{\operatorname{Def}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\sg}{\varepsilon}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\vphi}{\varphi}
+\newcommand{\disk}{\mathcal D}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\Sing}{\operatorname{Sing}}
+\newcommand{\Kc}{K_C}
+\newcommand{\vol}{\varpi}
+\newcommand{\Del}[1]{\cE_{#1}}
+\newcommand{\kt}{\mathbf k}
+\newcommand{\ea}{\mathbf a}
+\newcommand{\eb}{\mathbf b}
+\newcommand{\ec}{\mathbf c}
+\newcommand{\ed}{\mathbf d}
+\newcommand{\HHt}{\mathscr H}
+\newcommand{\Hil}{\mathcal H}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Op}{\mathcal T}
+\newcommand{\diskU}{\mathbb D}
+\newcommand{\xx}{\mathbf X}
+\newcommand{\yy}{\mathbf Y}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\volm}{\operatorname{vol}}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\Ftwo}{\mathbf F_2}
+\newcommand{\ttt}{\mathbf T}
+\title{二つの実構造と体積最小な三次元部分多様体\\
+\texorpdfstring{$S^3\times S^3$}{S³×S³} 上のレンズ空間とグラフ多様体}
+\author{}
+\date{2026年12月30日\quad v1.0\quad 研究草稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+正則体積形式をもつ球面の積の一つの複素構造に二つの実構造を与える．
+一方の実点集合はレンズ空間で，他方は無限基本群をもつグラフ多様体である．
+ともに連結な有理ホモロジー三次元球面であり，
+第一ホモロジー群は奇数位数の巡回群となる．
+両者の基本類は同じ原始類の正の倍数である．
+この二係数を互いに素のまま同時にいくらでも大きくできる．
+一つのエルミート計量と一つの閉三形式で
+両者はともに全測地的で較正され，各々のホモロジー類で体積最小となる．
+七点の反射による複素構造において，実の節点の鞍点と極値を調べ，
+二つの実構造の三次コホモロジーへの作用を比較して証明する．
+\end{abstract}
+
+\section{二つの実点集合}
+実構造とは反正則対合であり，その固定集合を実点集合と呼ぶ．
+本稿は複素多様体の実点集合を用いて次を示す．
+\begin{theorem}\label{riemann}
+任意の正整数 $N$ に対し，$S^3\times S^3$ にリーマン計量と
+閉三形式 $\phi$ があり，二つの閉連結な向き付けられた
+埋め込み三次元部分多様体 $R,L$ について次が成り立つ．
+\begin{enumerate}
+\item $R$ は無限基本群をもつグラフ多様体，$L$ はレンズ空間であり，
+ともに有理ホモロジー球面である．
+両者の一次整数ホモロジー群は位数 $N$ 以上の巡回群である．
+\item $R,L$ は全測地的であり，ともに $\phi$ で較正される．
+特に各々の実ホモロジー類の中で質量最小である．
+\item 三次整数ホモロジー群の一つの原始元 $h$ と
+互いに素な整数 $a,b\ge N$ に対し $[R]=ah,\ [L]=bh$ である．
+\end{enumerate}
+\end{theorem}
+
+ここで較正とは，正規直交三枠上で $\phi$ の絶対値が一以下で，
+部分多様体上で向きに従う体積形式に等しいことをいう．
+Harvey--Lawson の較正の理論 \cite{rlHL} における
+最小性 \cite[Proposition~2.7]{rlHLPos} はこのとき
+$\int_T\phi\le {\rm mass}(T)$ と閉性から直ちに従う．
+本稿では正則体積形式の実部を用いる．計量を Kähler とすることはできない．
+実際，コンパクトで二次実コホモロジーが零である．
+
+具体的に，整数 $d\ge2\cdot 10^9,\ d\equiv3\bmod70$ に対し，
+七反射稿 \cite[定理1.1--1.2]{efSeven} による複素三次元多様体を
+$X$ と書く．滑らかな多様体は $S^3\times S^3$，
+標準束は自明で，代数的簡約 $f:X\to\PP^1$ は
+二次元トーラスを一般ファイバーとする．
+七つの特異ファイバーは全て既約被約で，滑らかな楕円曲線に沿う
+正規交叉をもつ．全自己同型群は $z\mapsto1/z$ を覆う
+対合 $\iota$ で生成される．楕円曲線稿 \cite[定理1.3，第5節]{rlElliptics}
+では $\iota$ の固定曲線を調べた．ここでは二つの反正則対合を使う．
+
+\begin{theorem}\label{real}
+$X$ にはちょうど二つの実構造 $\sigma,\tau$ があり，
+それぞれ $z\mapsto1/\bar z$ と $z\mapsto\bar z$ を覆う．
+$\tau=\iota\sigma$ であり，両者は双正則自己同型によって共役でない．
+$R=\Fix\sigma,\ L=\Fix\tau$ は連結であり，次を満たす．
+\begin{enumerate}
+\item $R$ は六つの Seifert 多様体をトーラスに沿って鎖状に
+貼ったグラフ多様体であり，$\pi_1(R)$ は $\Z^2$ を含む．
+\[
+                 H_1(R,\Z)=\Z/((d-8)(19d-24)) .
+\]
+\item $L$ は二つのソリッドトーラスを貼ったレンズ空間である．
+間の二次元トーラスの一次格子のある基底で，
+両メリディアンは $(-9,2)$，$(-9,9d-2)$ となる．従って
+\[
+                     H_1(L,\Z)=\Z/(9(9d-4)) .
+\]
+\item 向きと一つの原始元 $h\in H_3(X,\Z)$ を選ぶと
+\begin{equation}\label{classes}
+                 [R]=(44d+31)h,\qquad [L]=(9d-4)h .
+\end{equation}
+一つのエルミート計量でともに全測地的で，
+同じ正則体積形式の実部で較正される．
+\end{enumerate}
+\end{theorem}
+
+定理~\ref{riemann} は $d\equiv3\bmod910$ に制限すれば従う．
+実際，二係数の公約数は $455=5\cdot7\cdot13$ を割り，
+この合同類では $9d-4$ が $455$ と互いに素である．
+以下では実点集合の位相を先に決め，最後に三次の整数類を求める．
+
+\section{実構造と一周の貼り合わせ}\label{involutions}
+\subsection{反射の作用}
+必要なデータを \cite[第2節]{efSeven}，\cite[第5節]{rlElliptics}
+から記す．$z=\exp(\ii w)$，$w=s+\ii y$，$p=\pi/3$ とする．
+底の単位円周上で，角度 $s$ の四つの弧
+\[
+ I_A=(\alpha,\beta),\quad I_B=(\beta,2\pi-\beta),\quad
+ I_C=(-\beta,-\alpha),\quad I_D=(-\alpha,\alpha),\qquad
+ 0<\alpha<p<\beta<\pi
+\]
+に，それぞれ三つの座標をもつ列
+\[
+ \ea=(2,2,1)^{\mathsf t},\quad \eb=(-9,2,2)^{\mathsf t},\quad
+ \ec=(2,1,2)^{\mathsf t},\quad \ed=(2,-d,-d)^{\mathsf t}
+\]
+を対応させる．また $(-p,p),(p,\pi),(\pi,2\pi-p)$ に
+順に $n_1,n_2,n_3$ を対応させる．$n_i$ は第 $i$ 座標をとる行である．
+両分割の切れ目が七つの特異値である．
+基点を単位円板内にとり，滑らかなファイバーの一次格子を
+$B=K\oplus\Z$，$K=\Z^3$ とする．
+$v$ は第四座標で，底の正の生成元に推移する不変一次類である．
+
+$\alpha$ の直後から七区間を $j=0,\ldots,6$ とする．
+各区間に対応する列 $\kt$，行 $n_i$ を用い，
+\begin{equation}\label{J}
+              J_j=\begin{pmatrix}\kt n_i-I&b_j\\0&1\end{pmatrix},
+ \qquad U_0=\begin{pmatrix}-P&(-35,-4d-6,-4d-6)^{\mathsf t}\\0&1\end{pmatrix}
+\end{equation}
+とおく．$P$ は第二，第三座標の交換で，
+$b_j$ は次の表による．
+\begin{center}
+\begin{tabular}{clrrr}
+\toprule
+$j$&列と行&\multicolumn{3}{c}{$b_j^{\mathsf t}$}\\
+\midrule
+0 & $A,1$ & $0$ & $-26d-4$ & $-17d-8$\\
+1 & $A,2$ & $26d+4$ & $0$ & $-4d-6$\\
+2,3,4 & $B,2\ \ B,3\ \ C,3$ & $-18d-62$ & $0$ & $0$\\
+5 & $C,1$ & $0$ & $9d+31$ & $18d+62$\\
+6 & $D,1$ & $0$ & $-26d-4$ & $-17d-8$\\
+\bottomrule
+\end{tabular}
+\end{center}
+七つの周回は $J_jJ_{j+1}$（添字は法七）である．
+周期写像 $B_\C\to\C^2$ の核は $a,\nabla a$ の係数で張られる．
+ここで $v(a)=1$ で，$a$ は単位円板内の正則写像である．
+各弧に沿い $a=J_j\bar a$ として反射され，
+円板内では $a(\bar z)=U_0\overline{a(z)}$ である．
+
+\begin{lemma}\label{realmap}
+$\sigma$ は円周の各弧で一次格子に $-J_j$ で作用し，
+$\tau$ は実直径の内部で $-U_0$ で作用する．
+$\sigma$ については $j=1$ の途中の一点の近傍でだけ
+巻き数一の貼り替えをし，他の全ての局所模型で
+原点を保つ実構造として実現できる．
+\end{lemma}
+\begin{proof}
+指数写像で割る前の束を $\calP$ とする．周期の核の変換式により，
+上の行列は原点をもつトーラス族で反正則写像を与える．
+負号を選ぶのは，底の向きの反転とともに $v$ の符号を替えるためである．
+これは特異値を越えて原点を保つ同型として延びる．
+実際，共役な模型との正則同型と見れば，幅一の正規交叉模型の
+周期による構成 \cite[定理1.1]{mfCycles}，
+\cite[第6節]{rtThree} が使える．
+具体的に，開軌道の原点を保つよう標識同型を平行移動で直せばよい．
+$B$ の行列は周回と両立し，局所での二乗は恒等である．
+
+$\sigma$ については，$j=1$ の開いた区間で
+$J_1 b=b,\ v(b)=1$ を満たす $b\in B$ をとれる．
+実際，$b_1$ の成分は全て偶数で，$(b_1/2,1)$ が使える．
+ここで底の小円板を実座標 $t$ でとり，重なりの円環で
+\[
+                    \frac{\log t}{2\pi\ii}\,b
+\]
+の周期による平行移動を貼り合わせに使う．
+$t\mapsto\bar t$ と $b\mapsto-b$ により，両側に原点を保つ
+反正則写像を使える．巻き数の符号は推移が一となる向きにとる．
+\cite[補題6.1，定理1.2]{rtThree} により，
+本例では $H^0(T_X)=0$，$\calP=\OO(-1)^{\oplus2}$ であり，
+この貼り合わせが標識を含めて $X$ を与える．
+
+$\tau=\iota\sigma$ は実直径の内部で指定の行列になる．
+実際，$z=1$ での $\iota$ の行列は $U_0J_6$ である．
+$\iota$ は唯一の非自明な自己同型なので $\sigma$ と可換である．
+他の反正則自己同型は $\sigma$ との積が正則なのでこの二つで尽くされ，
+ともに双正則共役類は一元である．
+\end{proof}
+
+\subsection{滑らかな実ファイバー}
+実ベクトル空間を格子 $D$ で割った群で，原点を保つ対合の作用を $M$ とする．
+固定部分の成分は
+\begin{equation}\label{components}
+         D^-/(1-M)D,\qquad D^\pm=\ker(M\mp1)
+\end{equation}
+で表される．実際，固定点の持ち上げ $q$ に $q-Mq$ を対応させる．
+全射性は半分をとればよく，単位成分は不変実空間を $D^+$ で割ったものである．
+格子の両固有空間が階数二なら，
+$1-M$ の法二の階数を $r$ として成分数は $2^{2-r}$ である．
+平行移動を含む対合では，固定点があれば同じである．
+また $(1+M)D=D^+$ なら必ず固定点がある．実際，
+平行移動分の持ち上げの $1+M$ による像は不変格子の元であり，
+格子で補正して反変にできる．
+
+$\sigma$ の場合，$M=-J_j$ で，不変格子は
+\[
+                       B^+=\ker(n_i:K\to\Z)
+\]
+である．$d$ は奇数なので表から $r=1$ $(j\ne6)$，$r=2$ $(j=6)$ である．
+従って $I_D$ では実トーラス一枚，他の全ての開いた弧では二枚を得る．
+二枚は \eqref{components} の類に $v$ を作用させた値の偶奇で区別できる．
+実際，$b_j$ が法二で $\kt$ の倍数であるとき，
+$n_i(x)$ をその係数と同じ偶奇にとり
+$2x=\kt n_i(x)+b_j$ とすれば，$v=1$ の反変元 $(x,1)$ がある．
+ここでは $n_i\kt=2,\ n_i b_j=0$ を使った．
+補題~\ref{realmap} の貼り替えの両側で，$t>0$ なら
+貼り合わせの平行移動は成分を保ち，$t<0$ なら $b/2$ の項によって
+二枚を交換する．よって貼り替え点を通過するときに一度だけ交換がある．
+
+$\tau$ の場合は $-U_0$ に対し $r=2$ なので，各滑らかな実ファイバーは
+一枚の実トーラスである．
+ここで実ファイバーとは固定集合の，底の実の一点への逆像である．
+この場合には実直径の外側も含め，正則値の実の部分が連結である．
+
+\section{実の節点の二つの型}\label{local}
+\subsection{実の開軌道と臨界軌道}
+実の特異値の近傍で，周回を $1+k l$，
+$\Gamma=\ker l\subset B$ とする．
+$k,l$ はともに原始的である．
+片側の実トーラスでの対合の線形部分を $M$ とすると，
+反対側でのものは周回の分だけ異なり，$\Gamma$ 上では一致する．
+$M k=\pm k$ である．
+以下で使う位相的事実をまとめる．
+\begin{enumerate}
+\item 中心の滑らかな部分は $\C^2/\Gamma$ を構造群とする一軌道である．
+$\Gamma$ は中心での三周期により埋め込む．
+コンパクト群 $\Gamma_\R/\Gamma$ は近くの族全体に作用し，
+滑らかな部分では自由で，臨界曲線では推移的であり，
+等方群は $k$ が生成する円である．
+\item 臨界曲線の実点は，あれば円の非交和である．
+$Mk=k$ なら実の写像はその各円に沿う法方向で極大または極小，
+$Mk=-k$ なら鞍型である．
+\item 小円板 $\Delta$ 上の全空間の一次整数ホモロジーは
+$B/\Z k$ である．両側の滑らかなファイバーからの写像は自然な射影である．
+\end{enumerate}
+第一項は \cite[第2節]{mfCycles} の局所模型である．
+具体的には $xy=t$ と第三座標の積の上で，$k$ の円が
+$(x,y)$ に重み $(1,-1)$ で作用する．
+対合はこの作用を $M$ で移すので，反正則性から $Mk=k$ なら
+二つの法直線を交換し，$Mk=-k$ なら各々を保つ．
+実の法平面での二次項はそれぞれ非零定数倍の $|x|^2$ と $xy$ であり，
+実の Morse--Bott の局所形を得る．最後の項は，
+穿孔部での一次が $(B/\Z k)\oplus\Z$ であることから従う．
+複素余次元二の臨界曲線を除いても全空間の一次は変わらず，
+連結な滑らかな中心部分を加えると，切断に沿う一周だけが消える．
+
+\subsection{極値をもつ型}
+$Mk=k$ で，滑らかなファイバーの不変二格子が
+両側で $\Gamma^+$ となる場合を考える．
+実の開軌道は，空でなければコンパクトな二次元トーラスの非交和である．
+その各々は近くをそのまま通過する一枚の実トーラスを与える．
+実際，コンパクトな正則成分なので近傍で写像は積になり，
+一次の同一視は $\Gamma^+$ の作用により定まる．
+他の実トーラスは臨界円で終わり，その端はソリッドトーラスである．
+各臨界円の実法平面束は，実点集合が向き付け可能なので向き付け可能である．
+ここで向き付け可能性には正則体積形式を使う．
+対合の引き戻しが共役になるように位相を合わせると
+実点集合での制限が消えない実三形式になる．
+極値の局所形より円板束が端となり，メリディアンは $k$ の軌道である．
+コンパクト性により他の部分はない．
+
+$\sigma$ において列の替わる四点はこの型である．
+$\beta$ では $k=\ea-\eb$，$l=(n_2,4d+6)$ である．
+$-J_1$ による反変格子に，$v=1$ で
+第二座標 $-4d-6$ の元がある．実際，$a_0=4d+6$ として
+$((b_1-a_0\ea)/2,1)$ がそのような元である．
+よって $\Gamma^-$ のこの元の半分で
+両方の側での奇数の一枚をつなぐことができる．
+偶数の一枚は原点でつながる．
+$-\beta$ では $l=(n_3,0)$ であり，$(b_3/2,1)$ で同じことができる．
+従ってこれらの二点では実の臨界円はない．
+$\pm\alpha$ では一枚と二枚の間であり，原点のある一枚だけが通過し，
+奇数の一枚が終わる．各メリディアンは符号を除き
+\begin{equation}\label{caps}
+                 \ea-\ed\quad(\alpha),\qquad
+                 \ec-\ed\quad(-\alpha)
+\end{equation}
+である．
+
+\subsection{鞍型の円}
+$\sigma$ で行が $n_i$ から $n_j$ に替わる三点を考える．
+列を $k=\kt$ とし，残りの座標の単位ベクトルを $u$ とする．
+$Mk=-k$ であり，
+\[
+            k=2(e_i+e_j)+c u,\qquad c=1,-9,1
+\]
+である．ここで $e_i$ は座標の単位ベクトルである．
+$u$ を生成元とする円が実点集合に作用する．
+\begin{lemma}\label{saddle}
+各点の小区間への逆像は，二つの連結成分からなり，
+それぞれ両側で同じ偶奇の実トーラスをつなぐ．
+各成分 $W$ は底が円環で一本の重複度二の例外ファイバーをもつ
+Seifert 多様体で，通常の円は $u$ による．
+両境界トーラスの一次格子の写像は，次の自然な二つの射影である．
+\begin{equation}\label{hom}
+               \ker n_i\ \longrightarrow\
+            H_1(W,\Z)=K/\Z k\ \longleftarrow\ \ker n_j .
+\end{equation}
+ここで両核は $K$ 内でとる．
+\end{lemma}
+\begin{proof}
+$u$ の円は臨界曲線の外で自由である．臨界曲線に沿っては
+$\Gamma/\Z k$ における $u$ の可除性がちょうど二なので，
+等方群は位数二である．実際，$\Gamma\cap K$ は
+$e_i+e_j,u$ で生成され，$c$ が奇数である．
+従って臨界実円は一つずつ $u$ の円の軌道となる．
+等方群の非自明元は $k$ の半回転と一致し，
+二つの法方向をともに反転する．
+
+商をとると，鞍点の近くの写像は
+$\R^2/\{\pm1\}\to\R$ の $(x,y)\mapsto xy$ となる．
+実際，切片上の Morse 座標は位数二の群について不変な計量を使い
+反転と両立してとれる．$(x+\ii y)^2$ を商座標とすると
+これは虚部の半分である．
+従って商は局所的に曲面で，小区間への写像は固有な局所積の射である．
+例外点ではこの座標，外では自由作用の商座標を使えば滑らかな沈め込みである．
+よって二つの円環の非交和となる．
+
+各円環にちょうど一つ例外点があることをみる．
+対合が原点を保つので，開軌道での固定集合に \eqref{components} を使える．
+$\Gamma^+$ の階数は一だから，その成分は $S^1\times\R$ で，
+$u$ の円で割ると実直線である．
+$\Gamma^-$ は $k$ と $v=1$ の反変元 $b$ で生成される．
+実際，$B^-$ はその形であり，
+$M(1+k l)M=1-k l$ と $Mk=-k$ より $lM=l$ だから
+全ての反変元は $\Gamma$ に入る．
+$(1-M)\Gamma$ には $k=(1-M)(e_i+e_j)$ と $2b$ が入るので，
+\eqref{components} はちょうど二元である．
+従って商の中央の二つの円から例外点を除くと二本の実直線になる．
+各円に一つずつ例外点があり，原点と $b/2$ の二切断により，
+両側で偶奇が一致する．
+
+$W$ は向き付け可能で，底も向き付け可能である．
+例外軌道の管状近傍を除くと三境界球面上の自明な円束となる．
+一本の円の充填で $H_1(W)$ に入る関係は
+例外点を回る元の二倍と通常の円の奇数倍の和であり，原始的である．
+従って $H_1(W)=\Z^2$ となる．
+複素全空間の小円板上での一次 $B/\Z k$ への自然写像では，
+両境界の像は $\ker n_i,\ker n_j$ の射影である．
+これらが $K/\Z k$ を生成するので，階数二から
+\eqref{hom} が従う．
+\end{proof}
+
+\section{円周の上のグラフ多様体}\label{graph}
+\begin{proof}[定理~\ref{real} 第一項の証明]
+$\alpha$ の直後の奇数の一枚から出発し，円周を正の向きに進む．
+$\beta,-\beta$ では二枚とも通過し，
+$p,\pi,-p$ では補題~\ref{saddle} の三つの部分を順に通る．
+途中に一回だけ補題~\ref{realmap} の交換があるので，
+$-\alpha$ には偶数の一枚で到着し，そのまま $I_D$ を通る．
+次の周では残った一枚ずつを通り，$-\alpha$ で終わる．
+従って一つの鎖が全体であり，六つの鞍型の部分と二つの端をもつ．
+
+各一周での通常の円は $e_3,e_1,e_2$ の順となる．
+\eqref{caps} の充填で，最初と最後では通常の円とメリディアンとの
+交点数の絶対値がともに $d+2$ となる．従って両端の部分は
+円板上に重複度 $2,d+2$ の二本の例外円をもつ Seifert 多様体になる．
+これは充填トーラスで回転の作用を，境界の原始的な傾きに合わせて
+円板因子と円因子に延ばせばよい．
+内部の四つの部分は円環上で重複度二のままである．
+
+各部分の境界トーラスの基本群は単射する．
+実際，通常の円は $H_1$ で無限位数である．
+円環の部分では \eqref{hom} により，端の部分でも
+$K/\Z k$ における充填の関係は通常の円と独立だからである．
+基本群で通常の円を消すと，円環の場合は $\Z*(\Z/2)$，
+円板の場合は $(\Z/2)*(\Z/(d+2))$ となる．
+これは例外円を除いた積から各充填の関係を入れて分かる．
+残った各境界の周回は無限位数であり，円板の場合は
+二つの巡回因子の生成元の積となる．
+従って境界の二生成元に非自明な関係は生じない．
+融合積の標準形から貼り合わせ後にも $\Z^2$ が残る．
+
+\proofstep{一次の位数}
+鞍型の部分で \eqref{hom} の両写像は指数二の単射である．
+有理数上の左から右への同一視は
+\[
+                   x\longmapsto x-\frac{n_j(x)}2 k
+\]
+となる．他の区間では同じ座標格子の同一視を使える．
+実際，通過する二枚の交換は平行移動であって一次を変えない．
+従って三つの鞍点を通った後，$\ker n_1$ の基底 $e_2,e_3$ における
+同一視は次の行列となる．
+\begin{equation}\label{P}
+ Q=\left.(1-\ec n_1/2)(1-\eb n_3/2)(1-\ea n_2/2)\right|_{\ker n_1}
+      =\begin{pmatrix}17/8&-13/4\\13/4&-9/2\end{pmatrix}.
+\end{equation}
+両端のメリディアンは
+$r=(d+2,d+1)^{\mathsf t},\ s=(d+1,d+2)^{\mathsf t}$ となる．
+Mayer--Vietoris 列により
+\begin{equation}\label{det}
+             |H_1(R,\Z)|=2^6|\det(Q^2r,s)|=(d-8)(19d-24)
+\end{equation}
+である．実際，鎖なので一次は各部分の一次の直和に
+境界での同一視の関係を入れればよい．
+行列式を計算する場合，初めに左端のトーラスの二生成元を残し，
+各 $W$ に二生成元を加えて左境界の同一視の二関係を入れる．
+新生成元を有理数上で消すたびに，左境界の行列式の絶対値二が掛かる．
+端の充填では対応する関係 $r,s$ を一本ずつ入れる．
+$\det Q=1$ だから，残る二次の行列式は \eqref{det} のものである．
+この位数は奇数であり，二を可逆にすれば境界の写像は全て同型である．
+$r$ は原始的だから商は巡回群となる．
+\end{proof}
+
+\section{実直径上の一つの節点}\label{lens}
+$\tau$ の底での固定円周は実射影直線であり，
+その上の特異値は $z=-1$ だけである．
+ここで $k=\eb$，$l=(n_3-n_2,0)$，$M=-U_0$ であって $Mk=k$ である．
+$B^+=\Gamma^+$ は $e_1,e_2+e_3$ の張る格子である．
+従って第\ref{local}節の極値の場合で，正則値には一枚しかない．
+開軌道に実点があれば実点集合はトーラス束となり，
+なければ二つの臨界円で終わる．
+ここで，実点のある滑らかなファイバーに原点を選べても，
+それだけから特異値上に実の原点を得ることはできない．
+以下の比較でこの選択を決める．
+
+\begin{lemma}\label{smith}
+$S^3\times S^3$ の滑らかな対合で，固定点があるとする．
+固定集合の $\Ftwo$ 係数の Betti 数の和は，
+三次コホモロジーへの法二の作用が自明なら四，非自明なら二である．
+\end{lemma}
+\begin{proof}
+$G=\Z/2$ として同変コホモロジーを用いる．
+十分高い次数では固定集合への制限が同型となる．
+実際，その不変管状近傍の外と境界では作用が自由であり，
+商の高い次数のコホモロジーは消える．従ってその次数の次元が
+求める Betti 数の和である．
+
+$H^*(BG,\Ftwo)=\Ftwo[u]$ の $u$ を可逆にし，
+Borel 構成のスペクトル系列を使う．作用が自明なら第二項は
+$\Ftwo[u,u^{-1}]$ 上で三次の二元の外積代数となる．
+固定点から切断があるので次数零の行への微分は全て零である．
+三次の行の生成元が生き残るため，その積も微分で消えない．
+作用が非自明なら三次の二次元加群は正則表現であり，
+正の群コホモロジーが零となるから局所化でその行が消える．
+残りは零次と六次の二行で，やはり零次への微分が消える．
+これで階数は順に四，二である．
+\end{proof}
+
+\begin{proof}[定理~\ref{real} 第二項の証明]
+$\iota$ は正則体積形式 $\Omega$ を保つ．
+実際，$z=1$ の上に固定曲線をもち，
+そこでの固有値は $1,-1,-1$ である
+\cite[第5節]{rlElliptics}．
+$H^3(X,\C)$ は $\Omega,\bar\Omega$ の類で張られる．
+両者の積分による交点が非零であり，第三 Betti 数は二だからである．
+従って $\iota$ は三次整数コホモロジーに自明に作用し，
+$\sigma,\tau$ の法二の作用も等しい．
+$R$ は連結な閉三次元多様体で一次の位数が奇数なので，法二 Betti 数の和は二である．
+$L$ も空でないから補題~\ref{smith} で同じ結論となり，
+円周上のトーラス束ではあり得ない．
+
+よって両側で一本ずつの円が縮み，二つのソリッドトーラスを得る．
+$(-1,1)$ の内部からのメリディアンは $\eb$ である．
+実直径の外側へは $z=1$ の弧を通って反射するので，
+外側のファイバーを内側の格子で読むと，もう一つのメリディアンは
+$J_6\eb$ である．
+詳しくは，外側の区間を $\sigma$ で内側に移すと $\tau$ と可換であり，
+$-1$ での消滅円は内側の消滅円に移る．
+$1$ でこの同一視と連続な同一視との差が $-J_6$ になる．
+従って符号を除き基底 $e_1,e_2+e_3$ では
+$(-9,2)$ と $(-9,9d-2)$ である．
+原始的な二列の行列式の絶対値は $9(9d-4)$ となり，主張を得る．
+\end{proof}
+
+\section{三次の格子と較正}\label{period}
+\subsection{周期の規格化}
+$U$ を正則値集合，$j:U\hookrightarrow C=\PP^1$ を包含，
+$V=B^\vee$ とする．
+$\Omega$ を滑らかなファイバーに沿う二周期が
+\begin{equation}\label{volume}
+            \omega(u_1,u_2)=\det\nolimits_B(a,\nabla a,u_1,u_2)
+\end{equation}
+となるようにとる．これは $K_C$ に値をとる相対二形式であり，
+\cite[第3節，第6節]{rtThree} の正則体積形式である．
+$\sigma^*\Omega=\bar\Omega$ である．
+実際，$\sigma$ が作用する周期に対して \eqref{J} の関係式を用いれば，
+$\det J_j=1$ であり，二列への負号は消える．
+また $\iota^*\Omega=\Omega$ だから $\tau^*\Omega=\bar\Omega$ でもある．
+
+\begin{lemma}\label{primitive}
+積分写像
+\[
+                  H_3(X,\Z)\longrightarrow\C,\qquad
+                  u\longmapsto\int_u\Omega
+\]
+は単射であり，像と実軸との交わりは $\Z$ である．
+\end{lemma}
+\begin{proof}
+$\Omega,\bar\Omega$ が三次を張るので単射であり，像は実階数二の格子である．
+局所系 $D$ に対し $P(D)=H^1(C,j_*D)$ と書く．
+整数係数で
+\begin{equation}\label{surj}
+         H^3(X,\Z)\ \simeq\ P(\textstyle\bigwedge^2 V)
+                       \ \longrightarrow\ P(K)
+\end{equation}
+があり，最後の写像は全射である．
+実際，幅一の局所模型で $R^qf_*\Z=j_*\bigwedge^q V$ が成り立つ
+\cite[定理11.1の証明，局所不変サイクル]{eqClassification}．
+これは非対角の周期を連続的に零にして，楕円曲線と節点曲線の積に
+戻すことで整数係数で得られる．
+$H^0(U,\bigwedge^3 V)=H^0(U,B)=0$，
+$H^2(C,j_*V)=V_{\pi_1(U)}=0$ なので Leray で同型を得る．
+ここでは \cite[命題2.1--2.2]{rtThree} の整数生成条件を使った．
+$\bigwedge^2 V=\bigwedge^2 B$ と体積で同一視し，$v$ で縮約すると
+\[
+       0\longrightarrow j_*(\textstyle\bigwedge^2 K)
+       \longrightarrow j_*(\textstyle\bigwedge^2 B)
+       \longrightarrow j_*K\longrightarrow0
+\]
+は完全である．各端で $v$ が周回不変格子から全射になるからである．
+実際，$K$ 上でも幅一なので，第四座標一の元を $K$ で補正して
+周回の行を消せる．
+$\bigwedge^2 K=K^\vee$ の余不変格子も零だから，
+二次の消滅から全射を得る．
+
+\eqref{surj} で $[\Omega]$ は符号を除いて $[\nabla a]$ に移る．
+実際，$U$ 上ではファイバーの二閉路に沿う積分で Leray の一次を計算でき，
+$P(K)$ は $H^1(U,K)$ に単射する．
+$[\nabla a]$ は $P(K)=\Z$ の生成元である．
+$a$ の第四座標が一なので，その微分の積分コサイクルは
+$0\to K\to B\to\Z\to0$ の拡大類に符号を除いて一致する．
+これは \cite[命題2.1の複体]{rtThree} で，七つの局所増分を
+各 $k_i$ の倍数として書き，積条件の核を原点の変更で割ったものである．
+全て幅一なのでこの複体が整数の $P(K)$ を計算し，
+全ての行が $V$ を生成することにより拡大類は原始的である．
+
+従って \eqref{surj} の全射を符号を選んで $\Z$ 値にとると，
+$[\Omega]$ での値は一であり，この全射は
+普遍係数定理により $H_3(X,\Z)$ の原始元 $h$ を与える．
+実軸との交わりの階数は一なので主張を得る．
+\end{proof}
+
+\subsection{二つの実積分}
+$\Omega$ で $R,L$ を向き付ける．
+正則値での積分には実トーラスの格子の基底 $u_1,u_2$ に
+\eqref{volume} を作用させ，底で絶対値を積分すればよい．
+実の特異ファイバーは三次元体積について零集合である．
+
+まず $R$ では，$\ker n_i$ の基底を使うので被積分量は
+$|n_i(a_s)|$ である．
+\cite[第5節]{rlElliptics} で積分の密度を $\rho(s)$ と書き直すと
+\begin{equation}\label{mass}
+ |n_i(a_s)|=2c\rho(s),\qquad
+ \int_0^{2\pi}\rho(s)\,\frac{ds}{2\pi}=1,\qquad
+ \int_{I_D}\rho(s)\,\frac{ds}{2\pi}=\frac{35}{22d+33},\qquad
+ 4\pi c=22d+33 .
+\end{equation}
+実際，$a$ の前三成分の実部の微分は各弧で $c\rho\kt$，
+虚部の微分は $n_i$ で消える．
+$I_D$ だけ一枚で，他は二枚だから
+\[
+          \int_R\Omega=4\pi c\left(2-\frac{35}{22d+33}\right)
+                         =44d+31 .
+\]
+
+次に $L$ の実直径の上では，
+$e_1,e_2+e_3$ を使うので $|d(a_2-a_3)|$ を積分する．
+この微分は実で，正則値で消えない．実性は
+$a(\bar z)=U_0\overline{a(z)}$ から，
+非消滅は実点上での体積形式の非消滅から従う．
+$z=1$ で $a$ は $U_0J_6$ で固定され，
+$z=-1$ での極限は $J_2J_3$ で固定されるので
+\[
+                 (a_2-a_3)(1)=(4-9d)/2,\qquad
+                 (a_2-a_3)(-1)=0 .
+\]
+外側の区間は $\iota$ により内側に移り，$\Omega$ は保たれる．
+従って $\int_L\Omega=9d-4$ となり，補題~\ref{primitive} で
+\eqref{classes} が従う．
+
+さらに $\Omega$ の周期格子は
+\[
+                         \Z+\Z(1/2+\ii y),\qquad y>0
+\]
+の形になる．実際，共役で保たれ，実軸との交わりは $\Z$ だから，
+第二生成元の実部は法一で零または $1/2$ である．
+前者なら $\sigma$ の三次への法二の作用が自明となり，
+補題~\ref{smith} と \eqref{det} に反する．
+また，同じ滑らかな $S^3\times S^3$ 上で $d$ を変えたとき，
+同じ系列の実構造は微分同相による共役を除いても全て異なる．
+実点集合の一次の位数が狭義に増加するからである．
+
+\subsection{計量}
+エルミート計量を二つの可換な実構造で生成される有限群で平均する．
+次に正の関数を掛けて，ユニタリな複素余枠での $\Omega$ の係数の絶対値を
+一にする．すなわち実の正規直交余枠
+$\alpha_1,\beta_1,\ldots,\alpha_3,\beta_3$ で
+$\Omega$ を $\bigwedge_{i=1}^3(\alpha_i+\ii\beta_i)$ の
+絶対値一の定数倍に各点で書けるようにする．
+この変更は実構造で不変であり，両固定集合は全測地的である．
+また正規直交三枠での $\Omega$ の絶対値は
+複素行列の列の長さの積以下で一を超えない．
+実構造の固定接空間の正規直交枠は複素ユニタリ枠を与えるから，
+そこで $\phi=\Rea\Omega$ は向きに従う体積形式となる．
+$\Omega$ は最高次の正則形式なので $\phi$ は閉じている．
+これで定理~\ref{real} の証明を終える．
+
+計算のうち，法二の階数，境界の格子の貼り合わせ，メリディアン，
+周期の二係数は \texttt{scripts/real\_loci.py} で記号的に検査できる．
+
+\small
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}
