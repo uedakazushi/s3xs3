@@ -1,13 +1,13 @@
 # $S^3\times S^3$ 上の正則体積形式と変形
 
-2026-12-29 / v1.27　[研究方針](research/PLAN.md)・[研究ノート](research/NOTES.md)・[作業指示](AGENTS.md)・[文献](papers/references.bib)
+2026-12-29 / v1.28　[研究方針](research/PLAN.md)・[研究ノート](research/NOTES.md)・[作業指示](AGENTS.md)・[文献](papers/references.bib)
 
 正則な標準束が自明な $M_1$ の双正則同型類と変形同値類を分類する。$M_1=S^3\times S^3$、$M_N=\#_N(S^3\times S^3)$ とする。問題 C は $M_1$ 上で標準束自明かつ $\partial\bar\partial$ 補題を満たす複素構造の存在問題である。 代数次元が正の既知の例は問題 C の解にはならない。構成稿の公表、正の代数次元の完全分類、代数次元零での存在問題を独立の課題として進める。
 
 | 課題別の開始指示とノート | 最初の目標 | 主な編集先 |
 | --- | --- | --- |
 | [2　構成と剛性](research/tasks/construction.md) | 成分数を増やした場合の変形と加法型の直線束 | [構成稿](papers/s3xs3.tex) §§1–9・[巡回被覆稿](papers/additive-fibres.tex) |
-| [3　正の代数次元](research/tasks/positive-dimension.md) | 全ての台が既約な場合の大域実現と非存在 | [既約台](papers/sections/irreducible-fibres.tex)・[横断曲線の商](papers/sections/multiple-critical.tex)・[臨界スキーム](papers/sections/critical-algebra.tex)・[剛性](papers/sections/reduced-rigidity.tex) |
+| [3　正の代数次元](research/tasks/positive-dimension.md) | 不変サイクルをもつ多重と不変サイクルのない既約台 | [既約台](papers/sections/irreducible-fibres.tex)・[横断曲線の商](papers/sections/multiple-critical.tex)・[臨界スキーム](papers/sections/critical-algebra.tex)・[剛性](papers/sections/reduced-rigidity.tex) |
 | [4　代数次元零](research/tasks/zero-dimension.md) | balanced 計量の変分と一次変形の非消滅 | [体積枠束・曲率・一次変形](papers/sections/zero-dimension-fields.tex) |
 
 ## 論文
@@ -39,6 +39,8 @@
 **半安定な場合の分類**　[半安定稿 定理1.1–1.2・6.1](papers/semistable.tex)。$K_X$ 自明、整数 $H^2=H^4=0$、$a(X)>0$ で、代数的簡約が全て被約正規交叉で可約な値 $y$ をもつ場合を扱う。対応する極大楕円 K3 の Mordell–Weil 群が $y$ の成分群に単射で、各非零切断が少なくとも三点で非単位成分に会うことが実現の必要十分条件。全て標準積で、双有理型と双正則同型類が一致する。特異値を指定した K3 は800同型類、固定楕円曲線商は386同型類、乗法環の判別式は122種。定理5.1で幅一での相対周期の非消滅を一様に示す。個々の基底での分類は合同式と実相対周期を使う。証明は研究草稿で、有限列挙を二通りで照合した。
 
 **射と標準束の変形**　[射の変形稿 定理1.1–1.3・2.1、系5.1–5.3](papers/deforming-pencils.tex)。第二 Betti 数零のコンパクト複素三次元多様体で $K_X$ が自明、$a(X)>0$ なら、全ての小変形で標準束の自明性と代数次元一が保たれる。非被約な底では、体積形式、代数的簡約、非捩れ直線束の延長条件は一つの二乗零の方程式である。このような点を一つ含む滑らかな固有な族で底が被約既約なら、どの点も $\partial\bar\partial$ 補題を満たさない。研究草稿。特殊化で代数次元が落ち得るかはこの証明からは分からない。
+
+**不変な一次サイクルと六つのカスプ**　[六点稿 定理1.1–1.4](papers/six-cusps.tex)。$K_X$ が自明で $a>0$ の $M_1$ で、全ファイバーが被約、一般トーラスの一次ホモロジーの不変部分が非零なら、底に実解析的円周がただ一つ現れ、特異値は両側に三つずつ分かれる。二枚の双曲曲面と階数四の格子への持ち上げから変形同値類を分類した。判定には周期積分と円周上の非消滅条件を含む。各類の同型類は円環と複素直線の積の有限商で、双有理型も同じ。円周の階数二の周回の跡を固定すると変形同値類は有限個。最小の跡3ではちょうど四つで、片側の幅は $(1,5,6),(2,3,7),(1,2,9),(1,1,10)$、各類で残る作用は同時符号。研究草稿。最小の場合の候補、行列の積、全標数の外積の条件を検算した。
 
 **周期と倉西空間の作用**　[周期変形稿 定理1.1–1.4・系6.2・7.3](papers/period-shears.tex)。標準束が自明、$H_1(X,\mathbf Z)=H^0(T_X)=0$ で、射影直線上の連結被約正規交叉ファイバーのうち一つだけが二成分に分かれ、各成分の整数類が零とする。$r=b_2$ 次元の被約倉西空間は楕円 K3 の周期で記述できる。周期平面が拡大の有理平面と一致するときに限り、非被約方向 $t$ があり、倉西環の関係式は $t^2=ts_i=0$。底を固定する自己同型の自由商 $\mathbf Z^r$ は $(s,t)\mapsto(s+tn,t)$ で作用する。$1\le r\le18$ の各階数で、全自己同型群がこの群であり、整数コホモロジーに自明に作用する例を得る。中心の標識を忘れた一次変形の商空間はハウスドルフでない。研究草稿。
 
@@ -146,6 +148,7 @@ latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/deforming-pencils.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/resolved-deformations.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/translation-ranks.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/period-shears.tex"
+latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/six-cusps.tex"
 ```
 
 PDF と SyncTeX は `build/` に出力する。VS Code はこのフォルダを単独で開き、LaTeX Workshop の既定レシピを使う。複数の課題を同時に動かすときは課題ごとに作業コピーを分ける。原稿の参照と引用が解決し、ログに欠字や組版エラーがないことを確認する。
@@ -178,6 +181,7 @@ python3 scripts/semigroups.py
 python3 scripts/semigroups.py --count 1 0 1 1 1
 python3 scripts/cm_orders.py
 python3 scripts/contact_sphere.py
+python3 scripts/six_cusps.py
 python3 scripts/angle_change.py
 python3 scripts/real_period.py
 python3 scripts/cusp_periods.py
@@ -213,6 +217,7 @@ python3 scripts/zero_dimension.py
 | [affine_e8.py](scripts/affine_e8.py) | 二重・三重稿 §§4,6,10。拡大 $E_8$ の部分図、巡回群での指標、メリディアンと基底、重複度の交換。Python 3.8 以上の標準ライブラリのみ |
 | [elliptic_fields.py](scripts/elliptic_fields.py) | 固定商稿 §6 の35例を島田・張の表2と小平型からの上界に照合。Python 3.8 以上の標準ライブラリのみ |
 | [elliptic_cm.py](scripts/elliptic_cm.py) | 分類稿定理 9.10・系 9.11 の小平型の整数列挙。Python 3.8 以上の標準ライブラリのみ |
+| [six_cusps.py](scripts/six_cusps.py) | 六点稿 §§8–9。跡3の簡約、四組の辺、格子の持ち上げ五通りと外積の Smith 標準形。Python 3.8 以上と SymPy |
 | [contact_sphere.py](scripts/contact_sphere.py) | 分類稿 §11 の整数格子、平行移動、外積の不変部分を検査する。Python 3 と SymPy |
 
 実 Reeb 流の補助ノートを含む組版は [研究ノート](research/NOTES.md) を参照。
