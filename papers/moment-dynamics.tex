@@ -1,0 +1,1078 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{\par\addvspace{0.5\baselineskip}%
+  \noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\DeclareMathOperator{\Pic}{Pic}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\el}{\mathcal L}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\TT}{\operatorname{Tor}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\hH}{\mathfrak H}
+\newcommand{\Bext}{\mathcal B}
+\newcommand{\Eff}{\mathcal E}
+\newcommand{\N}{\mathbb Z_{\ge0}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ee}{\mathbf e}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\fr}{\mathfrak m}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\ddc}{dd^{\,c}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Vol}{\operatorname{vol}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\cyc}{\mathcal C}
+\newcommand{\Cstar}{\C^*}
+\newcommand{\HHol}{\mathscr H}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\ssym}{\mathfrak S}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Proj}{\operatorname{Proj}}
+\newcommand{\cB}{\mathbf B}
+\newcommand{\vdeg}{\deg_v}
+\newcommand{\lead}{\operatorname{lc}_v}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\kk}{\mathbb k}
+\newcommand{\aff}{\mathbb A}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\Norm}{\operatorname{Norm}}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\ordr}{\operatorname{ord}}
+\newcommand{\Gg}{\mathcal G}
+\newcommand{\Kc}{\mathcal K}
+\newcommand{\js}{\mathcal J}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\hv}{h_{\mathrm{top}}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\eu}{\omega_{\mathrm e}}
+\newcommand{\evv}{\boldsymbol\varepsilon}
+\newcommand{\Id}{\mathrm{Id}}
+\title{複素モーメントアングル多様体の自己写像の\\力学次数と最大エントロピー測度}
+\author{}
+\date{2026年12月30日\quad v1.0\quad 研究草稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+座標部分空間を除いた $\C^d$ の自由な $\C^m$ 作用による
+コンパクト商で，作用の時間を $\lambda>1$ 倍にする多項式写像を考える．
+第 $j$ 力学次数は $\lambda^{j+\min(j,m)}$ であり，
+位相的エントロピーは $d\log\lambda$ である．
+異なる反復回数の引き戻しを混ぜた体積を上下から評価する．
+正の閉形式の存在や扇の有理性は仮定しない．
+最大エントロピー測度の一意性，逆像の等分布の例外集合，
+周期点数の公式とその等分布，Lyapunov 指数の下界を得る．
+単体複体を固定したときに可能な倍率も決定する．
+多項式空間に不変な連続切片を作り，多項式型写像の力学を用いる．
+特に Calabi--Eckmann 型の球面の積上で，非可逆な有理型自己写像
+全てに適用できる．
+\end{abstract}
+
+\section{主結果}
+$d=s+2m,\ m\ge1,\ s\ge0$ とする．実全射 $A:\R^d\to\R^s$
+と $[d]=\{1,\ldots,d\}$ 上の単体複体 $\Kc$ をとる．
+標準基底の像 $a_i=A\ee_i$ が $\Kc$ に沿って完備単体的扇を
+定めると仮定する．すなわち $I\in\Kc$ ごとに $(a_i)_{i\in I}$ は
+一次独立で，これらの生成する閉凸錐 $\sigma_I$ は $\R^s$ を被覆し，
+$\sigma_I\cap\sigma_J=\sigma_{I\cap J}$ とする．
+$\{i\}\notin\Kc$ となる添字も許す．
+\[
+ U=\{z\in\C^d:\{i:z_i=0\}\in\Kc\},\qquad G=\ker A .
+\]
+複素線形写像 $w=(w_1,\ldots,w_d):\C^m\to\C^d$ で
+$\Rea w:\C^m\to G$ が実同型になるものをとる．
+\begin{equation}\label{quot}
+ \Phi_t z=(e^{w_i(t)}z_i)_i,\qquad X=U/\C^m,\qquad
+ \pi:U\longrightarrow X,\qquad N=\dim_\C X=d-m .
+\end{equation}
+Panov--Ustinovskiy--Verbitsky \cite[構成3.1，定理3.3]{cePUV}
+により，作用は自由かつ固有で，$X$ はコンパクト複素多様体である．
+
+実数 $\lambda>1$ と多項式写像 $F:\C^d\to\C^d$ が
+\begin{equation}\label{lift}
+ F(U)\subset U,\qquad F\Phi_t=\Phi_{\lambda t}F
+\end{equation}
+を満たすとする．$X$ 上に誘導される自己写像を $f$ と書く．
+全ての $\{i\}$ が $\Kc$ に属せば，多項式性を仮定せず
+$\pi$ の正則主束としての類 $[\pi]\in H^1(X,\OO_X^{\,m})$ に
+$f^*[\pi]=\lambda[\pi]$ を課しても同じである（命題~\ref{hall}）．
+
+Hermite 形式 $\omega>0$ に対し，Vu \cite[第1節]{ceVu} に従い
+\[
+ d_j(f)=\limsup_{n\to\infty}
+ \left(\int_X(f^n)^*\omega^j\wedge\omega^{N-j}\right)^{1/n}
+ \qquad(0\le j\le N)
+\]
+とする．記号 $\asymp$ は反復回数によらない正の定数での両側評価である．
+
+\begin{theorem}\label{dyn}
+$f$ は有限正則全射である．$0\le n_1\le\cdots\le n_N$ に対し
+\begin{equation}\label{mixed}
+ \int_X\bigwedge_{i=1}^{N}(f^{n_i})^*\omega
+ \ \asymp\
+ \lambda^{n_1+\cdots+n_s+2(n_{s+1}+\cdots+n_N)} .
+\end{equation}
+特に上極限は極限で，$d_j(f)=\lambda^{j+\min(j,m)}$．
+位相次数は $D=\lambda^d$ で他の力学次数を全て上回る．
+各 $n\ge1$ で $f^n$ の固定点は孤立し，重複度込みの個数は
+\begin{equation}\label{count}
+                 \sum_{I\in\Kc}(\lambda^n-1)^{d-|I|}
+\end{equation}
+である．
+\end{theorem}
+
+\begin{theorem}\label{entropy}
+$\hv(f)=\log D$ で，このエントロピーをもつ不変確率測度 $\mu$ は
+ただ一つである．これは \cite[定理1.1]{ceVu} の平衡測度に一致し，
+次の性質をもつ．
+\begin{enumerate}
+\item 最大の真の全不変解析集合 $B\subset X$ がある．
+$D^{-n}(f^n)^*\delta_x$ が $\mu$ に弱収束する必要十分条件は
+$x\notin B$ である．$\pi^{-1}B$ は $U$ と代数集合の交わりである．
+\item $f^n$ の固定点を重複度込みで数えた測度を $D^n$ で割ると
+$\mu$ に弱収束する．反発的な最小周期 $n$ の点に限っても同じである．
+\item エントロピーが $(d-1)\log\lambda$ より大きい
+エルゴード的不変確率測度の台は $\supp\mu$ に含まれる．
+\item $\mu$ の複素 Lyapunov 指数は全て $\frac12\log\lambda$ 以上で，
+\[
+ r=\dim_\Q\Span_\Q\{w_1,\ldots,w_d\}
+\]
+とすると少なくとも $r-m$ 個は $\log\lambda$ に等しい．
+\end{enumerate}
+\end{theorem}
+
+全不変は $f^{-1}B=B$ の意味である．測度の引き戻しでは
+分岐の重複度を数える．
+
+\begin{corollary}\label{sphere}
+$p,q\ge2$ とし，
+$U=(\C^p\setminus0)\times(\C^q\setminus0)$，
+$m=1$，二組の重み $a_i',b_j'\in\C$ に対し
+$\Ima(\overline{a_i'}b_j')>0$ とする．
+この作用の商である $S^{2p-1}\times S^{2q-1}$ 上の，次数が一より大きい
+有理型自己写像は全て上の両定理を満たす．$d=p+q$，
+$1\le j\le d-1$ について
+\[
+ d_j(f)=D^{(j+1)/d},\qquad
+ \#\Fix(f^n)=(D^{np/d}-1)(D^{nq/d}-1)
+\]
+である．後者は重複度を含む．
+\end{corollary}
+
+\begin{proof}
+二組の全ての組合せで各一つを除いた添字集合を極大面とする．
+$A$ を $\R^d/G$ への射影とすれば扇の条件を満たすことは
+次節で確認する．\cite[定理1.1--1.3]{acCE} により
+非定数の有理型自己写像は有限正則であり，その持ち上げは
+\eqref{lift} を $\lambda=D^{1/d}$ で満たす．
+\eqref{count} は各組で全体以外の部分集合にわたって和をとればよい．
+なお同文献の多項式冪零部分が非零の場合には次数が一より大きい
+自己写像はない．
+\end{proof}
+
+最後に，単体複体 $\Kc$ だけを固定したときに可能な倍率を決める．
+$\Kc$ の極小非面とは，$\Kc$ に属さず全ての真部分集合が属する
+添字集合をいう．二つの添字が全ての極小非面について，ともに属するか
+ともに属さないとき同値とする．
+
+\begin{theorem}\label{gcd}
+同値類の大きさの最大公約数を $g$ とする．
+$\Kc$ を固定し，扇の生成ベクトルと $w$ を動かすとき，
+\eqref{lift} に現れる倍率の全体は
+\[
+                \{\lambda>1:\lambda^g\in\Z\}
+\]
+である．どの倍率にも単項式写像での実現がある．
+\end{theorem}
+
+倍率の根をとる構成には次の応用もある．
+
+\begin{theorem}\label{delay}
+\eqref{lift} の任意の写像 $f$ に対し，任意の整数 $k\ge1$ で，
+複素次元 $kd-m$ の同種の多様体上に倍率 $\lambda^{1/k}$ の写像
+$f_{[k]}$ がある．その位相的エントロピーと全ての反復の固定点数
+（重複度込み）は $f$ と同じである．最大エントロピー測度の台に
+限ると $(f_{[k]})^k$ は $f$ の $k$ 個の直積と位相共役で，
+この共役は最大エントロピー測度と直積測度を対応させる．
+\end{theorem}
+
+\paragraph{先行研究と方法}
+通常の Calabi--Eckmann 多様体では各組の中で重みが等しい．
+Vu \cite[第4.2節]{ceVu} は二組の斉次多項式からの写像に対して
+位相次数が支配的となる可能性を指摘し，同論文の定理1.1で
+一般のコンパクト複素多様体上の支配的な位相次数をもつ写像に
+エントロピーの下界を満たす平衡測度を構成した．
+ここでは \eqref{mixed} を示し，その測度が最大エントロピーを
+もつことと一意性を得る．
+
+下界には座標因子の交点と \cite[構成4.1]{cePUV} の葉層を使う．
+上界では最初の $s$ 個の時刻には多項式の次数を使い，
+最後の $m$ 個には有界な多重劣調和関数の積分評価を使う．
+さらに不変な連続切片により多項式型写像に帰着し，
+Dinh--Sibony \cite[第2章]{mdDS} の等分布・双曲性と
+Bazarbaev--Bianchi--Rakhimov \cite[定理3.5]{mdBBR} の台の評価を適用する．
+一般の多項式型写像では逆像の等分布の例外が解析集合にならないことがある
+\cite[例2.3.5]{mdDS}．この点には重み付き展開が効く．
+\section{実作用と基本形式}
+$\exp G$ は各座標を正数倍して $U$ に作用する．
+この作用は自由かつ固有である．実際，$u=\Rea w(t)$ に対応する
+二つの作用には座標ごとの回転の違いしかなく，回転群はコンパクトである．
+よって固有性が従い，実ベクトル群のコンパクト部分群は自明である．
+
+\begin{lemma}\label{fan}
+逆に，$\Rea w$ が単射で，座標部分空間の和を除いた $U$ への
+$\C^m$ 作用が固有かつ余コンパクトなら，$\R^d/G$ への射影と
+$U$ で許される零座標の集合族は所要の扇の条件を満たす．
+\end{lemma}
+\begin{proof}
+実作用も余コンパクトである．非負の $x,y\in\R^d$ の台が許されていて
+$x-y\in G$ なら，$\exp(-nx)$ と $\exp(-ny)$ はともに $U$ 内で
+収束する．固有性から $n(x-y)$ は有界，従って $x=y$ である．
+これで各面の一次独立性と交わりの条件を得る．
+任意の $x\in\R^d$ に対し，部分列で $\exp(-nx+u_n)$ が $U$ 内で
+収束するように $u_n\in G$ を選ぶ．極限の非零座標では
+$u_{n,i}=nx_i+O(1)$ で，これらの座標への $G$ の射影は
+自由性から単射である．従って $u_n/n$ は極限 $u\in G$ をもち，
+$x-u$ は非負で極限点の零座標に台をもつ．これで被覆性が従う．
+特に系~\ref{sphere} の場合には \cite[定理1.1，第2節]{acCE} の
+固有性と余コンパクト性が使える．
+\end{proof}
+
+完備性から $G$ は全成分が正の元 $h$ をもつ．実際
+$-\sum a_i$ を錐の一つの非負結合で表せばよい．
+また各極大面 $I$ は $s$ 個の添字をもち，補集合の $2m$ 座標への
+$G$ の射影は同型である．
+
+\subsection{葉に沿う体積}
+$G$ 上の実線形写像 $J$ を
+$w(t)=u+\ii Ju,\ u=\Rea w(t)$ で定める．$J^2=-1$ である．
+実主束の滑らかな自明化を座標回転で平均して
+\[
+ \sigma:U\longrightarrow G,\qquad
+ \sigma(e^{u+\ii b}z)=\sigma(z)+u
+ \quad(u\in G,\ b\in\R^d)
+\]
+をとる．$\exp(G+\ii G)$ の軌道の接空間は複素次元 $2m$，
+その商 $X$ での像は複素次元 $m$ の正則葉層を与える．
+これは非零座標への $G$ の射影の単射性からも従う．
+葉方向の縮約が零で，葉方向に不変な形式を基本形式という．
+以下 $d^c u=-du\circ\mathsf i$ とし，$\mathsf i$ は複素構造を表す．
+\[
+ \theta=d^c\sigma-Jd\sigma,\qquad
+ \beta=\ddc\sigma
+\]
+を $G$ 値の形式とする．実際，実方向 $a\in G$ と回転方向 $\ii b$，
+$b\in G$ に対し，$\theta$ の値は $b-Ja$ である．
+従って $\theta$ は $X$ に降り，葉接空間を $G$ と同定する．
+$\beta=d\theta$ は閉じた基本 $(1,1)$ 形式となる．
+$\theta$ の実成分を葉の複素向きに合わせて対にとり，
+実 $(1,1)$ 形式 $\eta_1,\ldots,\eta_m$ で
+\[
+ \Theta=\eta_1\wedge\cdots\wedge\eta_m
+\]
+が葉の上で正の一定体積を与えるようにする．具体的には $G$ の
+複素座標で $\theta$ を書いて実部と虚部の外積を用いる．
+実際，$\theta(\mathsf i\,\cdot)=J\theta(\cdot)$ なので
+$G$ に複素構造 $J$ を入れる．$\Theta$ の外微分の各項には
+基本二形式が少なくとも一つ現れる．従って
+基本 $(2s-1)$ 形式 $\gamma$ に対して
+\begin{equation}\label{stokes}
+                  \int_X d\gamma\wedge\Theta=0
+\end{equation}
+である．基本方向の実次元は $2s$ だからである．
+
+\begin{lemma}\label{chern}
+極大面 $I$ に対し，$\beta_i$ を $\R^d$ の第 $i$ 座標でみた成分とすると
+\[
+    \int_X\bigwedge_{i\in I}\beta_i\wedge\Theta>0 .
+\]
+\end{lemma}
+\begin{proof}
+$D_i=\{z_i=0\}/\C^m$ とする．
+$\log|z_i|-\sigma_i$ は局所可積分な基本関数であり，
+Poincar\'e--Lelong の式により
+\[
+         \ddc(\log|z_i|-\sigma_i)=2\pi[D_i]-\beta_i .
+\]
+ここで $2\pi$ の $\pi$ は円周率である．
+積分で $\beta_i$ を順次 $2\pi[D_i]$ に置き換えられる．
+実際，既に交わらせた因子の上で他の座標因子は横断し，
+同じ式と \eqref{stokes} が成り立つ．後者は局所的に葉と横断座標の
+積で考えると基本カレントに対してもそのままである．
+最後に残る交わりは補集合の全座標が非零のコンパクトな一葉で，
+$\Theta$ の積分は正である．
+\end{proof}
+
+\subsection{引き戻しと位相次数}
+$n\ge0,\ L_n=\lambda^n$ とする．\eqref{lift} は各成分の各単項式が
+重み $\lambda w_i$ をもつことと同値で，$\lambda$ が実数だから
+\begin{equation}\label{big}
+ F^n(e^{u+\ii b}z)=e^{L_n(u+\ii b)}F^n(z)\qquad(u,b\in G)
+\end{equation}
+である．従って $\sigma\circ F^n-L_n\sigma$ は $X$ 上の基本関数
+$u_n$ を与え，
+\begin{equation}\label{pull}
+ (f^n)^*\beta=L_n\beta+\ddc u_n,\qquad
+ (f^n)^*\theta=L_n\theta+d^c u_n-Jdu_n .
+\end{equation}
+
+\begin{proposition}\label{top}
+$\deg f=\lambda^d$ であり，\eqref{mixed} の下界が成り立つ．
+\end{proposition}
+\begin{proof}
+最初の $s$ 個の時刻で極大面の $\beta_i$ を一つずつ，
+最後の $m$ 個で $\eta_j$ を一つずつ引き戻す．
+基本形式が既に横断方向の最高次数に達するから，
+$\theta$ の引き戻しでは $L_n\theta$ だけが寄与する．
+$\beta$ の引き戻しでは \eqref{stokes} により完全な項が落ちる．
+従って積分は補題~\ref{chern} の正数と \eqref{mixed} の右辺の積である．
+各実 $(1,1)$ 形式は上下から $\pm C\omega$ で挟めるので下界を得る．
+全ての時刻を一とすれば位相次数も得る．
+\end{proof}
+\section{多項式性と有限性}
+\begin{lemma}\label{proper}
+$F^{-1}(0)=\{0\}$ であり，$F$ は $\C^d$ の有限全射で
+$F^{-1}(U)=U$ を満たす．
+\end{lemma}
+\begin{proof}
+\proofstep{無限遠の共通零点}
+$F(0)=0$ は正の $h\in G$ と \eqref{big} より従う．
+補題の最初の主張には $P=F^d$ を使う．この反復における倍率
+$L=\lambda^d$ は命題~\ref{top} から正整数である．
+$P_i$ の各単項式 $z^b$ に対する $\sum b_j h_j=L h_i$ は
+整数係数の一次方程式だから，同時に満たす正整数解 $c_i$ がある．
+$y\in U$ を $f^d$ の正則値の上にとると，$P(z)=y$ は
+$U$ 内に $L^d$ 個の単純解をもつ．実際，主束の各ファイバーで
+$P$ は線形部 $L\Id$ のアフィン同型である．
+$y$ を一般にとり，これらの解のどの座標も零でないとしてよい．
+座標超平面の多項式による像は稠密でないからである．
+
+$z_i=\xi_i^{c_i}$ として斉次化した方程式
+\[
+        P_i(\xi_1^{c_1},\ldots,\xi_d^{c_d})=y_i T^{Lc_i}
+\]
+は $\PP^d$ のアフィン部分に既に $\prod_i Lc_i$ 個の単純解をもつ．
+無限遠に解があれば，その一点を通る同次数の一般の系に少し摂動して
+そこで横断的に交わらせ，アフィンの単純解も保てる．
+一点を指定した超曲面系はその点以外に基点がなく，そこでの一次部も
+任意なので，これは B\'ezout の定理に反する．
+よって $P^{-1}(0)=\{0\}$ であり，$F$ も同じである．
+
+\proofstep{固有性}
+$\rho(z)=\max_i|z_i|^{1/h_i}$ とおく．$\rho=1$ 上の最大・最小から
+\begin{equation}\label{propergrowth}
+     c\rho(z)^\lambda\le\rho(Fz)\le C\rho(z)^\lambda
+                      \qquad(0<c\le C)
+\end{equation}
+を得る．従って $F$ は固有で，ファイバーは有限，全射となる．
+
+\proofstep{座標部分空間}
+$\Kc$ の極小非面を $J$ とする．次を満たす $\alpha\in G$ がある．
+\begin{equation}\label{sep}
+                 \alpha_i>0\ (i\in J),\qquad
+                 \alpha_i\le0\ (i\notin J).
+\end{equation}
+実際，$\sum_{i\in J}a_i$ をある面の非負結合に書き，両辺の共通項を
+相殺する．左辺の項が一つでも消えれば，残りは互いに素な二面の
+非負結合同士の等式になる．両辺とも零で，全係数が消えるが，
+もとの右辺の台が $J$ を含むことになり矛盾する．
+$Y_J=\{z_i=0:\ i\in J\}$ とする．
+$\alpha$ による単項式の重みから $F(Y_J)\subset Y_J$ である．
+これらの和が $U$ の補集合であり，仮定と合わせて $F^{-1}(U)=U$．
+\end{proof}
+
+従って $f$ は有限正則全射で，$F$ の次数も $D$ である．
+写像の存在は次の有限条件で判定できる．
+
+\begin{proposition}\label{hall}
+$\lambda>1$ に対して \eqref{lift} を満たす多項式写像が存在する
+必要十分条件は
+\begin{equation}\label{condition}
+   \#\{j:\lambda w_j\in\textstyle\sum_{i\in I}\N w_i\}\ge |I|
+                  \qquad(\varnothing\ne I\subset[d])
+\end{equation}
+である．また，全ての一元集合が面なら，$X$ の正則自己写像 $f$ が
+このような持ち上げをもつ必要十分条件は $f^*[\pi]=\lambda[\pi]$
+である．
+\end{proposition}
+\begin{proof}
+各一元集合が面なら，主束の類の等式から構造群を $\lambda$ 倍した
+主束と引き戻し主束との同型を得る．従って等変な正則持ち上げがある．
+補集合の余次元は二以上なので Hartogs により整写像に延びる．
+正の $h$ による重みが指定されるから Taylor 展開は有限である．
+逆は主束の同型から明らかである．
+
+\eqref{condition} の必要性は，$\C^I$ に制限した式が原点以外に
+共通零点をもたないことと高さ定理による．逆に各出力に重みの合う
+全ての単項式を用いる．非零座標がちょうど $I$ である一点で消える条件は
+係数について \eqref{condition} の左辺の個数の独立な一次条件である．
+点を動かすとき一つの非零座標を $1$ に固定できる．
+実際，その座標の重みは非零であり $\Phi$ を使える．よって入射集合の
+次元は係数空間の次元未満である．有限個の $I$ を考えて，一般の
+係数なら共通零点は原点のみである．
+
+最後に，この条件から $F^{-1}(Y_J)=Y_J$ を示す．
+$J$ の変数を $x$，その他を $y$ と書く．\eqref{sep} により
+$F(x,0)$ の $J$ 外の成分は全て零である．よって
+$F_J(x,0)$ は $x=0$ 以外で消えない．
+$y$ が有界なとき $F_J(x,y)=0$ の解 $x$ は一様に有界である．
+そうでなければ正の $h$ で $\rho(x)=1$ となるよう縮小して極限を
+とると，$F_J(x,0)$ の非零の根を得る．
+ところが $F_J(x,y)=0,\ x\ne0$ なら $\exp(t\alpha)$，
+$t\to+\infty$ によって有界な $y$ と非有界な $x$ をもつ解を得る．
+これは矛盾である．この議論は補題~\ref{proper} の $F$ にも適用できる．
+\end{proof}
+
+\section{不変切片と周期点}
+\begin{lemma}\label{slice}
+連続切片 $b:X\to U$ で $Fb=bf$ を満たすものがただ一つ存在する．
+$\Gg=b(X)$ とすると $F^{-1}(\Gg)=\Gg$ であり，
+\begin{equation}\label{tube}
+       F^n(\Phi_t b(x))=\Phi_{L_n t}b(f^n x).
+\end{equation}
+\end{lemma}
+\begin{proof}
+滑らかな切片 $b_0$ をとり $Fb_0(x)=\Phi_{a(x)}b_0(fx)$ と書く．
+$b(x)=\Phi_{u(x)}b_0(x)$ への条件 $u\circ f=\lambda u+a$ は，
+有界解をただ一つもち
+\[
+                   u=-\sum_{j\ge0}\lambda^{-1-j}a\circ f^j
+\]
+である．一様収束により連続である．\eqref{tube} と補題~\ref{proper} から
+全不変性も従う．
+\end{proof}
+
+\begin{proposition}\label{period}
+\eqref{count} が成り立つ．また，極小非面の任意の和集合 $J$ に
+対して $\lambda^{d-|J|}$ は整数である．
+\end{proposition}
+\begin{proof}
+$X$ の $f^n$ 固定点は $U$ 内の $F^n$ 固定点に一対一に対応する．
+局所的な正則主束の自明化で，ファイバーの不動点方程式の線形部は
+$(L_n-1)\Id$ である．従って局所環の長さも一致する．
+
+極小非面の和集合 $J$（空集合を含む）に対する $Y_J$ は不変で，
+そこでの $F^n$ の固定点の総数は重複度込みで $L_n^{d-|J|}$ である．
+実際，$F^n(z)=c'z$，$0\le c'\le1$ の解は
+\eqref{propergrowth} によって共通のコンパクトに入り，
+各 $c'$ で有限である．個数は局所次数の保存により $c'=0$ の場合に等しい．
+原点での長さは次のように求まる．残りの座標について $F^n_i|_{Y_J}$
+は共通零点が原点だけの正則列で，$h$ に関する重みは $L_n h_i$．
+従って商環の重みごとの次元に $e^{-t\cdot\text{重み}}$ を掛けて足すと
+\[
+          \prod_{i\notin J}\frac{1-e^{-t L_n h_i}}{1-e^{-t h_i}}
+                  \xrightarrow[t\downarrow0]{} L_n^{d-|J|}.
+\]
+実重みでも各次数までの単項式は有限で，$t>0$ で絶対収束するので
+正則列の完全列による計算が使える．
+
+各極小非面 $J_0$ について，$Y_{J_0}$ の法方向の微分行列の
+第 $(i,l)$ 成分は $\alpha_l\ge L_n\alpha_i$ のときしか現れない．
+ここで $\alpha$ は $J_0$ に対する \eqref{sep} である．実際，
+$J_0$ の変数について一次の項の重みを見ればよい．
+従って法方向の微分は冪零である．和集合に対しても法空間は
+これらの法空間の直和に単射をもち，微分は冪零である．
+従って固定点での重複度は全空間で数えても同じである．
+
+以上から包除原理を適用できる．各 $Y_J$ での個数を
+\[
+ L_n^{d-|J|}=\sum_{J\subset I\subset[d]}(L_n-1)^{d-|I|}
+\]
+と展開すると，極小非面を一つも含まない $I$ だけが残る．
+\end{proof}
+\subsection{倍率の算術}
+\begin{proof}[定理~\ref{gcd} の証明]
+\proofstep{必要性}
+$\lambda^u,\lambda^v$ がともに正整数なら，
+$\lambda^{\gcd(u,v)}$ は有理数で，正の整数冪が整数だから整数である
+（$u,v$ の少なくとも一つを正とする）．
+よって $\lambda^a$ が整数となる最小の正整数 $e$ は
+命題~\ref{period} から $d$ と極小非面の全ての和集合の大きさを割る．
+包除原理によりそれらの交わりの大きさを割り，さらに各同値類の
+大きさも割る．従って $e\mid g$ である．
+
+\proofstep{同値類を一つの添字に縮める}
+各同値類から一つずつ代表をとる．代表以外の全座標を零に置いた
+$U$ の閉部分集合を $U'$ とする．極小非面は同値類の和であるから，
+全ての代表の座標が非零なら $U'$ に入る．
+もとの作用は $U'$ を保ち，自由かつ固有で商もコンパクトである．
+実部の表現は代表の上でも単射である．代表の重みを $w'_C$ と書く．
+ここで $C$ は同値類を走る．
+
+\proofstep{再び座標を増やす}
+$P=\lambda^g\in\Z$ とする．各 $C$ を $g$ 個ずつの組に分け，
+組の中で $j=0,\ldots,g-1$ と番号を付け，
+新しい重みを $c_i w'_C,\ c_i=\lambda^j$ とする．
+この作用についても扇の条件を満たすことを確認する．
+絶対値をとった象限での連続写像
+\[
+        (|z_i|)_{i\in[d]}\longmapsto
+             \left(\max_{i\in C}|z_i|^{1/c_i}\right)_C
+\]
+は $|U|$ から $|U'|$ への固有全射であり，両実作用に関して等変である．
+実際，一つの同値類の全座標の消滅が対応する一座標の消滅と同値で，
+極小非面で判定できる．コンパクトの逆像では全成分が有界で，極限は
+$|U|$ にとどまる．$|U'|$ への実作用は固有かつ余コンパクトなので，
+この性質は $|U|$ にも従う．座標回転のコンパクト性により複素作用も
+固有かつ余コンパクトであり，補題~\ref{fan} が適用できる．
+
+最後に各組で独立に
+\[
+       (z_0,z_1,\ldots,z_{g-1})\longmapsto
+                   (z_1,\ldots,z_{g-1},z_0^P)
+\]
+とすれば，同値類ごとの全消滅を保ち，\eqref{lift} が成り立つ．
+\end{proof}
+
+\begin{corollary}\label{trans}
+定理~\ref{gcd} の各倍率には，どの反復の全ての不動点も単純である
+実現がある．その場合 \eqref{count} は相異なる不動点の個数である．
+\end{corollary}
+\begin{proof}
+上の単項式写像は $g$ 回反復すると全座標の $P$ 乗である．
+$F^n$ の不動点では $F^{gn}$ の微分の固有値は $0$ か $P^n$ である．
+従って $F^n$ の微分に固有値 $1$ はなく，主束の商でも同様である．
+\end{proof}
+
+特に球面の積では極小非面が大きさ $p,q$ の二組なので
+$g=\gcd(p,q)$ である．一方，六角形の境界複体では
+各同値類は一元集合で，可能な倍率は整数に限る．
+六角形の扇から出発し，その各頂点を二個ずつに替え，極小非面を元の極小非面の頂点に
+対応する組の和とすれば，六組の上の構成によって
+$\sqrt2$ を倍率にもつ複素十次元の例が得られる．
+このとき $d=12,\ s=8,\ m=2$ であり，
+\begin{gather*}
+ d_1(f)=2,\qquad d_j(f)=2^{(j+2)/2}\quad(2\le j\le10),\\
+ \#\Fix(f^n)=(2^n-1)^6+6(2^n-1)^5+6(2^n-1)^4 .
+\end{gather*}
+最後の式は六角形における零の組の集合が空，一頂点，辺の
+いずれかであり，零でない各組に $2^n-1$ 通りあることによる．
+
+\section{混合体積の上界}
+標準 Euclid 形式を $\eu=\ddc |z|^2$ とおき，
+$B_n=(F^n)^*\eu$ とする．$K\Subset U$ はコンパクト集合を表す．
+まず二種類の評価を区別する．
+
+\begin{lemma}\label{poly}
+$F^n$ の各成分の普通の全次数は $C L_n$ 以下である．
+非負整数 $q_1,\ldots,q_d$ と可測集合 $E\subset\C^d$ で
+$|F^{q_i}z|\le R$ が全ての $z\in E$ と全ての $i$ で成り立つなら
+\[
+      \int_E B_{q_1}\wedge\cdots\wedge B_{q_d}
+                  \le C_R\prod_i L_{q_i}.
+\]
+\end{lemma}
+\begin{proof}
+次数は正の $h$ で測れば直ちに従う．
+積を展開すると，それぞれの $F^{q_i}$ から一つずつ成分を選んだ
+写像による Euclid 体積の引き戻しの和である．
+一般の値の逆像の個数を B\'ezout で抑え，変数変換すればよい．
+階数の足りない項は零である．
+\end{proof}
+
+\begin{lemma}\label{psh}
+$K\Subset U$ 上，$F^n$ の各成分が零でない点で
+\begin{equation}\label{potential}
+  (F^n)^*\pi^*\omega\le C_K L_n^2\ddc v_n,\qquad
+  v_n(z)=\sum_j |F^n_j(z)|^{2/L_n}.
+\end{equation}
+$v_n$ は $\C^d$ の各コンパクト集合で一様有界な非負多重劣調和関数である．
+\end{lemma}
+\begin{proof}
+\eqref{propergrowth} の反復より
+$\log^+\rho(F^n z)\le L_n(\log^+\rho(z)+C')$ なので有界性が従う．
+$z=\Phi_t b(x)\in K$ とすると $t$ は有界である．点 $F^n z$ を
+係数 $c_j=\exp(-L_n w_j(t))$ の対角変換で $\Gg$ 上に戻す．
+$\pi^*\omega$ はこの変換で不変なので，この一点での評価に
+$c_j$ の微分は現れない．従って $P_j=F^n_j$ と書けば
+\[
+   (F^n)^*\pi^*\omega\le C\sum_j |c_j|^2\,\ii\,dP_j\wedge d\bar P_j .
+\]
+$|c_j P_j|$ も $|c_j|^{1/L_n}$ も一様に有界であるから
+$|c_j|\le C_K |P_j|^{1/L_n-1}$．これが \eqref{potential} を与える．
+\end{proof}
+
+\begin{proof}[定理~\ref{dyn} の証明の完了]
+$t=n_s$ とし，$s=0$ のとき $t=0$ とする．
+\[
+    E_t=\{\Phi_v b(x):x\in X,\ |v|\le L_t^{-1}\}
+\]
+とおく．$E_t$ と $F^j(E_t)$，$0\le j\le t$ は固定したコンパクト
+$K\Subset U$ に入る．また $F^t$ は各ファイバーでこの小球を
+パラメータの単位球に移す．そこでの $\eu^m$ の積分は
+$\Gg$ のコンパクト性と自由性から正の一様下界をもつ．
+従って $X$ 上の任意の非負な最高次形式 $\nu$ に対し
+\begin{equation}\label{fiber}
+        \int_X\nu\le C\int_{E_t}\pi^*\nu\wedge B_t^m .
+\end{equation}
+切片は連続だが，ここで使うのは滑らかな局所自明化での
+ファイバー積分だけである．
+
+$\nu$ を \eqref{mixed} の被積分形式とする．
+最初の $s$ 個には $K$ 上 $\pi^*\omega\le C\eu$ を使い，
+残りには点 $F^t z\in K$ で補題~\ref{psh} を使う．
+$q_i=n_i-t$（$i>s$）と書くと右辺は定数倍を除いて
+\begin{equation}\label{int}
+ \left(\prod_{i>s} L_{q_i}^2\right)
+ \int_{E_t}
+ \underbrace{B_{n_1}\wedge\cdots\wedge B_{n_s}\wedge B_t^m}_{S}
+                  \wedge\bigwedge_{i>s}\ddc(v_{q_i}\circ F^t)
+\end{equation}
+で抑えられる．この段階では成分の零集合を除いた開集合で積分する．
+これで元の滑らかな体積は変わらない．
+
+最後の積分を
+\begin{equation}\label{cln}
+          C\int_{\{|z|,|F^t z|\le R\}} S\wedge(\eu+B_t)^m
+\end{equation}
+で抑える．実際，$K\times K$ のまわりに固定した $m$ 段の
+カットオフをとり，$(z,F^t z)$ で引き戻す．各関数は一つ前の
+台の上で一，最も外では両変数のノルムが $R$ 以下とし，
+その $\ddc$ は上下から $\pm C(\eu+B_t)$ で挟める．
+$v_q$ は各 $|P_j|^{2/L_q}$ を
+$(|P_j|^2+\epsilon)^{1/L_q}$ に替えて滑らかにし，
+$\epsilon\in(0,1)$ によらず半径 $R$ の球で有界である．
+$S$ と他の二形式は正で閉じているから，カットオフに $\ddc$ を移し，
+一つずつ積から外せる．Fatou の補題で \eqref{cln} が従う．
+
+\eqref{propergrowth} の下界を逆向きに用いると，
+\eqref{cln} の領域では全ての $0\le j\le t$ に対し $|F^j z|$
+が一様に有界である．従って補題~\ref{poly} で \eqref{cln} は
+$C L_{n_1}\cdots L_{n_s} L_t^{2m}$ 以下となる．
+\eqref{int} の前の因子と合わせればちょうど \eqref{mixed} を得る．
+時刻を $0,n$ に限って力学次数の式が従い，命題~\ref{top}，
+補題~\ref{proper}，命題~\ref{period} と合わせて定理を得る．
+\end{proof}
+
+\section{多項式型写像の平衡測度}
+$R$ を十分大きくとり
+$V=\{\rho<R\},\ W=F^{-1}V$ とおく．$V$ は凸な多重円板で，
+\eqref{propergrowth} より $W\Subset V$ である．
+実作用 $\exp(-th)$，$t\ge0$ で縮められるので $W$ は連結である．
+従って $F:W\to V$ は次数 $D$ の多項式型写像となる．
+$\Gg\subset W$ としてよい．
+
+\begin{lemma}\label{star}
+\cite[第2.1節，補題2.1.6]{mdDS} の意味の力学的 $*$ 次数は
+$d_p^*(F)\le\lambda^p$ を満たす．
+\end{lemma}
+\begin{proof}
+充填 Julia 集合の相対コンパクトな近傍 $V_1\Subset V_2\Subset V$
+を固定する．$V_2$ 上で質量一以下の正閉 $(d-p,d-p)$ カレント $S$
+について $(F^n)_* S$ の $V_1$ での質量を評価する．十分大きい $n$ で
+$F^{-n}(V_1)$ は $V_2$ の固定したコンパクトに含まれる．
+$\psi=\log(1+|z|^2)$ とすれば $V$ 上 $\eu\le C\ddc\psi$ であり，
+$L_n^{-1}\psi\circ F^n$ は \eqref{propergrowth} により
+$V_2$ で一様有界である．従って質量は
+\[
+  C L_n^p\int_{F^{-n}(V_1)}
+           S\wedge(\ddc(L_n^{-1}\psi\circ F^n))^p
+        \le C' L_n^p .
+\]
+最後は \eqref{cln} と同じ部分積分で，今度は $V_2$ 内の
+固定したカットオフでよい．$S$ について上限をとり主張を得る．
+\end{proof}
+
+特に $d_{d-1}^*(F)<D$ である．
+\cite[定理2.2.1，2.4.1，2.4.5]{mdDS} により，
+$V$ 内の密度をもつ確率測度の $F^n$ による引き戻しを $D^n$ で割ると
+全不変な平衡測度 $\widetilde\mu$ に弱収束する．これはエントロピー
+$\log D$ をもち，多重劣調和関数を積分できる．
+初期測度の台を $\Gg$ の小近傍内に選べば，\eqref{tube} により
+正規化引き戻しの台は $\Gg$ に近づく．従って
+\begin{equation}\label{meas}
+       \supp\widetilde\mu\subset\Gg,\qquad
+       \mu=\pi_*\widetilde\mu,\qquad b_*\mu=\widetilde\mu .
+\end{equation}
+$X$ 上の滑らかな確率体積を，$\pi$ に沿う積分で得られるように
+上の初期測度を選べる．任意のファイバー上の点の逆像は，
+重複度込みでその底の点の逆像と一対一に対応する．
+従って $X$ 上の同じ極限は $\mu$ であり，定理~\ref{dyn} と
+\cite[定理1.1]{ceVu} から Vu の測度に一致する．
+この測度は固有な解析集合に質量を与えない．また
+\cite[定理2.1.4]{mdDS} より充填 Julia 集合上のエントロピーは
+$\log D$ である．$\Gg$ 上の共役と \eqref{meas} により
+$\hv(f)=h_\mu(f)=\log D$ が従う．
+\section{逆像と周期点の等分布}
+\subsection{例外の代数性}
+\cite[定理2.3.3]{mdDS} によれば，ある固有な解析集合 $E\subset V$ が
+存在し，$F^{-1}E\subset E$ で，$y\in V$ に対して
+\begin{equation}\label{bad}
+ D^{-n}(F^n)^*\delta_y\ \text{が }\widetilde\mu\text{ に収束しない}
+                \quad\Longleftrightarrow\quad
+                 y\in\bigcup_{j\ge0}F^j(E)
+\end{equation}
+となる．右辺は $V$ 内で定義される反復の像である．
+本稿では $V$ の外にも $F$ が定義されている．
+
+正の $h=\Rea w(t_0)$ を次の条件も満たすように選び直す．
+相異なる二つの単項式の複素線形形式としての重みが異なるとき，
+$h$ での実重みも異なるとする．可算個の実超平面を避ければよい．
+$\rho,V$ はこの選択で作り直してよい．
+\[
+ Z=\{z\in\C^d:\Phi_{-u t_0}z\in E
+                      \text{ が全ての十分大きな実数 }u\text{ で成り立つ}\}.
+\]
+
+\begin{lemma}\label{alg}
+$Z$ は $\Phi$ で不変な真の代数的部分集合で $F^{-1}Z=Z$ である．
+\end{lemma}
+\begin{proof}
+原点の近くでの $E$ の定義関数の Taylor 展開を重みごとに分ける．
+各部分は多項式である．
+$\Phi_{-u t_0}z$ で値が恒等的に消えれば，$z$ で各部分が消える．
+実際，消えない部分があれば実重みの最小のものをとり，対応する
+指数関数で割ると，残りは $u\to\infty$ で零になる．これは正の
+$h$ と Taylor 級数の絶対収束から従う．
+逆も明らかなので，$Z$ はこれらの多項式の共通零集合である．
+少なくとも一つは非零であり，重みごとに分けたので $\Phi$ で不変である．
+
+$F\Phi_{-u t_0}=\Phi_{-\lambda u t_0}F$ と $F^{-1}E\subset E$ から
+$F^{-1}Z\subset Z$．代数集合の減少列 $F^{-n}Z$ は停止するので，
+全射性から $F^{-1}Z=Z$ となる．
+\end{proof}
+
+$\pi^{-1}B=Z\cap U$ により $B$ を定める．
+局所正則切片によって $B$ は固有な解析集合で，$f^{-1}B=B$ である．
+従って $x\in B$ なら $\mu(B)=0$ より逆像の測度は $\mu$ に収束しない．
+
+逆に $x$ に対し収束が成り立たないとする．$z=b(x)$ とすると，
+各実数 $u\in[0,1]$ について $\Phi_{-u t_0}z\in V$ も
+\eqref{bad} の左辺を満たす．実際，その全逆像は \eqref{tube} により
+$U$ 内の固定したコンパクトに入り，$\pi$ で写すと重複度を保って $x$ の全逆像を得る．
+よって各 $u$ についてある $j\ge0$ と $y\in F^{-j}z$ により
+$\Phi_{-u t_0/L_j}y\in E$ となる．$y$ は全て $\Gg$ に入る．
+候補は可算個だから，一つの組 $(j,y)$ についてこの条件が集積する．
+曲線は全ての実数 $u\ge0$ で $V$ に入り，
+解析的延長によりその全てで $E$ に入る．
+従って $y\in Z$ であり，$z\in Z,\ x\in B$ を得る．
+任意の固有な全不変解析集合の点はやはり収束しないので
+全て $B$ に入る．これで定理~\ref{entropy} (1) が従う．
+
+\subsection{反発的周期点}
+\cite[定理2.3.2]{mdDS} を適用すると，
+$\supp\widetilde\mu$ 上の $F^n$ の反発的不動点の数え上げ測度を
+$D^n$ で割ったものは $\widetilde\mu$ に収束する．
+命題~\ref{period} の対応で微分の固有値は
+主束方向の $L_n$ が $m$ 個加わるだけなので，
+これらは $f^n$ の反発的不動点と対応する．
+\eqref{count} は $D^n+O(\lambda^{(d-1)n})$ であり，
+反発点で重複度は一だから，他の点の総重複度は $o(D^n)$ である．
+$n$ の真の約数の最小周期をもつ相異なる点は
+$O(\sum_{j\le n/2}D^j)$ 個である．
+従って定理~\ref{entropy} (2) の両方の収束が従う．
+
+\section{最大エントロピー測度の一意性}
+多項式型写像の大きい位相次数のもとでの一意性は
+\cite[第1節]{mdBBR} にも記載されている．
+ここでは \cite[定理1.7.11 の証明]{mdDS} の逆像の枝を数える議論を，
+本稿で必要な場合について示す．特に，枝のラベルを付けられない
+領域を軌道が通ることを許す．
+
+$\nu$ を $\Gg$ 上のエルゴード的不変確率測度で
+$h_\nu(F)=\log D$ のものとする．
+$Y\subset\Gg$ が正の $\nu$ 測度をもてば，長さ $n$ の軌道での
+最大距離に関する $Y$ の分離数の指数増大率は，
+分離距離を零に近づけた極限で少なくとも $\log D$ である
+\cite[定理1.7.7]{mdDS}．
+
+\begin{lemma}\label{small}
+$\nu$ は $\C^d$ の固有な代数集合に質量を与えない．
+\end{lemma}
+\begin{proof}
+次元 $l<d$ の既約代数集合 $H$ から写す長さ $n$ の軌道のグラフ
+\[
+              z\longmapsto(z,Fz,\ldots,F^{n-1}z)
+\]
+の体積を，各成分のノルムが固定した $R$ 以下の領域で考える．
+補題~\ref{poly} と同じ計算で $C_H n^l\lambda^{l n}$ 以下となる．
+実際，展開した各項は $l$ 個の多項式による引き戻しで，
+一般ファイバーの個数は次数の積の $\deg H$ 倍以下である．
+グラフの各点を中心とする半径 $\epsilon$ の Euclid 球内の
+複素 $l$ 次元の体積は，複素解析集合の体積単調性により
+$c_l\epsilon^{2l}$ 以上である．この定数は周囲の次元に依存しない
+\cite[定理1.7.1 の証明]{mdDS}．
+$\Gg$ 内の軌道の $2\epsilon$ 分離集合には互いに素なこのような球を
+置ける．$R$ を $\Gg$ より十分大きく選べば，分離数の指数増大率は
+$l\log\lambda$ 以下となる．
+\end{proof}
+
+従って $\nu$ は $Z$ にも $F$ の臨界値集合にも質量を与えない．
+$F^*\nu=D\nu$ なら前節の逆像の収束を積分して
+$\nu=\widetilde\mu$ である．ここで $F^{-1}\Gg=\Gg$ と共役を使う．
+
+\begin{lemma}\label{branch}
+$F^*\nu\ne D\nu$ なら，$F$ が単射で微分が可逆な開集合 $O$ があり，
+$\nu(O)>1/D$ となる．
+\end{lemma}
+\begin{proof}
+$F_*\nu=\nu$ なので，$F$ のファイバーでの条件付き確率をとる．
+ほとんど全てのファイバーは $D$ 点で，条件付き確率が一様でない
+ものが正の測度で存在する．各ファイバーで最大の確率をもつ点を
+一つ選べば，その確率の積分は $1/D$ より大きい．
+正則値の開集合を可算個の逆枝のある開集合で覆い，
+順番に差をとり，枝を番号付けして選択を可測にできる．
+このように選んだ像のコンパクト部分集合 $C$ で
+$\nu(C)>1/D$ とできる．$F$ は $C$ 上単射で各点の近くで
+双正則だから，$C$ の十分小さい開近傍でも単射である．
+さもなければ同じ像をもつ二点の列から極限をとり，
+単射性か局所単射性に反する．
+\end{proof}
+
+$1/D<\sigma<\nu(O)$ として $\nu(O')>\sigma$ となる
+$O'\Subset O$ をとる．エルゴード定理から，ある $n_0$ と
+$\nu(Y)>0$ なる $Y\subset\Gg$ で，$n\ge n_0$ なら
+どの $Y$ の点も最初の $n$ 回のうち $\sigma n$ 回以上 $O'$ に入る．
+そこで全空間の軌道グラフのうち各成分が有界で，$O$ に
+$\sigma n$ 回以上入る部分の体積を評価する．
+
+$1/D<\sigma'<\sigma$ とし，$\theta<1$ を十分 $1$ に近くとり，
+$q=\lfloor\theta n\rfloor$ とする．十分大きい $n$ で，
+最初の $q$ 回に $\sigma' q$ 回以上 $O$ に入る．
+ほとんど全ての終点について，長さ $q$ の逆像を一様に選ぶと，
+逆に一歩進むごとに $O$ 内の点を選ぶ条件付き確率は高々 $1/D$ である．
+よって該当する逆像数は $D^q e^{-\delta q}$ 以下になる．実際，
+訪問数を $M$ とすると
+\[
+ \Pr(M\ge\sigma' q)\le e^{-a\sigma'q}
+             \mathbb E e^{aM}
+     \le \left(e^{-a\sigma'}(1+(e^a-1)/D)\right)^q
+\]
+で，小さな $a>0$ で括弧内が一未満である．
+
+グラフの体積を展開した各項を時刻 $j_1,\ldots,j_d$ で表す．
+一つでも $q$ 未満なら，補題~\ref{poly} で
+$C\lambda^{(d-1)n+q}$ 以下．全て $q$ 以上なら，
+$F^q$ による変数変換と逆像数の評価を使い，
+やはり同補題で
+\[
+         C D^q e^{-\delta q}\lambda^{d(n-q)}=C D^n e^{-\delta q}
+\]
+以下となる．項数は高々 $n^d$ である．
+$Y$ の軌道のまわりには $O'\Subset O$ によって，
+前と同様に分離集合に対応する固定半径の球を置ける．
+従って分離数の指数増大率は $\log D$ 未満となり矛盾である．
+これで $\nu=\widetilde\mu$ が従う．エントロピーのエルゴード分解により
+一意性を得る．
+\section{台と Lyapunov 指数}
+\subsection{大きいエントロピーをもつ測度}
+\cite[(2.2)--(2.3)，定理3.5]{mdBBR} では，
+正規化した逆像の平均作用素 $\Lambda=D^{-1}F_*$ の
+多重調和関数に対する収束率 $\gamma_0$ を使う．
+すなわち，$V$ 上の多重調和関数の任意のコンパクト族について
+\[
+      \sup_V\left|\Lambda^n\psi-\int\psi\,d\widetilde\mu\right|
+                         \le C\gamma^n
+\]
+となる $0<\gamma<1$ の下限である．
+本稿の場合は $\gamma_0=0$ である．
+
+実際，$V$ は多重円板なので $\psi$ は原点で虚部を零とした
+正則関数の実部である．これらの正則関数も内側の任意の多重円板で
+一様有界である．これは多重調和関数の内点微分評価と積分から従う．
+単項式 $z^\alpha$ の $F^n$ によるトレース
+$\sum_{F^n z=y} z^\alpha$ は重複度を含めると $y$ の正則関数である．
+\eqref{big} から $h$ での重みは $\langle h,\alpha\rangle/L_n$ なので，
+\[
+                0<\langle h,\alpha\rangle<L_n\min_i h_i
+\]
+なら原点での展開に現れうる単項式がなく，トレースは恒等的に消える．
+従って平均には定数項以外は普通の全次数
+$L_n\min h_i/\max h_i$ 以上の項だけが寄与する．
+$F^{-n}V\subset W\Subset V$ であるから Taylor 級数の尾部の評価により
+$\sup_V|\Lambda^n\psi-\psi(0)|\le C e^{-cL_n}$ となる．
+全不変性から $\psi(0)=\int\psi\,d\widetilde\mu$ である．
+従って同文献の閾値 $\max\{d_{d-1}^*(F),\gamma_0 D\}$ は
+補題~\ref{star} により $\lambda^{d-1}$ 以下となる．
+エルゴード測度を $b$ で移し，同定理を適用すれば
+定理~\ref{entropy} (3) を得る．
+
+\subsection{指数の評価}
+\cite[定理2.4.2]{mdDS} によれば $\widetilde\mu$ の全ての複素
+Lyapunov 指数は $\frac12\log(D/d_{d-1}(F))$ 以上である．
+ここで使うのは多項式型写像の次数であり，
+$d_{d-1}(F)\le d_{d-1}^*(F)\le\lambda^{d-1}$ である．
+微分の可積分性と逆の対数の可積分性は，コンパクト性と Jacobian の
+絶対値の対数の可積分性による．$\Gg$ 上で $d\pi$ による商をとると
+$df$ となるので，商の全ての指数も $\frac12\log\lambda$ 以上である．
+実際，各点での商ノルムは一様に $X$ の計量と同値で，
+積の最小特異値は商で小さくならない．切片 $b$ の微分は使わない．
+
+次に
+\[
+ H=\{v\in\R^d:\ \textstyle\sum c_i v_i=0
+       (\forall c\in\Z^d,\ \textstyle\sum c_iw_i=0)\}
+\]
+とおく．$G\subset H$，$\dim_\R H=r$ である．
+$F^d$ の倍率 $D$ は整数だから，各単項式の指数から出力座標の
+単位ベクトルの $D$ 倍を引くと重みの整数関係となる．よって
+\begin{equation}\label{tor}
+                 F^d(e^v z)=e^{D v} F^d(z)
+                       \qquad(v\in H_\C).
+\end{equation}
+全座標が非零な $z$ の上で $v\mapsto(v_i z_i)_i$ を $d\pi$ で写すと
+\[
+         H_\C/w(\C^m)\lhook\joinrel\longrightarrow T_{\pi z}X
+\]
+を得る．$\Gg$ 上でこの線形写像のノルムは一様有界，
+最小特異値は $c\min_i |z_i|$ 以上である．実際，商をとる前に
+対角行列の最小特異値で下から抑え，$d\pi$ はその作用方向の
+商上で一様同型である．$\log|z_i|$ は $\widetilde\mu$ に関して可積分なので
+ほとんど至るところ
+\[
+         \lim_{n\to\infty} n^{-1}\log\min_i |(F^n z)_i|=0
+\]
+である．これは任意の $\epsilon>0$ について負の対数が
+$n\epsilon$ を超える事象の確率が可和であることによる．
+従って \eqref{tor} を微分し反復すると，上の $r-m$ 次元部分空間の
+全ての非零ベクトルの指数が $\log\lambda$ になる．
+Oseledets の濾過でこの指数の商にこの部分空間が単射で入る．
+以上で定理~\ref{entropy} の証明が完了する．
+
+\section{倍率の根と周期点数の保存}
+\begin{proof}[定理~\ref{delay} の証明]
+各添字を $k$ 個ずつに替え，極小非面を元の極小非面の全コピーの
+和として $\Kc_{[k]}$ を作る．座標を $k$ 列の $d$ 次元ベクトル
+$z^{(0)},\ldots,z^{(k-1)}$ とし，第 $j$ 列での重みは
+$c^j w$，$c=\lambda^{1/k}$ とする．
+定理~\ref{gcd} の証明と同じ，各添字で $k$ 個の絶対値の
+$1/c^j$ 乗の最大をとる写像により，商は再び所要の条件を満たす．
+対応する開集合，商射を $U_{[k]},\pi_{[k]}$ と書く．
+\[
+        F_{[k]}(z^{(0)},\ldots,z^{(k-1)})
+          =(z^{(1)},\ldots,z^{(k-1)},F(z^{(0)}))
+\]
+は倍率 $c$ で等変である．極小非面 $J$ での禁止条件は
+全ての列が同時に $Y_J$ に入ることで，
+$F^{-1}Y_J=Y_J$ より $F_{[k]}$ は $U_{[k]}$ を保つ．
+位相次数は $c^{kd}=D$ である．
+
+\eqref{count} を新しい複体に適用する．全てのコピーが零になる
+添字の集合を $I$ とすれば $I\in\Kc$ で，残りの各添字の寄与は
+\[
+           \sum_{a=0}^{k-1}\binom{k}{a}(c^n-1)^{k-a}
+                            =\lambda^n-1 .
+\]
+よって和は元の式に等しい．
+
+$\Gg^k\subset U^k\subset U_{[k]}$ で $\pi_{[k]}$ は単射である．
+実際，各列を $\pi$ で写した値は主束の作用で変わらず，$\Gg$ 上で
+各列を復元する．従って $\pi_{[k]} b^{\times k}$ は $X^k$ を
+新しい商に埋め込み，この上での写像は
+$(x_0,\ldots,x_{k-1})\mapsto(x_1,\ldots,x_{k-1},f(x_0))$ である．
+$\mu^{\otimes k}$ は不変で，$k$ 回反復でエントロピー $k\log D$，
+従って一回で $\log D$ を与える．定理~\ref{entropy} の一意性により
+主張が従う．
+\end{proof}
+
+例えば六角形の境界複体で各座標の二乗から出発すると，
+上の構成で複素次元 $6k-2$，位相次数 $64$ を得る．
+全ての固定点は系~\ref{trans} の証明により単純であり，
+固定点数は $k=2$ で示した式のままで，最初の三つは
+$13,2673,232897$ である．
+
+\section{算例と境界}
+\begin{proposition}\label{power}
+各整数 $\lambda\ge2$ に対し $F_i=z_i^\lambda$ とすると，
+$\mu$ は単位円の積 $(S^1)^d$ の Haar 確率測度を
+$\pi$ で写したものである．一つでも $\{i\}\in\Kc$ があれば
+定理~\ref{entropy} (3) の厳密不等号は等号に変えられない．
+\end{proposition}
+\begin{proof}
+単位円の積に制限した $\pi$ は $\Rea w$ の単射性から単射で，
+このトーラスの像では写像は各角度を $\lambda$ 倍する．
+等分割から Haar 測度のエントロピーは $d\log\lambda$ であり，
+一意性を適用できる．
+$\{i\}\in\Kc$ なら $z_i=0$，残りの座標の絶対値が全て一の
+トーラスも，対応する作用の自由性により単射で写る．
+このトーラス上の Haar 測度はエルゴード的でエントロピー
+$(d-1)\log\lambda$ をもち，その像は $\supp\mu$ と交わらない．
+\end{proof}
+
+\begin{proposition}\label{generic}
+$r=d$ なら $\supp\widetilde\mu$ は絶対値を固定した実 $d$ 次元トーラスで，
+$\widetilde\mu$ はその Haar 確率測度である．
+\end{proposition}
+\begin{proof}
+\eqref{tor} により $F^d_i=c_i z_i^D$，有限性から $c_i\ne0$ である．
+$|z_i|=|c_i|^{-1/(D-1)}$ であるトーラス上の写像は角度の
+$D$ 倍と平行移動の合成である．
+このトーラスの像での Haar 測度は $f^d$ の最大エントロピー測度に
+なる．$\mu$ も $f^d$ について最大なので一意性から両者は一致する．
+さらに \eqref{tube} から，$F^d$ の全ての正の反復が $U$ の
+固定したコンパクトに入る点は $\Gg$ に入る．
+\end{proof}
+
+$s>0$ なら $\Gg$ は実次元 $2N=d+s$ なので，
+命題~\ref{generic} の測度の台は $\Gg$ の真部分集合である．
+球面の積では，たとえば
+\[
+       (w_1,w_2,w_3,w_4)=(1,\sqrt2,\ii,\sqrt2\,\ii),\qquad
+       F=(z_2,z_1^2,z_4,z_3^2)
+\]
+に対し $\lambda=\sqrt2,\ D=4$ となる．
+力学次数は $1,2,2\sqrt2,4$，固定点数は $(2^n-1)^2$，
+複素 Lyapunov 指数は三つとも $\frac12\log2$ である．
+$F^2$ は各座標の二乗なので，$B$ は少なくとも一つの座標が
+零になるところの像である．実際，全座標が非零なら
+二乗の反復による逆像は単位円の積の上で等分布し，零座標があれば
+その座標が零のままである．
+
+\paragraph{有限検算}
+付属の \texttt{scripts/moment\_dynamics.py} は，$p$ 角形で各添字を
+$k$ 個に替えた $(p,k)=(6,2),(6,3),(8,2),(4,4)$ に対して，
+零座標の許される集合を全列挙する．\eqref{count} を $L_n$ の
+多項式として展開し，もとの多項式に $L_n^k$ を代入した式と整数係数を
+比較した．さらに元の倍率を二として，最小周期 $1$ から $25$ までの
+軌道の個数が非負整数になることを照合した．これらは一般の証明に
+用いていない．
+
+\footnotesize
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}

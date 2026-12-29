@@ -1,6 +1,6 @@
 # $S^3\times S^3$ 上の正則体積形式と変形
 
-2026-12-30 / v1.53　[研究方針](research/PLAN.md)・[研究ノート](research/NOTES.md)・[作業指示](AGENTS.md)・[文献](papers/references.bib)
+2026-12-30 / v1.54　[研究方針](research/PLAN.md)・[研究ノート](research/NOTES.md)・[作業指示](AGENTS.md)・[文献](papers/references.bib)
 
 正則な標準束が自明な $M_1$ の双正則同型類と変形同値類を分類する。$M_1=S^3\times S^3$、$M_N=\#_N(S^3\times S^3)$ とする。問題 C は $M_1$ 上で標準束自明かつ $\partial\bar\partial$ 補題を満たす複素構造の存在問題である。 代数次元が正なら問題 C の解にはならない。構成稿の公表、正の代数次元の分類と実現、代数次元零での存在問題を独立の課題として進める。
 
@@ -59,6 +59,8 @@
 **曲面の半次数と同時有限生成**　[半次数稿 定理1.1–1.3・系1.4・命題6.1、7.1](papers/surface-degrees.tex)。正規アフィン曲面の非負の半次数で各々の環が有限生成なら、有限個の上界を独立に課した多重次数環も有限生成。任意標数で二変数多項式環への多項式代入による非負の重み付き次数に適用できる。複素三変数では次数二の有限平坦射でも破れる。写像稿の多項式作用の範囲で、全切断環が有限生成でない最小の複素次元は五である。五以上では次元を固定して球面の組を動かし、同じ切断環と標準束をもつが相互の非定数写像がない例を得た。研究草稿。
 
 **有限生成でない反標準環**　[反標準環稿 定理1.1–1.2・命題4.2・定理6.1・系6.2](papers/anticanonical-rings.tex)。$S^3\times S^7$ 上で $\operatorname{Pic}=\mathbb C$、有効半群 $\mathbb N+i\mathbb N$、代数次元三の例を構成した。$h^0(-kK)=4k^3+6k^2+3k+1$ で、最小斉次生成元は次数一で14個、二で3個、以後は各次数で2個。射影スペクトルは一点を除き有限型で、その有限型の部分には直線に沿う横断型 $A_2$ の特異点がある。有効指標 $a+ib$ の切断環が有限生成でないのは $0<a\le2b$ のときに限る。全ての安定基点集合も求めた。研究草稿。計算は有限範囲の検算。
+
+**複素モーメントアングル多様体の力学**　[力学稿 定理1.1–1.2・系1.3・定理1.4–1.5](papers/moment-dynamics.tex)。開集合を $\mathbb C^m$ で割る構成で、作用の時間を $\lambda>1$ 倍する多項式写像の第 $j$ 力学次数は $\lambda^{j+\min(j,m)}$。最大エントロピー測度は一意で、逆像の等分布の例外集合、固定点数と反発周期点の等分布を得る。単体複体ごとに可能な倍率を決定し、全固定点数とエントロピーを保つ高次元化を与えた。Calabi–Eckmann 稿の次数二以上の自己写像全てに適用できる。
 
 **球面の積の有理型写像**　[Calabi–Eckmann 稿 定理1.1–1.5・命題5.1–5.2](papers/calabi-eckmann.tex)。二つの奇数次元球面の積の対角作用に可換な多項式の冪零部分を許す。代数次元の式を求め、Akao の命題2(3) の印刷式に対する反例を示した。同次元の商の間の非定数有理型写像は有限正則で、次数一より大きな自己写像が存在するのは冪零部分が零のときに限る。通常の $S^3\times S^3$ の小変形では全有効因子の延長に必要な最小被覆の次数はちょうど 1、2、4。球面の次元を動かせば二次元の底の芽で任意の有限群を実現できる。標準束は非自明で、構成稿とは別の複素構造を扱う。研究草稿。
 
@@ -221,6 +223,7 @@ latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/compact-periods.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/link-monodromy.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/divisor-lattices.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/calabi-eckmann.tex"
+latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/moment-dynamics.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/anticanonical-rings.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/surface-degrees.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/ratio-matrices.tex"
@@ -270,6 +273,7 @@ python3 scripts/five_reflections.py --start 10000 --through 10099
 python3 scripts/cubic_periods.py
 python3 scripts/anticanonical_rings.py --through 6
 python3 scripts/ratio_matrices.py
+python3 scripts/moment_dynamics.py
 python3 scripts/nonfinite_intersections.py --through 4
 python3 scripts/reflection_bounds.py
 python3 scripts/angle_change.py
@@ -307,6 +311,7 @@ python3 scripts/zero_dimension.py
 | [affine_e8.py](scripts/affine_e8.py) | 二重・三重稿 §§4,6,10。拡大 $E_8$ の部分図、巡回群での指標、メリディアンと基底、重複度の交換。Python 3.8 以上の標準ライブラリのみ |
 | [elliptic_fields.py](scripts/elliptic_fields.py) | 固定商稿 §6 の35例を島田・張の表2と小平型からの上界に照合。Python 3.8 以上の標準ライブラリのみ |
 | [elliptic_cm.py](scripts/elliptic_cm.py) | 分類稿定理 9.10・系 9.11 の小平型の整数列挙。Python 3.8 以上の標準ライブラリのみ |
+| [moment_dynamics.py](scripts/moment_dynamics.py) | 力学稿 §§4、10–11。多角形の四例で全ての面を列挙し、固定点数の多項式と周期25までの軌道数の整合性を整数で検算。Python 3.8 以上の標準ライブラリのみ |
 | [ratio_matrices.py](scripts/ratio_matrices.py) | 座標比稿 §§3–7。62個の小行列式、36例の核と座標比の相違を保つ摂動、90例の指定階数を有理数で検算。Python 3.8 以上の標準ライブラリのみ |
 | [nonfinite_intersections.py](scripts/nonfinite_intersections.py) | 交わり稿 §§2–3、6–7。有理数体と八つの素体で局所条件の280行列と積の階数を検算。11の素体で三次曲線束の基点の条件、整数で1000本の切断の交点を照合。Python 3.8 以上の標準ライブラリのみ |
 | [anticanonical_rings.py](scripts/anticanonical_rings.py) | 反標準環稿 §§2–5。実次数72まで導分の核の各二重次数を直接計算。反標準束の $l$ 乗の切断環の第 $k$ 次で $lk\le6$ の積の階数と最小生成元の個数を照合。Python 3.8 以上の標準ライブラリのみ |
