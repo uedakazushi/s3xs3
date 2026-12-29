@@ -1,0 +1,704 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{\par\addvspace{0.5\baselineskip}%
+  \noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Hom}{\operatorname{Hom}}
+
+\newcommand{\OO}{\mathcal O}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\MC}{\mathcal C}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\oo}{\mathfrak o}
+\newcommand{\dd}{\mathbf d}
+\title{\texorpdfstring{球面の積の支配関係と階数三の整数表現\\
+\large 不変サイクルがない場合の格子の比較と同種写像の延長}
+{球面の積の支配関係と階数三の整数表現}}
+\author{}
+\date{2026年12月30日\quad v1.0\quad 研究草稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+標準束自明，代数次元正の $S^3\times S^3$ の間の支配的有理型写像を調べる．
+代数的簡約のファイバーの台が全て既約で，
+一般トーラスの一次ホモロジーに大域不変元がない場合を扱う．
+一つの多様体から出発し，写像を順逆にたどって得られる同型類と
+それらの間の全ての写像を，階数三の格子の有限個の比較に帰着する．
+周期の存在を判定し直す必要はない．
+正規交叉と加法型での延長を，それぞれ単項式のグラフと
+楕円曲面上の加法群主束を用いて構成する．
+素数ごとの半順序の直積をとり，最後に高々一つの対合で割ればよい．
+\end{abstract}
+
+\section{主結果}
+次の条件を満たす連結コンパクト複素三次元多様体を考える．
+\begin{equation}\label{class}
+       X\simeq_{\mathrm{diff}} S^3\times S^3,\qquad
+                 K_X\simeq\OO_X,\qquad a(X)>0 .
+\end{equation}
+代数的簡約 $f:X\to C=\PP^1$ の正則値の集合を $U=C\setminus S$，
+$\pi=\pi_1(U)$，一般トーラスの整数一次ホモロジーの局所系を $B$ と書く
+\cite[定理9.1，9.22]{eqClassification}．本稿の仮定は
+\begin{equation}\label{irr}
+          f\text{ の全てのファイバーの台が既約},\qquad
+                         B^\pi=0
+\end{equation}
+である．$B_\pi=\Z$ の規格化された商を $v$ として $K=\ker v$ とおく．
+$K$ は階数三である．以下，格子を区別するときは
+$K_X,K_Y$ もこの核を表し，標準束の記号は \eqref{class} だけで使う．
+矢印は支配的有理型写像を表し，
+向きを忘れたときの連結成分を考える．
+
+\begin{theorem}\label{main}
+\eqref{class}，\eqref{irr} の一つの $X$ から出発する．
+底とその上の有理局所系を標識して，矢印に沿って運ぶ．
+\begin{enumerate}
+\item 標識つきの連結成分は，
+第\ref{local}節で $K$ の整数周回と各点の型から計算する
+有限半順序集合の直積 $\prod_{p\ \mathrm{odd}}\cP_p$ である．
+ほとんど全ての因子は一点である．各頂点は有理空間の格子を一つ定め，
+矢印 $X_1\dashrightarrow X_2$ がある条件と次数は
+\[
+            K_1\subset K_2,\qquad \deg=[K_2:K_1]
+\]
+である．$K$ 上で周回が恒等な点では，$B$ 上の周回差の像の直線も入力に使う．
+\item この包含を実現する写像の集合には，始域と標的の底上の自己同型群が
+それぞれ単純推移的に作用する．これらの群は同型で，
+$\C^u\times F$ である．ここで $u=h^0(X,T_X)\in\{0,1\}$，
+$F$ は滑らかな台の二重があるとき $\Z/2$，それ以外では零である．
+\item $N_{i,j}=K_j\cap (M_i-1)B_\Q$，$h_i=[N_{i,2}:N_{i,1}]$
+とすると $\prod_i h_i=\deg^2$ である．
+不定集合は $h_i>1$ で台が特異な各点の上の特異曲線の和であり，
+各曲線は楕円曲線である．
+\item 標識を忘れるには，底の有限群 $H$ でこの直積を割る．
+非自明な矢印があれば $|H|\le 2$ である．
+二頂点間の次数は，底の対応を指定しなくても一意である．
+異なる同型類は異なる変形同値類に属する．
+\end{enumerate}
+\end{theorem}
+
+ここで変形同値には条件を課さない固有滑らかな正則族の鎖を使う．
+$u=1$ で異なる二頂点間に矢印がある場合，
+全ての頂点で変形同値類の中のパラメータ空間が共通で，
+パラメータを同時に動かすことができる．
+$H$ を求める段階では標識された底の配置と周期のデータも使う．
+任意の整数表現がこのような多様体から生じるかを判定する手続きは仮定しない．
+
+\begin{theorem}\label{degree}
+$S_j$ を全ての素因子が $j$ を法として一である正整数の集合とする．
+一つの連結成分の全ての矢印の次数は，次の二つの集合のうちの
+どちらか一方に含まれる．
+\[
+                    S_4,\qquad
+                S_3\cup 3 S_3\cup 9 S_3\cup 27 S_3 .
+\]
+$3$ で割れるなら横断型 $A_2$ の値がある．
+$27$ で割れるなら階数二の点は $A_2$ が二つと重複度二が一つである．
+$u=1$ で次数が一を超えるなら，階数二の点は
+$D_4$ と滑らかな台の三重で，次数は $S_3$ に入る．
+\end{theorem}
+
+\paragraph{従来の結果との関係}
+\cite[定理1.1--1.3]{ciRigidity} は \eqref{class} の同型類の支配関係が
+半順序で各連結成分が有限であること，可約な値があればその成分は
+一点であることを示す．また，次数の素因子には指標による制約がある．
+\eqref{irr} の二番目の条件を $B^\pi\ne0$ に替えた場合は
+\cite[定理1.1，1.2]{liIsogenies} で全ての非自明な成分が分類され，
+無限に多くの次数が実現する．
+本稿は残る場合に \cite[定理1.1，1.2]{fiPeriods} の周期による分類を使う．
+格子を相似まで求めただけでは写像の向きが分からない．
+一次元のコホモロジーの格子の行列式から，各相似類の中で
+比較すべき格子を指定するのが第\ref{local}節の方法である．
+また，不変サイクルがないときには，一般に局所模型上で
+接続を備えた主束を使えない．そのため第\ref{ranktwo}節では
+原点に沿った規格化によって延長を行う．
+定理~\ref{degree} は必要条件であり，
+この場合に各次数を実現するという主張は含めない．
+
+\section{有理データと整数条件}\label{data}
+\subsection{固定するもの}
+$S$ を一周する正の小周回を積が一になるようにとり，
+その $B$ 上での作用を $M_i$，$K$ 上での作用を $A_i$，
+$r_i=\rk(M_i-1)$ とする．$v$ は重複度 $m_i$ と
+$H_1(f^{-1}U,\Z)$ での正メリディアン $\mu_i$ によって
+\[
+              v\left(\sum_i (L_0/m_i)\mu_i\right)=1,\qquad
+                        L_0=\prod_i m_i
+\]
+と規格化する．各 $m_i$ は対ごとに互いに素である．
+$\sum_i r_i=7$，$r_i\in\{1,2\}$ である
+\cite[第2，3節]{fiPeriods}．
+
+有理データとして，型をつけた $S\subset C$，$B_\Q$，$v$ と，
+正則値上の周期平面 $F_t=H^{1,0}(f^{-1}t)\subset B_\C^\vee$ を固定する．
+$u=1$ のときは正則二形式 $\rho\ne0$ の局所原始形式を用い，
+\begin{equation}\label{primitive}
+ d\beta_i=\rho,\qquad
+ \beta_j-\beta_i=f^*\gamma_{ij},\qquad
+ b_t=[\beta_i|_{f^{-1}t}],\qquad y=[\gamma_{ij}]\in H^1(C,K_C)
+\end{equation}
+による $(b,y)$ を同時の非零定数倍を除いて固定する．
+ここで $K_C$ は底の標準束である．
+\cite[補題7.1，7.3]{ciRigidity} により，矢印に沿って
+これら全てが対応する．特に $u$ は変わらない．
+型は重複度と有理周回から分かる．
+
+\subsection{格子の条件}
+$B_\Q$ の中で $\pi$ 不変な全格子 $B'$ で $v(B')=\Z$ のものを考える．
+以下，候補を表すプライムを一時省く．
+\[
+          N_i=K\cap(M_i-1)B_\Q,\qquad D_i=(M_i-1)B
+\]
+とする．$r_i=1$ は被約節点型で $D_i=N_i$ を課す．
+$r_i=2$ では次の表を課す．$n_i$ は半単純部分の位数である．
+\begin{center}
+\begin{tabular}{ccccc}
+\hline
+横断型 & $m_i$ & $n_i$ & $D_i$ & $[N_i:(A_i-1)K]$\\
+\hline
+$A_2$ &1&6&$N_i$&1\\
+$A_3$ &1&4&$N_i$&1, 2\\
+$D_4$ &1&3&$N_i$&1, 3\\
+滑らか&2&2&$(A_i-1)K$&2\\
+滑らか&3&3&$N_i$&1\\
+$A_1$ &2&2&$N_i$&1\\
+\hline
+\end{tabular}
+\end{center}
+最後の行だけは半単純でなく，$N_i$ のある基底 $a,a'$ で
+$M_i a=-a,\ M_i a'=-a'+a$ とする．
+さらに次を課す．
+\begin{enumerate}
+\item 次の列が整数上完全である．
+\begin{equation}\label{sequence}
+  0\longrightarrow B\xrightarrow{d}\bigoplus_i D_i
+          \xrightarrow{T}K\longrightarrow0,\qquad
+ d x=((M_i-1)x)_i,\quad
+ T z=\sum_i A_1\cdots A_{i-1} z_i .
+\end{equation}
+\item $K_\pi=0$ とする．滑らかな二重があるときは
+$K_\pi\simeq\Z/2$ も許す．
+\item $(\bigwedge^2 B)_\pi$ は零とする．ただし滑らかな二重があるときは
+その点に関する $\lambda_i\wedge N_i$ の像で割ってから零とする．
+ここで $I_i=B^{M_i}$ とし，多重の場合全てで
+\begin{equation}\label{lambda}
+          \lambda_i\in I_i,\qquad (L_0/m_i)v(\lambda_i)
+                                \equiv-1\pmod{m_i}
+\end{equation}
+と選ぶ．
+\end{enumerate}
+これらを満たす格子を許容と呼ぶ．
+
+\begin{lemma}\label{realization}
+固定した有理データをもつ多様体は，
+標識を保つ同型を除き許容格子ごとに一つずつある．
+\end{lemma}
+\begin{proof}
+整数条件は \cite[第2節，命題2.1]{fiPeriods} のものである．
+実際，\eqref{sequence} で $K$ への制限 $d|_K$ の像は
+$\ker T$ に原始的に入り，商は $v$ により $\Z$ である．
+各射影 $\ker T\to D_i$ は全射である．逆に同稿の拡大は
+この完全列を与える．多重な点では $D_i=(A_i-1)K$ なので
+$v(I_i)=\Z$ である．
+$N_{i,\Q}$ に沿う $I_{i,\Q}$ への射影を $\pr_i$，
+$\Pi_i=\pr_i(B)$ とすると，\eqref{lambda} は
+$\lambda_i\bmod m_i\Pi_i$ を一意に決める
+\cite[系1.2]{irAffine}．
+
+周期平面が与える局所の延長は有理空間で共通である．
+階数一では対数枠を使う．階数二では体積形式の相対周期を
+$\vartheta$ として，動く二行の層は
+$\iota_\ell\vartheta|_{N_i}$ と有界な全ての行で生成される．
+ここで $\ell\in I_i$ は任意の非零元でよい
+\cite[補題4.2]{fiPeriods}．非零整数倍は同じ層を与えるので
+二格子に共通の元を使える．節点型二重の対数項も
+新しい整数基底で同じ係数をもつ．実行列式の非消滅も不変である．
+従って同じ体積形式の周期と $F_t$ で全ての局所模型が存在する．
+大域化には \cite[第6節]{fiPeriods} の貼り合わせを使う．
+巻き数は $v$ の規格化で決まり，その後の自由度は $u=0$ では零，
+$u=1$ では $H^1(C,K_C)$ である．後者は \eqref{primitive} の $y$ で
+指定できる \cite[補題7.3の証明]{ciRigidity}．
+\end{proof}
+
+\section{被約節点での延長}\label{rankone}
+二つの許容格子が $B_X\subset B_Y$ を満たすとする．
+正則値上の原点つきトーラスの間では
+$F_t^\vee/B_X\to F_t^\vee/B_Y$ を考える．
+
+\begin{proposition}\label{node}
+$r_i=1$ の近くでこの同種写像は原点の適当な選択の下に有理型に延びる．
+$h=[D_{i,Y}:D_{i,X}]$ とすると，
+$h=1$ ではエタールであり，$h>1$ では不定集合は節点の曲線である．
+\end{proposition}
+\begin{proof}
+$\Gamma=B^{M_i}$ とし，$(M_i-1)a=k$ で $k$ は $D_i$ の生成元とする．
+$k_X=h k_Y$，$a_X=h a_Y+\gamma$，$\gamma\in\Gamma_Y$ ととれる．
+$t$ を底の局所座標として \cite[補題2.1とその後の構成]{mfCycles}
+を使う．すなわち $\Gamma$ で割った群のコピーを整数で番号づけ，
+隣への移行で $(\log t)/(2\pi\sqrt{-1})$ 倍の $k$ の周期を引く．
+一つの辺には $k$ の周期を第一軸の単位とし，共通の補軸をとって
+\[
+                  xy=t,\qquad z\in\C
+\]
+の座標を使う．$x$ は第一加法座標の指数，$z$ は補軸の加法座標である．
+$\Gamma/\Z k$ の作用と $a$ の周期による番号の移動で割る．
+
+頂点番号 $0$ から $1$ の辺は，標的では $0$ から $h$ の間に対応する．
+標的の番号 $j$ と $j+1$ を結ぶ座標で，写像は
+\begin{equation}\label{monomial}
+             \left(x^h/t^j,\quad t^{j+1}/x^h,\quad z\right),
+                                  \qquad 0\le j<h
+\end{equation}
+となる．$x^h/t^j$ の $1\le j<h$ についての
+$(\PP^1)^{h-1}$ へのグラフを閉じる．これは固有な変更である．
+実際，$[x^{h-j}:y^j]$ のグラフの主成分をとればよい．
+この上で $R_0=x^h$，$R_h=1/y^h$ とし，中間の比を $R_j$ と書く．
+$t=0$ の点では $R_0$ が有限で $R_h$ は零でない．
+最初に $R_{j+1}\ne0$ となる添字を使えば $R_j,1/R_{j+1}$ は
+その近くで正則である．従って \eqref{monomial} は持ち上がり，
+重なりでは穿孔部での一致から貼れる．
+$\Gamma_X$ と $a_X$ による変更も穿孔部で標的の周期移動になるので
+商に有理型写像が得られる．
+
+$h=1$ なら座標で恒等で，残る格子の作用は自由である．
+$h>1$ で $x=y=0$ に近づくときは
+$x^h/t$ を任意の非零定数にできる．標的の頂点 $1$ の開部分で
+異なる極限を与えるから，曲線全体で不定となる．
+その他の点ではグラフの変更は不要である．
+\end{proof}
+
+\section{階数二での延長}\label{ranktwo}
+\begin{proposition}\label{extension}
+$r_i=2$ でも，局所模型の間に，
+穿孔部で指定された同種写像を平行移動を除いて与える有理型写像がある．
+中心の台の滑らかな点では局所同型である．
+\end{proposition}
+\begin{proof}
+添字 $i$ を省く．\cite[補題2.1，4.1，第5節]{irAffine} の模型を使う．
+$I_X\subset I_Y$ であり，原始元を $\ell_X=h\ell_Y$，$h>0$ と選ぶ．
+体積形式の相対周期は両方で同じ $\vartheta$ を使えるが，
+局所模型を表示するために $X$ では $\vartheta/h$ を使う．
+\[
+                       Z=\iota_{\ell_Y}\vartheta
+\]
+が両側で共通の第二周期になる．$s^m=t$ とおき，周期
+$m s^{m-1}Z|_N$ をもつ楕円曲面を $J$ と書く．
+$J$ は滑らかな相対極小模型であり，中心は
+$A_2,A_3,D_4$ で順に $II,III,IV$，滑らかな台のときは良い還元，
+$A_1$ のときは $I_2$ である．
+
+\proofstep{楕円曲面のグラフ}
+包含 $N_X\subset N_Y$ による同種写像は
+$J_X\dashrightarrow J_Y$ に延びる．
+\cite[命題6.1の証明]{liIsogenies} の楕円曲面の部分の議論を確認する．
+$\Lambda_X\subset\Lambda_Y$ を一般の周期格子とすると
+\[
+ \wp_{\Lambda_Y}(z)=\wp_{\Lambda_X}(z)+
+ \sum_{0\ne a\in\Lambda_Y/\Lambda_X}
+            \big(\wp_{\Lambda_X}(z+a)-\wp_{\Lambda_X}(a)\big)
+\]
+である．主要部と原点での定数項が合うからである．
+右辺とその微分は加法公式で有理的になり，
+係数に現れる捩れ点の座標は除法方程式を満たす．
+短い Weierstrass 方程式の係数は $s$ で正則だから，
+有限基底変換の後に有理型であり，和は一価なので有理型である．
+これは $I_2$ でも同じである．
+相対極小模型に移す．中心の滑らかな点を通る局所切断の像は
+有理型切断なので正則であり，滑らかな点を通る．
+$ds\wedge dz$ は両側で非退化だから，
+$z$ 方向の単位の場の流れで切断の近傍に局所同型が延びる．
+特に原点切断の近くでは正則である．
+
+\proofstep{主束の比較}
+$J$ 上の加法群主束を $P$ と書く．
+穿孔部で原点を原点切断上の縦座標零にとり，縦と横の可換な場の時間を
+$x,z$ とする．格子 $N$ は
+\[
+         (x,z)\longmapsto
+              (x+W(a),z+m s^{m-1}Z(a))\qquad(a\in N)
+\]
+で作用する．$W$ は第二種積分によって選んだ第一周期であり，
+$W_X(\ell_X)=W_Y(\ell_Y)=1$ である．周期平面の一致により
+$W_Y=h W_X+g(t)Z$ と書ける．実際，両辺の差が $\ell_Y$ で消える．
+$W_X,W_Y$ は $N$ 上有界なので $g$ は中心で消える正則関数である．
+従って穿孔部では
+\begin{equation}\label{principal}
+       (x,z)\longmapsto
+                   \big(hx+g(t)z/(m s^{m-1}),\ z\big)
+\end{equation}
+という，縦方向で $h$ 倍の主束の写像が指定されている．
+
+グラフを解消して $J_X\xleftarrow{\alpha}R\xrightarrow{\delta}J_Y$
+と書く．$\alpha$ は中心の点の吹き上げの合成にとり，
+原点切断の近くは変えない．
+$R$ 上の二つの加法群主束 $h_*\alpha^*P_X,\delta^*P_Y$ の類の差は
+$H^1(R,\OO_R)$ にあり，穿孔上で零である．
+これは既に全体で零である．実際，
+$\alpha_*\OO_R=\OO_{J_X},\ R^1\alpha_*\OO_R=0$ だから
+$H^1(R,\OO_R)=H^1(J_X,\OO_{J_X})$ である．
+後者は円板上の可逆層 $R^1(J_X\to\Delta_s)_*\OO_{J_X}$ の切断である．
+全ファイバーが被約連結で算術種数一だからである．
+
+よって主束の同型を一つとれる．原点切断に沿う縦座標零を
+縦座標零に写すよう，円板上の正則関数による平行移動で調整する．
+一般の楕円曲線上で二つの同型の差は定数だから，
+これは穿孔部で \eqref{principal} と一致する．
+従って $P_X$ の固有な変更 $\alpha^*P_X$ 上に $P_Y$ への射が得られた．
+
+\proofstep{被覆変換}
+$\Pi_X\subset\Pi_Y$ であり，その元の平行移動は
+$B_X$ への持ち上げ $a$ の二周期の加算で与えられる．
+式 \eqref{principal} はこれらを対応させる．多重のときには
+\eqref{lambda} より $\lambda_X$ をそのまま $\lambda_Y$ として使える．
+$\lambda_X/m$ に対応する作用は周期による移動と
+\[
+         (s,x,z)\longmapsto(\zeta s,x,\zeta^{-1}z),
+                  \qquad \zeta=\exp(2\pi\sqrt{-1}/m)
+\]
+の合成であり，これらも対応する．従って有理型写像は商に降りる．
+実際，作用は自由で固有不連続だから，小近傍で持ち上げて定義すればよく，
+一致は稠密開集合で調べればよい．
+中心の台の滑らかな点の上では楕円曲面の写像が局所同型であり，
+縦の倍率も非零である．
+\end{proof}
+
+\begin{corollary}\label{bad}
+$r_i=2$ のとき，命題~\ref{extension} の写像は
+$h_i=1$ または台が滑らかなら全域で正則である．
+残りの場合，不定集合はそのファイバーの特異曲線である．
+\end{corollary}
+\begin{proof}
+$h_i=1$ なら楕円曲面が原点つきで同型であり，
+滑らかな場合は命題の通りである．
+残りの場合，楕円曲面の写像は次数 $h_i>1$ である．
+正則なら $ds\wedge dz$ を保つから局所同型であり，
+固有なのでエタール被覆になる．しかし両側で中心の特異点の個数は
+正で等しく，これは不可能である．
+
+楕円曲面の不定点の上では主束の写像も不定である．
+正則なら局所切断と合成し，標的の楕円曲面に射影すれば矛盾する．
+商でもこの不定点は消えない．実際，商で正則なら，
+小単連結近傍で標的の被覆に持ち上げられる．
+もとの主束の写像との差は，中心を除いた連結開集合で一定の被覆変換
+だから，もとの写像が延びてしまう．
+$II,III,IV$ の特異点は各一つであり，$I_2$ の二つの特異点は
+$\Pi_X$ で互いに移る．従って全ての特異曲線を得る．
+各特異値でこの曲線は一本の楕円曲線である
+\cite[第5節]{irAffine}．
+\end{proof}
+
+\section{大域的な矢印}\label{global}
+\begin{proposition}\label{map}
+標識を保つ矢印は $B_X\subset B_Y$ のとき，そのときに限って存在し，
+定理~\ref{main} の群作用と不定集合の記述が成り立つ．
+\end{proposition}
+\begin{proof}
+必要性は \cite[補題7.1]{ciRigidity} である．逆向きを示す．
+$X$ の $U$ 上と各端の穿孔上で原点を選ぶ．
+いずれでも Stein 性による Lie 代数の層の一次の消滅と，
+格子局所系の二次の消滅を使えばよい．
+命題~\ref{node}，\ref{extension} の穿孔上の写像が
+群準同型になるよう標的の局所原点を選ぶ．
+$U$ 上の原点つきトーラスを標的側でも作り，
+$X$ の各貼り合わせの平行移動を同種写像で送って標的を貼る．
+これで大域的な有理型写像が得られる．
+
+得られた標的での正メリディアンは，始域のそれの像である．
+台の滑らかな点で局所同型だからである．
+よって $v$ の規格化が保たれ，標的は \eqref{class}，\eqref{irr}
+を満たす \cite[命題3.1，第6節]{fiPeriods}．
+周期平面と $u$ は共通であり，$u=1$ なら
+\eqref{primitive} が対応する．従って補題~\ref{realization} より
+この標的は指定された $Y$ と標識を保って同型である．
+
+\proofstep{二つの写像の差}
+同じ包含をもつ $\phi,\psi:X\dashrightarrow Y$ では，
+$U$ 上で各ファイバーの二つの写像の核が同じであり，
+一意な平行移動 $a$ によって $\psi=a\circ\phi$ となる．
+これは $Y$ の双有理型写像に延びる．
+実際，両グラフの共通解消の $Y\times Y$ への像をとると，
+$U$ 上でこの平行移動のグラフになっている．
+\cite[定理1.1]{ciRigidity} により $a$ は自己同型である．
+これで標的側の単純推移性を得る．
+
+両側の底上の自己同型群は \cite[定理1.2，第6節]{fiPeriods} により
+定理の形であり，全て平行移動である．
+始域の自己同型を写像の前に合成することで，標的の群への準同型が得られる．
+その核は一般ファイバーの核の位数で消える．次数は奇数
+\cite[定理6.1]{ciRigidity} なので単射である．
+$u=1$ なら両側の連結成分間の写像の微分は同種写像の微分であり，
+非零である．実際，$U$ 上の相対場にこの微分を作用させると，
+同じ $F^\vee$ の大域切断を与える．
+従って連結成分へ全射であり，有限部分の位数も同じなので同型となる．
+
+\proofstep{指数}
+$[B_Y:B_X]=[K_Y:K_X]$ は $v$ の全射性から従う．
+両格子の \eqref{sequence} の商をとると
+\begin{equation}\label{Q}
+   0\longrightarrow Q\longrightarrow
+    \bigoplus_i D_{i,Y}/D_{i,X}\longrightarrow Q\longrightarrow0,
+           \qquad Q=B_Y/B_X
+\end{equation}
+を得る．$[N_i:D_i]$ は型だけで決まるから，
+位数の比較で積の式が従う．不定集合は命題~\ref{node} と
+系~\ref{bad} より，標的の自己同型を合成しても変わらない．
+\end{proof}
+
+\section{素数ごとの格子と規格化}\label{local}
+一つの許容格子を固定し，これを $B^0,K^0$ と書く．
+ここから包含を順逆にたどる．その間 $2$ での格子は変わらない．
+従って奇素数 $p$ だけを扱う．$\oo=\Z_p$，$k=\FF_p$ とし，
+この節では格子を $\oo$ 上でとる．
+$K^0_\Q$ の $p$ 進化の中で $\pi$ 不変な全格子 $L$ をとり，
+\[
+              N_i(L)=L\cap(M_i-1)B_{\Q_p}
+\]
+とおく．$D_i$ は全て $N_i(L)$ と等しくなければならない．
+次の三条件を課す．
+\begin{enumerate}
+\item $(L/pL)^\pi=(L/pL)_\pi=0$．
+\item 節点型二重では $(A_i+1)|_{N_i(L)}$ が法 $p$ で零でない．
+\item $p=3$ で滑らかな三重があるときは，その点で
+$(A_i-1)L=N_i(L)$．
+\end{enumerate}
+これらを満たす $L$ を良い格子と呼ぶ．
+二番目は，冪零部が原始的な Jordan ブロックである条件である．
+
+\begin{proposition}\label{norm}
+良い格子の各相似類につき，許容な拡大の核になる格子が
+一つだけある．
+$L$ の基底の $K^0$ に関する行列式の付値を $\nu(L)$，
+$N_i(L)$ の $N_i(K^0)$ に関する同様の整数を $\nu_i(L)$ とおく．
+答とその比較法は
+\begin{equation}\label{formula}
+     \epsilon(L)=\sum_i\nu_i(L)-2\nu(L),\qquad
+                           K(L)=p^{-\epsilon(L)}L
+\end{equation}
+であり，許容な拡大の間の包含はこの $K(L)$ 同士の包含と同値である．
+\end{proposition}
+\begin{proof}
+まず許容なら，$K_\pi=0$ および $d|_K$ の原始性から
+第一条件を得る．実際，$N_i$ は $K$ で飽和しているから，
+法 $p$ の $d|_K$ の核はちょうど不変部分である．
+残り二条件も局所の表による．
+
+逆に良い $L$ と
+$E(L)=\bigoplus_i N_i(L)$ を使う．$d:L\to E(L)$ は原始埋め込み，
+$T:E(L)\to L$ は全射であり，
+\[
+                         P(L)=\ker T/dL
+\]
+は階数一の自由加群である．$T$ は既に $\bigoplus_i(A_i-1)L$
+から全射であり，$Td=0$ から一成分を除いても全射である．
+従って $\ker T\to N_i(L)$ も全射である．
+表の指数条件は上の条件で尽くされる．実際，
+$[N_i(L):(A_i-1)L]$ は $r_i=2$ で
+$|\det(1-M_i|_{N_i})|$ の $p$ 部を割る．
+
+$v(e^0)=1$ なる $e^0\in B^0$ をとり，$z=d e^0$ とする．
+全ての $P(L)$ は同じ一次元の有理空間の格子であり，
+$P(K^0)=\oo[z]$ である．完全列の行列式を二回とれば
+\[
+             \det E(L)=(\det L)^{\otimes2}\otimes P(L)
+\]
+となる．これは $L$ によらない有理同型の下での等式なので
+$P(L)=p^{\epsilon(L)}P(K^0)$ である．
+$\sum_i r_i=7$ から $\epsilon(pL)=\epsilon(L)+1$ であり，
+$P(K(L))=\oo[z]$ を得る．従ってこの相似類の中で
+\eqref{sequence} が成り立つには \eqref{formula} が必要である．
+
+$K=K(L)$ とし，$[z]$ の代表 $z'\in E(K)$ をとると，
+$z'-z=d w,\ w\in K_{\Q_p}$ である．
+$B=K+\oo(e^0+w)$ は \eqref{sequence} を満たし，一意である．
+実際，$d$ は $K_{\Q_p}$ で単射であり，代表の差は $dK$ である．
+外積条件も従う．$\bigwedge^2 B$ は $K$ の
+$\bigwedge^2K\simeq K^\vee$ による拡大であり，
+どちらの余不変群も第一条件により零だからである．
+最後に $K_1\subset K_2$ なら $N_i(K_1)\subset N_i(K_2)$ なので，
+$B_1$ で $v$ が一となる元の $d$ 像を
+$P(K_2)$ の代表にも使える．これで $B_1\subset B_2$ が従う．
+\end{proof}
+
+\subsection{有限な計算}
+$\Z[\pi]$ の $K^0$ 上の像は，ある $a>0$ について
+$a\End(K^0)$ を含む．$K_\C$ の既約性と行列代数の議論
+\cite[命題2.1]{fiPeriods}\cite[定理5.1の証明]{ciRigidity}
+による．生成元の積を加群として安定するまで加え，
+Smith 標準形で $a$ を求められる．
+各相似類の代表を $L\subset K^0$，$L\not\subset pK^0$ ととる．
+原始元一つに行列単位の $a$ 倍を作用させれば
+\[
+                            aK^0\subset L\subset K^0
+\]
+である．よって $p\nmid a$ なら一点であり，それ以外も
+有限加群の部分加群を調べればよい．良い格子だけを残し，
+\eqref{formula} で規格化して包含で順序づけ，
+$K^0$ を含む連結成分を $\cP_p$ とする．
+
+各素数で得た格子を独立に選べる．実際，$p=2$ では元の $B^0$ を使い，
+他では命題~\ref{norm} の拡大を使って有理空間の中で交わらせる．
+有限個の素数以外で元の格子なので，得られた格子の各完備化は
+指定通りである．整数条件は各完備化で確認できる．
+特に節点型二重の冪零部は整数で原始的で，
+滑らかな二重での外積条件は二進でのみ追加の検査が必要である．
+第\ref{global}節により包含の判定も各素数で独立であり，
+連結成分をとる操作は直積と可換である．
+これで定理~\ref{main} の標識つきの部分が従った．
+
+\section{標識を忘れる}\label{forget}
+底の射影同型で型つきの $S$ を保ち，
+第\ref{data}節の有理データを保つ有理線形の持ち上げをもつものを考える．
+持ち上げは一意である．実際，底上の $B_\Q$ の自己同型で
+$v$ を保つものは，$K_\Q$ では絶対既約性よりスカラーで，
+拡大類 $[z]\ne0$ を保つからスカラーは一となる．
+$K_\Q^\pi=0$ だから全体でも恒等である．
+この議論で $[z]\ne0$ は $B_\Q^\pi=0$ による．
+$|S|\ge4$ だから底の群は有限である．
+
+この群のうち，標識つきの連結成分を保つ部分群を $H$ とする．
+すると直積の二頂点に対応する多様体が同型になるのは，
+頂点が同じ $H$ 軌道にあるときに限る．実際，持ち上げにより
+格子の同型が与えられれば，補題~\ref{realization} により多様体も同型である．
+また一つの頂点を同じ成分内に写せば包含を保つので成分も保つ．
+この議論と命題~\ref{map} により，標識を忘れた矢印も
+底の同型を一つ選んだ後の包含で尽くされる．
+成分内の $K$ の共体積を元の格子に対して測ると，
+$H$ は有限群なのでこれを保つ．基点までの道の取り方で生じる
+周回は行列式一である．よって矢印の次数は二つの共体積の比で決まる．
+
+\begin{lemma}\label{sym}
+階数二の点があれば $|H|\le2$ である．$u=1$ の場合，
+格子に依存しないパラメータ空間 $D\times\C$ があり，
+型と周期の束の延長を保つ底の有理データの対称性は，
+その上で恒等である．
+\end{lemma}
+\begin{proof}
+\cite[命題9.1とその証明]{fiPeriods} が有理線形の持ち上げにも使えることを
+確認する．周期の束の延長を保てば，同稿第5節の試験は共通である．
+実際，$L=K^\vee$ の平坦束の延長，$v$ による商，
+規格化された拡大の類は共通であり，行列式の整数生成元の違いは
+定数倍を生じるだけである．
+$u=1$ のときは同稿の $p$ とその持ち上げ $b_0$ を共通に選べるので，
+$b=b_0+\sigma v$ に対する実条件の領域 $D$ と
+\eqref{primitive} の $y$ による記述は共通である．
+$u=0$ では平面が既に一意である．
+
+型と延長を保つ底の各射影同型の持ち上げは先と同じく一意であり，
+この有限群の全てで移した格子の和をとれば，その上の作用は整数的となる．
+この和が許容である必要はない．
+同稿の位数の証明で整数性を使うのは，
+階数一の固定点で双対の直線の原始元が符号まで保たれることと，
+正則な固定点で三次の整数行列の固有値の位数を制限するところである．
+前者にはこの和での原始元を使えばよく，非消滅は変化しない．
+$K$ 上で周回が恒等な点では，$M_i-1=k_i v$ の
+$k_i$ 自体が保たれる．その他に用いるのは周回差の階数，絶対既約性，
+周期の非消滅と向きだけである．向きは $u=1$ のときも
+$D$ が連結であるため保たれる．
+したがって同稿の位数二以下の結論と，階数二の点があるときの
+$(\sigma,y)$ への作用の自明性が従う．
+\end{proof}
+
+\begin{proof}[定理~\ref{main} の証明の完了]
+非自明な次数があれば階数二の点がある
+\cite[定理1.1]{ciRigidity}．
+二つの多様体が変形同値なら
+\cite[定理1.1，1.2]{fiPeriods} により，型つきの底と
+整数局所系および周期の束の延長を対応させる同型がある．
+補題~\ref{sym} によりパラメータは変わらないから，
+同じ成分内ならもともと同型である．
+逆に共通のパラメータの変更では，許容格子，その比較，
+作用する底の群のいずれも変わらない．
+\end{proof}
+
+\section{次数の素因子と三進付値}\label{primes}
+\begin{proof}[定理~\ref{degree} の証明]
+矢印の次数の素因子 $p$ について，\cite[定理6.1]{ciRigidity}
+により $p$ は奇数であり，非自明な指標
+$\chi:\pi\to\FF_p^*$ がある．局所での値は一または $\Phi_{n_i}$ の根で，
+$n_i=1$ のときは一である．
+非自明な値が少なくとも二つあり，いずれも階数二の点である．
+$p\ne3$ なら非自明な値の位数はちょうど $n_i$ である．
+位数四があれば，積が一なので少なくとも二つの $n_i$ が四であり，
+$p\equiv1\bmod4$ である．
+この配置では全ての素因子について同じことが成り立つ．
+実際，階数二の点は高々三つである．
+それ以外では $n_i=2$ は高々一つなので
+$p\ne3$ なら少なくとも一つの指標値が位数三または六である．
+よって $p\equiv1\bmod3$ となる．
+$p=3$ のときは負号が $n_i=2,6$ でしか起こらず，
+少なくとも一つは六である．
+また $u=1$ なら \cite[定理1.3]{fiPeriods} より階数二は高々二点で，
+被約な階数二と滑らかな二重を合わせて高々一点である．
+非自明な二つの指標値が互いに逆であることから，
+残るのは $n_i=3$ の二点，すなわち主張の型だけである．
+
+\proofstep{三進部分の生成元数}
+$Q$ を \eqref{Q} の群の三進部分とし，$Q\ne0$ とする．
+$Q$ は $K_Y$ の商だから $Q_\pi=0$ である．さらに $Q/3Q$ の次元は
+高々二である．実際，三なら $K_Y/3K_Y\to Q/3Q$ が同型で，
+$B_Y/3B_Y\to Q/3Q$ の核は $v$ が同型を与える不変直線となる．
+しかし \eqref{sequence} の法三で $d$ は単射で，
+$D_i\subset B_Y$ は三進で飽和しているから不変ベクトルはない．
+
+\proofstep{巡回の場合}
+$Q$ が巡回なら，$Q/3Q$ 上である $n_i=6$ の周回が負号である．
+その作用 $r$ は $\Phi_6(r)=r^2-r+1=0$ を満たす．
+実際，$(r-1)\Phi_6(r)=0$ で $r-1$ は単元である．
+$r\equiv-1\bmod3$ では $\Phi_6(r)\equiv3\bmod9$ だから $|Q|=3$ となる．
+
+\proofstep{二生成の場合}
+$\det(Q/3Q)$ は非自明である．自明なら
+$K_Y/3K_Y\to Q/3Q$ の核が不変ベクトルを与えてしまう．
+従ってある $n_i=6$ で行列式は負号である．
+$p=3$ で $X-1$ と $\Phi_6(X)$ は互いに素だから，
+この周回について $Q$ は恒等部分と $\Phi_6$ 部分に直和分解する．
+法三でどちらも一次元なのでともに巡回であり，
+後者は上の計算から位数三である．
+よって
+\[
+                        Q\simeq\Z/3^a\oplus\Z/3,\qquad a\ge1 .
+\]
+$3Q$ は $Q$ の商であり，非零なら巡回の場合を適用して $a=2$ を得る．
+そのとき $3Q$ 上の指標も非自明である．
+行列式が負号となる $n_i=6$ で $3Q$ への作用は恒等だから，
+二つの指標は $n_i=6$ の点を共有しない．
+どちらにも二つの負号が必要で，$n_i=2$ は一つ以下，
+階数二は三つ以下である．これで最後の配置が決まる．
+\end{proof}
+
+\paragraph{残る問題}
+各素数での有限集合をより直接に記述するには，$K/pK$ の単純組成因子と
+\eqref{formula} の関係を調べればよい．
+また，実際の周期が存在する表現で一点でない成分を得ることと，
+\eqref{class} の外部から来る写像の分類は別の問題である．
+
+\footnotesize
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}
