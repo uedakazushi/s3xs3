@@ -1,0 +1,869 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{\par\addvspace{0.5\baselineskip}%
+  \noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\DeclareMathOperator{\Pic}{Pic}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\el}{\mathcal L}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\TT}{\operatorname{Tor}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\hH}{\mathfrak H}
+\newcommand{\Bext}{\mathcal B}
+\newcommand{\Eff}{\mathcal E}
+\newcommand{\N}{\mathbb Z_{\ge0}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ee}{\mathbf e}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\fr}{\mathfrak m}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\AutC}{\operatorname{Aut}_C}
+\newcommand{\AutZ}{\operatorname{Aut}_{\Z}}
+\newcommand{\AutH}{\operatorname{Aut}_{\#}}
+\newcommand{\db}{\bar\partial}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Def}{\operatorname{Def}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\sg}{\varepsilon}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\vphi}{\varphi}
+\newcommand{\disk}{\mathcal D}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\Sing}{\operatorname{Sing}}
+\newcommand{\Kc}{K_C}
+\newcommand{\vol}{\varpi}
+\newcommand{\Del}[1]{\cE_{#1}}
+\title{七つの特異値と階数三の整数表現\\
+トーラスの周期と点配置の二次の障害}
+\author{}
+\date{2026年12月30日\quad v1.0\quad 研究草稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+標準束自明な $S^3\times S^3$ の代数的簡約に七つの特異値があり，
+全ファイバーが被約正規交叉の場合の分類を，
+階数三の整数局所系上の問題に帰着する．
+七つの周回の幅は互いに素で，例外的に一つが零なら他は全て一である．
+点配置は孤立し，周期と貼り合わせの自由度は，いずれもないか，
+有界凸領域と複素直線を一つずつ与える．後者では底を動かす自己同型の
+位数を制限し，接次元が跳ぶ候補を実調和写像で記述する．
+点配置だけに課す正則切断の条件が二重の孤立点を与える場合，
+その二次障害を三次微分の零点で計算する．
+帰着には実不等式を含み，条件を全て満たす例の存在は主張しない．
+\end{abstract}
+
+\section{七点型と主定理}\label{intro}
+連結なコンパクト複素三次元多様体 $X$ で
+\begin{equation}\label{hyp}
+ X\simeq_{\mathrm{diff}} S^3\times S^3,\qquad K_X\simeq\OO_X,\qquad a(X)>0
+\end{equation}
+とする．代数的簡約は正則写像 $f:X\to C=\PP^1$ で，
+一般ファイバーは二次元トーラスである
+\cite[定理9.1，9.22]{eqClassification}．本稿の対象は
+\begin{equation}\label{seven}
+ \text{全ファイバーが被約正規交叉で，特異値集合 $S$ が七点からなる場合}
+\end{equation}
+である．七つの特異ファイバーは全て既約であり，
+特異軌跡は各々一本の楕円曲線である
+\cite[系9.5，補題10.2--10.3]{eqClassification}．
+$U=C\setminus S$ 上のトーラスの一次ホモロジーに不変元はなく，
+一次コホモロジーの不変元は原始元 $v$ で生成される．
+従って一次の不変サイクルを使う六点の場合
+\cite[定理1.1--1.4]{abSix} の双曲曲面は直接は使えない．
+ここでは $v$ の核 $K$ の階数三の表現とその双対 $L$ を使う．
+
+\begin{theorem}\label{main}
+\eqref{hyp}，\eqref{seven} の変形同値類は
+第\ref{integer}節の整数データと第\ref{analytic}節の試験を通る
+七点配置の同型類に一対一に対応する．変形同値には，
+途中に条件を課さない固有滑らかな正則族の有限鎖を使える．
+\begin{enumerate}
+\item 入力は $\SL_3(\Z)$ の七つの行列であり，
+一つが恒等ならその点で原始直線も指定する．
+整数格子上の生成条件があり，階数四への持ち上げに選択は残らない．
+\item 正則な条件は，標準延長の分裂型，一形式の原始関数，
+恒等な点があればそこでの評価である．
+実条件は正則値と端での行列式の符号である．
+配置を求める前にも，行列の道の偶奇による必要条件がある（命題~\ref{spin}）．
+\item 同一の変形同値類における双正則同型類と双有理型は一致する．
+$u=h^0(X,T_X)$ は零または一で，$u=0$ なら一同型類，
+$u=1$ ならある有界凸開集合 $D\subset\C$ による
+\[
+                         (D\times\C)/G
+\]
+で与えられる．$G$ は配置と整数データの自己同型の底への像である．
+第二座標の零点がちょうど正則接触形式をもつ点である．
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}\label{sym}
+恒等な点の数を $h$ とする．
+$h=0$ では $|G|\le2$ で，パラメータへの作用は自明である．
+$h=1$ では $u=1$ で，$G$ は位数一，二，三のいずれか，
+作用は原点を選べば二座標の同時回転で忠実である．
+底を固定する自己同型群は $u=0$ で自明，$u=1$ で加法群 $\C$ である．
+全自己同型群の底への像は各パラメータの固定群である．
+\end{theorem}
+
+
+\begin{theorem}\label{base}
+局所系を位相的に固定すると，試験を通る配置は射影変換を除き孤立する．
+$h=0$ では，階数三で
+\[
+                    H^0(C,\Kc\otimes\Del K)\ne0
+\]
+だけを課した解析部分空間の局所環が
+$u=0$ のとき $\C$，$u=1$ のとき $\C\{y\}/(y^2)$ となる．
+$\Del K$ は冪単な周回に対する標準延長で，
+解析構造にはコホモロジーの階数条件を使う．
+$h=1$ では恒等な点を除いた六点に同じ条件を課せば被約孤立点となり，
+残る一点は評価の単純零点で定まる．
+\end{theorem}
+
+分類稿 \cite[定理10.8，10.16--10.17，命題10.20]{eqClassification}
+は場のある場合に二変数を与え，ある数 $q$ が一になるときに
+倉西接次元の跳びを検出した．七点変形稿 \cite[定理1.1]{svSeven} は
+このときの倉西局所環を与える．本稿の定理~\ref{base} の長さは
+これらの全空間の変形とは違い，正則切断一本の条件で決まる．
+一方，跳びの候補自体には次の記述がある．
+
+\begin{theorem}\label{radial}
+$h=0$ とする．第\ref{analytic}節の規格化により，
+$K_\C$ 値の多価正則関数 $A$ が実アフィン変換を周回として定まる．
+$Y=\Ima A$ は $K_\R$ 値の調和切断である．
+$u=0$ の候補，または $u=1$ の
+\[
+ q=\dim\ker\bigl(H^1(X,f^*T_C)\to H^1(\Sing f,f^*T_C|_{\Sing f})\bigr)=1
+\]
+の候補の実条件は，各正則座標 $z=x+\ii y$ で
+\begin{equation}\label{proj}
+                  \det(Y,Y_x,Y_y)\ne0
+\end{equation}
+と，端でその対数の項の係数が非零であることである．
+$u=1$ の場合，条件を満たせば $D$ の一点の上の直線全体が跳びを与え，
+満たさなければ跳びはない．$h=1$ では跳びはない．
+\end{theorem}
+
+以下ではどの試験も $X$ を準備せずに述べ，実現と逆構成を証明する．
+特に配置の孤立性は有限性を意味しない．
+条件を満たす配置と整数表現の組があるかは残る問題である．
+
+\section{七つの周回と持ち上げ}\label{integer}
+$\pi=\pi_1(U)$ とし，積が一の正の小周回をこの順で固定する．
+自由格子 $K$ の階数を三，$L=K^\vee$ とし，
+\begin{equation}\label{int}
+ A_i=1+k_i l_i,\quad k_i\in K\ \text{原始的},\quad l_i\in L,
+ \quad l_i(k_i)=0,\quad A_1\cdots A_7=1
+\end{equation}
+をとる．$l_i=w_i d_i$，$w_i\ge0$，$w_i>0$ では $d_i$ 原始的とする．
+$l_i=0$ なら $w_i=0$ で，$\Z k_i$ を付加データとする．条件は
+\begin{equation}\label{gen}
+                \sum_i\Z l_i=L,\qquad \sum_i\Z w_i k_i=K .
+\end{equation}
+同型は七点集合を保つ底の正則同型を覆う局所系の同型で，
+付加直線も保つものとする．従って周回の選び方，
+$(k_i,l_i)$ の同時符号は補助的である．
+
+\begin{proposition}\label{lift}
+\eqref{int}，\eqref{gen} の下で $K_\C$ は既約である．
+$\gcd(w_i,w_j)=1$ $(i\ne j)$ であり，特に $h=\#\{i:w_i=0\}\le1$．
+$K$ を核とする拡大
+\[
+                    0\to K\to B\xrightarrow{v}\Z\to0
+\]
+で，各周回が $M_i=1+k_i n_i$，$n_i\in V=B^\vee$，
+$\sum_i\Z n_i=V$ となるものは，$v$ を保つ同型を除きただ一つである．
+全ての $n_i$ は原始的であり，$v$ を保つ局所系の底上の自己同型は恒等である．
+\end{proposition}
+\begin{proof}
+$K,L$ は任意の体の上で不変部分も余不変部分も零である．
+不変直線または不変平面があれば，冪単性から自明な部分または商があるので
+既約性を得る．体上の局所系 $H$ で
+$P(H)=H^1(C,j_*H)$，$j:U\hookrightarrow C$ とおく．
+$H^2(C,j_*H)=H_\pi$ と Euler 数から
+\begin{equation}\label{par}
+ \dim P(H)=\dim H^\pi+\dim H_\pi-2\rank H+
+                     \sum_i\rank(M_i(H)-1)
+\end{equation}
+である．従って $K$ の周回はどの標数でも少なくとも六つが非自明である．
+これが幅についての主張を与える．
+
+$B=K\oplus\Z e,\ v(e)=1$ と書き，次の複体を使う．
+\begin{equation}\label{complex}
+ K\xrightarrow{D_0}\Z^7\xrightarrow{U_0} K,\qquad
+ D_0 k=(l_i(k))_i,\qquad U_0 e_i=A_1\cdots A_{i-1}k_i .
+\end{equation}
+$U_0D_0=A_1\cdots A_7-1=0$ であり，
+\eqref{gen} と列の三角変換より $D_0$ は原始埋め込み，$U_0$ は全射である．
+$n_i=(l_i,a_i)$ とおくと，積が一である条件は $U_0 a=0$，
+$n_i$ が生成する条件は $a$ の類が
+$\ker U_0/\im D_0\simeq\Z$ の生成元となることである．
+実際，$D_0$ に列 $a$ を加えた行列の転置が全射であればよい．
+$e$ の変更が $\im D_0$，$K$ の符号反転が残る符号を吸収する．
+
+$p\mid w_i$ のとき，法 $p$ で他の列だけで $U_0$ は全射である．
+従って核の第 $i$ 成分は任意にとれ，$D_0$ の第 $i$ 行は零なので
+$a_i\not\equiv0\bmod p$ である．$w_i=0$ なら $a_i=\pm1$ を含め
+原始性が従う．$v$ を保つ自己同型は既約性から $K$ に $\pm1$ で作用し，
+生成元を保つので正号である．$K^\pi=0$ により残りの自由度もない．
+\end{proof}
+
+
+\begin{proposition}\label{necessary}
+\eqref{hyp}，\eqref{seven} で $B$ をトーラスの一次ホモロジー，
+$v$ を底の正の生成元に推移する不変一次類とすれば
+\eqref{int}，\eqref{gen} および命題~\ref{lift} の拡大を得る．
+逆にこの拡大は任意の体 $\Bbbk$ 上で
+\begin{equation}\label{Leray}
+ B_\pi=\Bbbk,\quad V_\pi=0,\quad P(B)=P(V)=0,\quad
+                         (\textstyle\bigwedge^2 V)^\pi=0
+\end{equation}
+を満たす．ここでは係数変更を記号から省いた．
+\end{proposition}
+\begin{proof}
+既約な節点型だから $M_i=1+k_i n_i$ で両因子はともに原始的である
+\cite[定理1.1，命題1.2]{mfCycles}．また全ての体で
+$R^a f_*\Bbbk=j_*\bigwedge^a V_\Bbbk$ である．
+これは \cite[命題5.1の証明]{abSix} の局所積への変形と同じである．
+従って Leray の推移は $V^\pi$ から底の二次への同型，
+かつ $P(V)=0$ である．整数係数でも推移は同型なので $v$ をとれる．
+\eqref{par} で $V_\pi=0$ となり，さらに
+$(\bigwedge^2 V)^\pi$ は $V_\pi$ に単射するから零である．
+$V$ の商 $L$ と $\bigwedge^2 B$ の商 $K$ は従って余不変部分が零である．
+後者には $v$ による縮約を使った．
+全標数でのこの消滅が \eqref{gen} であり，$V_\pi=0$ から
+$n_i$ が $V$ を生成する．
+
+逆向きには原始性と生成条件が $B_\pi=\Bbbk$，$V_\pi=0$ を与え，
+\eqref{par} で一次の消滅が従う．
+$0\to\bigwedge^2 K\to\bigwedge^2 B\to K\to0$ と
+$\bigwedge^2 K\simeq L$ より二次の主張も従う．
+\end{proof}
+
+\section{標準延長と周期の試験}\label{analytic}
+以下，$\Del H$ は平坦束 $H_\C$ の留数が冪零な延長，
+$\nabla$ はその接続とする．冪単なので標準延長は双対，外積，完全列を保つ．
+これは局所枠を $\log t$ の一次式を指数に入れて作れば分かる．
+$\vol\in\det V$ を整数生成元，$\nu=\iota_e\vol|_K$ とする．
+
+\subsection{正則条件}
+まず次の分裂型を課す．
+\begin{equation}\label{split}
+ \Del L\simeq F_0\oplus\OO(-2),\qquad
+      F_0=\begin{cases}
+       \OO(1)^{\oplus2}&(u=0),\\
+       \OO\oplus\OO(2)&(u=1).
+      \end{cases}
+\end{equation}
+ここで $F_0$ は非負次数の部分で，大域切断が生成する部分束である．
+$H^0(\Kc\otimes\Del K)$ は一次元で，非零元 $\lambda$ はどこでも
+消えず $F_0$ を消す．
+\begin{itemize}
+\item $h=0$ では  $P(K_\C)$ で $[\lambda]\ne0$ を課す．
+この場合，スカラー倍を選び，ただ一つの正則切断
+$a\in H^0(\Del B)$ によって
+\begin{equation}\label{primitive}
+                        \nabla a=\lambda,\qquad v(a)=1
+\end{equation}
+とできる．$u=0$ では $\omega=\iota_{a\wedge\lambda}\vol$ とする．
+\item $u=1$ の場合は $h$ によらず，
+$H^0(\Kc\otimes\Del L)$ の非零元 $\psi$ をとり
+$\nabla p=\psi$ となる $p\in H^0(\Del L)$ を使う．
+$h=0$ では $p$ の持ち上げ $b\in H^0(\Del V)$ を $b(a)=0$ で選ぶ．
+$h=1$ では $u=1$ を課し，例外点 $x_*$ で
+\begin{equation}\label{eval}
+                           p(x_*)(k_*)=0
+\end{equation}
+を課す．このとき $p$ の持ち上げ $b$ で $\nabla b$ が極をもたない
+ものを一つとる．いずれも
+\begin{equation}\label{pencil}
+              b_\sigma=b+\sigma v,\qquad
+              \omega_\sigma=b_\sigma\wedge\nabla b,\qquad \sigma\in\C
+\end{equation}
+を用いる．
+\end{itemize}
+$\omega$ および $\omega_\sigma$ は $\Kc\otimes\bigwedge^2\Del V$
+の切断である．両方を表す際は $\omega$ と書く．
+
+\begin{lemma}\label{exist}
+上記の指定は実行できる．$u=1$ の $p$ は一意であり，
+$p,\nabla p$ の係数が至る所 $F_0$ の枠である．
+$\omega$ は各点で消えず分解可能で，その因子が張る部分束 $F$ は
+$F_0$ に同型に写る．$h=0,\ u=1$ では
+$\omega_0$ は $\iota_{a\wedge\lambda}\vol$ の定数倍である．
+\end{lemma}
+\begin{proof}
+一般に $\Kc\otimes\Del H$ の正則切断は端で局所的な正則原始切断をもつ．
+実際，接続を $d+N\,dt/t$ として，$t^jdt$ の係数に
+$((j+1)I+N)^{-1}$ を作用させて $t^{j+1}$ の係数とすればよい．
+従って類は $P(H_\C)$ に入り，そこで消えれば大域原始切断がある．
+これは一価平坦な差が標準延長の切断となることによる．
+\eqref{Leray} で $\lambda$ を $B$ 値とした原始切断が一意にあり，
+$v$ への値は定数である．$h=0$ なら非零であるから \eqref{primitive} を得る．
+
+$P(L_\C)$ は \eqref{par} で次元 $1-h$ である．
+$h=0$ でも $\psi$ は $\lambda$ との対が零なので類が消える．
+ここでは $P(K_\C),P(L_\C)$ の完全双対を使った．
+実際，端で原始切断に切り落とし関数を掛けて微分を引き，
+コンパクト台付きコホモロジーの像での Poincaré 双対を使える．
+積分での補正は原始切断と他方の一形式の対の小円積分なので零である．
+従って $p$ が存在し，$L^\pi=0$ より一意である．
+$p$ は $F_0$ に入り，もしその $\OO(2)$ に入れば接続が
+この直線を保つので既約性に反する．従って枠の主張が従う．
+$h=0$ の $b$ では $\nabla b$ も $a$ を消すので極がなく，
+$\omega_0$ の主張は両方の因子の共通核で従う．
+
+$h=1$ の場合，$\Del V\to\Del L$ の核は $\OO v$ だから
+$p$ は正則に持ち上がる．$w_i\ne0$ の端では $\nabla p$ に極がないから
+$p(x_i)(k_i)=0$ である．残りの点での \eqref{eval} と合わせれば
+任意の持ち上げの微分にも極がない．これで全ての主張を得る．
+\end{proof}
+
+
+\subsection{実条件}
+平坦枠で $\omega=\omega_z\,dz$ と書き
+\[
+                  H_z=\frac{\omega_z\wedge\overline{\omega_z}}{\vol}
+\]
+を考える．正則値で $H_z\ne0$，かつ各端で $H_z$ の
+$-\log|z|$ の係数の中心値が非零であることを課す．
+端では $z=0$ がその点である．
+$u=1$ でこの試験を通る $\sigma$ の集合を $D$ とし，
+$D\ne\emptyset$ を要求する．
+
+\begin{lemma}\label{leading}
+この試験は $P_z:B_\R\to F_z^\vee$ を周期の評価として，
+正則値で実同型であること，端で
+$\Gamma_i=\ker n_i$ 上の極限 $P_0$ が実階数三をもち，
+$P_0(k_i)$ がその実像の含む複素直線に属さないことと同値である．
+試験を通れば
+\begin{equation}\label{end}
+             l_i\ne0\ \Longrightarrow\
+              l_i(\lambda_z(0))\ne0,\qquad
+             u=1\ \Longrightarrow\ \psi_z(0)(k_i)\ne0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+$F$ の正則枠で評価した周期の実行列式は，消えない実因子を除き
+$H_z$ である．最後の閉路を $n_i=1$ にとれば，その周期は
+$\log z/(2\pi\ii)$ 倍の $k_i$ の周期と正則項の和である．
+実部の倍は他の列に吸収され，対数の係数は最後の列を
+$\ii P_0(k_i)$ に替えた行列式に比例する．従って同値性を得る．
+
+特に $F$ の中心で $k_i$ を消す非零元は，
+$\Gamma_i/\Z k_i$ に実階数二の周期を与える．
+もし $l_i\ne0$ が $\lambda_z(0)$ を消せば $F_0$ の元となり，
+$F$ に持ち上げると $n_i$ と $v$ の定数倍の和になる．
+これは上の実階数に反する．また $u=1$ では $b_\sigma$ が
+$k_i$ を消すので，他方の枠は消さない．
+\end{proof}
+
+\begin{proposition}\label{domain}
+$u=1$ で空でない $D$ は有界凸開集合である．
+\end{proposition}
+\begin{proof}
+$\omega_\sigma$ の $\sigma$ の係数は $v\wedge\nabla b$ なので
+$H_z$ は $\sigma$ に実アフィンである．さらに
+$\frac{\ii}{2}H_z dz\wedge d\bar z$ の全積分は一定である．
+実際，変動項には定数倍を除き
+\[
+                         \langle\lambda,\overline{\psi}\rangle
+\]
+という積だけが現れ，$\psi=\nabla p$ だから Stokes の公式で積分は零となる．
+端で $\lambda$ と $\bar p$ の対は対数の冪までの増大である．
+従って非零の一定符号をとるならその符号は全ての $\sigma$ で共通であり，
+この向きに $\vol$ を選べる．端で $1-\log|z|$ で割り，
+正則値で正の滑らかな面積要素を使って連続関数に直せば，
+コンパクト集合 $C$ での狭義正値条件であり開かつ凸である．
+
+有界でなければ発散列の方向を極限に移して，その方向の変動項が
+どこでも非負となる．積分が零だから恒等的に零である．
+すると定数を吸収して
+\[
+                  \lambda_z\cdot\overline{\psi_z}
+             =\overline{\lambda_z}\cdot\psi_z
+\]
+が成立する．単連結な座標円板で両変数を分離し，
+$\lambda_z(z_1)\cdot\overline{\psi_z(z_2)}
+=\psi_z(z_1)\cdot\overline{\lambda_z(z_2)}$ とできる．
+$\lambda_z,\psi_z$ の値はそれぞれ全空間を張る．
+実際，円板での線形関係式を解析接続すれば，
+値の張る空間が不変となるからである．
+従って $\lambda_z(z)$ を $\psi_z(z)$ に送る可逆な複素線形写像が存在する．
+解析接続によりこれは局所系の同型 $K_\C\simeq L_\C$ を与える．
+既約性と奇数次元性から不変な非退化対称形式があることになる．
+しかし非自明な $1+k_i l_i$ の全ての冪がこの形式を保つことはない．
+一次の係数をとれば $k_i$ に対応する共変ベクトルと $l_i$ の
+対称積が零になってしまう．これで矛盾を得る．
+\end{proof}
+
+\subsection{試験の必要性と調和写像}
+\begin{proposition}\label{recover}
+\eqref{hyp}，\eqref{seven} から得る局所系は本節の試験を通り，
+トーラスの正則一形式の周期平面は上記の $F$ のいずれかである．
+\end{proposition}
+\begin{proof}
+分類稿 \cite[定理10.8，補題10.9]{eqClassification} の周期の延長により，
+トーラスの正則一形式の束 $F$ は $\Del V$ に入り，
+$\Del L$ への像も部分束で，商は $\OO(-2)$ である．
+$F$ の二つの分裂型は \eqref{split} の通りで，この完全列は分裂する．
+相対正則一形式の双対が垂直な場の束で，七点を保つ底の場は零だから
+$u=h^0(F^\vee)$ である．$\Kc\otimes\det F$ の生成元を $\omega$ とおく．
+局所充填の必要条件 \cite[命題1.2]{mfCycles} は
+補題~\ref{leading} の実条件を与える．
+
+$h=0$ のとき $[\lambda]\ne0$ を確認する．
+$\omega$ を $\vol$ で $\bigwedge^2 B$ 値に移すと，
+$v$ による縮約は非零定数倍の $\lambda$ である．
+$P(\bigwedge^2 B_\C)$ は \eqref{par}，\eqref{Leray} で次元二である．
+$\omega,\bar\omega$ の類はここを張る．実際，両者の外積による対は
+実条件で零でなく，自分自身との対は零である．積分による対との一致は
+補題~\ref{exist} の切り落としと同じで，複素共役があっても
+原始切断と一形式の対の小円積分は零に収束する．
+各端で $B_\Q\to\Q$ が平坦に分裂するから
+\[
+        0\to j_*L_\C\to j_*\textstyle\bigwedge^2 B_\C
+                       \to j_*K_\C\to0
+\]
+は完全であり，$H^2(C,j_*L_\C)=0$ から一次は全射となる．
+像の次元は一だから $[\lambda]\ne0$ である．
+$h=1$ の場合は $\lambda$ が $K$ 値で既に正則原始切断をもち，
+$u=0$ はあり得ない．実際，その場合は原始切断が
+$\Del K$ の次数二の直線に入り，その微分も同じ直線に入るので
+既約性に反する．
+
+$u=0$ では $\omega$ の $\bigwedge^2 L$ への射影が規格化すれば決まり，
+差は $H^0(\Kc\otimes\Del L)=0$ に入るから指定した通りである．
+$u=1$ では $F$ の次数二の部分の与える $\psi$ の持ち上げが，
+\eqref{Leray} により $V$ 値の原始切断をもつ．
+その像が $p$ であり，例外点でも \eqref{eval} が成立する．
+原始切断は $F$ の切断と $v$ の定数倍の和である．
+従って $F$ は \eqref{pencil} の形となる．
+\end{proof}
+
+\begin{proof}[定理~\ref{radial} の証明]
+平坦な分解を局所的にとり $a=e+A$ と書けば $A$ の加法分は実である．
+$\omega=\iota_{a\wedge\lambda}\vol$ では実行列式は定数倍を除き
+\[
+               \vol(a,\partial_z a,\bar a,\overline{\partial_z a})
+\]
+で，$a-\bar a=2\ii Y$，$\partial_z a=Y_y+\ii Y_x$ より
+\eqref{proj} を得る．$u=1$ のとき
+\cite[命題10.20]{eqClassification} の判定 $a(b_\sigma)=0$ では
+原始切断の規格化を変えてよい．$h=0$ なら正確に $\sigma=0$ を与え，
+補題~\ref{exist} が適用できる．$h=1$ では例外点の
+$n_i=\pm v$ により $q=0$ である．
+\end{proof}
+
+
+\section{点配置の長さ}\label{length}
+ここでは整数データを固定し，$l_i\ne0$ の点だけを標識する．
+その集合を $S'$ とする．$h=1$ では $K,L$ は残りの一点を越えて
+平坦に延びる．配置の局所座標として三点を固定し残りの点を動かす．
+各端の平坦な接続の標準延長を点とともに平行移動し，
+外部と平坦に貼れば，標準延長の正則族が得られる．
+$\Kc\otimes\Del K$ の零次，一次の次元は $1,4$ だから，
+零次の非消滅は局所的に四本の正則方程式で与えられる．
+実際，十分大きい有効因子を加えた切断を主要部に写す二項複体をとり，
+単元の小行列を消去すれば，階数一から四への写像になる．
+非被約な底でも四つの成分の消滅は $\lambda$ を切断として
+持ち上げられることと同値である．
+
+\begin{lemma}\label{first}
+四本の方程式の一次部分の階数は $4-u$ である．
+\end{lemma}
+\begin{proof}
+変形の接空間は $H^1(T_C(-S'))$ である．貼り合わせの環上で
+$v(z)\partial_z$ を用いて動かすと，$\lambda$ の変化は
+$\nabla(v\lambda_z)$ である．平坦な枠での一形式の座標変換を
+微分すればよい．従って $s\in H^0(\Del L)$ に対する
+Serre 双対写像は，符号を除いて
+\begin{equation}\label{dual}
+                       s\longmapsto \langle\nabla s,\lambda\rangle
+               \in H^0(\Kc^2(S')) .
+\end{equation}
+実際，貼り合わせの環で積の微分を除けばこの対が残る．
+各端での単純極の係数は非零定数倍を除き
+$s(x_i)(k_i) l_i(\lambda_z(0))$ である．
+\eqref{end} と $\Kc^2$ に切断がないことから，
+核は $\nabla s$ が極をもたないもの全体である．
+平坦切断は零であり，補題~\ref{exist} から核の次元は $u$ である．
+\end{proof}
+
+\begin{lemma}\label{wronskian}
+$u=1$ で，平坦な枠での微分をプライムで表し
+\[
+                  J=\det(p,p',p'')\,(dz)^3
+\]
+とおく．$J$ は $S'$ の各点でちょうど単純な極をもち，他に極はない．
+$h=0$ ならちょうど一点 $z_0\notin S$ に単純零点があり，
+$h=1$ なら零点はない．
+\end{lemma}
+\begin{proof}
+これは座標によらない三次微分である．標準延長で $p,p'$ は正則，
+$p''$ の留数は $p'(x_i)(k_i)l_i$ の非零定数倍である．
+$p\wedge p'$ は $\lambda_z$ の非零定数倍に対応するから
+\eqref{end} で留数方向は初めの二列の張る平面に入らない．
+あとは $\deg\Kc^3=-6$ から従う．
+\end{proof}
+
+\begin{proof}[定理~\ref{base} の証明]
+$u=0$ または $h=1$ なら補題~\ref{first} により
+非自明な周回をもつ点の配置は被約孤立点である．
+$h=1$ の残りの点では \eqref{eval} の微分が
+\eqref{end} により非零である．
+
+$u=1,\ h=0$ とする．$z_0$ を原点とする座標 $z$ で
+$\lambda=f(z)\,dz$ と書く．$f$ は $p\wedge p'$ に対応するので，
+$J$ の消滅から $f'(0)=c f(0)$ である．
+また円板上で恒等的に
+\begin{equation}\label{higher}
+             p f=p f'=0,\qquad p f''=c_1 J/(dz)^3,\qquad c_1\ne0
+\end{equation}
+となる．最後は $p f'=0$ の微分，または行列式から直ちに従う．
+
+この小円板を外と
+\[
+                         t=z+\epsilon/z
+\]
+で貼る．$t$ は外側の座標である．$1/z$ による変形は
+$H^1(T_C(-S))$ で非零である．実際，原点で消えない
+$\Kc^2(S)$ の切断との留数対が非零である．
+一次まで $\lambda$ は持ち上がる．外部で
+$\lambda+\epsilon g\lambda$ とし，$g$ は原点だけに極をもち
+主要部が $1/z^2-c/z$ の有理関数とする．
+すると内側での一次係数は
+\[
+                         (f/z)'+g f
+\]
+となり原点で正則である．従ってこれが補題~\ref{first} の
+一次の解の直線を生成する．
+
+二次の持ち上げの差を $p$ と対にして留数をとる．
+外部での一次補正が生む $(gf/z)'$ の項は \eqref{higher} により
+対が恒等的に零である．初期切断の置換からは
+\[
+           p\left(\frac{f''}{2z^2}-\frac{f'}{z^3}\right) dz
+                     = \frac{c_1}{2z^2}\frac{J}{(dz)^3}\,dz
+\]
+を得る．単純零点により留数は非零である．
+一次の切断の任意性は $\lambda$ の定数倍であり，この対に寄与しない．
+二次で配置の動かし方を変えても補題~\ref{first} の一次の像を
+加えるだけで，$p$ はその零化空間にある．
+従って非零の一次解はどれも二次に延びない．
+一次の階数が三であったから残る一変数の関係式は位数二である．
+\end{proof}
+
+
+\section{実の枠の障害}\label{parity}
+配置を求めずに除外できる場合を述べる．
+\begin{proposition}\label{spin}
+整数データに対し，$\SL_3(\R)$ で七つの道
+\[
+             A_1\cdots A_{i-1}(1+t k_i l_i),\qquad 0\le t\le1
+\]
+を順につないだループの類を $\delta\in\Z/2$ とする．
+第\ref{analytic}節の試験を通る配置があれば $\delta=0$ である．
+\end{proposition}
+\begin{proof}
+$B_\R$ の平坦枠を端の偏角 $2\pi t$ に沿って運び，
+$1-t k_i n_i$ を右から掛けて閉じた枠に直す．これが円板に延びるように
+実ベクトル束 $\widehat B$ を $C$ 上に定める．
+平坦枠で切り開いた球面での枠の延長の障害は，各 $M_i$ を
+$1+t k_i n_i$ に沿って普遍被覆群に持ち上げた元の積である．
+実際，基点から各境界への切り口では行き帰りの平坦移動が打ち消し合い，
+残る道は各小周回の補正の道を順に平行移動したものになる．
+逆向きに読んでも位数二の類は変わらない．
+上三角の平行移動項を同時に零へ縮めれば，階数三の表示のループを
+階数四に埋めたものとなる．この埋め込みは基本群の同型を与える．
+実際，直交群への変形収縮後に
+$\mathrm{SO}(4)/\mathrm{SO}(3)=S^3$ を使えばよい．
+
+一方，$\widehat B$ は $\calP=F^\vee$ の基礎実束と同型である．
+正則値部分での周期の評価は，上の閉じた枠で端の対数の実部を取り除く．
+$n_i=1$ の最後の列を端の近くで
+$(-\log|z|/(2\pi))^{-1}$ 倍し，外部に向けて一に正の関数で戻すと，
+中心でその列は $\ii P_0(k_i)$ となる．
+補題~\ref{leading} よりこれは同型の連続な延長である．
+$\calP$ の次数は $-2$ なのでその実の枠の障害は零である．
+ここでは複素二次の枠のループを行列式の巻き数で表すと，
+実四次での類がその偶奇であることを使った．
+\end{proof}
+
+\subsection{生成条件を通る反例}
+三次元格子の最初の二座標で $T(r)=1+r\det(r,-)$ とする．
+最初の五つを
+\[
+ T(1,0),\quad T(1,3),\quad T(-2,-3),\quad T(1,1)^4,\quad T(1,1)^5
+\]
+とし，最後の二つを
+$1+(e_1+e_3)(e_3^\vee-e_1^\vee)$ とその逆とする．
+最初の三つの積は $\left(\begin{smallmatrix}10&-9\\9&-8\end{smallmatrix}\right)$，
+従って全積は一であり，\eqref{gen} も満たす．
+しかし最後の二つは往復で，その直前の二つをつなげば
+二次元で四つの正の周回になる．
+各道は非零ベクトルの偏角を時計回りに $\pi$ 未満だけ動かし，
+全てで静止する方向はない．従って合計はちょうど一回転であり
+$\delta=1$ となる．
+
+\subsection{行列だけによる検算}
+\texttt{scripts/rank\_three\_periods.py} では，命題~\ref{lift} の
+整数持ち上げと命題~\ref{spin} の偶奇を検査する．
+後者は各道を二本の独立な列 $Q$ に作用させ，
+$3\times2$ 行列 $C_0$ を頂点として錐を張る．
+階数が一に下がる横断的な点の個数の偶奇がループの類を与える．
+実際，二枠の空間は $\mathrm{SO}(3)$ に変形収縮し，
+階数一の滑らかな部分を囲む小円は，
+第一列を固定して第二列を一周させる生成元になる．
+階数降下点を除いた円板で境界の和をとればよい．
+辺を $D_0+t v_0 w_0$ と書く．$v_0$ は列，$w_0$ は行である．
+$[C_0,v_0]^{-1}D_0$ の上二行を $R$，下の行を $b_0$ とすると，
+依存方向 $q\in\mathbf P^1(\R)$ は
+\[
+             Rq=\alpha q,\qquad \alpha<0,\qquad
+                       (b_0+t w_0)q=0,\quad 0<t<1
+\]
+で求まる．$\alpha$ が負なら錐の内部で一次結合の比が決まる．
+固有値が単純で両端の最終式の符号が反対なら，
+方向，辺の位置，錐の比の三変数は順に単純に決まるので横断的である．
+検算では退化する補助枠を捨て，実二次式の根における符号を整数で比較する．
+
+上の例のほか，$1+e_1 e_2^\vee,1+e_2 e_3^\vee,1+e_3 e_1^\vee$
+を順にとって逆順に戻り，七番目を恒等とし $k_*=e_1+e_2+e_3$ とした例，
+また六番目をその三乗と負二乗に分けて恒等を除いた例を検査する．
+この二例は生成条件と偶奇条件をともに満たすが，正則条件と実条件は未判定である．
+
+\section{周期からの構成と同型}\label{make}
+
+\subsection{巻き数一の構成}
+試験を通った点で $\calP=F^\vee$ とする．
+$U$ 上で $\calP$ を周期格子 $B$ で割った族は，
+原点を指定して各端で一意に既約被約の正規交叉模型に延びる．
+実際，補題~\ref{leading} と \cite[定理1.1]{mfCycles} で
+巡回列は $(k_i)$ だけである．原点は中心の滑らかな軌道に入るようにとれる．
+$K_C\otimes\det F$ の生成元は $xy=z$ の座標で
+$dz\wedge dx/x\wedge dw$ の単元倍として延びるので，
+全空間の標準束は自明である．
+原点を忘れて貼るときの平行移動の層は
+$\cJ=\calP/j_*B$ である．これは \cite[補題6.2の直前]{abSix} と同じく
+滑らかな部分が一軌道で，そこを通る切断は局所的に正則な対数をもつことによる．
+すなわち中心で切断をつなぐ場の時間を選び，軌道写像に正則陰関数定理を使える．
+標識された族を一つとると，その局所切断を原点にした模型が同じであることも
+この方法で分かる．
+
+\begin{lemma}\label{glue}
+$H^0(C,\cJ)=H^0(C,\calP)$ であり，
+\[
+       0\to H^1(C,\calP)\to H^1(C,\cJ)
+                   \xrightarrow{\partial} H^2(C,j_*B)=\Z\to0
+\]
+が完全である．$\partial=1$ の全空間は \eqref{hyp}，\eqref{seven} を満たす．
+逆に $v$ を推移で規格化すれば $\partial=1$ である．
+\end{lemma}
+\begin{proof}
+$\partial$ の右辺は余不変格子であり $v$ が同型を与える．
+$H^1(C,j_*B)$ は有理数上で零で，端での幅が階数四で一なので
+$j_*B/p=j_*(B/p)$ である．全ての素数で後者に切断がないから，
+整数一次には捩れもない．これで完全列を得る．
+$\partial$ は一点での貼り替えの巻き数の $v$ での評価であり，
+推移の値に等しい．実際，内外で切断に沿って零とするように
+$v$ を延ばせば，重なりの底の円周での差はその評価になる．
+
+位相は \cite[第6節]{abSix} と同じく一点で巻き数一の貼り替えをして
+計算できる．$H^1(C,\calP)$ による違いは連結な滑らかな族に入る．
+基本群は正則値部分から生成され，各端の小周回は原点で持ち上げて
+消えるから，トーラス格子は余不変格子まで落ちる．
+貼り替えの円板でその生成元も消える．
+\eqref{Leray} と推移により全ての体で二次コホモロジーは零，
+従って整数第二ホモロジーも零である．各ファイバーの Euler 数が零なので
+$b_3=2$，また $c_1=0$ なのでスピンであり，
+Wall \cite[Theorems~1--2]{Wall} から微分同相型が従う．
+ファイバーのトーラスが Kähler で全空間の実二次が零なので，
+有効因子は垂直であり射は代数的簡約である．
+\end{proof}
+
+$u=0$ では $H^1(C,\calP)=0$，$u=1$ では
+$\nabla b$ との対で $H^1(C,\calP)=H^1(C,\Kc)=\C$ となる．
+後者の貼り合わせは接触形式をもつ点を原点とする
+\cite[定理10.16]{eqClassification}．
+この原点は $\sigma$ について正則である．
+実際 \cite[第7節]{abSix} の接触形式を保つ貼り替えを使える．
+座標 $z$ で $b_\sigma,b_\sigma'$ への評価を $Y_1,Y_2$ とおけば
+$dY_1-Y_2 dz$ は格子の平行移動に不変である．
+各端では $b_\sigma(k_i)$ が $z$ で割り切れ，その微分が
+$b_\sigma'(k_i)$ だから節点でも正則である．
+これは消滅円に対応する加法座標の微分に掛かる係数が $z$ の倍数で，
+$z\,dx/x=y\,dx$ となるためである．
+巻き数一の平坦閉路の第一周期を $\beta$ とし，正則値で
+\[
+       (Y_1,Y_2)\longmapsto
+       (Y_1+\beta\log z/(2\pi\ii),\
+        Y_2+(\beta\log z/(2\pi\ii))')
+\]
+で貼れば，この形式も保たれる．符号は巻き数の規約に合わせる．
+接触条件は $dY_1-Y_2 dz$ の微分と体積の延長から従う．
+周期の実条件は開で，節点の充填も $\sigma$ に関して局所的に
+同時に作れる．従って $D\times\C$ は連結な正則族を与える．
+周期平面は異なる $\sigma$ では異なる．実際，$v$ は $F$ に入らない．
+
+\subsection{底の自己同型}
+整数データを保つ底の正則自己同型の群を $G$ とおく．
+命題~\ref{lift} より各 $g\in G$ に対して $v$ を保つ
+$B$ の持ち上げがただ一つある．この同定を用いて引き戻しを $g^*$ と書く．
+$u=1$ のとき
+\begin{equation}\label{group}
+     g^*p=c p,\qquad g^*b=c b+d v,\qquad
+        (\sigma,\tau)\longmapsto (c\sigma-d,\ c\tau)
+\end{equation}
+となる．$\tau$ は貼り替えの第二座標である．
+実際，$\psi$ の一意性と補題~\ref{exist} が最初の二式を与える．
+$g^* b_{c\sigma-d}=c b_\sigma$ であり，
+接触原点は保存され，$\nabla b$ との対が $c$ 倍されるので最後の式も従う．
+ここで $H^1(\Kc)$ 上の底の作用は恒等である．
+従って試験を通るデータの自己同型は実際にパラメータに作用し，
+移った先への同型を与える．$u=0$ でも一意な周期と貼り合わせが保たれる．
+特に持ち上げはトーラスの複素向きに適合し，$K$ で行列式一である．
+$u=1$ で同一データの全ての周期に共通な向きがあることには
+命題~\ref{domain} の全積分を使った．
+
+逆に多様体の同型は代数的簡約と推移を保つからこの作用で尽くされる．
+底上では格子に自明に作用し，補題~\ref{glue} により群は
+$H^0(\calP)$ である．双有理型写像は
+\cite[系10.7]{eqClassification} により同型である．
+
+\begin{proof}[定理~\ref{sym} の証明]
+\proofstep{例外点なし}
+$g^*\lambda=\lambda$，$g^*a=a$ が \eqref{primitive} の一意性から従う．
+非自明な $g$ の位数を $m$ とする．固定点は二つである．
+その一つが特異値なら，そこでの $\lambda_z$ と $l_i$ の対は
+\eqref{end} により非零である．標準延長の中心で $l_i$ は
+符号まで保たれる．実際，平坦な同型は局所周回を保つから
+共変ベクトルの原始直線を保ち，対数枠への移行で付く
+周回の複素冪も $l_i$ を保つ．従って底の微分は $-1$ であり $m=2$ となる．
+固定点が両方正則値なら $m\mid7$ である．
+固定点での $\lambda_z$ により原始七乗根が階数三の整数行列の
+固有値になるが，これは不可能である．
+従って $G$ の非自明元は全て対合である．このとき群は可換であり，
+位数が二を超えれば七点のどの軌道も偶数個となってしまう．
+実際，共通固定点があれば，そこでの微分により有限群が巡回となる．
+
+$u=1$ では $\lambda$ は $p\wedge\nabla p$ に定数倍を除き対応するので
+$c^2=1$，また $b(a)=0$ より $d=0$ である．
+対合は $J$ の唯一の零点を保つ．そこでの一次項から
+$g^*J=c^3 J$ の倍率は $(-1)^4=1$ であり，$c=1$ となる．
+
+\proofstep{例外点あり}
+$G$ は $x_*$ を固定するので巡回群である．生成元のそこでの微分を
+$\xi$ とする．$M_*-1=\pm k_*v$ を保つから
+$k_*$ は符号も含めて保存される．
+\eqref{eval} の単純性と $g^*p=c p$ から $c=\xi$ である．
+もう一つの固定点が $S'$ にあれば $m\mid5$ となり，
+$x_*$ での $p$ の固有値から階数三の整数行列に原始五乗根が必要となり
+不可能である．従って $m\mid6$ である．
+もう一つの固定点では微分が $\xi^{-1}$ で，
+補題~\ref{wronskian} から $p,p',p''$ は枠となる．
+よって平坦部分の引き戻しの固有値は $\xi,\xi^2,\xi^3$ である．
+$m=6$ ではこの組は複素共役で閉じない．従って $m=1,2,3$ に限る．
+第一座標の原点を軌道の平均に移せば \eqref{group} は同時回転である．
+\end{proof}
+
+
+\section{変形同値と残る実現問題}\label{last}
+
+\begin{proof}[定理~\ref{main} の証明の完結]
+整数データ，正則な条件，実条件の必要性と十分性は
+命題~\ref{necessary}，\ref{recover} と補題~\ref{glue} により分かった．
+同じデータと配置の上では既に連結族を作った．
+逆向きには，\cite[定理1.4]{abSpec} により \eqref{hyp} が
+固有滑らかな族の鎖で保たれ，被約な底で代数的簡約は
+射影直線束への正則写像としてとれることを使う．
+局所既約枝の解消と座標円板の鎖により円板上で示せばよい．
+
+非自明な周回をもつ値の数は三以上七以下である．実際，
+下限は \cite[系9.5]{eqClassification}，上限は
+同稿定理9.1の証明の $P(V_\R)=0$ と
+\[
+       \sum_i\rank(M_i-1)=8-\dim V_\R^\pi-\dim B_\R^\pi\le7
+\]
+による．七つあれば各差は階数一，$\dim V_\R^\pi=1$ なので
+可約な値はない．さらに \cite[定理9.29の証明]{eqClassification}
+により台が既約で特異値なら差の階数は正で，階数一なら被約節点型となる．
+従って七つあれば \eqref{seven} である．
+七点の各々を囲む周回は近くでも非自明だから，七点という条件は開である．
+近くでは七点をそれぞれ正則に追え，整数データは同定される．
+定理~\ref{base} によって配置も射影変換を除き一定である．
+
+円板上の臨界値集合は解析的で各射影直線で有限である．
+離散閉集合を除けば臨界値は被覆をなし，従って七点型が一度あれば
+その補集合の全域で七つ，配置も一定である．除いた点の近くで
+有限冪基底変換をして七つを中心まで延ばす．
+中心で周回が非自明な点は七つのどれかの極限である．
+実際，他なら周囲で平滑な小円上の周回が近くの多様体では自明になってしまう．
+従って相異なる極限が少なくとも三つあり，その三つで規格化すれば
+全七点が相異なる．各周回は中心でも非自明であり，中心も七点型となる．
+これで鎖による同値とデータによる同値が一致する．
+\end{proof}
+
+この帰着の後にも，整数表現の探索，正則条件の解の決定，
+および実行列式の非消滅がある．
+例えば $h=1$ で六点の整数表現が分かっても，追加入力は任意の一点ではない．
+$p$ を平坦枠で展開した三つの複素数が整数一次関係をもつ点を使う必要があり，
+さらにその上で $D$ が空でないことが必要である．
+一方，$h=0$ で跳びだけを捜すなら，最初から定理~\ref{radial} の
+調和切断の射影が局所微分同相かを調べればよい．
+
+\small
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}
