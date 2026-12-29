@@ -1,0 +1,568 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{\par\addvspace{0.5\baselineskip}%
+  \noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\DeclareMathOperator{\Pic}{Pic}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\el}{\mathcal L}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\TT}{\operatorname{Tor}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\hH}{\mathfrak H}
+\newcommand{\Bext}{\mathcal B}
+\newcommand{\Eff}{\mathcal E}
+\newcommand{\N}{\mathbb Z_{\ge0}}
+\newcommand{\height}{10^{16}}
+\title{球面の積上の直線束の全切断環と\\同じ環をもつ複素構造の個数}
+\author{}
+\date{2026年12月29日\quad v1.0\quad 研究草稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+標準束が自明で正の代数次元をもつ $S^3\times S^3$ 上の複素構造に対し，
+全ての直線束の切断とその積を記述する．Picard 群で次数づけたこの環は
+各次数の次元から復元でき，有効半群にファイバー類を指定したものと
+同値である．代数的簡約に可約ファイバーがある場合，一つの環に対して
+双有理型は最大六十四個である．一つの有効半群に対する環の数は
+最大三十三個で，十六から二十六までは現れない．
+\end{abstract}
+
+\section{主結果}
+$X$ は $S^3\times S^3$ に微分同相なコンパクト複素三次元多様体で，
+$K_X\simeq\OO_X,\ a(X)>0$ とする．代数的簡約は
+$f:X\to\PP^1$ という連結ファイバーをもつ正則全射であり，
+$\Pic(X)\simeq\C$ である（\cite[定理9.1, 9.22]{eqClassification}）．
+$F=[f^*\OO(1)]$ とし，直線束の類を加法的に書く．
+$\lambda\in\Pic(X)$ の代表を $L_\lambda$ として
+\[
+  R(X)=\bigoplus_{\lambda\in\Pic(X)}H^0(X,L_\lambda),\qquad
+  H_X(\lambda)=h^0(X,L_\lambda),\qquad
+  \Eff_X=\{\lambda:H_X(\lambda)>0\}
+\]
+とおく．積には指数列の代表を用いる．
+環は次数群の複素線形同型を伴う次数つき $\C$ 代数の同型まで，
+関数や半群も同じく複素線形同型までとる．
+
+\begin{theorem}\label{ring}
+$R(X),H_X,(\Eff_X,F)$ の一つが分かれば他の二つも定まる．
+全ファイバーの台が既約なら $R(X)$ は二変数多項式環である．
+可約な値があれば一つだけで，そこでのファイバーを
+$aD_1+bD_2$ とする．他の値での多重度の最小公倍数を $d$ とすれば
+$d=1,2,3,6$ であり，
+\[
+ R(X)\simeq
+ \begin{cases}
+ \C[x_1,x_2,w]& d=1,2,3,\\
+ \C[x_1,x_2,t_2,t_3]/(x_1^a x_2^b+t_2^2+t_3^3)& d=6 .
+ \end{cases}
+\]
+次数は $[D_i],F/d,F/p$ をそれぞれ $x_i,w,t_p$ に与える．
+$d>1$ なら $\Eff_X$ だけでも $F$ が定まる．
+\end{theorem}
+
+以下の個数に関する結果では可約な値があるとする．
+この場合に双有理型と双正則同型類は一致する．
+構成稿 \cite[系9.15]{cpConstruction} では有効半群のみから
+固定楕円曲線商を決め，虚数乗法体が $\Q(\sqrt{-19})$ のとき個数を求めた．
+可約な全場合の分類 \cite[定理1.4，第17節]{srAdditive} では，
+同じ半群をもつ双有理型の最大個数は $293$ となる．
+本稿の問題は，各例の全切断環を取り出したときにこの集合がどう分かれるかである．
+半安定な場合と他の値に多重を許す場合の角度の評価
+\cite[定理1.2]{srEffective}，\cite[定理9.1]{srMixed} と
+加法型を含む分類を合わせて使う．
+個数の計算には同じ分類に付随する局所系の有限列挙を用いる．
+
+\begin{theorem}\label{max}
+一つの全切断環をもつ双有理型の数の最大値は $64$ である．
+実際，
+\[
+     \Eff_X=\N(-\ii)+\N(1+3\ii),\qquad F=1+2\ii
+\]
+としたとき $64$ 個ある．そのうち $44$ 個は全ファイバーが被約正規交叉で，
+残る $20$ 個では可約な値での核の楕円曲面が $I_N^*$ 型である．
+$d$ と重複度で分けた次の表も，各欄で最大値を与える．
+\[
+\begin{array}{c|rrrr}
+d&1&2&3&6\\ \hline
+a=b=1&64&14&24&8\\
+\max(a,b)>1&25&4&5&3
+\end{array}
+\]
+\end{theorem}
+
+\begin{theorem}\label{forget}
+同じ有効半群をもつ例に現れる全切断環の同型類の個数は，ちょうど
+\[
+                  1,\ldots,15,\quad 27,28,29,30,\quad32,33
+\]
+である．$33$ となる例には $\Eff_X=\N+\N\ii\sqrt5$ がある．
+定理~\ref{max} の例で $F$ を忘れると，双有理型が $293$ 個，
+全切断環は $30$ 種である．どの半群でも，双有理型の数が
+$81$ 以上 $111$ 以下となることも，$186$ 以上 $233$ 以下となることもない．
+\end{theorem}
+
+これらの定理に高さの制限はない．各入力での双有理型の数については，
+第\ref{algorithm}節で合同類ごとの鋭い上界と，高さ $\height$ 以下での
+例外を全て与える．これより先の高さでの全例外の決定は残る．
+
+
+\section{全切断環の表示}\label{presentation}
+$H^1(X,\Z)=H^2(X,\Z)=0$ により，指数列の射
+$H^1(X,\OO_X)\to\Pic(X)$ は同型である．この空間の基底を表す加法
+コサイクルを $\alpha$ とし，座標 $\lambda$ の直線束を
+$\exp(2\pi\ii\lambda\alpha)$ で定める．これで積が定まり，
+代表の変更は全ての積と可換な同型を与える．
+全ての素因子は垂直である．実際，水平なものがあれば一般の
+二次元トーラス上で実 Chern 類が零の非零有効因子となり，
+Kähler 形式との積に反する．
+
+\begin{lemma}\label{basic}
+有効因子 $D$ を
+\[
+    D=D_0+f^*A
+\]
+と書く．ここで $A$ は底の有効因子で，$D_0$ はファイバー全体を
+一つも含まない有効因子である．この表示は一意で，$D_0$ の標準切断と
+底の切断の積は
+\[
+           H^0(\PP^1,\OO(A))\simeq H^0(X,\OO_X(D))
+\]
+を与える．従って $\{H_X\ge 2\}=F+\Eff_X$ である．
+\end{lemma}
+\begin{proof}
+各値で係数を成分の重複度で割った商の床の最小値だけを引けばよい．
+任意の切断と $D$ の標準切断との比は代数的簡約の定義により
+底の有理関数の引き戻しである．許される極因子の上界はちょうど $A$ である．
+\end{proof}
+
+$\Eff_X\cap(-\Eff_X)=\{0\}$ はコンパクト性による．従ってこのイデアルの
+生成元は一意であり，$H_X$ から $F$ が分かる．
+
+\begin{lemma}\label{orb}
+各値での成分の重複度の最大公約数を $e_x$ とする．$e_x>1$ となる値は
+高々二つで，二つなら互いに素である．
+\end{lemma}
+\begin{proof}
+特異値を除くと連結ファイバーのファイバー束なので，全空間の基本群は
+底の基本群に全射する．各成分のメリディアンはその重複度だけ底を周る．
+台の特異部分を避ける横断性により，成分を戻す操作の核はこれらの
+メリディアンで正規生成される．従って台を戻した $X$ の基本群の商に
+\[
+   \langle \gamma_x\ (e_x>1):\ \gamma_x^{e_x}=1,\ \prod\gamma_x=1\rangle
+\]
+を得る．これが自明だから二つなら互いに素である．
+三つ以上なら三つを残して他を一とし，残した位数を $r,s,t$ とする．
+$A=\operatorname{diag}(\lambda,\lambda^{-1})$，$\lambda=e^{\pi\ii/r}$ とおき，
+$B\in\SL_2(\C)$ の対角成分を
+$\operatorname{tr}B=2\cos(\pi/s)$，$\operatorname{tr}AB=2\cos(\pi/t)$
+で決める．非対角成分は行列式一を満たすよう選べる．
+$A,B,(AB)^{-1}$ は $\PSL_2(\C)$ で順に位数 $r,s,t$ なので矛盾する．
+\end{proof}
+
+\begin{proof}[定理~\ref{ring} の証明]
+\proofstep{台が全て既約のとき}
+補題~\ref{orb} の値を二つまで正則値で補い，重複度を $e_1,e_2$ とする．
+台の標準切断 $x_i$ の次数は $F/e_i$ である．$x_i^{e_i}$ は
+底の異なる二点の切断の引き戻しで，$H^0(X,L_F)$ の基底である．
+補題~\ref{basic} で $D_0$ の係数は $0$ 以上 $e_i$ 未満であり，
+この二係数は次数から法 $e_i$ で一意に分かる．よって各次数の単項式は
+底の多項式の基底に対応し，全切断環は $\C[x_1,x_2]$ である．
+この場合でも，$\Eff_X$ と $F$ から二次数が決まる．
+両方の重複度が一なら二次数はともに $F$，一方だけが一なら半群の
+最小生成元と $F$，他は二つの既約元である．
+
+\proofstep{台が可約のとき}
+\cite[系9.15]{cpConstruction} および \cite[第17節]{srAdditive} により，
+可約な値 $y$ は一つ，成分数は二で，$\xi=[D_1],\ \zeta=[D_2]$ は
+実一次独立である．$y$ 以外の多重度一でない値は
+$p=2,3$ のうち $d$ を割るものごとに一つあり，その台を $D_p'$ とする．
+$G=\gcd(a,b)$ とすれば $\gcd(G,d)=1$ である．
+$\Gamma=\langle\Eff_X\rangle_{\Z}$ の元は一意に
+\begin{equation}\label{division}
+     \lambda=i\xi+j\zeta+\sum_{p\mid d}\epsilon_p F/p,\qquad
+     i,j\in\Z,\quad 0\le\epsilon_p<p
+\end{equation}
+と書ける．実際，$F=a\xi+b\zeta$ であり，関係式を $d$ 倍し法 $p$ で
+読めば $\epsilon_p$ が決まる．全ての素因子を考えれば
+$\Eff_X$ は $i,j\ge0$ で与えられ，そのとき
+\begin{equation}\label{formula}
+       H_X(\lambda)=1+\min(\lfloor i/a\rfloor,\lfloor j/b\rfloor)
+\end{equation}
+となる．これは補題~\ref{basic} の分解そのものである．他では $H_X=0$ である．
+
+$U,V$ を $H^0(X,L_F)$ の基底とし，$x_i,t_p$ を $D_i,D_p'$ の標準切断とする．
+底の対応する点で消える一次式を用い，定数を調整すれば
+\begin{equation}\label{relation}
+        x_1^a x_2^b=\ell_y(U,V),\qquad
+                   t_p^p=\ell_p(U,V)\quad(p\mid d)
+\end{equation}
+である．この関係で単項式を簡約すれば，次数ごとに
+補題~\ref{basic} の $D_0$ の単項式に底の斉次多項式を掛けた形になり，
+その次元は \eqref{formula} と一致する．従って表示は完全である．
+一次式は二つずつ独立で高々三本だから，$U,V$ の消去と定数倍で
+定理の表示を得る．
+
+錐の端の最小の元は $\xi,\zeta$ で，内部の既約元は $F/p$ の全てである．
+これは \eqref{division} の一意性と非負性による．
+内部の既約元が一つならその二係数の分母の最小公倍数が $p$，
+二つなら大きい方の二倍が $F$ である．従って $d>1$ なら $F$ まで戻る．
+$F$ を与えればその二係数 $a,b$ も分かる．
+以上から $(\Eff_X,F)$ は環を定め，環は各次数の次元を定めるので主張を得る．
+\end{proof}
+
+
+\section{全切断環を与える格子基底}\label{param}
+\subsection{入力の規格化}
+以下，$a\ge b$ の順とし，等しいときは $\Ima(\zeta/\xi)>0$ とする．
+$a=Gm,\ b=Gn$ と書き，$nl-mk=1$ とする．
+$1\le l\le m$ で一意に選ぶ．
+\[
+     P=m\xi+n\zeta,\qquad Q=\pm d(l\xi+k\zeta),\qquad \Ima(Q/P)>0 .
+\]
+$P,Q$ は $\Gamma$ の部分格子 $d\Gamma$ の正の基底である．
+実際 $\Gamma=\Z\xi+\Z\zeta+\Z(P/d)$ は $\gcd(G,d)=1$ から分かる．
+$\C/\Gamma$ は固定楕円曲線商 $E$ と同型であり
+（\cite[系9.15]{cpConstruction}），
+\cite[定理1.4]{srAdditive} の $503$ 同型類を動く．
+$E$ を表す原始二次形式を $\varphi=[r,s,t]$ とする．
+$-r<s\le r\le t$，$r=t$ なら $s\ge0$ に簡約して
+\[
+  \tau_\varphi=\frac{s+\ii\sqrt{4rt-s^2}}{2r},\qquad
+  P=A+B\tau_\varphi,\qquad Q=C+D\tau_\varphi,\qquad AD-BC=1
+\]
+と書けるように複素定数倍する．$U=(A,B),V=(C,D)$ を列ベクトルとし，
+$\omega$ を第二列 $V$ の法 $d$ での同時符号を除いた剰余とする．
+$d=1$ では $\omega=0$ とする．
+\[
+                   \kappa=(d,\varphi,\omega,a,b)
+\]
+を一つの入力と呼ぶ．全切断環の指定にはこのほか $U,V$ が必要で，
+$a>b$ なら $\Ima(\zeta/\xi)$ の符号も必要である．
+実際，符号をとれば上の二式を逆に解ける．格子の座標には単元倍の
+曖昧さがある．以下で入力の種類を数えるときは単元による同一視をしない．
+
+\begin{lemma}\label{second}
+対応する双有理型の数 $M$ は $\kappa,U$ のみで定まり，$U$ の同時符号も
+問わない．$U$ として可能なのは
+\begin{equation}\label{compat}
+       \gcd(A,B)=1,\qquad \gcd(\det(U,\omega),d)=1
+\end{equation}
+を満たすもの全てである．ここでは対応する例がない場合も $M=0$ と数える．
+\end{lemma}
+
+\begin{proof}
+$d$ を法とする単元は $\pm1$ だけなので，\eqref{compat} なら
+$\omega$ の代表を行列式が法 $d$ で一になるようにとれる．
+整数での第二列を $U$ の整数倍だけずらすとこの代表に合わせられ，
+残る自由度は $dU$ の整数倍の加算である．
+
+核の原点つき楕円 K3 曲面を $g$ とし，分類で用いる固定商の格子を
+$\Lambda$，その周期写像を $\rho$ とする．$\Lambda$ の基底を $u,v$ と書く．
+分類の式を比較するため $F$ を一に規格化し，$T=\rho(v)/\rho(u)$ とおく．
+\begin{enumerate}
+\item $g$ が $y$ で乗法型なら $a=b=1$ で，二つの端は
+$-\frac{T}{d},1+\frac{T}{d}$ である
+（\cite[補題2.1]{srEffective}，\cite[命題8.1]{srMixed}）．
+正の向きの $u,v$ で $Q/P=T$ となる．
+\item $g$ が $I_N^*$ 型で重複度 $(2,2)$ の正規交叉なら，二つの端は
+上の半分である
+（\cite[定理3.1]{fcStar}，\cite[定理5.3]{mfCycles}）．
+単純正規交叉なら正の向きだけをとる．三角形の場合，正の向きの
+$u,v$ と $-u,v+du$ のうち $r_y(v)=0$ を満たす方だけをとる．
+ここで $r_x$ は $\Lambda$ から核の局所余不変群の捩れ部分 $D_x$
+への制限である．この一方が使える条件は $r_y(u)\ne0$ である
+（\cite[定理8.1の証明]{mfCycles}）．
+\item 他の加法型では分類の成分の並べ方に従い，重複度を $Gm',Gn'$，
+$n'l'-m'k'=1$ とすれば，二つの端は
+\[
+           X_1=\frac{-k'+n'T/d}{G},\qquad
+           X_2=\frac{l'-m'T/d}{G}
+\]
+である（\cite[定理10.1]{sdDouble}，\cite[式(8.1)，第13, 16節]{srAdditive}）．
+逆変換は $m'X_1+n'X_2=1/G$，$d(l'X_1+k'X_2)=T/G$ である．
+$m'=n'$ なら正の向きを指定するため $X_1=\zeta,X_2=\xi$ とする．
+いずれでも順序と Bézout 係数の違いは，第二列を符号と第一列の
+$d$ の倍数だけ変えることに帰着する．
+\end{enumerate}
+
+以上で $(U,V)$ を $\Lambda$ へ向きを保つ相似で運ぶ．最後の場合に
+$X_1,X_2$ の順を一方に指定しても，分類では異なる重複度なら
+どちらの向きの基底も使える．
+$v$ の条件は $y$ 以外では $p=2,3$ に対する
+\begin{equation}\label{outside}
+      r_w(v)\in 2D_w,\qquad r_z(v)=0
+\end{equation}
+のうち存在するものである．$w$ は節点型の二重，$z$ は滑らかな三重の値で，
+滑らかな二重を伴う場合は次節で別に扱う．
+従って $\omega$ だけで判定できる．
+$y$ での三角形の選択は既に扱った．他に $v$ が現れるのは
+$g$ が $I_N^*$ 型で $G=1$ のときの $c=r_y(u),q=r_y(v)$ の表
+\cite[定理16.1の証明]{srAdditive} である．
+この表で $q$ を $\pm q+jc$ に替えても各列の数は変わらない．
+実際，$c=0$ なら零かどうかと位数二の指定部分群への所属だけを見て，
+$c\ne0$ なら $\langle c\rangle$ への所属だけを見ればよい．
+$u$ の符号も，制限の位数，生成する部分群，角度の消滅を変えない．
+滑らかな二重では $d=6$ で，$v$ の条件は指数六の部分格子への所属であり，
+同じ結論となる．
+\end{proof}
+
+
+\section{合同類と例外方向}\label{algorithm}
+\subsection{加法型の寄与}
+核が $y$ で加法型のときの寄与を $W_\kappa(U)$ とする．
+これは法十二の関数である．以下がその有限和の手順である．
+
+\paragraph{基底の重み}
+定数 $j$ の場合を除く．各分類で許される $(g,y)$ と部分群をとる．
+$\Lambda$ の原始化した形式を $\varphi$ にする基底を，向きを問わず
+同時符号まで全てとる．その基底での $U,V$ の像を使う．
+各分類の局所の選択一つにつき $1/(2h)$ を足す．ここで $h$ は
+指定を保つ底の自己同型群の位数である．
+実際，向きを指定すると $\Lambda$ と二つの基底元を保つ $g$ の
+原点つき自己同型は自明である．原点つき自己同型群の位数は $2h$ で，
+基底の同時符号は既に除いたから $h$ で割る．$I_N^*$ で部分群を動かす元が
+あっても，部分群を含めた全体に対してこの割り算を行う．
+さらに複素共役は標識全体を置換し，周期の向きを逆転し，局所の個数と
+合同条件を保つ．従って両方の向きを数えた合計の半分をとってよい
+（\cite[第13, 16, 17節]{srAdditive}，\cite[第8節]{mfCycles}）．
+
+\paragraph{各型での検査}
+まず \eqref{outside} で $\omega$ を検査し，次の操作を行う．
+\begin{enumerate}
+\item $I_N^*$，$G=1$ では \cite[定理16.1]{srAdditive} を使う．
+局所の表の二列は $(a,b)=(1,1),(2,1)$ に対応する．
+大域余不変群が $r_x(u)$ の像で生成されるという条件と表は
+法四で決まる．実際，前者の群は $D_y$ の商で，$4D_y=0$ である．
+表は $V$ の持ち上げによらない．計算では与えられた $U$ と法二で
+独立で，偶数の $d$ なら $\omega$ と法二で一致する列を法四で
+全て試し，この独立性も検査する．
+\item $I_N^*$，$G=2$ では $(a,b)=(2,2)$ で，
+\cite[定理3.1]{fcStar}，\cite[定理5.3]{mfCycles} により
+単純正規交叉では常に一つ，三角形では $r_y(u)\ne0$ のとき一つをとる．
+これは法二で決まる．
+\item $IV^*,III^*$ では \cite[命題10.1，定理12.1]{srAdditive} の
+二軌道の表で $Gm',Gn'$ が $a,b$ となる組をとる．大域余不変群の生成と
+$r_y(u)$ の位数の検査に必要な法はそれぞれ三，二である．
+$II^*$ では \cite[定理7.1，第5, 8節]{srAdditive} の十九組から
+$\gcd(G,d)=1$ を満たし重複度が指定通りのものをとる．
+この場合に $U$ の検査は要らない．
+\end{enumerate}
+重複度の異なる二成分を入れ替えたものは加算しない．
+$F$ を指定したので，二つの端のどちらが大きな重複度をもつかも
+一意だからである．
+
+\paragraph{滑らかな二重}
+\cite[第2, 10節]{sdDouble} で $\varphi=[1,0,3]$，$d=6$ となる．
+$\Lambda=\Z+\sqrt{-3}\Z$ とすれば $v$ の属すべき超越格子 $L$ は
+\[
+        L=2\sqrt{-3}\,\Z[(1+\sqrt{-3})/2]\ \subset\ \Lambda .
+\]
+実際，$L^\#$ は正六角格子で，$\Lambda$ はその指数二部分格子である．
+$\Lambda$ の最短ベクトルを一として
+$L^\#=\Z[(1+\sqrt{-3})/2]$ にとれる．この上の有理交叉形式は
+$L$ の Gram 行列 $\left(\begin{smallmatrix}4&2\\2&4\end{smallmatrix}\right)$
+の逆から $1/3$ 倍した通常の内積である．その双対が上式である．
+よって $C\equiv0\bmod3,\ C+D\equiv0\bmod2$，
+すなわち原始性により $\omega=\pm(3,1)$ である．
+このときだけ，十九組のうち $G=1$ の十六組から重複度の合うものに
+各一を足す．同稿の基底の同時符号を除いた後に単元の自由度はない．
+
+\subsection{乗法型との和}
+$a=b=1$ のときだけ核が乗法型の場合の寄与を足す．
+$d=1$ なら \cite[第2節]{srEffective} の $m(Q/P)$，
+$d>1$ なら \cite[定理9.1]{srMixed} の個数である．
+上界として同じ二稿の $P_\varphi(U)$ または $P(d,\varphi,\omega)$ を
+代わりに足した値を $P_\kappa(U)$ とする．
+前者の法を $q_\varphi$ とし，この和で使わないときは一とする．
+$Q_\kappa=\operatorname{lcm}(12,q_\varphi)$ とおく．
+
+\begin{theorem}\label{table}
+上界がどこかで正となる入力の数，その中の相異なる形式の数，
+上界が一定の入力の数，零となる剰余がある入力の数を順に記す．
+最後の欄は高さ $\max(|A|,|B|)\le\height$ で上界に
+達しない $(\kappa,\pm U)$ の個数である．
+\[
+\begin{array}{c|rrrr|r}
+d&\text{入力}&\text{形式}&\text{一定}&\text{零を含む}&\text{例外}\\\hline
+1&1158&451&837&175&155\\
+2&192&98&150&38&8\\
+3&271&95&203&55&19\\
+6&32&12&26&6&0
+\end{array}
+\]
+$Q_\kappa$ が $12,60,168$ となるものが順に $1648,4,1$ 個である．
+各入力で \eqref{compat} を満たす原始方向を法 $Q_\kappa$ で一つの
+剰余対に限ったとき，その上界は鋭く，
+\[
+         \mathrm{dens}\{U:M=P_\kappa(U)\}>1-10^{-22}
+\]
+である．密度は高さ順の自然密度である．
+\end{theorem}
+\begin{proof}
+例外は $a=b=1$ のみで生じ，二稿の例外方向からそのまま得られる．
+同じ方向で $W_\kappa$ の加算により両方の数が同じだけ増えるからである．
+密度についても二稿の証明を使える．実際，既知の有限位数を法に含めたので，
+残る消滅条件は無限像の場合の高々一方向か，位数 $R>10^{26}$ の巡回群への
+準同型の核への所属である．各剰余対での後者の条件つき密度は
+$\gcd(Q_\kappa,R)/R$ 以下である．
+これは素数冪ごとに，剰余対で未指定の桁を一つ決めるたびに
+確率が素数分の一以下になることから従う．最初の桁を原始剰余対から
+選ぶときには，一つの直線に入る割合は $1/(p+1)$ である．
+原始列における有限合同条件の密度には Möbius 反転を使う．
+減算の重みの和は乗法型だけの上界 $52$ 以下だから，密度の損失は
+$52\cdot168/10^{26}$ 以下である．
+
+有限計算では $\kappa$ ごとに法 $Q_\kappa$ の原始剰余対で
+\eqref{compat} の第二式を満たすものを走らせる．
+\texttt{scripts/section\_rings.py} の \texttt{additive} が
+前項の和，\texttt{single} がこの表の集計である．
+上界が高さ制限内でも達することを直接確かめておく．
+$Q_\kappa=q$ として，第一座標を $1\le A\le q$，
+第二座標を $0\le B_0<q$ にとる．
+$A$ を割り $q$ を割らない各素数に対し $B_0+qj$ がその倍数にならない
+剰余を選び，$0\le j<A$ にとる．すると
+$B=B_0+qj+3qA$ は $A$ と互いに素である．
+$B>2A$ で二稿の例外の六方向を全て避け，高さは $4q^2+q$ 以下である．
+\end{proof}
+
+
+\begin{proof}[定理~\ref{max} の証明]
+定理~\ref{table} の和で，$a=b=d=1$ における上界の上位は
+\[
+\begin{array}{c|rrrrr}
+ \varphi &[1,0,1]&[1,0,2]&[3,3,7]&[1,0,4]&[1,1,1]\\\hline
+ \max P_\kappa&64&54&50&49&44
+\end{array}
+\]
+である．他の欄も同じ和で定理の表を得る．
+特に正方格子では，$A,B$ の偶奇が異なるとき
+$W_\kappa=20$，両方奇数なら $W_\kappa=2$ である．
+重複度からここでの加法型は $I_N^*$ のみである．
+従って \cite[系1.3]{srEffective} より上界は順に
+$20+44=64,\ 2+52=54$ である．
+高さ $\height$ 以下の例外は二つの座標軸のみで，ともに $62$ となる．
+$U=(1,2), V=(0,1)$ が定理の例である．
+\end{proof}
+
+\begin{corollary}\label{values}
+高さ $\height$ 以下で一つの全切断環に対応する双有理型の正の個数は，
+一から六十四までのうち
+\[
+              32,\ 46,\ 47,\ 51,\ 52,\ 53,\ 55,\ldots,61,\ 63
+\]
+を除いたものである．
+\end{corollary}
+\begin{proof}
+全入力で上界の値を集め，例外からの新しい値 $38,41,62$ を加える．
+\end{proof}
+
+\section{ファイバー類を忘れたときの分割}\label{sum}
+\begin{proof}[定理~\ref{forget} の証明]
+$d>1$ では定理~\ref{ring} と定理~\ref{max} で足りる．
+$d=1$ とする．ここからは重複度によらず半群の二つの端を正の向きに
+$\xi,\zeta$ とする．$\Eff_X$ の複素線形自己同型は，この順序と二つの
+元を保つから自明である．従って $F=a\xi+b\zeta$ において，
+異なる順序つきの係数の対は異なる全切断環を与える．
+
+正の基底 $\xi+\zeta,-\xi$ の列を $U,R$ とする．
+$a,b$ には大小両方の順序を許し，$a/G=m,b/G=n$ として，
+入力 $\kappa=(1,\varphi,0,\max(a,b),\min(a,b))$ の加法型の寄与は
+\[
+                         W_\kappa(nU+(n-m)R)
+\]
+である．実際，括弧内は $m\xi+n\zeta$ の列である．
+各 $(a,b)$ の寄与を $w_{a,b}$ と書く．
+$(1,1)$ だけはこのほかに半安定の場合の個数 $s(U)$ を足す．
+$w=\sum_{(a,b)\ne(1,1)}w_{a,b}$，
+$j=w_{1,1}$，
+$L=\#\{(a,b)\ne(1,1):w_{a,b}>0\}$ とすると，
+双有理型と環の個数は順に
+\begin{equation}\label{aggregate}
+               w+j+s(U),\qquad L+\mathbf1_{j+s(U)>0}
+\end{equation}
+となる．
+
+$s(U)$ に上界 $P_\varphi(U)$ と下界 $P^-_\varphi(U)$ を用いる．
+後者は \cite[第2節]{srEffective} の和で，底の対合がある場合と位数八の
+角度は確定した個数を使い，他では許される各項の幅 $N$ を $N-1$ にする．
+寄与がない形式では両方零とする．
+$\varphi$ ごとに $q=\operatorname{lcm}(12,q_\varphi)$ とし，
+法 $q$ の原始剰余対 $U$ と，法十二で $\det(U,R)=1$ となる十二個の $R$ を
+走らせる．各組で実際に上界を実現できる．定理~\ref{table} の証明で
+$U$ を原始列に上げ，整数の第二列に $U$ の倍数を加えればよい．
+
+\texttt{forgetting} により \eqref{aggregate} を計算する．
+$451$ 形式での上界の最大の上位六つを示す．最初の行は下界の最小である
+（最後の列では省略する）．
+\[
+\begin{array}{c|rrrrrr}
+ \varphi &[1,0,1]&[1,1,1]&[1,0,2]&[1,0,12]&[1,0,5]&[1,0,3]\\\hline
+ \min(w+j+P^-_\varphi)&234&146&121&112&116&\\
+ \max(w+j+P_\varphi)&293&185&165&133&131&80\\
+\end{array}
+\]
+この表から双有理型の数の二つの空白区間が従う．
+環の数では \eqref{aggregate} の第二式が二つの隣接する整数にしか
+変わり得ない．$s$ を $P_\varphi$ に置いた集合は
+$\{0,\ldots,15,27,28,29,30,32,33\}$，$P^-_\varphi$ に置いたときに
+これに加わる整数はない．零は半群が実現しないことを表す．
+$33$ となるのは $\varphi=[1,0,5],[1,0,12]$ のみで，
+前者は全剰余でこの値となり，$j+P_\varphi^->0$ である．
+よって定理の例を得る．
+
+正方格子で $U=(1,2),R=(0,1)$ としたときは
+$w_{1,1}+s(U)=64$，$w_{2,2}=23$，他の正の項の内訳は
+\[
+\begin{array}{c|rrrrrr}
+ \text{個数}&25&12&9&8&5&4\\ \hline
+ \text{順序つきの対の数}&2&2&2&6&2&14
+\end{array}
+\]
+である．これで $30$ 種への分割と合計 $293$ が分かる．
+\end{proof}
+
+\paragraph{再現}
+Python 3.8 以上の標準ライブラリを使い，検査を有効にして実行する．
+\begin{verbatim}
+python3 scripts/section_rings.py
+python3 scripts/section_rings.py --count 1 1 1 1 0 1 1 2 0 1
+python3 scripts/section_rings.py --split 1 0 1 1 2 0 1
+\end{verbatim}
+\texttt{--count} は順に $d,a,b,r,s,t,A,B,C,D$，
+\texttt{--split} は $d=1$ における $r,s,t$ と二列 $U,R$ の四成分をとる．
+高さの範囲外で消滅判定が残るときは上下界を返す．
+\texttt{--table} で定理~\ref{table} の各入力の上界の頻度と例外の全表，
+および第\ref{sum}節の各形式での集計を出力する．
+相対周期の区間の再計算は \cite[第5, 6節]{srEffective} および
+\cite[第9節]{srMixed} による．
+
+\small
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}

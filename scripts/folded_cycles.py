@@ -32,7 +32,7 @@ def lifted(seq, X):
     return ans
 
 
-def records():
+def records(*, with_cycles=False):
     for data, h, seq in examples():
         tr, _, ns, _, _ = data
         bases = [
@@ -53,7 +53,7 @@ def records():
         assert exterior(seq, B, C) == 1
         (a, b, c), forms = form(seq, B, C)
         assert (a * c - b * b) * 3**tr * prod(ns) == 1
-        yield data, h, "ok", forms, None
+        yield data, h, "ok", forms, (seq, B, C) if with_cycles else None
 
 
 def weights(rows):

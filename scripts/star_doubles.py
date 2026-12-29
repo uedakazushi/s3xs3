@@ -203,7 +203,7 @@ def expected():
         yield tr, ds[0], ns, h, G
 
 
-def records():
+def records(*, with_cycles=False):
     for data, h, z in examples():
         tr, _, ns, _, _ = data
         B, C = integral(z, False)
@@ -218,7 +218,7 @@ def records():
             continue
         (a, b, c), fs = form(z, B, C)
         assert (a * c - b * b) * prod(ns) * 3**tr == 4
-        yield data, h, "ok", fs, o
+        yield data, h, "ok", fs, (z, B, C) if with_cycles else o
 
 
 def stats(rows):
