@@ -1,26 +1,26 @@
 # 研究方針　球面の積上の正則体積形式と複素構造の分類
 
-2026-12-29 / v1.8　[作業指示](../AGENTS.md)・[共通ノート](NOTES.md)・[再現手順](../README.md#組版と再現)
+2026-12-29 / v1.9　[作業指示](../AGENTS.md)・[共通ノート](NOTES.md)・[再現手順](../README.md#組版と再現)
 
 正則な標準束が自明な $M_1$ の双正則同型類と変形同値類を分類する。$M_1=S^3\times S^3$、$M_N=\#_N(S^3\times S^3)$ とする。問題 C は $M_1$ 上で標準束自明かつ $\partial\bar\partial$ 補題を満たす複素構造の存在問題である。 代数次元が正の既知の例は問題 C の解にはならない。構成稿の公表、正の代数次元の完全分類、代数次元零での存在問題を独立の課題として進める。
 
 | 課題別の開始指示とノート | 最初の目標 | 主な編集先 |
 | --- | --- | --- |
-| [2　構成と剛性](tasks/construction.md) | 乗法型の極大楕円 K3 での整数格子と充填の実現判定 | [構成稿](../papers/s3xs3.tex) §§1–9 |
+| [2　構成と剛性](tasks/construction.md) | Mordell–Weil 群が非自明な乗法型での実現判定 | [構成稿](../papers/s3xs3.tex) §§1–9 |
 | [3　正の代数次元](tasks/positive-dimension.md) | 多重ファイバーの大域実現と非存在 | [既約台](../papers/sections/irreducible-fibres.tex)・[横断曲線の商](../papers/sections/multiple-critical.tex)・[臨界スキーム](../papers/sections/critical-algebra.tex)・[剛性](../papers/sections/reduced-rigidity.tex) |
 | [4　代数次元零](tasks/zero-dimension.md) | balanced 計量の変分と一次変形の非消滅 | [体積枠束・曲率・一次変形](../papers/sections/zero-dimension-fields.tex) |
 
 ## 論文と依存関係
 
-[主稿 s3xs3.tex](../papers/s3xs3.tex) は正則三形式の構成と剛性の論文である。[相対周期稿 cusp-periods.tex](../papers/cusp-periods.tex) は楕円 K3 曲面上で六つの相対周期を計算する。三次元の構成から独立に検証できる定理1.1と、構成稿の定理9.12・系9.15への応用（定理1.2）を分けた。[分類稿 classification.tex](../papers/classification.tex) は $b_2=0$ の三次元多様体を扱い、接触形式、非剛な変形族、実 Reeb 流を含む。分類稿は [特殊化の第I部 v1.0](https://github.com/uedakazushi/algebraic-specialization/blob/42c38704e1b5980bd4a1b4859465097393d25d08/papers/algebraic-specialization.tex) の続編として第9節から始める。第I部の定理8.7の正規性・有理特異点・相対次元二の仮定と証明中の対数計量の評価を参照する。[位相の短稿 brauer-index.tex](../papers/brauer-index.tex) は六次元の Brauer 類の実現次数を扱い、構成稿の命題11.2で用いる。
+[主稿 s3xs3.tex](../papers/s3xs3.tex) は正則三形式の構成と剛性の論文である。[固定商稿 elliptic-quotients.tex](../papers/elliptic-quotients.tex) は可約なファイバーがある場合の35の虚数乗法体を全て実現し、節点型の二重ファイバーを構成する。[相対周期稿 cusp-periods.tex](../papers/cusp-periods.tex) は楕円 K3 曲面上で六つの相対周期を計算する。三次元の構成から独立に検証できる定理1.1と、構成稿の定理9.12・系9.15への応用（定理1.2）を分けた。[分類稿 classification.tex](../papers/classification.tex) は $b_2=0$ の三次元多様体を扱い、接触形式、非剛な変形族、実 Reeb 流を含む。分類稿は [特殊化の第I部 v1.0](https://github.com/uedakazushi/algebraic-specialization/blob/42c38704e1b5980bd4a1b4859465097393d25d08/papers/algebraic-specialization.tex) の続編として第9節から始める。第I部の定理8.7の正規性・有理特異点・相対次元二の仮定と証明中の対数計量の評価を参照する。[位相の短稿 brauer-index.tex](../papers/brauer-index.tex) は六次元の Brauer 類の実現次数を扱い、構成稿の命題11.2で用いる。
 
 分類稿の補題9.27と定理9.28、定理9.22、系10.7は [Reid の構想における原始一節点境界](https://github.com/uedakazushi/reids-fantasy/blob/main/papers/sections/primitive-boundary.tex) に関わる。問題 C の幾何的な構成は [課題5](https://github.com/uedakazushi/reids-fantasy/blob/main/research/tasks/conifold.md) で扱い、こちらの課題4では例外曲線の存在を前提にしない。定理8.7の出典と正確な射の仮定を分類稿の序論に示した。
 
 ## 現在の到達点と公表判断
 
-構成稿 §§2–8 の整数位相・局所充填・二次障害と系1.3を点検した。[8.3–8.4](../papers/sections/infinitesimal-picard.tex) は Artin 底での直線束を決定する。[9.3–9.8](../papers/sections/translation-twists.tex) までは分類稿から独立で、定理9.7・補題9.8の基底と反転、整数相対類、実積分を独立に再検証した。[定理9.9–9.12](../papers/sections/i19-recognition.tex) は分類稿 §§9–10 を用い、ファイバーの一次ホモロジーの捩れの位数が最大値19となる場合を復元し、さらに可約な値をもち固定商の虚数乗法体が $\mathbf Q(\sqrt{-19})$ の場合を相対周期で分類する。幅19で可約なら各周期に18か19例。幅一で可約となる場合も[実の点で構成](../papers/sections/real-cusp.tex)し、合わせて少なくとも20例をもつ周期が無限にある。系9.15により、この範囲は有効直線束の半群で認識でき、一つの半群に18–24個の双有理型がある。新しい証明を記し主要段階を点検した。Lean は存在一例に限る。[相対周期稿](../papers/cusp-periods.tex) で非実四点を含めて消滅を判定し、第一基底元の二係数の絶対値が $10^{14}$ 以下なら直交方向で22個、他は24個となる。整数平行移動を除く高さ順で24個となる密度は $1-10^{-26}$ を超える。全ての高さでの決定には周期の算術的性質が残る。次は[構成の課題](tasks/construction.md)に従い、他の乗法型の極大楕円 K3 に対する局所系と充填を調べる。
+構成稿 §§2–8 の整数位相・局所充填・二次障害と系1.3を点検した。[8.3–8.4](../papers/sections/infinitesimal-picard.tex) は Artin 底での直線束を決定する。[9.3–9.8](../papers/sections/translation-twists.tex) までは分類稿から独立で、定理9.7・補題9.8の基底と反転、整数相対類、実積分を独立に再検証した。[定理9.9–9.12](../papers/sections/i19-recognition.tex) は分類稿 §§9–10 を用い、ファイバーの一次ホモロジーの捩れの位数が最大値19となる場合を復元し、さらに可約な値をもち固定商の虚数乗法体が $\mathbf Q(\sqrt{-19})$ の場合を相対周期で分類する。幅19で可約なら各周期に18か19例。幅一で可約となる場合も[実の点で構成](../papers/sections/real-cusp.tex)し、合わせて少なくとも20例をもつ周期が無限にある。系9.15により、この範囲は有効直線束の半群で認識でき、一つの半群に18–24個の双有理型がある。新しい証明を記し主要段階を点検した。Lean は存在一例に限る。[相対周期稿](../papers/cusp-periods.tex) で非実四点を含めて消滅を判定し、第一基底元の二係数の絶対値が $10^{14}$ 以下なら直交方向で22個、他は24個となる。整数平行移動を除く高さ順で24個となる密度は $1-10^{-26}$ を超える。全ての高さでの決定には周期の算術的性質が残る。次は[構成の課題](tasks/construction.md)に従い、Mordell–Weil 群が非自明な乗法型で整数係数の充填条件を決める。
 
-分類稿では正の代数次元で代数的簡約の正則性と $b_3=2$ を導き、[定理9.31](../papers/sections/reduced-rigidity.tex) に $M_1$ で重複度を問わない局所剛性判定の証明を記した。$H^0(T_X)=0$ なら倉西局所環は双対数環、非零なら体積を保つ二次元部分芽がある。剛な場合の自己同型群は有限で、[底を固定する群](../papers/sections/vertical-automorphisms.tex)の位数は高々二。滑らかな台の二重があれば必ず対合がある。それ以外で対合を許す候補は重複度 $(2,2)$ の可約な値に限る。9.29 は $c=0$ の既約な多重ファイバーの格子と枝を決め、9.30 は重複度の異なる二成分も扱う。局所型が大域的に実現するかは別に判定する。最初に可約な値と滑らかな二重が共存する場合の極大楕円 K3（島田–張 No. 323）で整数拡大と充填を調べる。完全分類は未解決。
+分類稿では正の代数次元で代数的簡約の正則性と $b_3=2$ を導き、[定理9.31](../papers/sections/reduced-rigidity.tex) に $M_1$ で重複度を問わない局所剛性判定の証明を記した。$H^0(T_X)=0$ なら倉西局所環は双対数環、非零なら体積を保つ二次元部分芽がある。剛な場合の自己同型群は有限で、[底を固定する群](../papers/sections/vertical-automorphisms.tex)の位数は高々二。滑らかな台の二重があれば必ず対合がある。それ以外で対合を許す候補は重複度 $(2,2)$ の可約な値に限る。9.29 は $c=0$ の既約な多重ファイバーの格子と枝を決め、9.30 は重複度の異なる二成分も扱う。[固定商稿](../papers/elliptic-quotients.tex) で節点型二重を大域化し、分類稿定理9.10の35の虚数乗法体を全て実現した。局所剛性と底上の自己同型の消滅は分類稿9.24・9.31による。35体の証明と検算は研究草稿であり、固定商の同型類の決定は残る。次は可約な値と滑らかな二重が共存する場合の極大楕円 K3（島田–張 No. 323）で整数拡大と充填を調べる。完全分類は未解決。
 
 代数次元零では命題9.32により $\operatorname{Pic}(X)=0$ なら $h^{1,0}=h^0(T_X)\le1$。[課題4](tasks/zero-dimension.md) では、両者が零で $H^1(\mathcal O_X)=0$ のとき $t=h^1(T_X)>0$ を示し、問題 C を否定することを目標とする。未解決である。分類稿 v1.7 の 9.33–9.46 で接束の Atiyah 類の持ち上げ、形式倉西環と周期、体積枠束の濾過、写像類への像を扱う。9.47–9.52 で非零の半正値な $\partial\bar\partial$ 閉 $(1,1)$ 形式が実解析的なら一次変形が存在し、カレントでもある計量で密度の跡がノルムの $\sqrt2$ 倍以上なら接束の第二 Chern 類が Bott–Chern コホモロジーで非零となることを示した。balanced 計量があれば、定理9.55により接束の平均曲率零の接続の曲率二乗の跡を二次まで変分して $H^1(T_X)$ の実化を復元できる。$t=0$ と、一階変分を消す実形式の空間 $K_1$ がある計量で一次元になることが同値である。二乗が $i\partial\bar\partial$ 完全な一般の計量では定理9.54により $\dim_\R K_1=2t+1$。系9.56で二つの実解析的な計量の一階変分の和の像の $H^{-2}$ 閉包の余次元を $2t$ と求めた。次は同系の定量評価を用い、曲率による二次形式が零に近づき、規格化後に質量を失わない試験形式の列を探す。体積で規格化した最小値には局所極値がなく（9.57）、傾き零の異常流による探索では歪みの増大が必要になる（9.58）。balanced 計量がない場合は分離で得るカレントの階数一への退化を調べる。
 
