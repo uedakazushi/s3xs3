@@ -1,18 +1,18 @@
 # $S^3\times S^3$ 上の正則体積形式と変形
 
-2026-12-29 / v1.10　[研究方針](research/PLAN.md)・[研究ノート](research/NOTES.md)・[作業指示](AGENTS.md)・[文献](papers/references.bib)
+2026-12-29 / v1.11　[研究方針](research/PLAN.md)・[研究ノート](research/NOTES.md)・[作業指示](AGENTS.md)・[文献](papers/references.bib)
 
 正則な標準束が自明な $M_1$ の双正則同型類と変形同値類を分類する。$M_1=S^3\times S^3$、$M_N=\#_N(S^3\times S^3)$ とする。問題 C は $M_1$ 上で標準束自明かつ $\partial\bar\partial$ 補題を満たす複素構造の存在問題である。 代数次元が正の既知の例は問題 C の解にはならない。構成稿の公表、正の代数次元の完全分類、代数次元零での存在問題を独立の課題として進める。
 
 | 課題別の開始指示とノート | 最初の目標 | 主な編集先 |
 | --- | --- | --- |
-| [2　構成と剛性](research/tasks/construction.md) | 半安定な場合の有効半群ごとの個数 | [構成稿](papers/s3xs3.tex) §§1–9・[半安定稿](papers/semistable.tex) |
+| [2　構成と剛性](research/tasks/construction.md) | 可約な加法型と固定商の整数格子 | [構成稿](papers/s3xs3.tex) §§1–9・[半安定稿](papers/semistable.tex) |
 | [3　正の代数次元](research/tasks/positive-dimension.md) | 多重ファイバーの大域実現と非存在 | [既約台](papers/sections/irreducible-fibres.tex)・[横断曲線の商](papers/sections/multiple-critical.tex)・[臨界スキーム](papers/sections/critical-algebra.tex)・[剛性](papers/sections/reduced-rigidity.tex) |
 | [4　代数次元零](research/tasks/zero-dimension.md) | balanced 計量の変分と一次変形の非消滅 | [体積枠束・曲率・一次変形](papers/sections/zero-dimension-fields.tex) |
 
 ## 論文
 
-[主稿 s3xs3.tex](papers/s3xs3.tex) は正則三形式の構成と剛性の論文である。[固定商稿 elliptic-quotients.tex](papers/elliptic-quotients.tex) は可約なファイバーがある場合の35の虚数乗法体を全て実現し、節点型の二重ファイバーを構成する。[半安定稿 semistable.tex](papers/semistable.tex) は被約正規交叉で可約な値をもつ場合の同型類を記述し、固定商の同型類を決める。[相対周期稿 cusp-periods.tex](papers/cusp-periods.tex) は楕円 K3 曲面上で六つの相対周期を計算する。三次元の構成から独立に検証できる定理1.1と、構成稿の定理9.12・系9.15への応用（定理1.2）を分けた。[分類稿 classification.tex](papers/classification.tex) は $b_2=0$ の三次元多様体を扱い、接触形式、非剛な変形族、実 Reeb 流を含む。分類稿は [特殊化の第I部 v1.0](https://github.com/uedakazushi/algebraic-specialization/blob/42c38704e1b5980bd4a1b4859465097393d25d08/papers/algebraic-specialization.tex) の続編として第9節から始める。第I部の定理8.7の正規性・有理特異点・相対次元二の仮定と証明中の対数計量の評価を参照する。[位相の短稿 brauer-index.tex](papers/brauer-index.tex) は六次元の Brauer 類の実現次数を扱い、構成稿の命題11.2で用いる。
+[主稿 s3xs3.tex](papers/s3xs3.tex) は正則三形式の構成と剛性の論文である。[固定商稿 elliptic-quotients.tex](papers/elliptic-quotients.tex) は可約なファイバーがある場合の35の虚数乗法体を全て実現し、節点型の二重ファイバーを構成する。[半安定稿 semistable.tex](papers/semistable.tex) は被約正規交叉で可約な値をもつ場合の同型類を記述し、固定商の同型類を決める。[有効半群稿 effective-semigroups.tex](papers/effective-semigroups.tex) はこの分類を用いて半群を指定したときの個数の上限52を決め、各合同類の上限と有界な高さでの例外を求める。[相対周期稿 cusp-periods.tex](papers/cusp-periods.tex) は楕円 K3 曲面上で六つの相対周期を計算する。三次元の構成から独立に検証できる定理1.1と、構成稿の定理9.12・系9.15への応用（定理1.2）を分けた。[分類稿 classification.tex](papers/classification.tex) は $b_2=0$ の三次元多様体を扱い、接触形式、非剛な変形族、実 Reeb 流を含む。分類稿は [特殊化の第I部 v1.0](https://github.com/uedakazushi/algebraic-specialization/blob/42c38704e1b5980bd4a1b4859465097393d25d08/papers/algebraic-specialization.tex) の続編として第9節から始める。第I部の定理8.7の正規性・有理特異点・相対次元二の仮定と証明中の対数計量の評価を参照する。[位相の短稿 brauer-index.tex](papers/brauer-index.tex) は六次元の Brauer 類の実現次数を扱い、構成稿の命題11.2で用いる。
 
 ## 標準束が正則に自明な $S^3\times S^3$
 
@@ -25,6 +25,8 @@
 **三十五の虚二次体**　[固定商稿 定理1.1–1.2・系1.3](papers/elliptic-quotients.tex)。可約なファイバーがある場合の固定楕円曲線商の虚数乗法体はちょうど35種類。各体で商の同型類も一つ固定して無限個の双有理型が得られる。$\mathbf Q(\sqrt{-2}),\mathbf Q(\sqrt{-26})$ では節点型の二重ファイバーを構成した。実現は構成稿 §§2–6 の方法を拡張したもので、上界と局所剛性には分類稿を使う。体のリストと局所・大域の証明を点検した研究草稿で、固定商の全同型類の決定は残る。
 
 **半安定な場合の分類**　[半安定稿 定理1.1–1.2・6.1](papers/semistable.tex)。$K_X$ 自明、整数 $H^2=H^4=0$、$a(X)>0$ で、代数的簡約が全て被約正規交叉で可約な値 $y$ をもつ場合を扱う。対応する極大楕円 K3 の Mordell–Weil 群が $y$ の成分群に単射で、各非零切断が少なくとも三点で非単位成分に会うことが実現の必要十分条件。全て標準積で、双有理型と双正則同型類が一致する。特異値を指定した K3 は800同型類、固定楕円曲線商は386同型類、乗法環の判別式は122種。定理5.1で幅一での相対周期の非消滅を一様に示す。個々の基底での分類は合同式と実相対周期を使う。証明は研究草稿で、有限列挙を二通りで照合した。
+
+**有効半群あたりの個数**　[有効半群稿 定理1.1–1.2・系1.3](papers/effective-semigroups.tex)。上の半安定な場合、Picard 群の中の有効半群を複素線形同型まで固定すると双有理型は高々52個。$\tau=(1+i)/2$ で達し、正方格子でなければ最良上界は50個。各固定商で第一基底元の合同類ごとに最良上界を定め、その達成密度を下から評価した。高さ $10^5$ までは上限に達しない144形式の155方向を全て決定した。三価グラフから複素区間を計算し、整数関係を有限範囲で検査する。無理性や全高さでの例外の決定は残る。
 
 **二十四個の実現**　[相対周期稿 定理1.1–1.2](papers/cusp-periods.tex)。$\tau_0=(1+i\sqrt{19})/2$ とし $\tau=(c+d\tau_0)/(a+b\tau_0)$、$ad-bc=1$ と書く。非実の四点も含めて消滅円の積分を評価し、$\max(|a|,|b|)\le 10^{14}$ なら $2a+b=0$ で22個、他は24個と決めた。例えば全ての整数 $k$ で $k-1/\tau_0$ なら24個。整数平行移動を除きこの高さ順で数えると24個となる自然密度は $1-10^{-26}$ より大きい。全ての高さでの整数関係や無理性は未決。定理1.1の [区間と整数関係の証明書](scripts/cusp_periods.py) は Python の整数演算で検査できる。
 
@@ -105,6 +107,7 @@ latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/brauer-index.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/cusp-periods.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/elliptic-quotients.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/semistable.tex"
+latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/effective-semigroups.tex"
 ```
 
 PDF と SyncTeX は `build/` に出力する。VS Code はこのフォルダを単独で開き、LaTeX Workshop の既定レシピを使う。複数の課題を同時に動かすときは課題ごとに作業コピーを分ける。原稿の参照と引用が解決し、ログに欠字や組版エラーがないことを確認する。
@@ -118,6 +121,8 @@ python3 scripts/semistable.py
 python3 scripts/cusp_graphs.py
 python3 scripts/semistable_symbols.py
 python3 scripts/semistable_torsion.py
+python3 scripts/semigroups.py
+python3 scripts/semigroups.py --count 1 0 1 1 1
 python3 scripts/cm_orders.py
 python3 scripts/contact_sphere.py
 python3 scripts/angle_change.py
@@ -135,6 +140,8 @@ python3 scripts/zero_dimension.py
 | [angle_change.py](scripts/angle_change.py) | 構成稿 §§9, 13 の局所反転、メリディアンの向き、直線束の周期、四つの錐の単模性と射影行列式。Python 3 と SymPy |
 | [cusp_periods.py](scripts/cusp_periods.py) | 相対周期稿の境界係数・Taylor 級数の余項・六つの60桁区間と有界な整数関係の排除。Python 3.8 以上の標準ライブラリのみ |
 | [real_period.py](scripts/real_period.py) | 構成稿補題 9.8 の多項式、根の範囲、対数不等式と命題9.13の交点数・双対格子を有理数で検算。Python 3.8 以上と SymPy |
+| [semigroups.py](scripts/semigroups.py) | 有効半群稿 §§2,6。保存した[区間](scripts/data/semistable_angles.tsv)を用いる整数検算。--table で形式、法、上限と該当剰余対数、例外と減少前後の個数。--count a b c A B で原始被約形式と互いに素な方向を指定。Python 3.8 以降。 |
+| [modular_angles.py](scripts/modular_angles.py) | 同稿 §§3–5。区間の再計算は Python 3.12、python-flint 0.9.0 を用い python3 scripts/modular_angles.py --check。長時間を要する。--part i n でグラフ番号が法 n で i のものに分割できる。 |
 | [semistable.py](scripts/semistable.py) | 半安定稿 §7。判別形式から局所条件を満たす格子と固定商を列挙。--forms で全386形式を出力。Python 3.8 以上の標準ライブラリのみ |
 | [cusp_graphs.py](scripts/cusp_graphs.py)・[semistable_symbols.py](scripts/semistable_symbols.py) | 半安定稿 §7。三価グラフ191個から周回行列と相対カップ積を計算し、格子の列挙と照合 |
 | [semistable_torsion.py](scripts/semistable_torsion.py) | 半安定稿 定理4.1・系7.1。外積の余不変群を使う2,700表示の位数と最大公約数の比較 |

@@ -1,0 +1,613 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{\par\addvspace{0.5\baselineskip}%
+  \noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\DeclareMathOperator{\Pic}{Pic}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\el}{\mathcal L}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\TT}{\operatorname{Tor}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\hH}{\mathfrak H}
+\newcommand{\Bext}{\mathcal B}
+\newcommand{\Eff}{\mathcal E}
+\newcommand{\height}{10^5}
+\newcommand{\ordbound}{10^9}
+\newcommand{\errdensity}{3\cdot 10^{-6}}
+\title{有効半群を固定したときの双有理型の個数と\\極大楕円 K3 曲面の相対周期}
+\author{}
+\date{2026年12月29日\quad v1.0\quad 研究草稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+$S^3\times S^3$ 上の標準束自明な複素構造のうち，代数的簡約が
+被約正規交叉で可約ファイバーをもつものを考える．Picard 群の中の
+有効直線束の半群を指定すると，双有理型は高々五十二個であり，
+この上限は達せられる．各固定楕円曲線商について，合同類ごとの
+最良上界，それを達成する方向の密度の下界，有限の高さまでの全ての例外を求める．
+計算の核心は三価グラフから重さ三のカスプ形式の積分を保証つきで求めることにある．
+一つの合同部分群では Hecke 対応を用いて相対周期を厳密に決定する．
+\end{abstract}
+
+\section{問題と結果}
+コンパクト連結な複素三次元多様体 $X$ に
+\[
+ K_X\simeq\OO_X,\qquad H^2(X,\Z)=H^4(X,\Z)=0,\qquad a(X)>0
+\]
+を課す．代数的簡約が被約正規交叉ファイバーをもち，その一つが可約である
+場合を扱う．このとき $X$ は $S^3\times S^3$ に微分同相で，
+双有理型と双正則同型類は一致する（\cite[定理1.1, 6.1]{esSemistable}）．
+$\Pic(X)$ は複素直線である．その中の有効半群を複素線形同型を許して指定する．
+ファイバーの類を一とする座標で，半群はただ一つの $\tau\in\hH$ により
+\begin{equation}\label{norm}
+           \Eff_\tau=\Z_{\ge0}(1+\tau)+\Z_{\ge0}(-\tau)
+\end{equation}
+と表される．$m(\tau)$ をこの半群をもつ双有理型の数とし，
+該当するものがなければ零とする．
+
+\begin{theorem}\label{max}
+常に $m(\tau)\le52$ であり，$m((1+\ii)/2)=52$ である．
+$\C/(\Z+\tau\Z)$ が正方格子の楕円曲線と同型でなければ $m(\tau)\le50$ で，
+こちらも最良である．$m(\tau+1)=m(\tau)$ が成り立つ．
+\end{theorem}
+
+より詳しく，原始正定値二元二次形式 $f=[a,b,c]$ を
+$-a<b\le a\le c$，$a=c$ なら $b\ge0$ に簡約し，
+\begin{equation}\label{ratio}
+ \tau_f=\frac{b+\ii\sqrt{4ac-b^2}}{2a},\qquad
+ \tau=\frac{C+D\tau_f}{A+B\tau_f},\qquad AD-BC=1
+\end{equation}
+と書く．寄与のある $f$ は \cite[定理1.2，第7節]{esSemistable} の $386$ 個である．
+$A,B$ は互いに素な整数，方向は $(A,B)$ と $(-A,-B)$ を同一視したものとし，
+高さを $\max(|A|,|B|)$ とする．同じ半群を与える方向が複数あってもよい．
+各方向について整数平行移動以外に $C,D$ の自由はない．
+
+\begin{theorem}\label{distribution}
+各 $f$ に対し，$q_f\le56$ と $\mathbf P^1(\Z/q_f)$ 上の非負整数値関数 $P_f$ を
+第\ref{count}節の有限和で定める．法一では一点とする．各合同類で
+\[
+   m(\tau)\le P_f(A,B),\qquad
+   \mathrm{dens}\{(A,B): m(\tau)=P_f(A,B)\}>1-\errdensity .
+\]
+密度はその合同類に属する方向のうち高さ以下のものについての極限である．
+従って $P_f$ は各合同類で最良である．$351$ 形式では定数，$11$ 形式では
+零となる合同類がある．
+
+高さ $\height$ 以下でこの上限に達しないのは $144$ 形式について合計 $155$
+方向で，その全てが
+\[
+          (0,1),\ (1,0),\ (1,1),\ (1,-1),\ (1,-2),\ (2,-1)
+\]
+に含まれる．個別の値は第\ref{integer}節の規則で決まる．
+この高さまでの $m(\tau)$ の値は $0$ から $52$ までの整数から
+$33,37,39,43,45,46,48,51$ を除いたものである．
+\end{theorem}
+
+\begin{corollary}\label{square}
+$f=[1,0,1]$ では，$A,B$ とも奇数なら $P_f=52$，他は $44$ である．
+高さ $\height$ 以下の例外は二つの座標軸だけで，いずれも $42$ となる．
+\end{corollary}
+
+\paragraph{既存の分類との関係}
+構成稿 \cite[命題9.5，定理9.12，系9.15]{cpConstruction} は
+$f=[1,1,5]$ の場合に $18$ 以上 $24$ 以下という評価を与えた．
+相対周期稿 \cite[定理1.1, 1.2]{cpPeriods} ではこの一つの楕円曲面に対して
+Picard--Fuchs 方程式から整数相対類の周期を評価した．
+本稿の方法は各曲面の Weierstrass 方程式を要さず，半安定稿
+\cite[命題3.2，定理4.1, 6.1，第7節]{esSemistable} の全ての局所系を一括して扱う．
+同稿の三次元多様体の分類とそれが用いる
+\cite[第9, 10節]{eqClassification} が幾何的入力である．
+数値部分では区間演算 \cite{esArb} を使う．有限精度で零を確定するには
+反正則対称性または対応の作用を併用する．一般の無理性や
+高さ制限なしの例外の完全決定は主張しない．
+
+\section{一つの有効半群に寄与する標識}\label{count}
+\subsection{幾何的入力}
+半安定稿の記号を要約する．一般ファイバーの固定楕円曲線商を $E$，
+核の原点つき楕円曲面を $g:S\to\PP^1$，可約な値を $y$ とする．
+$g$ は六つの乗法型 $I_{n_i}$ をもつ極大楕円 K3 曲面である．
+$H$ を Mordell--Weil 群，$h=|H|$，$N=n_y$ とおく．
+$H$ は $y$ の成分群に単射で写り，非零切断は三か所以上で単位成分を外れる．
+これが許される標識 $(g,y)$ の必要十分条件である．
+
+滑らかな値の集合を $U$，核の一次ホモロジーを $W$，局所余不変群への制限を
+$r_i$ とする．その捩れ部分 $\Z/n_i$ の生成元には不変閉路 $k_i$ を使う．
+$\Lambda$ は $H^1(U,W)$ のうち全ての $r_i$ が捩れ，かつ $r_y=0$ となる格子である．
+超越格子の有理空間に入り，$(0,2)$ 射影 $\rho$ により
+$E=H^2(S,\OO_S)/\rho(\Lambda)$ を与える．$\rho$ で向きを入れる．
+$W$ の大域余不変群は $k_y$ で生成される位数 $h$ の巡回群であり，
+$k_i$ の像を $c_i$ とする．$\Lambda$ の向きつき基底 $u,v$ に対し
+\begin{equation}\label{arith}
+              d(u)=\gcd(h,\ c_i r_i(u)\ (1\le i\le6))
+\end{equation}
+が一のときだけ寄与がある．持ち上げを選ぶ角度の集合は
+\begin{equation}\label{angle}
+  (\Theta_y(u)+\Z)/N\Z\ \setminus\{0\},\qquad
+         \Theta_y:\Lambda\longrightarrow\R/\Z
+\end{equation}
+である．ここで $\Theta_y$ は局所不変周期の実三次元空間の中の複素直線で消え，
+$k_y$ で一となる実形式の，法一での降下である．
+これらのデータを零切断と $y$ を保つ $\Aut(g,y)$ で割る．
+
+\begin{lemma}\label{effective}
+この基底に対する有効半群は $\tau=\rho(v)/\rho(u)$ で \eqref{norm} に等しい．
+\end{lemma}
+\begin{proof}
+\cite[命題9.5，系9.15]{cpConstruction} の巻き数の計算を記す．
+特異値と一正則値を除いた部分で，二成分の正のメリディアンは
+ファイバーの余不変群 $\Lambda$ への寄与が $v,v+u$ となる
+（\cite[定理6.1の証明]{esSemistable}）．
+成分の係数 $a_0,a_1$ をもつ因子の標準切断を大域滑らか枠で書いた巻き数は
+ファイバー上の整数一次類 $\ell$ を与え，$\ell(v)=a_0$，
+$\ell(u)=a_1-a_0$ である．実際，他のメリディアンでの評価は零であり，
+底の周回の和が零なので $y$ の周回だけから来る項はない．
+指数列と $H^1(X,\Z)=H^2(X,\Z)=0$ により $\Pic(X)=H^1(X,\OO_X)$ である．
+正則値のファイバーへの制限は単射で，固定商上の
+$\ell$ の $(0,1)$ 成分は共通の因子を除き
+$\ell(v)-\tau\ell(u)$ となる．$a_0=a_1=1$ で規格化して主張を得る．
+全ての素因子は垂直で，他のファイバーは二成分の和と線形同値である．
+半群の二つの既約元の和で規格化すれば，虚部が負のものから $\tau$ を復元できる．
+\end{proof}
+
+\subsection{対称性と数え上げ}
+$g$ の $j$ 写像の被覆自己同型群の位数を $G$，その中の $y$ の安定化群の位数を
+$e$ とする．被覆自己同型は零切断を保って持ち上がり，持ち上げの差は
+反転だけである（\cite[第7.2節]{esSemistable}）．
+同稿の列挙では $e=1,2$ であり，$e=2$ は $N=10,10,12$ の三標識に限る．
+
+\begin{lemma}\label{sym}
+基底を同時符号まで指定したとき，$e=1$ での寄与は
+$N-\mathbf1_{\Theta_y(u)=0}$ である．$e=2$ では常に $N/2$ である．
+いずれも $d(u)=1$ を前提とする．
+\end{lemma}
+\begin{proof}
+反転は基底を同時に符号変更する．$e=2$ で底の対合の持ち上げを
+$k_y$ を反転するように選ぶ．底の微分は $y$ で $-1$，不変周期を一とした
+相対微分への作用も $-1$ である．従って正則二形式を保つ．超越格子は
+実部と虚部で張られるので，$\Lambda$ で恒等となる．角度には負号が付き，
+$2\Theta_y=0$ である．$N$ は偶数なので $\Theta_y(u)=0$ のときは
+$N-1$ 個のうち $N/2$ の一点が固定され，$\Theta_y(u)=1/2$ のときは
+$N$ 個のうち固定点はない．いずれも軌道は $N/2$ 個となる．
+\end{proof}
+
+$f$ と同じ判別式をもつ $\Lambda$ を使うとき，その交叉形式は有理数倍して
+原始二次形式にする．全ての向きつき三価グラフを一回ずつとり，許される
+各カスプ $y$ を一回ずつとる．各々について，$f$ を Gram 形式とする
+$\Lambda$ の基底 $x',y'$ を，向きを問わず同時符号まで全てとる．
+$u=A x'+B y'$ とおくと
+\begin{equation}\label{sum}
+ m(\tau)=\sum_{g,y,x',y'}\frac{\mathbf1_{d(u)=1}}{2G}
+              \left(N-\mathbf1_{e=1}\mathbf1_{\Theta_y(u)=0}\right).
+\end{equation}
+実際，向きを指定すれば \eqref{ratio} で $v=Cx'+Dy'$ が決まり，
+逆にも全ての基底が得られる．標識の軌道の大きさは $G/e$ であるから，
+補題~\ref{sym} で $e=2$ の係数二が相殺する．
+向きを問わない和を二で割ってよいのは，複素共役がグラフと標識の全体を
+置換し，$\rho$ の向きを逆にして，\eqref{arith} と角度の消滅を保つためである．
+後者は周期の複素直線と原始不変閉路の自然性から従う．
+これで \eqref{sum} と整数平行移動不変性が分かる．
+
+$P_f$ は \eqref{sum} で $h=7$ のときだけ角度による減算を残して定める．
+その場合は第\ref{hecke}節により $\Theta_y$ の位数は八である．
+$q_f$ は和の各項の $h$ の最小公倍数に，$h=7$ が現れればさらに八との
+最小公倍数をとったものとする．これで $P_f$ は法 $q_f$ で単元倍を除く
+方向だけに依存する．同じ軌道の数え方で $P_f$ は整数である．
+
+\section{相対コサイクルによる角度}\label{relative}
+\subsection{格子の中の実平面}
+$\Gamma\subset\SL_2(\Z)$ は $g$ のモノドロミー群で，各カスプで
+正の冪単変換をとる．$\Gamma$ の $\PSL_2(\Z)$ への像は指数二十四で楕円点をもたず，
+$U=\Gamma\backslash\hH$ である．標準表現を $W$ と同定する．
+カスプに達する行列を $g_i$，その第一列を $v_i$ として，
+\[
+ T=\begin{pmatrix}1&1\\0&1\end{pmatrix},\quad
+ M_i=g_i T^{n_i} g_i^{-1},\quad w_i=M_1\cdots M_{i-1}v_i
+\]
+とおく．$M_1\cdots M_6=1$ となる周回表示を
+\cite[第7.2節]{esSemistable} の通りにとる．整数格子
+\begin{equation}\label{my}
+ \mathcal M_y=\{b\in\Z^6:b_y=0,\ \sum_i b_iw_i=0\},\qquad
+           z=(n_i\det(v_i,v_y))_i
+\end{equation}
+には完全列 $0\to\Z z\to\mathcal M_y\to\Lambda\to0$ がある．
+実際，$M_i$ で値 $b_i v_i$ をとるコサイクルであり，
+$y$ で不変な持ち上げを指定している．これを忘れたときの余境界は
+$v_y$ によるものだけである．$z$ は標識の許容性より原始的である．
+$r_i$ は $b_i\bmod n_i$ で計算できる．
+
+$S$ の非零正則二形式を $\sigma=F(t)dt\wedge d\zeta$ と書く．
+$t\in\hH$，$\zeta$ はファイバーの座標である．$F$ は重さ三の
+カスプ形式で，任意のカスプの第一 Fourier 係数が非零である
+（\cite[第5.2節]{esSemistable}，\cite[\S7.13]{rf-SS}）．
+\[
+ \omega=\binom{t}{1}F(t)dt,\qquad V_i=\int_{\ii\infty}^{g_i\infty}\omega,
+ \qquad b_i^\sigma=-n_i\det(v_i,V_i-V_y)
+\]
+とおく．$\omega$ は $\Gamma$ に関して標準表現で変換する．
+$g_y\infty$ からの原始関数の変換の定数項は $M_i$ で
+$(1-M_i)(V_i-V_y)=b_i^\sigma v_i$ である．
+従って $b^\sigma\in\mathcal M_{y,\C}$ である．
+
+\begin{proposition}\label{compare}
+$\Lambda$ の整数基底とその $\mathcal M_y$ への持ち上げを同じ記号 $x_1,x_2$
+で書き，$b^\sigma=X_1x_1+X_2x_2+Zz$ とおく．実方程式
+\begin{equation}\label{solveZ}
+                    Z=s_1X_1+s_2X_2
+\end{equation}
+は実数解の組を一意にもつ．共通の符号を除き
+$\Theta_y(x_j)=s_j\bmod\Z$ である．
+\end{proposition}
+\begin{proof}
+まず $(X_1,X_2)$ は超越格子での $\sigma$ の座標である．
+実際，平行移動した閉路 $v$ で $\sigma$ を積分した一次形式は符号を除き
+$\det(v,\omega)$ である．カスプで $\omega$ は局所標識に関して指数減衰し，
+そこで消える原始関数をとれる．この計算は相対類についても成り立つ．
+詳しくは $j:U\hookrightarrow C=\PP^1$，$b:C\setminus\{y\}\hookrightarrow C$ とし，
+$\mathcal W=j_*W$ とおく．$\mathcal M_{y,\R}$ は
+$H^1(C,b_!b^*\mathcal W_\R)$ に等しい．局所分裂を全カスプで許し，
+$y$ の円板での原始コチェインだけを固定する表示が \eqref{my} である．
+これは底の類を除いた相対 Leray の $(1,1)$ 項である．
+$\sigma$ の相対類が $b^\sigma$ に対応することは，カスプ円板での
+原始関数の規格化を確認すればよい．円板上で $\sigma$ は中心ファイバーに
+制限して消え，そのファイバーに相対的な原始形式をもつ．
+節点では両座標を同時に縮める局所ホモトピー，円板全体では中心への
+変形収縮と相対 de Rham 比較を用いる．平行な閉路に沿うこの原始形式の積分の
+極限は零である．実際，消滅円は節点へ縮み，双対閉路は扇形上で
+正規化の各成分の二点を結ぶ道と節点を通る接続部にとれる．
+節点座標 $uv=s$ で接続部を $|u|,|v|\le\delta$ にとれば，
+有界な偏角で半径を単調に変えて長さを $O(\delta)$ にできる．
+残りの道では中心での引き戻しが零である．従って積分の定数は
+$V_i$ を差し引く規格化と一致する．特に実部と虚部は絶対類でも独立で，
+\eqref{solveZ} を一意に解ける．
+
+次に角度との比較で整数倍による曖昧さを避ける．
+半安定稿の拡大 $0\to W\to B\to\Lambda\to0$ は連結写像が包含である．
+$y$ での $B$ の不変な持ち上げを一つとり，そこからの周回差をとれば
+\eqref{my} の元を得る．持ち上げの変更は $\Z z$ だけで，任意の
+\eqref{my} の元がこうして得られる．他の円板で有理分裂を使っても
+$y$ の円板で選んだ整数持ち上げは変わらない．よって，この相対コサイクルで
+\cite[第3節，第5.1節]{esSemistable} の周期比較をそのまま行える．
+すなわち $\mathcal H=R^1g_*\OO_S$ に対し
+$H^1(C,\mathcal H(-y))$ を複素線形に分裂し，$k_y$ の周期を一とすれば，
+相対コサイクルに $t'z$ を足した元の周期は，符号を合わせて
+$(\rho(x),U_x(y)+t')$ である．ここで $U_x$ は不変持ち上げの第二周期である．
+これは局所持ち上げの差の Čech コサイクルを周期に写した式である．
+$H^1(U,W)$ に捩れがあっても，絶対類の有理化から整数持ち上げを
+逆算する操作は使っていない．
+
+$\sigma$ の相対類は $H^2(S,\OO_S(-g^{-1}y))$ に零と写る．
+正規交叉の各枝への引き戻しが零の正則 de Rham 複体で，次数零への
+射影が $\sigma$ を消すことによる．従って $\Rea b^\sigma,\Ima b^\sigma$
+の張る平面は周期の最大複素直線に写る．$x_j$ に $s_j z$ を足した元は
+まさにこの平面に属する．実形式で測った補正は符号を除いて
+$\Theta_y(x_j)$ であり，主張を得る．
+\end{proof}
+
+\section{合同部分群での有限位数}\label{hecke}
+\begin{proposition}\label{order7}
+$h=7$ のとき，$\Theta_y$ は位数八である．
+\end{proposition}
+\begin{proof}
+まず区間計算によらず分母を抑える．大域余不変群により
+$\Gamma$ は法七で非零の一次形式を固定する．$\SL_2(\Z)$ での指数は
+$48=7^2-1$ なので安定化群全体に等しく，$\Gamma(7)$ を含む．
+$p=29$，$L=\operatorname{diag}(1,p)$ とし，
+$\Gamma'=\Gamma\cap L^{-1}\Gamma L$ の曲線から $U$ への二写像
+$\pi_1(t)=t,\ \pi_2(t)=Lt$ をとる．$\Gamma'$ は右上成分が法 $p$ で零である部分群で，
+$\Gamma$ の法 $p$ の像は $\SL_2(\mathbf F_p)$ だから各次数は $p+1$ である．
+全射性には $T^7$ とその転置で十分である．第二の次数も共役して左下成分を使えばよい．
+
+両写像は各カスプを同じカスプに送る．実際，原始列 $v$ に対し
+$a=\gcd((Lv)_1,(Lv)_2)$ は一または $p$，$Lv/a\equiv v\bmod7$ である．
+法七で一致する原始列は第二列を加えて行列式一にし，第二列を第一列の
+整数倍で調整して行列全体を合同にできる．従って $\Gamma(7)$ で同値である．
+
+$\mathcal M_y$ で $\mathcal T=(\pi_1)_*\operatorname{adj}(L)\pi_2^*$ をとる．
+係数写像は $\operatorname{adj}(L)=pL^{-1}$，押し出しは被覆の転送である．
+境界円を残した曲面で相対コチェインの引き戻しと全ての持ち上げの和を
+とれば，これは整数写像である．他の端での局所有理分裂も保たれる．
+核 $\Z z$ は境界の不変元の連結像なので，その作用は $p^2+1$ 倍である．
+実際，$\pi_1$ による一点の $p+1$ 個の持ち上げで
+$Lv/a$ に $\operatorname{adj}(L)$ をかけると $(p/a)v$ となる．
+原始列の符号は法七の一致で固定される．持ち上げを $\Gamma'\backslash\Gamma$
+で表すと $a=p$ は法 $p$ で列が第二座標軸に来る唯一の剰余類であり，
+他の $p$ 個は $a=1$ である．
+
+一方，$\pi_2^*\omega$ に $\operatorname{adj}(L)$ を作用させたものは
+$\binom{t}{1}F(t/p)\,dt/p$ である．転送後も重さ三のカスプ形式に対応し，
+この空間は $H^0(S,K_S)$ だから一次元である．カスプで零になる原始関数も
+同じ規格化を保つので，相対類 $b^\sigma$ は固有ベクトルである．
+固有値 $\lambda$ は
+\[
+                         |\lambda|\le(p+1)\sqrt p
+\]
+を満たす．実際，Petersson ノルムの二乗は
+$|F(t)|^2\Ima(t)\,d\Rea(t)\,d\Ima(t)$ を積分する．
+$t\mapsto t/p$ の代入による因子 $p^3$ と係数の二乗 $p^{-2}$，および
+$\pi_2$ の次数から，最初の二操作はノルムを $\sqrt{p(p+1)}$ 倍する．
+転送のノルムは Cauchy--Schwarz により高々 $\sqrt{p+1}$ である．
+
+$\overline{\mathcal T}$ を $\Lambda$ への作用とする．
+命題~\ref{compare} の実平面は $\mathcal T$ で保たれるため，
+$\Theta_y$ は $((p^2+1)I-\overline{\mathcal T})\Lambda$ で消える．
+この部分格子の指数は
+\[
+   |p^2+1-\lambda|^2\le(842+30\sqrt{29})^2<1\,010\,025
+\]
+である．よって各座標の分母はこの値で抑えられる．
+次節の区間は $h=7$ の全ての標識で一つの $1/8$ の整数倍を含み，
+幅は $10^{-15}$ 未満，二座標の少なくとも一つの分子は奇数である．
+分母の上界から他の候補は入らず，命題が従う．
+\end{proof}
+
+\section{三価グラフから相対周期を囲む}\label{computation}
+\subsection{保型性を有限の行列で使う}
+\texttt{scripts/cusp\_graphs.py} の半辺を $d$ とし，
+$S_0=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$
+と $T$ の右作用を $dS_0,dT$ と書く．$S_0T$ の三巡回が頂点である．
+剰余類代表による $F$ の重さ三の変換を $F_d$ とする．
+$T$ の軌道ごとに符号をそろえて
+\[
+ F_{dT}(t)=F_d(t+1),\qquad
+ F_d(-1/t)=\eps_d\,t^3 F_{dS_0}(t)
+\]
+とする．$\eps_d\eps_{dS_0}=-1$，各頂点で三符号の積が $-1$ である．
+これらの式は符号の自由を除いて一意である．実際，二解の比は無向辺に
+一つずつの符号を与え，頂点ごとの積は一である．このとき負の辺は法二で
+サイクルをなし，球面上で面の境界の和だからカスプごとの符号変更に尽きる．
+
+幅 $w$ のカスプで $j$ 番目の半辺の展開を
+\[
+ F_d(t)=\sum_{m\ge1} a_m e^{2\pi\ii m(t+j)/w},\qquad
+ b_m=a_m e^{-\pi m/w}
+\]
+とする．係数の添字にカスプを省略した．最初のカスプの $b_1$ を一に規格化する．
+$M=\sup_{d,t}(\Ima t)^{3/2}|F_d(t)|$ は有限で，
+$\Ima t=1/8$ で係数をとれば
+\begin{equation}\label{decay}
+                    |a_m|\le23M e^{\pi m/(4w)}
+\end{equation}
+である．$K=18$，$J=54$ として $m\le Kw$ を残し，その $|b_m|$ の最大を
+$B_0$ とすれば
+\begin{equation}\label{sup}
+                         M<5000B_0
+\end{equation}
+となる．実際，標準基本領域で $Y=\Ima t\ge\sqrt3/2$ であり，
+$Y^{3/2} e^{-2\pi m(Y-1/2)/w}\le12$ である．極大を与える $Y$ が高々
+$3w/(4\pi m)$ または端点で，$w\le19$ だからである．
+残す項は高々 $342$ 個，残りは \eqref{decay} により
+$23MY^{3/2}w\, e^{-2\pi K(Y-1/8)}/(2\pi(Y-1/8))<10^{-25}M$
+である．
+
+$x_l=(2l+1-J)/(2J)$，$t_l=x_l+\ii/2$，$0\le l<J$ とする．
+$F_d(t_l)=-\eps_d t_l^{-3}F_{dS_0}(-1/t_l)$ に
+$e^{-2\pi\ii m(x_l+j)/w}$ を掛けて $j,l$ で平均する．左辺は $b_m$ と，
+指数が $m$ より $Jw$ の正の整数倍だけ大きい項からなる．
+後者の絶対値の和は高々
+$23M e^{-3\pi J/4}/(1-e^{-3\pi J/4})$ である．
+右辺では $\Ima(-1/t_l)\ge1$ であり，打ち切り誤差は高々
+$8\cdot23 M \cdot19 e^{-7\pi K/4}/(7\pi/4)$ である．
+合わせて $10^{-39}M$ 未満となる．
+
+残す全ての係数についてこの式を並べ，最初の行を規格化で置き換えた
+$24K$ 次正方行列を $A_0$ とする．\texttt{scripts/modular\_angles.py} は
+Arb の複素区間を用い，精度 $176$ ビットで
+\[
+             A_0 X=e_1,\qquad A_0 Y=[0,\square,\ldots,\square]^{\mathrm t}
+\]
+を解く．$\square$ は実部と虚部がともに絶対値 $10^{-39}$ 以下の箱である．
+\texttt{acb\_mat.solve} の保証つきの \texttt{precond} を使い，
+$\|X\|_\infty<100,\ \|Y\|_\infty<10^{-8}$ を検査する．
+真の解は $X+M Y$ に含まれ，\eqref{sup} から $M<10^6$ である．
+従って以後は $X+10^6Y$ を使える．この操作で未知のノルムに依存する
+打ち切り誤差も連立方程式を解く前に含めている．
+
+\subsection{積分と整数データ}
+$I_d$ を $\binom t1 F_d(t)dt$ の $\ii\infty$ から $\ii$ までの積分とする．
+指数 $a=2\pi\ii m/w$ の項の原始関数には
+$\binom{t-1/a}1 e^{at}/a$ を使う．
+\eqref{decay} と $M<10^6$ により両成分で残差は $10^{-33}$ 未満である．
+実際，$m>Kw$ では $|1/a|\le1/(2\pi K)$ であり，$\Ima t=1$ の
+級数の尾の評価に $|1/a|(1+|1/a|)$ を掛ければよい．
+同じ微分の $\ii\infty$ から零までの積分は
+\[
+               P_d=I_d-\eps_d S_0 I_{dS_0}
+\]
+となる．カスプに $g_i$ で到達し，その半辺を $d$，代表の符号を $\eta$ とする．
+次の行列を $g_iT^jS_0$ とすると，$V_i$ に $\eta g_iT^jP_{dT^j}$ を足し，
+符号を $\eta\eps_{dT^j}$ に替えればよい．始点は恒等行列，符号は正である．
+これは $\omega$ の変換式であり，\eqref{my} の周回を選ぶ探索と同じ道を使う．
+最後に $b^\sigma$ を分解し，\eqref{solveZ} を解く．
+この段階で $\sum_i b_i^\sigma w_i$ と六座標の再構成誤差に零が入り，
+$\Ima(X_2/X_1)$ に零が入らないことも確認する．
+
+\texttt{scripts/data/semistable\_angles.tsv} の各行はグラフ番号，カスプ番号，
+$s_1,s_2$ の各々について下端と上端をこの順に並べた整数六個からなる．
+番号は零から始まり，端点は $D_0=2^{96}$ で割って使う．
+$\Lambda$ の基底は \cite[第7.2節]{esSemistable} のカップ積の計算で
+根基を除いた二元に対して，$-a<b\le a$ となる整数平行移動，
+$c<a$ のときの $(x_1,x_2)\mapsto(x_2,-x_1)$ を繰り返して得る．
+この段階では $a=c$ のときの符号は調整しない．
+
+独立な照合も行える．幅十九を含む番号 $62$ のグラフで
+\cite[定理1.1, 1.2]{cpPeriods} の記号を用いると，カスプ番号順に
+\begin{equation}\label{check}
+\begin{array}{c|rr}
+  &s_1&s_2\\\hline
+0 &-2\beta_2&-\beta_2+\alpha_2\\
+1 & 2\beta_1& \beta_1+\alpha_1\\
+2 & 2\mu&\mu\\
+3 & 2\beta_1& \beta_1-\alpha_1\\
+4 &-2\beta_2&-\beta_2-\alpha_2\\
+5 &-2\nu&-\nu
+\end{array}
+\end{equation}
+の各式で，法一で二つの方法の区間が交わることを検査する．
+これは数値の照合で，区間の重なりから等式を導くものではない．
+
+\section{整数計算と判定範囲}\label{integer}
+\subsection{反正則対称性}
+$e=1,\ h\ne7$ とする．グラフの半辺の置換が $S_0$ と可換で，
+$T$ を $T^{-1}$ に移し，$y$ の軌道を保つなら，$t\mapsto-\bar t$ による
+共役被覆との同型がある．従って $(g,y)$ に原点を保つ反正則自己同型がある．
+実際，$j$ を共役した Weierstrass 模型に
+\cite[第7.2節]{esSemistable} の同じ被覆からの一意性を使えばよい．
+$\Lambda$ への作用は向きを逆にする等長変換 $R$ である．
+不変閉路への作用が符号 $\delta$ なので
+$\Theta_y(Rv)=\delta\Theta_y(v)$ が成り立つ．
+従って固有値 $-\delta$ の直線上で $2\Theta_y=0$ である．
+
+$[a,b,c]$ に簡約した格子の向きを反転する全等長変換の固有直線を調べる．
+実際，\eqref{sum} の全基底の計算でも，第一列 $(l,m)$ は
+$ax^2+bxy+cy^2\ge(ax^2+cy^2)/2$ により各係数の絶対値が一以下である．
+第二列 $(r,t)$ は $(4ac-b^2)t^2\le4ac$ より $|t|\le1$，
+$|t|=1$ なら $r(ar+bt)=0$，$t=0$ なら行列式から $|r|=1$ となる．
+従って行列要素は $0,\pm1$ だけで，固有直線の原始元の係数は絶対値二以下となる．
+区間を代入して半整数を許す直線がただ一つであれば，上の必然性から
+その直線で半整数となり，整数か否かも判定できる．
+
+\subsection{他の整数関係の排除}
+各 $s_j$ の区間を $[l_j,r_j]/D_0$ と書き，
+$R_0=\max_j(r_j-l_j)$，$U_j=l_j+r_j$ とする．
+$A's_1+B's_2\in\Z$ で $|A'|,|B'|\le H$ なら
+\[
+    (R_0 A',R_0 B',U_1 A'+U_2 B'-2D_0 k),\qquad k\in\Z
+\]
+のうち長さの二乗が $6R_0^2H^2$ 以下のものがある．
+この形の全ベクトルの格子の基底を整数基本変形で $p_1,p_2,p_3$ にとる．
+各ベクトルの先行空間への直交射影の残りの長さの二乗は順に
+\[
+ |p_1|^2,\qquad \frac{|p_1\times p_2|^2}{|p_1|^2},\qquad
+        \frac{(2D_0 R_0^2)^2}{|p_1\times p_2|^2}
+\]
+である．最後の非零係数で場合分けすれば，この三数がいずれも
+$6R_0^2H^2$ を超えると非自明な関係はない．最初のベクトルの
+第一，第二成分が前項で決定した直線上なら，第一の比較を省いて
+その直線以外を排除できる．さらに，第一，第二成分を $R_0$ で割った
+整数対が原始的でなければ，最初のベクトルのどの整数倍も調べるべき
+原始方向を与えないから，同じく第一の比較を省ける．例えば番号 $130$，
+カスプ $3$ では $(12,12)$ の符号倍が現れる．この計算だけで
+$s_1+s_2$ の有理性を主張することはできない．$H=2\cdot\height$ とおけば基底変更後も足りる．
+計算では整数倍を引き，順序を入れ替えて小さい基底を得るが，
+必要なのは行列式と上の不等式の検査だけである．
+
+さらに，少なくとも一つの座標で分母 $\ordbound$ 以下の有理数が
+区間にないことを調べる．区間の中心に最も近い分母制限つきの有理数と
+中心との差が半幅を超えるかどうかの有理数計算である．
+連分数を使うと，分母上限を初めて超える直前の収束分数と，その一つ前の
+分子分母にこの収束分数の分子分母の整数倍を上限まで足したもののうち，
+近い方でよい．実際，両者は中心を挟み，行列式が $\pm1$ で
+分母の和が上限を超える．中心自体の分母が上限以内なら当然それを使う．
+この検査により $\Theta_y$ の像が有限なら位数が $\ordbound$ を超える．
+
+\subsection{密度}
+有限指数の条件は合同条件であり，無限指数の部分群は高々一つの原始方向しか
+含まない．固定した法に関して合同類のうち原始な剰余対の出現頻度は
+一様である．これは高さ以下の正方形の格子点を数えて Möbius 反転を施せば，
+固定法に対して誤差が高さ $H$ で $O(H\log H)$ となることから従う．
+従って各個数の密度は存在し，有理数である．
+
+$\Theta_y$ の有限な像の位数を $r$ とし，法 $q_f$ の原始な剰余対を一つ固定する．
+このとき $\Theta_y(u)=0$ となる条件つき密度は高々
+$\gcd(r,q_f)/r$ である．実際，各素数でユニモジュラーな変数変換をして
+法 $p^{v_p(r)}$ で第一座標が零という条件にできる．$p\mid q_f$ なら
+追加の各桁が確率を $1/p$ 倍し，$p\nmid q_f$ なら原始性を課した確率は
+$p^{-v_p(r)}/(1+1/p)$ である．従って射影的合同類を固定しても同じ上界を得る．
+$P_f-m$ は非負整数であり，減算を生じうる項の重みの和は
+$P_f$ 以下である．実際，これらの項は $P_f$ に各々少なくともその重みで寄与する．
+よって $P_f\le52$ の下で上限に達しない密度は
+$52\cdot56/\ordbound<\errdensity$ で抑えられる．
+
+\subsection{列挙の結果と再現法}
+\begin{proof}[定理~\ref{max}, \ref{distribution} と系~\ref{square} の証明の終わり]
+\texttt{scripts/semigroups.py} の検査を記す．
+被覆自己同型で割る前の $851$ 標識について次の結果を得る．
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+検査の結果 & 標識数\\\midrule
+$e=2$，位数二 &3\\
+$h=7$，位数八 &3\\
+反正則対称性があり，固有直線の原始元で角度が零 &208\\
+同じく角度が $1/2$ &133\\
+残るもの &504\\\bottomrule
+\end{tabular}
+\end{center}
+下三行は $e=1,\ h\ne7$ であり，指定した直線以外の原始方向での整数関係の排除と
+分母の検査を全て通る．反正則対称性は指定した半辺の行き先を同じカスプで
+全て試し，$S_0,T$ によって置換を延ばして判定する．
+$e=2$ での位数二は補題~\ref{sym} と区間による非零判定を使う．
+
+各形式について $0\le A,B<q_f$，$\gcd(A,B,q_f)=1$ を全てとり
+$P_f$ を計算する．下表は上限の大きなものと合同条件の例で，
+括弧内はその値を与える剰余対の個数である．
+\begin{center}
+\begin{tabular}{crl}
+\toprule
+$f$ & $q_f$ & $P_f$\\\midrule
+$[1,0,1]$ & 10 & $44\ (48),\ 52\ (24)$\\
+$[3,3,7]$ & 2 & $50\ (3)$\\
+$[1,0,2]$ & 6 & $18\ (2),\ 21\ (2),\ 26\ (2),\ 27\ (4),\ 29\ (2)$\\
+ & & $35\ (4),\ 38\ (2),\ 41\ (2),\ 47\ (4)$\\
+$[1,0,3]$ & 3 & $36\ (2),\ 42\ (6)$\\
+$[1,1,2]$ & 56 & $4\ (288),\ 10\ (168),\ 11\ (1848)$\\
+$[1,1,5]$ & 1 & $24\ (1)$\\
+$[3,2,3]$ & 3 & $0\ (2),\ 12\ (6)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+最大は $52$ で正方格子に限り，その場合の剰余対は両係数が奇数のものに一致する．
+次点は $50$ である．これで密度の証明も完了する．
+有限高さでの例外を求めるには，角度零の固有直線を各基底変換で
+引き戻して原始方向をとり，\eqref{sum} を適用する．
+$P_f$ の全ての値は低い高さで達せられることも
+$|A|,|B|\le 6$ の原始方向で検査できる．
+上限の値に例外に由来する $31,49$ を加えると定理の値の集合になる．
+特に $[1,0,1]$ で $(1,1)$ は $52$ を与え，$[3,3,7]$ で $(0,1)$ は
+$50$ を与える．各形式の例外数と合同条件の集計により残りの主張も従う．
+\end{proof}
+
+\par\noindent\begin{minipage}{\linewidth}
+区間の再生成は Python 3.12 と \texttt{python-flint} 0.9.0，
+その後の整数検査には Python 3.8 以降の標準ライブラリを用いる．
+いずれも最適化による検査の無効化を行わない．同じディレクトリの
+\texttt{cusp\_graphs.py}，\texttt{semistable\_symbols.py}，
+\texttt{semistable\_torsion.py} とともに使う．全表，個別の照会，
+区間の再生成の順にコマンドを示す．再生成では外向きに広げた保存区間への
+包含を検査する．
+\begin{verbatim}
+python3 scripts/semigroups.py --table
+python3 scripts/semigroups.py --count 1 0 1 1 1
+python3 scripts/modular_angles.py --check
+\end{verbatim}
+\end{minipage}
+
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}
