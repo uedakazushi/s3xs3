@@ -1,13 +1,13 @@
 # $S^3\times S^3$ 上の正則体積形式と変形
 
-2026-12-30 / v1.42　[研究方針](research/PLAN.md)・[研究ノート](research/NOTES.md)・[作業指示](AGENTS.md)・[文献](papers/references.bib)
+2026-12-30 / v1.43　[研究方針](research/PLAN.md)・[研究ノート](research/NOTES.md)・[作業指示](AGENTS.md)・[文献](papers/references.bib)
 
 正則な標準束が自明な $M_1$ の双正則同型類と変形同値類を分類する。$M_1=S^3\times S^3$、$M_N=\#_N(S^3\times S^3)$ とする。問題 C は $M_1$ 上で標準束自明かつ $\partial\bar\partial$ 補題を満たす複素構造の存在問題である。 代数次元が正なら問題 C の解にはならない。構成稿の公表、正の代数次元の分類と実現、代数次元零での存在問題を独立の課題として進める。
 
 | 課題別の開始指示とノート | 最初の目標 | 主な編集先 |
 | --- | --- | --- |
 | [2　構成と剛性](research/tasks/construction.md) | 成分数を増やした場合の変形と加法型の直線束 | [構成稿](papers/s3xs3.tex) §§1–9・[巡回被覆稿](papers/additive-fibres.tex) |
-| [3　正の代数次元](research/tasks/positive-dimension.md) | 全台既約での階数二の退化と大域場の実現 | [既約周期稿](papers/irreducible-periods.tex)・[既約台](papers/sections/irreducible-fibres.tex)・[横断曲線の商](papers/sections/multiple-critical.tex)・[臨界スキーム](papers/sections/critical-algebra.tex)・[剛性](papers/sections/reduced-rigidity.tex) |
+| [3　正の代数次元](research/tasks/positive-dimension.md) | 全台既約での被約加法型と大域場の実現 | [既約周期稿](papers/irreducible-periods.tex)・[既約台](papers/sections/irreducible-fibres.tex)・[横断曲線の商](papers/sections/multiple-critical.tex)・[臨界スキーム](papers/sections/critical-algebra.tex)・[剛性](papers/sections/reduced-rigidity.tex) |
 | [4　代数次元零](research/tasks/zero-dimension.md) | balanced 計量の変分と一次変形の非消滅 | [体積枠束・曲率・一次変形](papers/sections/zero-dimension-fields.tex) |
 
 ## 正の代数次元の分類
@@ -20,7 +20,7 @@
 | $c=1$ | [六点稿](papers/six-cusps.tex)・[円錐面稿](papers/cone-periods.tex) の双曲曲面と整数格子 | 円環と複素直線の積の有限商 |
 | 全台既約、$c=0$ | [既約周期稿 §§2–5](papers/irreducible-periods.tex) の階数三の整数表現、四点から七点の配置と多重値での延長 | $u=0$ なら一点、$u=1$ なら有界凸領域と複素直線の積の位数二以下の群による商 |
 
-最後の行では階数四への持ち上げは一意で、整数表現を固定した配置と延長の解は孤立する。$u=1$ ならモノドロミーと恒等との差が階数二の点は高々二つ。証明は研究草稿で、全体の独立再検証・査読は未了。必要十分条件を与える分類であり、全ての整数表現に対する周期条件の可解性を決定したわけではない。全台既約、$c=0$ での階数二の各型と $u=1$ の大域実現を次に調べる。
+最後の行では階数四への持ち上げは一意で、整数表現を固定した配置と延長の解は孤立する。$u=1$ ならモノドロミーと恒等との差が階数二の点は高々二つ。証明は研究草稿で、全体の独立再検証・査読は未了。必要十分条件を与える分類であり、全ての整数表現に対する周期条件の可解性を決定したわけではない。全台既約、$c=0$ での階数二のうち被約加法型三種と、$u=1$ の大域実現を次に調べる。
 
 ## 論文
 
@@ -53,6 +53,8 @@
 **射と標準束の変形**　[射の変形稿 定理1.1–1.3・2.1、系5.1–5.3](papers/deforming-pencils.tex)。第二 Betti 数零のコンパクト複素三次元多様体で $K_X$ が自明、$a(X)>0$ なら、全ての小変形で標準束の自明性と代数次元一が保たれる。非被約な底では、体積形式、代数的簡約、非捩れ直線束の延長条件は一つの二乗零の方程式である。このような点を一つ含む滑らかな固有な族で底が被約既約なら、どの点も $\partial\bar\partial$ 補題を満たさない。研究草稿。
 
 **代数次元の最小性と変形の鎖**　[第一 Betti 数零の特殊化稿 定理1.1–1.4](papers/specialization.tex)。任意次元で $b_1=0$ の滑らかな固有族は、底が既約被約なら非常に一般の代数次元が全体の最小値になる。$h^1(\mathcal O)$ は変わってよい。円板上で中心を任意に許すときは、非可算個の点で階数 $k$ 以上の線形系の第一 Chern 類が全空間の解消から来れば、中心の全ての既約成分で代数次元は $k$ 以上。$b_2=0$ の三次元で標準束が自明かつ代数次元が正なら、どんな滑らかな変形の鎖でもこれらの性質が保たれ、問題 C の解には至らない。証明は研究草稿で、対数の無数の枝を同時に延ばす定理2.1は単独でも使える。
+
+**五つの特異値**　[五反射稿 定理1.1–1.2](papers/five-reflections.tex)。一般トーラスの不変一次ホモロジーが零で全台既約のとき、階数二の多重値の三型を全て実現した。$j\ge10000$ ごとに、滑らかな三重と被約節点型三つに、節点型二重または滑らかな二重を加える。いずれも剛で互いに変形同値でない。滑らかな二重の場合の対合は正則法束が自明な楕円曲線一本を固定する。半直線上の積分方程式と分位点を同時に解く構成。研究草稿。
 
 **階数二の局所分類**　[第二種積分稿 定理1.1・系1.2・命題5.3、6.1](papers/affine-fillings.tex)。体積形式をもつ二次元トーラスの退化で、加法型の被約な三型、滑らかな二重・三重、特異曲線一本の節点型二重を、表の格子と作用の仮定の下で周期から復元する。滑らかな三重では標識を固定して二通り、他は一通り。$M_1$、$K_X$ 自明、$a>0$、全台既約、$c=0$ なら階数二の全てが該当し、三重の二択も大域一次類の向きで決まる。証明は研究草稿。
 
@@ -195,6 +197,7 @@ latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/cusp-widths.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/real-loci.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/affine-fillings.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/irreducible-periods.tex"
+latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/five-reflections.tex"
 ```
 
 PDF と SyncTeX は `build/` に出力する。VS Code はこのフォルダを単独で開き、LaTeX Workshop の既定レシピを使う。複数の課題を同時に動かすときは課題ごとに作業コピーを分ける。原稿の参照と引用が解決し、ログに欠字や組版エラーがないことを確認する。
@@ -232,6 +235,11 @@ python3 scripts/cone_periods.py
 python3 scripts/disconnected_translations.py
 python3 scripts/seven_cusps.py
 python3 scripts/rank_three_periods.py
+python3 scripts/fixed_elliptics.py
+python3 scripts/cusp_widths.py
+python3 scripts/real_loci.py
+python3 scripts/five_reflections.py
+python3 scripts/five_reflections.py --start 10000 --through 10099
 python3 scripts/reflection_bounds.py
 python3 scripts/angle_change.py
 python3 scripts/real_period.py
@@ -268,6 +276,7 @@ python3 scripts/zero_dimension.py
 | [affine_e8.py](scripts/affine_e8.py) | 二重・三重稿 §§4,6,10。拡大 $E_8$ の部分図、巡回群での指標、メリディアンと基底、重複度の交換。Python 3.8 以上の標準ライブラリのみ |
 | [elliptic_fields.py](scripts/elliptic_fields.py) | 固定商稿 §6 の35例を島田・張の表2と小平型からの上界に照合。Python 3.8 以上の標準ライブラリのみ |
 | [elliptic_cm.py](scripts/elliptic_cm.py) | 分類稿定理 9.10・系 9.11 の小平型の整数列挙。Python 3.8 以上の標準ライブラリのみ |
+| [five_reflections.py](scripts/five_reflections.py) | 五反射稿 §§4–5、7。二方向と小行列式を記号計算し、指定した各整数の二系列で周回の持ち上げ、余不変群、対合の向きを照合。Python 3.8 以上と SymPy |
 | [real_loci.py](scripts/real_loci.py) | 実点集合稿 §§2–6。法二の階数とメリディアン、六部分の整数表示の行列式、有理数上の格子の移送、周期の二係数を照合。Python 3.8 以上と SymPy |
 | [cusp_widths.py](scripts/cusp_widths.py) | 七点の幅稿 §§3–6。七つの周回の積、隣接積の跡、合同式。64 以下の互いに素な順序対 2,519 組を検算。Python 3.8 以上と SymPy。任意に二つの幅を引数にできる。出力は整数データのみで解析的な下界の保証はない |
 | [fixed_elliptics.py](scripts/fixed_elliptics.py) | 楕円曲線稿 §§4–5。反射積、固有格子、主偏極と周期の消滅次数を記号検算。Python 3.8 以上と SymPy |

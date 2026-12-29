@@ -1,0 +1,892 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{\par\addvspace{0.5\baselineskip}%
+  \noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\DeclareMathOperator{\Pic}{Pic}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\el}{\mathcal L}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\TT}{\operatorname{Tor}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\hH}{\mathfrak H}
+\newcommand{\Bext}{\mathcal B}
+\newcommand{\Eff}{\mathcal E}
+\newcommand{\N}{\mathbb Z_{\ge0}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ee}{\mathbf e}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\fr}{\mathfrak m}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\AutC}{\operatorname{Aut}_C}
+\newcommand{\AutZ}{\operatorname{Aut}_{\Z}}
+\newcommand{\AutH}{\operatorname{Aut}_{\#}}
+\newcommand{\db}{\bar\partial}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Def}{\operatorname{Def}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\sg}{\varepsilon}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\vphi}{\varphi}
+\newcommand{\disk}{\mathcal D}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\Sing}{\operatorname{Sing}}
+\newcommand{\Kc}{K_C}
+\newcommand{\vol}{\varpi}
+\newcommand{\Del}[1]{\cE_{#1}}
+\newcommand{\Mw}{\mathcal W}
+\newcommand{\Eo}{\mathcal E^0}
+\newcommand{\Gr}{\mathrm{Gr}}
+\newcommand{\PV}{\operatorname{pv}}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\Imag}{\operatorname{Im}}
+\newcommand{\Dt}{\mathcal D}
+\newcommand{\Qk}{\mathcal Q}
+\newcommand{\Aa}{\mathsf A}
+\newcommand{\Bb}{\mathsf B}
+\newcommand{\Cc}{\mathsf C}
+\newcommand{\Dd}{\mathsf D}
+\newcommand{\vv}{\boldsymbol v}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\RRh}{\mathcal R}
+\newcommand{\Dpt}{\mathbf D}
+\title{五つの特異値をもつ球面の積の複素構造\\
+半直線上の積分方程式と二重・三重ファイバー}
+\author{}
+\date{2026年12月30日\quad v1.0\quad 研究草稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+標準束が自明な $S^3\times S^3$ 上に，代数的簡約の全ての台が
+既約で，二重と三重のファイバーをもち，一般トーラスの一次ホモロジーに
+不変元のない複素構造を構成する．二重の台が滑らかな場合と
+節点をもつ場合の両方で，変形同値類が無限にあり，いずれも剛である．
+滑らかな二重の場合に現れる対合は法束の自明な楕円曲線一本を固定する．
+構成には，二箇所で平面と直線が同時に替わる反射境界条件を使う．
+半直線上で Hilbert 変換を反転し，二つの分位点も未知とする
+正の密度の方程式を縮小写像で解く．
+\end{abstract}
+
+\section{結果と構成の方針}
+$X$ を連結コンパクト複素三次元多様体とし
+\begin{equation}\label{hyp}
+              X\simeq_{\mathrm{diff}}S^3\times S^3,\qquad
+                 K_X\simeq\OO_X,\qquad a(X)>0
+\end{equation}
+とする．代数的簡約は $\PP^1$ への正則全射となり，正則値の上の
+ファイバーは二次元複素トーラスである
+\cite[定理9.1，9.22]{eqClassification}．
+その一次ホモロジーを $B$ とする．
+以下，$B$ に大域不変元がなく，双対には一つの原始不変元 $v$ がある．
+その核の階数三の格子を $K$ と書く．
+被約節点型で $K$ 上の周回と恒等の差が階数一なら，その整数行列の
+全成分の最大公約数を幅と呼ぶ．
+
+\begin{theorem}\label{main}
+整数 $j\ge10000$ の各々 について，次の二系列の \eqref{hyp} を満たす
+$X$ が存在する．全てのファイバーの台は既約である．
+特異値はちょうど五つで，被約節点型が三つ，滑らかな台の三重が一つ，
+残る一つは二重である．$B$ に大域不変元はない．
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+系列 & 二重の台 & 三つの幅 & 全自己同型群\\
+\midrule
+$d=1$ & 節点型 & $1,1,6j+2$ & 自明\\
+$d=0$ & 滑らか & $1,1,6j+3$ & $\Z/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+節点型の二重の特異軌跡は楕円曲線一本である．
+$d=0$ での対合は底を固定し，固定集合は正則法束が自明な
+楕円曲線一本である．いずれも大域正則場は零で，
+倉西局所環は $\C\{t\}/(t^2)$，各々は変形同値類の中で
+ただ一つの双正則同型類である．二系列の相異なる項は互いに
+変形同値でない．
+\end{theorem}
+
+\paragraph{位置付け}
+\cite[定理1.1--1.3]{fiPeriods} はこの不変部分と既約性の条件を課し，
+整数，正則，実の三つの条件を与えた．局所では
+\cite[定理1.1]{irAffine} の六型の充填が使えるが，正則条件と
+実条件を同時に満たす大域例は別に必要である．
+全てが被約節点型の場合は \cite[定理1.1--1.2]{efSeven} が
+七つの反射を使った．本稿では五つの反射を使い，
+そのうち隣接する二組の積が階数二の退化を与えるようにする．
+その結果，境界密度は負の分数冪で発散する．
+本稿の積分方程式は可積分な密度を直接求めるもので，
+第二項の非消滅も同じ方程式から取り出せる．
+存在証明には数値近似を使わない．
+
+\subsection{五つの反射}
+上半平面をとり，実軸の座標を $s$ とする．
+二つの実パラメータ $c,r\ge50000$ と
+$d=0,1$ をとる．四つの列を
+\begin{equation}\label{cols}
+ k_{\Dd}=\begin{pmatrix}2\\-d\\-1\end{pmatrix},\quad
+ k_{\Aa}=\begin{pmatrix}0\\2\\-c\end{pmatrix},\quad
+ k_{\Bb}=\begin{pmatrix}-1\\2\\2\end{pmatrix},\quad
+ k_{\Cc}=\begin{pmatrix}-1\\-r\\2\end{pmatrix}
+\end{equation}
+とし，$n_i$ は第 $i$ 座標とする．
+$0<x<1<y$ を使い，五つの区間で次の列と行を指定する．
+\begin{equation}\label{cuts}
+\begin{array}{c|ccccc}
+ s&(-\infty,0)&(0,x)&(x,1)&(1,y)&(y,\infty)\\ \hline
+ k(s)&k_{\Dd}&k_{\Aa}&k_{\Bb}&k_{\Bb}&k_{\Cc}\\
+ n(s)&n_1&n_2&n_2&n_3&n_3
+\end{array}
+\end{equation}
+いずれも $nk=2$ である．
+上半平面で正則，$\infty$ を含む閉包で連続な
+$A=X_0+\ii Y$ を求める．条件は
+\begin{equation}\label{bc}
+                  X_0'=h k,\qquad nY=0,\qquad h>0 .
+\end{equation}
+$h$ は実軸上の可積分な密度である．
+$z_0$ が対応する区間の一点なら各区間で
+\begin{equation}\label{reflection}
+        a\longmapsto X_0(z_0)+(kn-1)\overline{a-X_0(z_0)}
+\end{equation}
+が $A$ の境界値を固定する．$0,\infty$ の二点で列と行がともに替わる．
+
+\begin{theorem}\label{analytic}
+$c,r\ge50000$ なら，\eqref{bc} の解があり，$x\to0,y\to\infty$
+とできる．$Y$ の射影は上半平面から正の三角形の内部への
+実解析的微分同相である．開いた五つの区間においても，
+上半平面の座標 $s+\ii t$ で
+\[
+                        \det(Y,Y_s,Y_t)\ne0 .
+\]
+\end{theorem}
+
+まずこの定理を証明し，端での増大と追加の微分条件を調べて
+定理~\ref{main} を導く．
+
+
+\section{半直線上の反転}\label{inverse}
+実数直線上の Cauchy 積分の実部を
+\[
+             \mathcal H h(s)=\PV\int_\R \frac{h(w)}{s-w}\,dw
+\]
+とする．ここには $\pi$ での割り算を含めない．
+正半直線上では $s=e^{2u}$ を使い，測度 $h(s)\,ds$ を
+$p(u)\,du$ と書く．すなわち $p(u)=2s h(s)$ である．
+$\mathcal H_+$ では，密度を負の側で零にする．
+次の式はこの変数変更で，入力の質量を保ったまま作用する．
+
+\begin{lemma}\label{kernel}
+正半直線に中心 $v>0$ をとる．
+$\mathcal H_+ h(s)=1/(s+v)$ となる密度は，例えば
+\[
+ h(s)=\frac{\sqrt{v/s}}{\pi(s+v)},\qquad
+        p(u)=\calK(u-\tfrac12\log v),\qquad
+                         \calK(u)=\frac1{\pi\cosh u}
+\]
+である．
+また $v<1$ および $w>1$ に対し，
+\[
+      \frac{\mathbf 1_{s>1}}{s-v},\qquad
+      \frac{\mathbf 1_{s<1}}{s-w}
+\]
+を $\mathcal H_+$ で与える二つの密度はそれぞれ，$u$ の座標で
+\begin{equation}\label{kernel1}
+ \begin{split}
+   R_v(u)&=\frac{4\sqrt s}{\pi^2}
+                   \frac{F(s)-F(v)}{s-v},\\
+   S_w(u)&=-\frac{4\sqrt s}{\pi^2}
+                   \frac{F(s)-F(w)}{s-w}=R_{1/w}(-u)-R_0(u),\\
+  F(s)&=\frac{\sqrt s}{2}\log\left|\frac{1+\sqrt s}{1-\sqrt s}\right|
+          \quad(s>0),\qquad F(-s)=-\sqrt s\arctan\sqrt s,\qquad F(0)=0
+ \end{split}
+\end{equation}
+である．可除な点では極限をとる．$\calK,R_v$ の全積分は一，
+$S_w$ の全積分は零である．$v\le0$ なら $R_v$ は正である．
+\end{lemma}
+\begin{proof}
+求める右辺を $f$ と書き，正半直線に切れ目を入れた平面で
+\[
+       C(z)=\frac1{\pi\sqrt{-z}}\int_0^\infty
+                   \frac{\sqrt a\,f(a)}{z-a}\,da
+\]
+をとる．負の実軸で平方根を正とする．
+上側の極限の実部は $f(s)$，虚部の $-\pi$ 分の一は
+\begin{equation}\label{inv}
+             h(s)=\frac1{\pi^2\sqrt s}
+                   \PV\int_0^\infty\frac{\sqrt a\,f(a)}{a-s}\,da .
+\end{equation}
+これは特異点付近で分子から $s$ での値を引けば直接分かる．
+$C(z)$ は零で $O(|z|^{-1/2})$，一で対数程度，無限遠で
+$O(|z|^{-1})$ である．実際，$a=t^2$ として部分分数にすれば
+$\int dt/(t^2-z)$ の対数表示から従う．
+切れ目の両側の差により $C(z)=\int_0^\infty h(a)/(z-a)\,da$ であり，
+実部の主張を得る．$z$ を負の実軸で無限遠へ送ると，
+$f(a)=1/a+O(a^{-2})$ の二つの場合は $zC(z)\to1$，
+コンパクトな台の場合は零である．前者では $a=|z|t$ とし
+$\int_0^\infty dt/(\sqrt t(1+t))=\pi$ を使う．
+
+\eqref{inv} も $a=t^2$ として部分分数で計算できる．例えば
+$\PV\int_1^\infty v\,dt/(t^2-v)=F(v)$ である．
+最後の等式には $F(1/s)=F(s)/s$ を使う．正値性は式に明らかである．
+\end{proof}
+
+\subsection{端に近い切断点}
+原点の核は偶関数であり
+\[
+ R_0(u)=\frac4{\pi^2}\operatorname{arctanh}(e^{-|u|})
+       =\frac4{\pi^2}\sum_{l=0}^\infty
+               \frac{e^{-(2l+1)|u|}}{2l+1}\qquad(u\ne0)
+\]
+である．以下，等式と不等式は密度についてはほとんど至る所で使う．
+
+\begin{lemma}\label{bound}
+$0\le v\le1/4$ の範囲で，$C_1=2$ により
+\begin{equation}\label{small}
+              |R_v-R_0|\le C_1v R_0,\qquad
+              |S_{1/v}|\le C_1 v R_0
+\end{equation}
+となる．$S_\infty=0$ とした．
+また $|u|\ge1$ の両端で両差を $4e^{-|u|}/\pi^2$ で割ると，
+$t=e^{-2|u|}$ の関数になり，絶対値は $2v$ 以下，
+$t$ での一階微分の絶対値は $4v$ 以下である．
+\end{lemma}
+\begin{proof}
+$0<s<1$ では $F(s)/s=\int_0^1(1-sa^2)^{-1}\,da$ を用いると
+\[
+ R_v-R_0=\frac{4\sqrt s}{\pi^2}\,v
+             \int_0^1\frac{a^2\,da}{(1-sa^2)(1-va^2)}
+\]
+となる．$s>1$ では $F(s)\ge1$ かつ
+$R_v/R_0=(1-F(v)/F(s))/(1-v/s)$ である．
+分子と分母の差の絶対値は $\max(F(v),v)\le4v/3$ 以下なので
+第一の評価を得る．端での割り算の後は
+\[
+ v\int_0^1\frac{a^2\,da}{(1-ta^2)(1-va^2)},\qquad
+       \frac{v F(t)-F(v)}{1-vt}
+\]
+のいずれかとなる．$t\le1/4$ では
+$F(t)\le4t/3,\ F'(t)\le16/9$ を使えば微分の評価も従う．
+残りは \eqref{kernel1} による．
+\end{proof}
+
+
+\section{二つの分位点による縮小写像}\label{contraction}
+求める密度の正半直線上の表示を $p$，負半直線では $s=-e^{2u}$
+による密度を $q$ とする．$p_\Aa,p_\Bb,p_\Cc$ は
+\eqref{cuts} の列による三分割で，対応する質量を $m_\Aa,m_\Bb,m_\Cc$
+と書き，$q$ の質量を $m_\Dd$ とする．
+$P=\int p$ とする．$k h$ の全積分が零となる条件は
+\begin{equation}\label{mass}
+   2m_\Dd=P-m_\Aa,\qquad
+   (1+c/2)m_\Aa=P-m_\Dd/2,\qquad
+   (1+r/2)m_\Cc=P-dm_\Dd/2 .
+\end{equation}
+第二式の両辺を一にして尺度を定める．すなわち
+\begin{equation}\label{m}
+ m_\Aa=\frac2{2+c},\quad P=\frac{4-m_\Aa}3,\quad
+ m_\Dd=\frac{2(1-m_\Aa)}3,\qquad m_\Cc=\frac{P-dm_\Dd/2}{1+r/2}.
+\end{equation}
+$m_\Aa,m_\Cc\le1/15000$ なので $m_\Bb=P-m_\Aa-m_\Cc$ は正である．
+
+\subsection{方程式}
+\eqref{bc} を得るために
+\begin{equation}\label{H}
+                      n(s)\mathcal H(k h)(s)=0
+\end{equation}
+を課す．負半直線では \eqref{cols} の第一行を使い，
+補題~\ref{kernel} で
+\begin{equation}\label{q}
+                      q=\tfrac12\calK*(p-p_\Aa)
+\end{equation}
+とすればよい．$*$ は実直線上の畳み込みである．
+正半直線では $h_+=h|_{(0,\infty)}$ と書くと，必要な式は
+\begin{align}
+ \mathcal H_+ h_+(s)
+ &=\frac{d+(1-d)\mathbf1_{s>1}}2
+        \int_\R \frac{q(t)}{s+e^{2t}}\,dt\notag\\
+ &\quad +(1+c/2)\mathbf1_{s>1}
+        \int_\R \frac{p_\Aa(t)}{s-e^{2t}}\,dt
+       +(1+r/2)\mathbf1_{s<1}
+        \int_\R \frac{p_\Cc(t)}{s-e^{2t}}\,dt .
+ \label{Hpos}
+\end{align}
+負の側から来る第一項のために線形作用素
+\[
+      B_1 q=\calK*q,\qquad
+      (B_0 q)(u)=\int_\R R_{-e^{2t}}(u)q(t)\,dt
+\]
+をとる．いずれも非負で全質量を保ち，$L^1$ 作用素ノルムは一である．
+\eqref{q} で $q$ を決め，次の固定点を求める．
+\begin{equation}\label{T}
+ \begin{split}
+  \Phi(p)(u)={}&\tfrac12 B_d q(u)
+       +(1+c/2)\int_\R R_{e^{2t}}(u)p_\Aa(t)\,dt\\
+       &\qquad +(1+r/2)\int_\R S_{e^{2t}}(u)p_\Cc(t)\,dt .
+ \end{split}
+\end{equation}
+補題~\ref{kernel} よりこの式は \eqref{Hpos} を与える．
+ここでの反転には一意性は必要ない．
+Cauchy 積分の等式を上半平面で足し，開いた区間の内部で境界値を
+とればよい．共通のコンパクトな小区間での極限は，右辺の源の支持が
+そこから離れることと，\eqref{kernel1} の小区間での一様な
+正則延長から正当化できる．$R_{-v}$ については $v\ge0$ の全域で
+この延長が一様に有界であり，$\calK$ も同様である．
+
+\begin{proposition}\label{positive}
+$c,r\ge50000$ のとき \eqref{q}，\eqref{T} に，
+$p\ge R_0/2$，$q>0$ となる解がある．切断点は
+\[
+                        x\le25m_\Aa^2,\qquad y^{-1}\le25m_\Cc^2
+\]
+を満たす．
+\end{proposition}
+\begin{proof}
+$\int p=P,\ p\ge R_0/2$ を満たす $L^1$ の完備部分集合で考える．
+左端から質量 $m_\Aa$，右端から質量 $m_\Cc$ を切り取り
+$p_\Aa,p_\Cc$ を定める．$R_0(u)\ge4e^{-|u|}/\pi^2$ だから
+切断点 $\frac12\log x,\frac12\log y$ は一意で，
+$\sqrt x\le\pi^2 m_\Aa/2,\ 1/\sqrt y\le\pi^2 m_\Cc/2$ となる．
+$\Phi$ の第一項は非負，第二項と第三項の和は
+\[
+                  R_0+E,\qquad |E|\le\delta R_0,\qquad
+                   \delta=2(x+4/(3y))<10^{-6}
+\]
+となる．これは補題~\ref{bound} と \eqref{m} による．
+また積分は全体で $m_\Dd/2+1=P$ だから自己写像である．
+
+質量が等しい非負な密度二つについて，左端から一定の質量を
+切り取る操作と残りをとる操作はどちらも $L^1$ 距離を増やさない．
+実際，二つの切断点を順に並べ，切断部分では先に切れた方の
+他方に対する正の差，残りでは後に切れた方の正の差を積分する．
+各々その二倍が距離なので従う．右端も同様である．
+従って第一項の Lipschitz 定数は $1/4$ 以下である．
+第二項の差をとるときは共通の核 $R_0$ を引ける．
+\eqref{small} から残る二項の定数の和は
+$50(m_\Aa+4m_\Cc/3)<1/100$ 以下である．
+よって縮小写像である．
+\end{proof}
+
+
+\subsection{正則写像の構成}
+$R_{-v}$ は $v>0$ について
+\begin{equation}\label{B0}
+               0\le R_{-v}(u)\le R_0(u)+\calK(u-\tfrac12\log v)
+\end{equation}
+を満たす．\eqref{kernel1} と $\arctan\sqrt v\le\pi/2$ による．
+従って，$c,r$ によらない定数で
+\begin{equation}\label{tail}
+                 p\le C_3 R_0+\tfrac14\calK*\calK*p .
+\end{equation}
+小さな $\eta>0$ で $\int e^{\eta|u|}\calK(u)du<2$ だから，
+右辺を繰り返し代入し $L^1$ で余りを消せば，
+$p,q$ は $e^{\eta|u|}$ の有限な積率をもつ．
+\eqref{q} と \eqref{tail} により $|u|\ge1$ ではいずれも
+$O(e^{-\eta |u|})$ である．有界区間で $q$ は実解析的で，
+$p$ も $u=0$ 以外で実解析的，零では解析的関数と
+$\log|u|$ の解析的関数倍の和である．$-\log|u|$ の係数は正である．
+実際，\eqref{kernel1} と積分表示，および $p\ge R_0/2$ による．
+
+$h$ に戻して
+\begin{equation}\label{cauchy}
+                  A(z)=\frac{\ii}{\pi}\int_\R k(w)h(w)\log(z-w)\,dw
+                         +\text{定数}
+\end{equation}
+とする．上半平面で対数の偏角は $0$ と $\pi$ の間にとる．
+局所で密度は指数が一より小さい極と対数しか許さず，
+無限遠でも $s\mapsto-1/s$ で測度を変換すれば同様である．
+従ってこれは $\infty$ を含む閉包に連続である．実際，
+対数核との積には局所で Hölder の不等式を使え，
+反転で生じる $\log z$ の項は \eqref{mass} により消える．
+実部の微分は $h k$，虚部の微分は $\mathcal H(kh)/\pi$ である．
+\eqref{H} から $Y_i$ は指定した各区間で定数だから，
+三つの虚定数を選べば \eqref{bc} を得る．
+このとき実部の境界は四辺の閉じた折れ線である．
+
+
+\section{射影と増大条件}\label{projective}
+\subsection{実行列式}
+\begin{proof}[定理~\ref{analytic} の証明の完了]
+\cite[第5節]{efSeven} の二方向を使う．同じ列 $k_j$ が続く
+四辺の一つを固定し，その上の点 $s$ で
+$\Pi=1-k_j n(s)/2$ とする．実射影直線の円順序で，次，対角，前の
+辺をそれぞれ $+,0,-$ と書く．$1/(s-w)$ の他の三辺での
+$h$ による平均を $T_+,T_0,T_-$ とする．この順に狭義増加である．
+$\Pi k_j=0$ と全質量の関係から
+\begin{equation}\label{cone}
+ \pi Y_s=L_-\Pi k_- - L_+\Pi k_+,\qquad
+          L_-=m_-(T_--T_0),\quad L_+=m_+(T_0-T_+).
+\end{equation}
+二係数は正で，$L_-/L_+$ の微分は狭義に負である．
+実際，二つの核値 $a>b$ の差の対数微分は $-a-b$ である．
+$T_--T_0$ を作る二重積分でのこの値は，$T_0-T_+$ でのどの値よりも
+小さい．差を重みとして積分すれば主張を得る．
+
+二方向は，消える座標を除き次の通りである．
+\[
+\begin{array}{c|c|c|c}
+ s&\text{座標}&\Pi k_-&-\Pi k_+\\ \hline
+ (-\infty,0)&2,3&(-d/2-r,3/2)&(-2,c)\\
+ (0,x)&1,3&(2,-1-cd/2)&(1,-c-2)\\
+ (x,1)&1,3&(1,-c-2)&(1+r/2,-r-2)\\
+ (1,y)&1,2&(-c/2,c+2)&(0,r+2)\\
+ (y,\infty)&1,2&(0,r+2)&(-3/2,d+r/2)
+\end{array}
+\]
+従って各辺で残る二座標の微分は狭義に逆符号である．
+$Y$ は連続で $Y_i$ が所定の区間で零だから，各々の残る二座標は
+内点で正であり，射影は三角形の周をちょうど一周する．
+$Y_t=X_0'=h k$ による横断性から境界の各開区間で行列式が消えない．
+
+内部では各 $Y_i$ は正であり，射影が臨界点をもてば
+ある実線形形式 $\ell$ により $\ell(Y)$ は内部の臨界零点をもつ．
+これは三角形の内部を切る直線だから，境界での正負の弧は各一つである．
+各符号領域は最大値原理から該当する境界の弧に達し，従って連結である．
+一方，臨界零点の近くで交互に現れる四つ以上の扇形から，
+正の二扇形を正領域内で結び，端を臨界点に延ばせば，
+負の扇形を一つ以上閉じ込める Jordan 曲線を得て矛盾する．
+よって射影は固有局所微分同相で，開三角形の単連結性から微分同相である．
+\end{proof}
+
+\subsection{階数一の三点}
+反射 \eqref{reflection} により，$A$ を五点を除く射影直線上に
+多価正則に解析接続する．周回は隣接する反射の積であり，
+線形部分は $J(k,n)=kn-1$ の積，平行移動は実である．
+各周回には両側の実部の共通の端点が実固定点となる．
+$x,1,y$ では線形部分が階数一の冪単変換になる．
+対数枠で定数項をとると，$A$ が連続なことからこの項は
+固定点を引いた後の線形部分で不変である．
+従って $dA$ は対数枠で正則に延びる
+\cite[第2節]{efSeven}．
+\begin{equation}\label{det}
+                          H=\det(Y,Y_s,Y_t)
+\end{equation}
+は各点で対数と有界な項の和であり，境界からの計算で対数の係数を
+調べられる．$1$ では $h$ の対数の係数が非零であり，
+$Y_s$ の片側の極限は \eqref{cone} から頂点の位置ベクトルに独立である．
+$x,y$ では $h$ が正で解析的で，
+$Y_s$ の $-\log$ の係数は列の前後の差の非零倍である．
+その差は順に残る二座標で $(1,-c-2),(0,2+r)$ で，
+いずれもその点の $Y$ と独立である．従って全てで非零の対数係数を得る．
+
+\subsection{二つの同時切り替え}
+零における隣接積を $J(k_{\Dd},n_1)J(k_{\Aa},n_2)$ ととれば
+\[
+       k_{\Aa}\longmapsto-k_{\Aa},\qquad
+       k_{\Dd}\longmapsto-k_{\Dd}+d k_{\Aa}
+\]
+であり，固定直線は $\R e_3$ である．
+$\infty$ では $J(k_{\Cc},n_3)J(k_{\Dd},n_1)$ が
+$k_{\Cc},k_{\Dd}$ の平面で位数三，固定直線は $\R e_2$ である．
+周回の規約による逆行列も同じ型である．
+
+各点で実固定点を引き，$t_0=z$ または $t_0=-1/z$ とする．
+動く平面での $A$ は，零では $t_0^{1/2}$ と
+$d=1$ のときの $t_0^{1/2}\log t_0$ に正則係数を掛けた和，
+無限遠では $t_0^{1/3},t_0^{2/3}$ に各固有方向の正則係数を掛けた和となる．
+実際，有限被覆上で対数を除けば一価で対数程度の増大だから
+正則に延びる．固定方向は正則で，中心の虚部は非零である．
+次の三点に注意する．
+\begin{enumerate}
+\item $d=0$ の零では，正の側から $h$ は $s^{-1/2}$ の正の定数倍以上で，
+負の側でも同様である．前者は $p\ge R_0/2$，後者は \eqref{q} から従う．
+従って $t_0^{1/2}$ の先頭係数の実部と虚部は独立である．
+両側の実部の方向は $k_\Aa,k_\Dd$ で，平方根は $\ii$ 倍されるためである．
+\item $d=1$ の零では $q(u)\ge c_1 e^u$ $(u\ll0)$，
+$c_1>0$ であり，\eqref{T} と \eqref{small} から
+$p(u)\ge c_2 |u| e^u$ $(u\ll0)$ である．実際，$\calK*q$
+で $u$ から固定した負数まで積分すればよい．
+従って $t_0^{1/2}\log t_0$ の先頭係数は消えない．
+\item 無限遠では $p(u)\ge R_0(u)/2$ より，
+$t_0$ に関する微分は正の実軸から近づくとき
+$|t_0|^{-1/2}$ の正の定数倍以上である．
+従って $t_0^{1/3}$ の先頭係数が消えない．
+\end{enumerate}
+以上から \eqref{det} は各端で
+\cite[第4節，式(4.1)]{fiPeriods} の実条件に対応する．
+すなわち零で $|t_0|^{-1}$（$d=1$ ならさらに $-\log|t_0|$），
+無限遠で $|t_0|^{-4/3}$ の非零の係数をもち，無限遠での行列式は
+座標 $t_0$ の実部と虚部の微分を使う．
+実際，動く平面の二方向は先頭の固有ベクトルと共役で得られ，
+対数の場合は Jordan ブロックの二列に対する
+対数とその共役の差で得られる．固定側には頂点の非零の値が残る．
+
+
+\section{整数表現とコンパクトな実現}\label{lattice}
+ここから
+\begin{equation}\label{arith}
+ (d,c,r)=(1,6j-1,6j)\quad\text{または}\quad
+                     (0,6j+1,6j+1)
+\end{equation}
+とし，$K=\Z^3$ とする．
+
+\begin{lemma}\label{conditions}
+五つの隣接積の線形部分は \cite[第2節]{fiPeriods} の整数条件を満たす．
+\end{lemma}
+\begin{proof}
+列が固定で行が替わると $1+k(n'-n)$，行が固定のときは
+$1+(k-k')n$ である．従って階数一の点は $x,1,y$ の順に
+幅 $1,1,r+2$ をもつ．
+零では周回と恒等との差の像は $k_\Dd,k_\Aa$ による格子である．
+実際，二反射の差はこの二列と二座標の行で表せ，
+反射自体もこの格子を保つ．同様に無限遠では $k_\Cc,k_\Dd$ の格子を得る．
+二組の外積は
+\[
+                  (cd+2,2c,4),\qquad(2d+r,3,d+2r)
+\]
+である．従って飽和格子での指数は，零で $d=1,0$ の順に一，二，
+無限遠では一である．$d=1$ の零で $-M$ の幅は一である．
+これで各端の型と格子の条件を得る．
+
+余不変格子 $K_\pi$ は四列の張る部分格子による商である．
+$\Aa,\Bb,\Cc,\Dd$ の順で三列ずつとった行列式は
+\[
+ -c(r+2),\quad (4-d)c+6,\quad -2cr-cd+6,\quad 3(r+2).
+\]
+$d=1$ では第二と第四の最大公約数が三，第一は三で割れない．
+$d=0$ では第一と第四の最大公約数は $r+2$ で，第二はそれと互いに素である．
+従って $K_\pi=0$ である．
+周回を $A_i$ とし，$D_i$ は階数一で像の原始直線，
+階数二で $(A_i-1)K$ とする．
+$K\to\bigoplus_iD_i$ の双対の像には，零の二行から $n_1,n_2$，
+無限遠の二行から $n_3,n_1$ が入る．よって原始性も従う．
+
+さらに全ての素数で $K/pK$ の不変部分は零である．
+無限遠では二列が原始部分格子を張るので不変元は
+$n_3=n_1=0$ を満たし，$x$ の幅一で $n_2=0$ となる．
+従って $\bigwedge^2 K\simeq K^\vee$ の余不変部分も零である．
+これと $K_\pi=0$ により，階数四の拡大 $B$ の
+$\bigwedge^2 B$ の余不変部分も零である．
+滑らかな二重のときの追加の関係を課す前に外積条件が成立する．
+\end{proof}
+
+\begin{proposition}\label{construct}
+\eqref{arith} のうち $j\ge10000$ の各項で，
+\eqref{hyp} を満たす複素構造があり，五つのファイバーは
+定理~\ref{main} の型である．正則値のトーラスの正則一形式の
+周期平面は，適切な平坦アフィン座標で
+\begin{equation}\label{ann}
+              (1,A),\quad(0,A')
+\end{equation}
+をともに消す二平面となる．
+\end{proposition}
+\begin{proof}
+アフィン周回の平行移動の類は零でない．もし共通実固定点があれば
+五つのアフィン反射でその点を移した像は同一であり，
+中点は全ての反射で固定される．従って四辺の実直線が一点を通る．
+しかし各頂点は相異なり，隣接二辺が平行でないから不可能である．
+
+この平行移動は実係数で \cite[命題2.1]{fiPeriods} の拡大を与える．
+実際，局所では実固定点をもつので各値は
+$(A_i-1)K_\R$ に入り，積の関係を満たす．
+同命題の複体の中央のコホモロジーは実一次元である．
+従って $A$ に実定数を加え非零の実数倍を施せば，
+$a=(1,A)$ は同命題の整数拡大 $B$ の正則切断を穿孔上で与える．
+規格化後も \eqref{ann} の記号を使う．
+
+$\lambda=da$ とし $\omega=\iota_{a\wedge\lambda}\vol$ とおく．
+$\vol$ は $\det B^\vee$ の整数生成元である．
+第\ref{projective}節の表示により
+$\lambda$ は \cite[第4節]{fiPeriods} の束 $\Del K$ に値をとる
+正則一形式である．実際，階数二の端では $N_\C$ の面積形式で
+$N_\C^\vee$ と対応させ，微分の動く部分を，単元倍と有界な項を除いて
+同稿の $Z_-$ にとる．無限遠では第二項と先頭項の係数の比，
+$d=0$ の零では非実な直線，$d=1$ の零では対数に加わる定数が決まる．
+$a$ は原始切断だから $\Del B$ に延びる．
+従って $\omega$ は所定の外積の束に値をとり，
+\eqref{det} の非消滅と端の係数がちょうど必要な実条件を与える．
+実際 $\omega_z\wedge\bar\omega_z$ は非零定数を除き
+$\det(a,a',\bar a,\bar a')$ である．
+境界の外側でも反射により非消滅が続く．
+
+ここでは分裂型を先に決める必要はない．
+\cite[補題4.2，命題3.1，第6節]{fiPeriods} の構成は
+外積の切断と端を含む実条件で実行できる．
+すなわち $\omega_z$ の因子の二平面の双対を $B$ で割り，
+被約節点の局所模型と第二種積分による局所模型を入れる．
+多重値でのメリディアンは同稿の式(2.4)で決まり，
+正則値での貼り合わせの巻き数を調整すれば，
+単連結，整数第二ホモロジー零，標準束自明の $S^3\times S^3$ となる．
+\eqref{ann} は $\omega$ の定義による．
+\end{proof}
+
+
+\section{剛性を検出する微分}\label{rigidity}
+\subsection{大域場があるときの二つの行列式}
+仮に非零の正則場があるとする．
+\cite[第5節，定理1.3の証明]{fiPeriods} により，
+$L=K^\vee$ における相対接触形式の周期 $p_0$ があり，
+$p_0,p_0'$ は周期平面の $L_\C$ への像を張る．以下 $p_0$ と
+正半直線の密度 $p$ を区別する．
+$\lambda=A'\,dz$ を $K$ 値と見れば
+\begin{equation}\label{Wr}
+ A'=c_0 p_0\times p_0',\qquad
+ J=\det(p_0,p_0',p_0'')(dz)^3,\qquad
+       \det(A',A'',A''')(dz)^6=c_0^3 J^2
+\end{equation}
+となる．$c_0$ は非零定数であり，外積の同一視には一つの
+向きを固定する．実際，最初の式は両辺がともに
+$\Kc\otimes\Del K$ の消えない切断で同じ平面を消すからである．
+最後の式は微分して外積をとればよい．$J$ は恒等的に零ではない．
+正則値では $J$ の零点はちょうど $A',A''$ が従属する点である．
+
+\begin{lemma}\label{Jpole}
+三つの階数一の点で $J$ は単純極，節点型二重では二位の極をもつ．
+滑らかな二重では高々一位の極である．
+無限遠では高々二位の極で，$A$ の $t_0^{2/3}$ の係数が
+非零ならちょうど二位の極である．
+\end{lemma}
+\begin{proof}
+極の上界は \cite[定理9.26の証明]{eqClassification} による．
+階数一では $K$ での周回を $1+k l$ とおく．
+対数枠で $p_0$ は $k$ を消し，$p_0'$ の $k$ への値は非零である．
+$p_0''$ の単純極の係数はその値と $l$ の積の非零倍である．
+$l$ が初めの二列に入れば，$V$ への持ち上げで
+不変格子を $k$ で割った上の実階数二に反する
+\cite[補題4.2]{fiPeriods}．従って極は単純である．
+階数二では固定側の単元で割って $p_0=(1,P_0)$ と書ける．
+$J$ は単元を除き $\det(P_0',P_0'')$ の三次微分となる．
+節点型では $P_0$ の先頭が
+$t_0^{1/2}(a,a\log t_0/(2\pi\ii)+b)$，$a\ne0$ なので従う．
+無限遠では $P_0$ の二つの可能な先頭項の指数は $1/3,2/3$ で，
+対応するベクトルは別の固有方向にある．
+\eqref{Wr} と $A$ の両項の非消滅から $P_0$ の両項が非零なら，
+二階まで微分した行列式に二位の極が残る．
+実際，$p_0\times p_0'$ の動く成分では，
+固定側の単元の平方と $P_0'$ の積をとるので，
+$A$ の第二項が非零なら $P_0$ の第二項も非零である．
+\end{proof}
+
+\subsection{節点型二重での変換}
+$d=1$ とする．正半直線の $p$ の両側 Laplace 変換を
+$\widehat p(z)=\int_\R e^{zu}p(u)\,du$ とする．
+\eqref{q} と \eqref{T} から，$z=0$ の近くで
+\begin{equation}\label{laplace}
+      (1-\chi(z)^2/4)\widehat p(z)
+        =\widehat R_0(z)+\widehat E(z)-\chi(z)^2\widehat p_\Aa(z)/4,
+           \qquad \chi(z)=\frac1{\cos(\pi z/2)}
+\end{equation}
+である．ここで $E$ は命題~\ref{positive} の証明の誤差である．
+$\chi=\widehat{\calK}$ は $s=e^{2u}$ によるベータ積分であり，
+\[
+     \widehat R_0(z)=\frac8{\pi^2}
+              \sum_{l=0}^\infty\frac1{(2l+1)^2-z^2}.
+\]
+$z=4/3$ ではこの続きは $-7/10$ より小さい．実際，初項は
+$-9/7$ で，残りの和は
+$\sum_{l\ge1}1/((2l+1)^2-4)=1/3$ 以下である．
+
+補題~\ref{bound} により $\widehat E$ は
+$0<\Real z<3$ に有理型に続き，
+$|\widehat E(4/3)|<12\delta$ である．実際，
+$u\le1$ の積分の絶対値は $e^{4/3}\delta$ 以下である．
+$u>1$ では補題の微分の評価から
+$|E(u)-b e^{-u}|\le4\delta e^{-3u}$，$|b|\le\delta$
+にとれる．第一項を引いて積分し $b e^{z-1}/(1-z)$ を足せば
+評価が従う．$\widehat p_\Aa(4/3)$ は非負である．
+従って \eqref{laplace} の右辺は
+$4/3$ で非零，左の係数は零である．
+
+一方，$A$ の無限遠での展開は $p(u)$ の $+\infty$ での展開を与える．
+実際，$p(u)=2s h(s)$ であり，$h$ は $X_0'$ の第三成分の半分である．
+最初の二項は $e^{-2u/3},e^{-4u/3}$ の定数倍で，残りは
+$O(e^{-2u})$ である．従って $\widehat p$ に $4/3$ で極があることから
+$A$ の $t_0^{2/3}$ の項は消えない．
+
+これで補題~\ref{Jpole} により $J$ の極の総次数が七で，
+正則値にただ一つの零点をもつことになる．
+$A',A''$ の従属性は反射で保たれるから，この一点は実軸上にある．
+しかし \eqref{cone} の表で各行の二列は独立であり，
+係数比の微分は消えない．従って各区間で $Y_s,Y_{ss}$ は独立である．
+$A',A''$ に $\Pi$ を作用させるとそれぞれ
+$\ii Y_s,\ii Y_{ss}$ となるので矛盾する．
+
+
+\subsection{滑らかな二重での三位の極}
+$d=0$ とする．$n_1/2,n_2/2$ と
+\[
+                           \nu=(1/2,c/2,1)
+\]
+は基底 $k_\Dd,k_\Aa,e_3$ の双対である．
+原点の両側で $\nu X_0'=0$ であり，$\nu A'(0)\ne0$ である．
+実際，\eqref{cauchy} の微分で
+$\nu k_\Bb=c+3/2>0$ と $\nu k_\Cc=3/2-cr/2<0$ だけが寄与する．
+総質量は打ち消し合い，正の寄与がすべて負の寄与より原点に近いので，
+$-1/w$ の重みを掛けた積分は零にならない．
+
+残る二方向の $A'$ は
+\begin{equation}\label{sj}
+           z^{-1/2}(a_0+za_1+O(z^2)),\qquad
+                         a_i\in\C k_\Dd+\C k_\Aa
+\end{equation}
+である．$a_0,a_1$ が独立であることを示す．
+正の側では $n_2 A'/2=h$ が実，負の側では $n_1 A'/2=h$ が実である．
+従って
+\[
+           P_+(s)=\sqrt{s}\,h(s),\qquad
+           P_-(s)=\sqrt{s}\,h(-s)\qquad(s>0)
+\]
+の零における対数微分の和が非零であれば十分である．
+実際，両者の係数比は $n_2 a_1/n_2 a_0$ と
+$-n_1 a_1/n_1 a_0$ である．
+
+$P_+(0)\ge1/\pi^2$，$|P_+'(0)|<1$ である．
+前者は $p\ge R_0/2$ から従う．後者は
+\eqref{T} を $2\sqrt s$ で割って見る．$v<1$ なら
+\[
+       \frac{R_v(u)}{2\sqrt s}
+           =\frac2{\pi^2}\int_0^1\frac{da}{(1-sa^2)(1-va^2)}
+                     \qquad (0<s<1)
+\]
+であり，$v\le1/4$ で括弧内の積分の零での微分は $4/9$ 以下である．
+$S_w$ の項には補題~\ref{bound} の微分の評価を使うと，
+$|P_+'(0)|\le(2/\pi^2)((1+m_\Dd/2)4/9+(4/3)4/y)<1$ を得る．
+
+一方 \eqref{q} から
+\[
+  P_-(s)=\frac{1}{2\pi}\int_x^\infty \frac{\sqrt w}{s+w}\,h(w)\,dw ,
+  \qquad
+ -\frac{P_-'(0)}{P_-(0)}
+      =\frac{\int_x^\infty w^{-3/2}h(w)\,dw}
+              {\int_x^\infty w^{-1/2}h(w)\,dw}.
+\]
+分子は $x<w<2x$ だけで $1/(2\pi^2 x)$ 以上となり，
+分母は $P/\sqrt x$ 以下である．従ってこの比は
+$3/(8\pi^2\sqrt x)>\pi^2$ 以上であり，二つの係数は独立である．
+\eqref{sj} と $\nu A'(0)\ne0$ より $\det(A',A'',A''')$
+は原点で三位の極をもつ．実際，三成分の先頭指数
+$-1/2,1/2,0$ は全て異なる．
+これは \eqref{Wr} に反する．
+
+以上で両系列とも大域正則場が消えることを示した．
+
+\section{自己同型群と固定集合}\label{aut}
+\begin{proof}[定理~\ref{main} の証明の完了]
+底での自己同型は零と無限遠をそれぞれ固定し，
+三つの正の実数 $x,1,y$ を置換する．従って恒等である．
+\cite[定理1.2，系1.4]{fiPeriods} より自己同型群，倉西環と
+変形同値の主張を得る．異なる $j$ は幅で区別できる．
+節点型の二重では \cite[定理1.1の証明]{irAffine} の $I_2$ の
+二つの節点が一軌道であるから特異曲線は一本である．
+残るのは滑らかな二重での対合の固定集合である．
+
+\proofstep{法二の不変元}
+$d=0$ とする．\cite[命題2.1，式(3.3)]{fiPeriods} の
+$V_\pi\simeq\Z/2$ とその局所からの同型により，
+$B/2B$ の非零大域不変元 $Q$ がただ一つある．
+$Q$ は二重の点で $I=B^M$ の法二の像に入らない．
+実際，$\Tor V_M$ への評価が非零だからである．
+また補題~\ref{conditions} より $K/2K$ の不変部分は零なので
+$v(Q)=1\bmod2$ である．
+トーラスの $Q/2$ による平行移動は全空間の対合である．
+実際，各局所周回については不変周期の半分と，二重の点ではさらに
+動く平面の二捩れ点の和で表され，いずれも局所作用に延びる
+\cite[第5節]{irAffine}．
+被約節点型では，特異曲線で固定点をもつには
+$Q$ が消滅サイクルの法二の直線に入ることが必要である．
+これは局所模型 \cite[定理1.1]{mfCycles} の消滅円で割った
+楕円曲線への平行移動による．しかし消滅サイクルで $v$ は零である．
+三重の点では，実トーラス作用の等方群の位数は
+$[\Lambda:I]=9$ を割るから固定点はない．ここで
+$\Lambda=\Pi+\Z\lambda/3$ は \cite[第5節]{irAffine} の被覆の群である．
+
+
+\proofstep{滑らかな二重での軌道}
+この点で $N=B\cap(M-1)B_\Q$ とし，$I\oplus N$ に
+$(i_0+n_0)/2$ を加えて $B$ を表す．ここで $i_0\in I,n_0\in N$ は
+法二で非零である．$M$ は $I$ で恒等，$N$ で符号反転だから，
+$Q$ は $i+n$，$i\in I,n\in N$ と表せる．
+実際，付加元は $M-1$ で法二でも非零の $-n_0$ に写る．
+また $n\bmod 2N$ は $n_0$ の直線に入らず，
+$v(i)$ は奇数である．従って $\lambda=i$ を
+メリディアンの代表に選べる．
+
+\cite[第4--5節]{irAffine} の被覆をとり，$s_0^2=z$ とする．
+中心は加法群と楕円曲線 $E_0$ の積である．実際，
+同稿の式(4.4)の主束の係数は $s_0=0$ で零である．
+$\Lambda/I$ は $\Pi/I$ の生成元と $i/2$ で生成される四元群である．
+前者は $E_0$ 上で $n_0/2$ の平行移動，後者は反転である．
+加法群方向ではそれぞれ不変周期の $i_0/2,i/2$ による平行移動である．
+$Q/2$ の作用は同じ $i/2$ の縦移動と $n/2$ の平行移動である．
+従って固定点を得るには $i/2$ の被覆変換と比較すればよく，
+$E_0$ 上で
+\[
+                              2z_1=n/2
+\]
+となる．この四解は $n_0/2$ と反転（ここでは $n/2$ の平行移動）
+により一軌道をなし，安定化群は自明である．
+従って全空間の固定集合は加法方向を $I$ で割った楕円曲線一本である．
+
+\proofstep{法束}
+一つの解の上の加法直線に沿って，法方向は楕円曲面の
+$(s_0,z_1)$ の二方向で表される．
+\cite[式(5.1)]{irAffine} の記号で $a_0\in I$ の作用は，
+この曲面上で $z_1$ に $2s_0 Z(a_0)$ を加える．
+$Z=\iota_\ell\omega_z$，$\ell\in I$ は原始元である．
+ここで $\omega_z|_{\wedge^2 I}$ は原点で消える．
+実際，$B_\Q=I_\Q\oplus N_\Q$ の分解で $a$ の動く部分は
+$z^{1/2}(b_0+O(z))$ であり，その微分との外積は $O(z)$ である．
+$\omega$ の定義からこれが主張を与える．
+従って法方向の線形作用は全て恒等であり，正則法束は自明である．
+\end{proof}
+
+\paragraph{有限な検算}
+\texttt{scripts/five\_reflections.py} は二つの同時切り替えの作用と
+四つの三次小行列式，実射影での二方向を記号計算する．
+さらに有限範囲で整数拡大を作り，双対の局所捩れと外積の余不変群，
+滑らかな二重での $Q$ の法二の向きを検算する．
+有限検算は $j\ge10000$ についての解析的な存在証明とは独立である．
+
+\small
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}
