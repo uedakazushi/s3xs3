@@ -1,18 +1,18 @@
 # $S^3\times S^3$ 上の正則体積形式と変形
 
-2026-12-29 / v1.11　[研究方針](research/PLAN.md)・[研究ノート](research/NOTES.md)・[作業指示](AGENTS.md)・[文献](papers/references.bib)
+2026-12-29 / v1.12　[研究方針](research/PLAN.md)・[研究ノート](research/NOTES.md)・[作業指示](AGENTS.md)・[文献](papers/references.bib)
 
 正則な標準束が自明な $M_1$ の双正則同型類と変形同値類を分類する。$M_1=S^3\times S^3$、$M_N=\#_N(S^3\times S^3)$ とする。問題 C は $M_1$ 上で標準束自明かつ $\partial\bar\partial$ 補題を満たす複素構造の存在問題である。 代数次元が正の既知の例は問題 C の解にはならない。構成稿の公表、正の代数次元の完全分類、代数次元零での存在問題を独立の課題として進める。
 
 | 課題別の開始指示とノート | 最初の目標 | 主な編集先 |
 | --- | --- | --- |
-| [2　構成と剛性](research/tasks/construction.md) | 可約な加法型と固定商の整数格子 | [構成稿](papers/s3xs3.tex) §§1–9・[半安定稿](papers/semistable.tex) |
+| [2　構成と剛性](research/tasks/construction.md) | 加法型の可約ファイバーと格子の分裂 | [構成稿](papers/s3xs3.tex) §§1–9・[二重・三重稿](papers/double-fibres.tex) |
 | [3　正の代数次元](research/tasks/positive-dimension.md) | 多重ファイバーの大域実現と非存在 | [既約台](papers/sections/irreducible-fibres.tex)・[横断曲線の商](papers/sections/multiple-critical.tex)・[臨界スキーム](papers/sections/critical-algebra.tex)・[剛性](papers/sections/reduced-rigidity.tex) |
 | [4　代数次元零](research/tasks/zero-dimension.md) | balanced 計量の変分と一次変形の非消滅 | [体積枠束・曲率・一次変形](papers/sections/zero-dimension-fields.tex) |
 
 ## 論文
 
-[主稿 s3xs3.tex](papers/s3xs3.tex) は正則三形式の構成と剛性の論文である。[固定商稿 elliptic-quotients.tex](papers/elliptic-quotients.tex) は可約なファイバーがある場合の35の虚数乗法体を全て実現し、節点型の二重ファイバーを構成する。[半安定稿 semistable.tex](papers/semistable.tex) は被約正規交叉で可約な値をもつ場合の同型類を記述し、固定商の同型類を決める。[有効半群稿 effective-semigroups.tex](papers/effective-semigroups.tex) はこの分類を用いて半群を指定したときの個数の上限52を決め、各合同類の上限と有界な高さでの例外を求める。[相対周期稿 cusp-periods.tex](papers/cusp-periods.tex) は楕円 K3 曲面上で六つの相対周期を計算する。三次元の構成から独立に検証できる定理1.1と、構成稿の定理9.12・系9.15への応用（定理1.2）を分けた。[分類稿 classification.tex](papers/classification.tex) は $b_2=0$ の三次元多様体を扱い、接触形式、非剛な変形族、実 Reeb 流を含む。分類稿は [特殊化の第I部 v1.0](https://github.com/uedakazushi/algebraic-specialization/blob/42c38704e1b5980bd4a1b4859465097393d25d08/papers/algebraic-specialization.tex) の続編として第9節から始める。第I部の定理8.7の正規性・有理特異点・相対次元二の仮定と証明中の対数計量の評価を参照する。[位相の短稿 brauer-index.tex](papers/brauer-index.tex) は六次元の Brauer 類の実現次数を扱い、構成稿の命題11.2で用いる。
+[主稿 s3xs3.tex](papers/s3xs3.tex) は正則三形式の構成と剛性の論文である。[固定商稿 elliptic-quotients.tex](papers/elliptic-quotients.tex) は可約なファイバーがある場合の35の虚数乗法体を全て実現し、節点型の二重ファイバーを構成する。[二重・三重稿 double-fibres.tex](papers/double-fibres.tex) は可約な値と滑らかな台の二重が共存する場合を分類し、対合による商の解消を決める。[半安定稿 semistable.tex](papers/semistable.tex) は被約正規交叉で可約な値をもつ場合の同型類を記述し、固定商の同型類を決める。[有効半群稿 effective-semigroups.tex](papers/effective-semigroups.tex) はこの分類を用いて半群を指定したときの個数の上限52を決め、各合同類の上限と有界な高さでの例外を求める。[相対周期稿 cusp-periods.tex](papers/cusp-periods.tex) は楕円 K3 曲面上で六つの相対周期を計算する。三次元の構成から独立に検証できる定理1.1と、構成稿の定理9.12・系9.15への応用（定理1.2）を分けた。[分類稿 classification.tex](papers/classification.tex) は $b_2=0$ の三次元多様体を扱い、接触形式、非剛な変形族、実 Reeb 流を含む。分類稿は [特殊化の第I部 v1.0](https://github.com/uedakazushi/algebraic-specialization/blob/42c38704e1b5980bd4a1b4859465097393d25d08/papers/algebraic-specialization.tex) の続編として第9節から始める。第I部の定理8.7の正規性・有理特異点・相対次元二の仮定と証明中の対数計量の評価を参照する。[位相の短稿 brauer-index.tex](papers/brauer-index.tex) は六次元の Brauer 類の実現次数を扱い、構成稿の命題11.2で用いる。
 
 ## 標準束が正則に自明な $S^3\times S^3$
 
@@ -23,6 +23,8 @@
 **内在的な判定と分類**　$K_X$ 自明、整数 $H^2=H^4=0$、$a(X)>0$ の下で、代数的簡約のファイバーの $H_1$ の捩れの位数の最大値は19以下。[構成稿 定理9.9](papers/sections/i19-recognition.tex) は等号と上の系列を同値にする。さらに可約ファイバーをもち固定商の虚数乗法体が $\mathbf Q(\sqrt{-19})$ となる範囲を、定理9.12で相対周期により分類した。幅一で可約となる場合は、幅19での非分裂格子に対して巡回商を作る。この場合も標準積であり、全ファイバーの $H_1$ に捩れがない。[命題9.13・系9.14](papers/sections/real-cusp.tex) は実の幅一で実現し、両系列を合わせて無限個の周期に少なくとも20例を与える。[系9.15](papers/sections/i19-recognition.tex) は有効直線束の半群だけでこの範囲を判定する。Picard 群の複素線形座標で $\mathbf Z_{\ge0}(1+\tau)+\mathbf Z_{\ge0}(-\tau)$ となる半群を指定すると、上の軌道の各 $\tau$ に対し18個以上24個以下である。9.9以降は分類稿 §§9–10 を用いる。新しい証明は研究草稿であり形式化はしていない。
 
 **三十五の虚二次体**　[固定商稿 定理1.1–1.2・系1.3](papers/elliptic-quotients.tex)。可約なファイバーがある場合の固定楕円曲線商の虚数乗法体はちょうど35種類。各体で商の同型類も一つ固定して無限個の双有理型が得られる。$\mathbf Q(\sqrt{-2}),\mathbf Q(\sqrt{-26})$ では節点型の二重ファイバーを構成した。実現は構成稿 §§2–6 の方法を拡張したもので、上界と局所剛性には分類稿を使う。体のリストと局所・大域の証明を点検した研究草稿で、固定商の全同型類の決定は残る。
+
+**滑らかな台の二重と可約な値**　[二重・三重稿 定理1.1–1.2、7.1、10.1・系10.2](papers/double-fibres.tex)。$K_X$ 自明で正の代数次元の $M_1$ で両者が共存すると、核は島田–張 No. 323 の $I_0^*,IV^*,II^*$ となる。無限巡回被覆から $II^*$ の部分収縮を復元する。双正則同型類と双有理型が一致し、拡大 $E_8$ 図の二頂点16組と同時符号を除いた格子基底で分類される。全組が無限に実現し、固定商の周期は $i\sqrt3$。同じ有効半群に高々3例で、重複度 $\{3,4\}$ で達する。自己同型群は位数二で、対合の固定曲線は $j=0$ の楕円曲線一本。商を解消すると $K$ 自明な $(S^2\times S^4) \mathbin{\#} 2(S^3\times S^3)$ が得られる。証明は研究草稿、有限な図と整数条件を検算した。
 
 **半安定な場合の分類**　[半安定稿 定理1.1–1.2・6.1](papers/semistable.tex)。$K_X$ 自明、整数 $H^2=H^4=0$、$a(X)>0$ で、代数的簡約が全て被約正規交叉で可約な値 $y$ をもつ場合を扱う。対応する極大楕円 K3 の Mordell–Weil 群が $y$ の成分群に単射で、各非零切断が少なくとも三点で非単位成分に会うことが実現の必要十分条件。全て標準積で、双有理型と双正則同型類が一致する。特異値を指定した K3 は800同型類、固定楕円曲線商は386同型類、乗法環の判別式は122種。定理5.1で幅一での相対周期の非消滅を一様に示す。個々の基底での分類は合同式と実相対周期を使う。証明は研究草稿で、有限列挙を二通りで照合した。
 
@@ -78,7 +80,7 @@
 
 **局所作用と剛性**　[分類稿 9.27–9.28](papers/sections/invariant-periods.tex) の局所トーラス作用から、[定理 9.29](papers/sections/irreducible-fibres.tex) は $M_1$ で一次ホモロジーの大域不変次元 $c=0$ なら、既約台の多重ファイバーを滑らかな二重・三重と節点型二重に限り、その格子を制限する。節点型二重の特異曲線は一本で枝は交換される。[補題 9.30](papers/sections/critical-algebra.tex) で $df$ の因子部分 $R$ を除くと、非被約な値 $\ell$ 個に対し残る臨界スキーム $Z$ 上で $h^0(Z,f^*T_C(-R)|_Z)=7-2\ell$（$c=0$）。[横断面の商](papers/sections/multiple-critical.tex) の計算は二成分の重複度が異なる場合も含む。
 
-[定理 9.31](papers/sections/reduced-rigidity.tex) により $K_X$ が自明で $a(X)>0$ の $M_1$ では、ファイバーの被約性を仮定せず局所剛性と大域場の消滅が同値となり、剛なら倉西局所環は双対数環になる。非剛なら体積形式と射を保つ二次元の滑らかな部分芽がある。[自己同型群](papers/sections/vertical-automorphisms.tex) の有限性も局所剛性と同値である。剛なら底を固定する群の位数は高々二。滑らかな台の二重ファイバーがあれば必ず位数二で、これがなくて位数二なら重複度二の二成分が横断的に交わる特別な可約ファイバーが必要である。多重ファイバーの候補の大域実現と変形同値類の全分類は未解決。七特異値で非剛なら [命題 10.20](papers/sections/seven-periods.tex) によって接次元が跳び得る周期変数は高々一つ。この型の実現は未解決。
+[定理 9.31](papers/sections/reduced-rigidity.tex) により $K_X$ が自明で $a(X)>0$ の $M_1$ では、ファイバーの被約性を仮定せず局所剛性と大域場の消滅が同値となり、剛なら倉西局所環は双対数環になる。非剛なら体積形式と射を保つ二次元の滑らかな部分芽がある。[自己同型群](papers/sections/vertical-automorphisms.tex) の有限性も局所剛性と同値である。剛なら底を固定する群の位数は高々二。滑らかな台の二重ファイバーがあれば必ず位数二で、これがなくて位数二なら重複度二の二成分が横断的に交わる特別な可約ファイバーが必要である。可約な値と滑らかな二重の共存は[二重・三重稿](papers/double-fibres.tex)で分類した。他の多重ファイバーの大域実現と変形同値類の全分類は未解決。七特異値で非剛なら [命題 10.20](papers/sections/seven-periods.tex) によって接次元が跳び得る周期変数は高々一つ。この型の実現は未解決。
 
 **代数次元零**　[命題 9.32](papers/sections/zero-dimension-fields.tex) で、標準束自明な $M_1$ に独立な大域場が二つあればその Lie 環はアフィン変換の Lie 環で $h^{0,1}\ge1$ と示した。Picard 群零なら $h^0(T_X)=h^{1,0}\le1$。存在と全分類は未解決。
 
@@ -106,6 +108,7 @@ latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/classification.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/brauer-index.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/cusp-periods.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/elliptic-quotients.tex"
+latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/double-fibres.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/semistable.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/effective-semigroups.tex"
 ```
@@ -117,6 +120,7 @@ PDF と SyncTeX は `build/` に出力する。VS Code はこのフォルダを�
 ```sh
 python3 scripts/elliptic_cm.py
 python3 scripts/elliptic_fields.py
+python3 scripts/affine_e8.py
 python3 scripts/semistable.py
 python3 scripts/cusp_graphs.py
 python3 scripts/semistable_symbols.py
@@ -145,6 +149,7 @@ python3 scripts/zero_dimension.py
 | [semistable.py](scripts/semistable.py) | 半安定稿 §7。判別形式から局所条件を満たす格子と固定商を列挙。--forms で全386形式を出力。Python 3.8 以上の標準ライブラリのみ |
 | [cusp_graphs.py](scripts/cusp_graphs.py)・[semistable_symbols.py](scripts/semistable_symbols.py) | 半安定稿 §7。三価グラフ191個から周回行列と相対カップ積を計算し、格子の列挙と照合 |
 | [semistable_torsion.py](scripts/semistable_torsion.py) | 半安定稿 定理4.1・系7.1。外積の余不変群を使う2,700表示の位数と最大公約数の比較 |
+| [affine_e8.py](scripts/affine_e8.py) | 二重・三重稿 §§4,6,10。拡大 $E_8$ の部分図、巡回群での指標、メリディアンと基底、重複度の交換。Python 3.8 以上の標準ライブラリのみ |
 | [elliptic_fields.py](scripts/elliptic_fields.py) | 固定商稿 §6 の35例を島田・張の表2と小平型からの上界に照合。Python 3.8 以上の標準ライブラリのみ |
 | [elliptic_cm.py](scripts/elliptic_cm.py) | 分類稿定理 9.10・系 9.11 の小平型の整数列挙。Python 3.8 以上の標準ライブラリのみ |
 | [contact_sphere.py](scripts/contact_sphere.py) | 分類稿 §11 の整数格子、平行移動、外積の不変部分を検査する。Python 3 と SymPy |
