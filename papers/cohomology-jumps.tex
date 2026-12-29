@@ -1,0 +1,706 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{\par\addvspace{0.5\baselineskip}%
+  \noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\DeclareMathOperator{\Pic}{Pic}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\el}{\mathcal L}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\TT}{\operatorname{Tor}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\hH}{\mathfrak H}
+\newcommand{\Bext}{\mathcal B}
+\newcommand{\Eff}{\mathcal E}
+\newcommand{\N}{\mathbb Z_{\ge0}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ee}{\mathbf e}
+\title{直線束のコホモロジーによる\\球面の積上の複素構造の復元}
+\author{}
+\date{2026年12月29日\quad v1.0\quad 研究草稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+標準束が自明で正の代数次元をもつ $S^3\times S^3$ 上の複素構造を考える．
+代数的簡約が被約正規交叉の可約ファイバーをもつ場合，
+各直線束の零次と一次のコホモロジーの次元が複素構造を決める．
+二枚の Hopf 曲面の交わる局所模型で，切断がファイバーの無限小近傍に
+何段まで延びるかを求め，次数の分布から二つの乗数の冪を復元する．
+楕円 K3 曲面の相対周期の区間評価により，大域の格子の標識を分離する．
+周期の無理性や基底の高さの制約は要らない．
+\end{abstract}
+
+\section{主定理}
+$X$ は $S^3\times S^3$ に微分同相なコンパクト複素三次元多様体で
+$K_X\simeq\OO_X,\ a(X)>0$ を満たすとする．
+代数的簡約は連結ファイバーをもつ正則全射 $f:X\to\PP^1$ である．
+正則値のファイバーは二次元複素トーラスであり，
+$\Pic(X)\simeq H^1(X,\OO_X)\simeq\C$ である
+（\cite[定理9.1, 9.22]{eqClassification}）．
+直線束の類を加法的に書き，
+\[
+ H_X^q(\lambda)=\dim_\C H^q(X,L_\lambda),\qquad
+ \Gamma_X=\langle\lambda:H_X^0(\lambda)>0\rangle_\Z\subset\Pic(X)
+\]
+とおく．$L_\lambda$ は $\lambda$ の代表である．
+
+\begin{theorem}\label{main}
+$X,X'$ を上の範囲でとる．$X$ の代数的簡約に，台が可約で被約正規交叉の
+ファイバーがあるとする．$\Pic(X)\to\Pic(X')$ の複素線形同型で
+\[
+ H_X^0=H_{X'}^0\quad\text{全ての次数},\qquad
+ H_X^1=H_{X'}^1\quad\text{$\Gamma_X$ の外}
+\]
+が成り立てば $X$ と $X'$ は双正則同型である．
+\end{theorem}
+
+$X'$ に可約ファイバーの型の仮定はない．$X$ の他のファイバーに
+多重を許す．$H_X^0$ は全切断環を定めるが，可約な値をもつ場合で
+一つの全切断環に最大六十四の双有理型がある
+（\cite[定理1.1, 1.2]{jcRings}）．
+特に $H_X^0$ が同じで，定理の $X$ の範囲だけでも四十四の異なる例がある．
+全ファイバーが被約正規交叉のときにはさらに次が成り立つ．
+
+\begin{corollary}\label{set}
+定理~\ref{main} で $X$ の全ファイバーが被約正規交叉なら，
+$H^1$ については $\Gamma_X$ の外で正となる次数の集合を保てばよい．
+\end{corollary}
+
+\paragraph{既存の分類との関係}
+半安定な場合 \cite[定理6.1]{esSemistable} と多重のある場合
+\cite[定理5.2]{srMixed} で，複素構造は標識つきの極大楕円 K3 曲面の上の
+格子基底と可約な値の円の選び方によって分類されている．
+その角度に現れる相対周期は \cite[第5, 6節]{srEffective} と
+\cite[第9節]{srMixed} で個数の計算に使われた．
+本稿では相対周期の二座標を，直線束の一次コホモロジーの次数から
+逆に取り出す．この二座標を同時に比較すれば，個数の計算で問題になる
+任意に高い係数の整数関係を判定する必要はなくなる．
+他の型の排除には \cite[第14--17節]{srAdditive} を使う．
+実際には，虚部が正で一次が消えない最初の次数と，高々もう一つの
+次数での次元があれば足りる（定理~\ref{small}）．
+
+
+\section{一次コホモロジーの局所化}\label{loc}
+可約な値 $y$ があるとする．これは $\Gamma_X$ が階数二であることと同値で，
+$y$ は一つだけである．このとき固定楕円曲線商 $E$ の双対が
+$\Pic(X)/\Gamma_X$ である（\cite[系9.15]{cpConstruction}）．
+$F=[f^*\OO(1)]$ を一に規格化する．
+$d$ は $y$ 以外の値での多重度の最小公倍数とする．
+$F$ は $\{H_X^0\ge 2\}=F+\{H_X^0>0\}$ で一意であり，
+$y$ での重複度の組も $d$ も $H_X^0$ から分かる
+（\cite[第2節]{jcRings}）．以下 $y$ での重複度が $(1,1)$ とする．
+$\Eff_X=\{H_X^0>0\}$ の錐の両端の最小元は $\Ima\tau>0$ を使い
+\begin{equation}\label{rays}
+      -\tau/d,\qquad 1+\tau/d,\qquad
+              \Gamma_X=(\Z+\tau\Z)/d
+\end{equation}
+と一意に表される．最後は他の生成元 $1/p$（$p\mid d$ は素数）による．
+
+\begin{lemma}\label{vanish}
+$\lambda\notin\Gamma_X$ とすると，$x\ne y$ でスキーム論的な
+ファイバー $f^*x$ 上に $L_\lambda$ の非零切断はない．
+従って $Y_h=f^*(hy)$ として，十分大きな $h$ で
+\[
+                     H_X^1(\lambda)=h^0(Y_h,L_\lambda).
+\]
+特に左辺が正であることは $h^0(Y_1,L_\lambda)>0$ と同値である．
+\end{lemma}
+\begin{proof}
+\proofstep{正則値}
+$H^1(X,\OO_X)$ の制限は $H^1(X_t,\OO_{X_t})$ に単射である
+（\cite[定理9.1]{eqClassification}）．
+$\Gamma_X$ はこの制限が整数一次類の像になる元全体に等しい．
+実際，\cite[系9.15の証明]{cpConstruction} で
+$\Gamma_X$ は $H^1(E,\Z)$ の像であり，
+整数格子との交わりはこれを超えない．$X_t\to E$ の核は連結なので
+$H^1(E,\Z)$ は原始的であり，トーラス上では実一次類から $(0,1)$ 成分への
+射が実同型だからである．従って格子の外では非自明な位相的自明束となり，
+トーラス上の非零切断はない．
+
+\proofstep{既約な台}
+$f^*x=mD$ とし，$D$ は既約とする．
+非零切断があれば $D$ の冪による濾過から，ある $0\le j<m$ で
+$L_{\lambda-j/m}|_D$ に非零切断がある．
+正規化は Kähler である（\cite[定理9.29]{eqClassification}）．
+引き戻した切断は位相的自明束の非零切断なので零点がない．
+従って $L_{\lambda-j/m}|_D$ は自明である．
+
+$Y$ を $x$ の十分小さい円板の逆像とする．ここでの議論は円板を縮小した
+芽で行う．$H^1(Y,\R)\to H^1(D,\OO_D)$ は実単射である．
+位相的固有基底変換と，実コサイクルの原始関数の虚部を正規化の上で
+考える \cite[定理9.1の証明]{eqClassification} の議論による．
+一方，$H^1(X,\OO_X)$ の実基底に $y$ の二成分の対数をとると，
+これらは $Y$ 上で整数一次類から来る．対応する直線束がそこで自明だからである．
+よって任意の対数の $Y$ への制限は実一次類から来る．
+$\lambda-j/m$ ではその実一次類が $D$ で整数となるので，
+上の単射と整数での固有基底変換により，既に $Y$ で整数である．
+これは近くの正則値で $\lambda-j/m\in\Gamma_X$ を意味し，
+$1/m\in\Gamma_X$ により矛盾する．
+
+\proofstep{無限小近傍}
+$f_*L_\lambda=0$ である．$R^1f_*L_\lambda$ の階数は零である．
+実際，正則値上では非自明な位相的自明束のトーラス上のコホモロジーは
+全て零である．例えばユニタリ平坦な枠では Fourier 展開の各周波数で
+Dolbeault 微分は非零な定数一次形式との外積となる．
+周波数は双対格子の零を含まない平行移動なので，その縮約による
+ホモトピーは滑らかな級数を保つ．
+各点の局所座標の乗法完全列より一次順像のその座標で消える部分は
+ファイバー上の零次である．従って一次順像は $y$ に台をもつ有限長の層で，
+Leray により長さは $H_X^1(\lambda)$ である．
+$y$ の局所座標の $h$ 乗でも同じ完全列を使えばよい．
+\end{proof}
+
+
+\begin{lemma}\label{character}
+$Y$ を $y$ の小円板の逆像，$Y^*$ をその穿孔部とし，
+$\ee(z)=\exp(2\pi\ii z)$ とする．$L_\lambda|_Y$ は平坦な束として表示できる．
+その指標は，近くの正則ファイバー上で，固定商の格子 $\Lambda$
+の基底 $u,v$ への射影を通じ
+\[
+              u\longmapsto1,\qquad v\longmapsto\ee(d\lambda)
+\]
+で与えられる．指標を逆にする規約の違いは許す．
+\end{lemma}
+\begin{proof}
+$u,v$ を \cite[定理6.1の証明]{esSemistable}，
+\cite[第5, 8節]{srMixed}，\cite[第2, 16節]{srAdditive} の基底とする．
+すなわち $u$ は二成分の正メリディアンの差，$v$ は一方の $d$ 倍と，
+他の各値での正メリディアンの $d/m_x$ 倍との和である．
+ここで $m_x$ は多重度である．差の符号と使う成分は分類の規約に従う．
+$\rho(v)/\rho(u)=\tau$ とするため，加法型で $v$ に
+$-du$ を加えてもよい（\cite[補題3.1]{jcRings}）．
+正則値の上の全空間でこれらは一次局所系の余不変群 $\Lambda$ の元になる．
+
+$F$ の対数は $Y$ 上で整数一次類から来る．
+その値は $f^*y$ の標準切断の巻き数から計算できる
+（\cite[命題9.5]{cpConstruction}）．
+正則値上ではこの巻き数は二成分のメリディアンでともに一，
+残りで零なので，$u,v$ で順に零，$d$ である．
+$Y$ 上では局所方程式の底の巻き数を引くが，一般ファイバー上の値は変わらない．
+また $H_1(Y)$ は近くの正則ファイバーの一次で生成される．
+実際，$Y^*$ の一次からの全射であり，底の一周を
+重複度一のメリディアンで消せる．従ってこの整数類の $\lambda$ 倍を
+指数化すればよい．
+\end{proof}
+
+
+\section{二つの乗数と厚み}\label{hopf}
+$y$ のファイバーが被約正規交叉であるとする．
+\cite[第3, 6節]{esSemistable} と \cite[第4--6節]{srMixed} によれば，
+トーラスの固定商の核から来る楕円 K3 曲面 $g$ は $y$ で $I_N$ 型で，
+一次局所系はここで整数分裂する．$N$ は正整数である．
+局所不変格子は核の原始不変元 $k$，$u,v$ の持ち上げ $e_1,e_2$ で生成される．
+$y$ の座標 $t$ と周期の枠をとると
+\[
+ k=(0,1),\quad e_1=(1,U(t)),\quad e_2=(\tau,V(t)),\quad
+ b=(0,N\log t/(2\pi\ii))
+\]
+が一般トーラスの周期で，$U,V$ は正則である．
+$b$ は核の周期で，その正則項は $t$ の変更に吸収した．ここでの周期は
+固定商の周期が $1,\tau$ となるように枠を選んだ表示である．
+二つの交曲線に対応する原始円は
+$n_1=e_1+jk,\ n_2=Nk-n_1$ である．次の関数を使う．
+\begin{equation}\label{multipliers}
+ \begin{gathered}
+   A(t)=\tau(U(t)+j)-V(t),\qquad B(t)=N\tau-A(t),\\
+   \alpha=A(0),\quad\beta=B(0),\quad
+   \Ima\alpha,\Ima\beta>0,\qquad \nu=\ord_0(A(t)-\alpha).
+ \end{gathered}
+\end{equation}
+最後の位数には $\infty$ を許す．正の虚部の条件が充填の開区間条件である．
+$e_2$ の持ち上げの変更があるので $\alpha,\beta$ は $\C/\Z$ で使う．
+$\Theta_y:\Lambda\to\R/\Z$ を上記二稿の角度とする．すなわち不変周期の
+実三次元空間の最大複素直線で消え $k$ で一をとる実形式を法一で降ろす．
+従って
+\begin{equation}\label{theta}
+   \alpha=s\tau-t_0,\qquad
+   0<s<N,\qquad (s,t_0)\bmod\Z=(\Theta_y(u),\Theta_y(v)).
+\end{equation}
+実際，$U(0)+j,V(0)$ の虚部を実現する第一座標の複素線形関数を
+第二座標から引けば，二つの実数 $s,t_0$ が残る．
+$R$ を $\alpha$ の $\C/(\Z+\tau\Z)$ での位数とする．
+これは $\Theta_y$ の位数で，
+\[
+                    R=2,\quad 8,\quad R>10^{26},\quad\infty
+\]
+のいずれかである（\cite[第4, 6節]{srEffective}，
+\cite[第9節]{srMixed}）．以下，無限の場合に $R\mid m$ は $m=0$ をいう．
+
+
+\begin{lemma}\label{nonflat}
+式 \eqref{multipliers} で $\nu=1$ である．
+\end{lemma}
+\begin{proof}
+\proofstep{周期の差を与える原始関数}
+$g:S\to C=\PP^1$ の滑らかな部分での一次ホモロジーを $W$，
+$\HH=R^1g_*\OO_S=\OO_C(-2)$ とし，周期をとる射を $p:W_\C\to\HH$ と書く．
+正則二形式 $\sigma$ を，ファイバーの閉路に沿って一回積分し，
+交叉形式で双対をとって $W_\C$ 値一形式 $\omega$ を得る．
+滑らかな部分の小開集合と各特異値の穿孔円板でその原始関数 $\psi_i$ をとる．
+特異値ではその点から積分する．
+これらは穿孔円板上で局所系の一価な切断であり，
+$p(\psi_i)$ は円板上に正則に延びる．
+実際，乗法型では下の局所式で分かる．$I_1^*$ と $IV^*$ の点では
+二乗根，三乗根の底変換後に同じことを確かめればよい．
+底変換後の小円板上では乗法型または良い還元で，
+$\sigma$ は正則に延びる．
+元の相対微分を新しい相対微分に直すときの極は被覆次数 $e$ に対して
+$e-1$ 位で，底の微分の零と相殺するからである．
+周期を元の $\HH$ の枠に戻すときには $s^{e-1}$ を掛ける
+（$t=s^e$，\cite[第5節]{srMixed}）．
+原始関数の積分定数を零としたため被覆変換とも両立する．
+
+差 $\psi_i-\psi_j$ は平坦で，超越格子の複素化における $\sigma$ の類を
+与える（\cite[命題3.1の証明]{srEffective}，\cite[第9節]{srMixed}）．
+$\rho$ は $(0,2)$ 成分への射影であり，
+$\rho(v)-\tau\rho(u)=0$ だから，$v-\tau u$ は $\sigma$ の非零定数倍である．
+\cite[第3節]{esSemistable}，\cite[第5節]{srMixed} の周期の構成によれば，
+$v-\tau u$ の第二周期は，そのコサイクルを $p$ で写したものに対する
+原始コチェインである．商の座標に掛かる束の拡大項は差で消えるからである．
+コサイクルを一致させれば，原始コチェインは $H^0(C,\HH)=0$ により
+一意である．コサイクルの変更は局所的な平坦切断を足すことに対応し，
+$y$ の円板では $k$ の定数倍だけである．
+従って $V(t)-\tau U(t)$ は $p(\psi_y)$ の非零定数倍と定数の和である．
+
+\proofstep{乗法型の値}
+$k,b$ の周期を $1,w(t)$ とし，
+$w(t)=N\log t/(2\pi\ii)$ とおく．相対微分を周期一にして，
+$\sigma$ をその微分と $H(t)dt$ の外積と書けば $H(0)\ne0$ である．
+これは乗法型で相対双対化層の枠を用いたことによる．
+$\omega$ の係数は符号を除き $(-w(t),1)H(t)$ だから，
+\[
+ p(\psi_y)=w(t)\int_0^t H(z)\,dz-\int_0^t w(z)H(z)\,dz .
+\]
+右辺は一価であり，微分すると
+$\frac{N}{2\pi\ii t}\int_0^t H(z)\,dz$ となる．
+この $t=0$ での値は零でないので結論が従う．
+\end{proof}
+
+\begin{theorem}\label{length}
+$\lambda\notin\Gamma_X$ とする．$\Ima\lambda>0$ なら
+\begin{equation}\label{formula}
+ H_X^1(\lambda)=
+    \sum_{\gamma\in(\alpha,\beta)}
+    \ \sum_{\substack{r\ge1,\ m\ge1,\ R\nmid m\\
+                  d\lambda\equiv r\tau+m\gamma\bmod\Z}}
+                   1.
+\end{equation}
+第一の和では一致する値も二回数える．負の虚部では $-\lambda$ の値に等しく，
+虚部が零なら零である．各和は有限である．
+\end{theorem}
+\begin{proof}
+\proofstep{二つの座標近傍}
+\cite[第4節，補題9.11]{cpConstruction} の模型で $19$ を $N$ にする．
+$n_1,n_2$ の枠での乗法座標を $X_1,X_2$ とすると，
+$k$ の作用は両座標への $\ee(1/N)$ 倍，$b$ の作用は両方への $t$ 倍，
+$e_2$ の作用はそれぞれ $\ee(B(t)/N),\ee(-A(t)/N)$ 倍である．
+中心で二成分の開軌道に用いる座標は
+\[
+ (x,y)=(X_1,1/X_2),\qquad (x',y')=(t/X_1,X_2).
+\]
+第一の交曲線では $xx'=t,\ y'=1/y$ で，$y$ は消えない．
+第二の交曲線では $yy'=t,\ x'=1/x$ で，$x$ は消えない．
+後の表示では $b$ による添字の変更を用いた．
+補題~\ref{character} により $b$ と $k$ に関する指標は自明で，
+$e_2$ には $\ee(d\lambda)$ を用いる．
+
+\proofstep{単項式の貼り合わせ}
+$R_h=\C[t]/t^h$ 上で各開軌道の被覆 $(\C^*)^2$ の Laurent 展開をとる．
+整数 $p,q$ を用い，
+\[
+                c(t)x^py^q,\qquad c'(t)(x')^{-p}(y')^{-q}
+\]
+を対応させる．$k$ による不変性から $p\equiv q\bmod N$ である．
+交曲線での延長と一致は，$i=p,q$ それぞれについて
+\begin{equation}\label{glue}
+   c'=t^i c\quad(i\ge0),\qquad c=t^{-i}c'\quad(i<0)
+\end{equation}
+と同値である．実際，$xx'=t$ で $p\ge0$ の重みの正則な項は
+$x^p$ に $t$ の多項式を掛けた形，$p<0$ なら $(x')^{-p}$ に掛けた形である．
+$t^h=0$ の下でもこれらの項は各々 $R_h$ 上自由で，二つの開軌道への
+制限で決まる．$yy'=t$ でも同じである．
+従って交曲線だけに台をもつ項はなく，必要条件は各係数ごとに従う．
+後で残る項が有限個と分かるので，逆向きの貼り合わせも収束の問題はない．
+
+$p,q$ の符号が異なるか片方だけが零なら，\eqref{glue} によって
+二つの係数は零である．例えば $p\ge0>q$ なら
+$(1-t^{p-q})c=0$ である．$p=q$ なら $e_2$ の乗数は $\ee(p\tau)$ であり，
+$\lambda\notin\Gamma_X$ から寄与しない．
+$p,q>0,\ p\ne q$ なら
+\[
+         t^{\min(p,q)}c=0,\qquad c'=0.
+\]
+逆に両方負なら $c,c'$ を交換し $p,q$ の符号を替えればよい．
+
+\proofstep{長さ}
+$p,q>0$ のとき $e_2$ の条件は
+\[
+        \big(\ee((pB(t)+qA(t))/N)-\ee(d\lambda)\big)c=0
+\]
+である．$r=\min(p,q),\ m=|p-q|/N$ とおけば，
+指数の第一項は $r\tau+mA(t)$ または $r\tau+mB(t)$ となる．
+定数項の指数が法一で合う場合に限って寄与があり，
+その差の消滅次数は $m\ne0$ により $\nu$ である．
+従って二つの条件を満たす $c$ の空間の次元は $\min(h,r,\nu)=1$ である．
+両方負の場合は $-\lambda$ について同じ式となる．
+虚部の正値性から固定した $\lambda$ で候補は有限個であり，
+$R\mid m$ は格子の外では起こらない．
+これで指標を逆にする規約でも結果が変わらないことが分かり，
+補題~\ref{vanish} から公式を得る．
+\end{proof}
+
+
+\section{次数から乗数を戻す}\label{inverse}
+$T_\tau=\C/(\Z+\tau\Z)$ とし，$z\in\C/\Z$ の像を $\bar z$ とする．
+$\Ima z/\Ima\tau$ を高さといい，この節では格子基底の係数の大きさには
+関係しない．
+
+\begin{proposition}\label{recover}
+$\tau,d$ と定理~\ref{length} の左辺が正となる格子外の次数の集合から，
+$\{\pm\bar\alpha\}$ と $R$ が分かる．さらに $N$ が既知なら
+$\{\alpha,\beta\}\subset\C/\Z$ が戻る．
+$R\ne2$ なら，定理~\ref{length} の左辺の値から $N$ も戻る．
+$R=\infty$ のときは正となる次数の集合だけで足りる．
+\end{proposition}
+\begin{proof}
+$z=d\lambda\bmod\Z$ で正の虚部のものを使う．
+\eqref{formula} により $H_X^1(\lambda)$ は $z$ の関数である．
+格子外でこれが正となる $z$ のうち最小の高さの一つを選び，
+$\tau$ を引いたものを $\alpha$ と呼び直す．
+これは \eqref{multipliers} のうち高さの小さい方である．
+両方の高さが同じならどちらを選んでもよい．実際，$m=1$ は除外されず，
+$r$ も $m$ も正である．これで最初の二主張は明らかである．
+
+無限位数なら $\bar z=-\bar\alpha$ で高さ最小のものから $\tau$ を引けば
+$\beta$ である．以下 $3\le R<\infty$ とする．$\alpha$ の高さを $s$ とし，
+$K=Rs,\ L=R(N-s)$ とおく．これらは正整数である．
+$j=1,2$ に対し，$\bar z=j\bar\alpha$ を満たすものを
+$z=j\alpha+n\tau$ と書き，$H_X^1$ の値を係数とする Laurent 級数をとる．
+負または零の高さでは係数を零としておく．
+\[
+    P_j(x)=\sum_{\substack{n\in\Z\\js+n>0}}
+             H_X^1\big((j\alpha+n\tau)/d\big)x^n .
+\]
+$\gamma=\alpha$ の項は $m=j,j+R,\ldots$，$\gamma=\beta$ の項は
+$m=R-j,2R-j,\ldots$ である．従って
+\[
+ P_j(x)=
+ \frac{x}{1-x}
+ \left(\frac{1}{1-x^K}+\frac{x^{L-jN}}{1-x^L}\right).
+\]
+差をとると，第一因子の先頭項は $x$ であるから
+\[
+           \ord_x(P_2-P_1)=1+L-2N=1+(R-2)N-K .
+\]
+$K,R$ が既知なので $N$ を得る．実はこの位数の計算だけなら
+補題~\ref{nonflat} を使わず，第一因子を
+$\sum_{r\ge1}\min(r,\nu)x^r$ としても同じである．
+\end{proof}
+
+この復元では，実際の二つの角度を入れ替え得る．
+\eqref{theta} では $(s,t_0)$ は $(N-s,-t_0)$ になり，
+$\Theta_y$ は同時符号を除いて得られる．
+基底 $(u,v)$ を決めた後の残りの問題は二つある．
+一つは同じ角度の準同型をもつ別の標識の可能性で，次節で扱う．
+もう一つは同時符号の消失である．これは位数二のときを除いて
+$k$ の符号の変更に当たり，位数二のときは底の対合を使う．
+
+
+\section{周期の区間による標識の分離}\label{separation}
+\subsection{比較する対象}
+$\tau$ は $\C/(\Z+\tau\Z)$ の簡約された原始形式 $\varphi=[a,b,c]$ により
+\[
+ t_\varphi=\frac{b+\ii\sqrt{4ac-b^2}}{2a},\qquad
+ \tau=\frac{C+Dt_\varphi}{A+Bt_\varphi},\qquad AD-BC=1
+\]
+と表せる．$-a<b\le a\le c$，$a=c$ なら $b\ge0$ とする．
+一つの表示を固定し，$V$ を $(C,D)$ の法 $d$ での同時符号を除いた類とする．
+$\Lambda$ の正の基底 $(l,m)$ で $\rho(m)/\rho(l)=t_\varphi$ となるものを
+同時符号までとる．
+\[
+             u=Al+Bm,\qquad v=Cl+Dm
+\]
+である．$d>1$ では第二列に対する多重度の合同条件
+（\cite[定理5.2]{srMixed}）を課す．これは $V$ で決まる．
+$d=1$ で第一列に課す整数条件は今のところ外しておく．
+これらの $(g,y,l,m)$ を原点つき同型で割ったものをここで標識と呼ぶ．
+$\Theta_y$ の値は
+\[
+       \theta_*=(\Theta_y(l),\Theta_y(m))\in(\R/\Z)^2/\{\pm1\}
+\]
+として比較する．命題~\ref{recover} で得られる二座標から整数行列を
+逆に使うことで $\theta_*$ が求まる．
+同時符号を除いた距離には二座標の円距離の最大値を符号に関して
+最小にしたものを用いる．
+
+\begin{proposition}\label{sep}
+$d,\varphi,V,N$ を固定すると，異なる標識の $\theta_*$ の距離は
+$1/300$ より大きい．$N$ を外しても，この結論が保証されない組は
+\[
+       d=2,\quad \varphi=[2,2,3],\qquad
+       V=(0,1)\ \text{または}\ (1,1),\qquad\{N,N'\}=\{2,10\}
+\]
+に限る．特に $d=1$ では $N$ を外してもよい．
+\end{proposition}
+
+\begin{proof}
+\proofstep{区間と重み}
+\cite[第2, 5, 6節]{srEffective}，
+\cite[第8, 9節]{srMixed} の全ての許容な $(g,y)$ を用いる．
+$\Lambda$ の計算に使った基底での $\Theta_y$ の二座標に対して，
+それぞれ分母 $2^{192}$ の閉区間を用いる．
+向きを問わず原始形式 $\varphi$ を与える全ての $(l,m)$ を同時符号までとり，
+各区間の整数一次結合から $(l,m)$ での二座標の箱をとる．
+異なる標識でも $\tau$ が等しいときは同じ行列を逆に使えるので，
+大きな $A,B,C,D$ を区間に掛ける必要はない．
+
+$d=1$ では被覆の自己同型群の位数を $h$，$y$ の安定化群の位数を $e$
+として，グラフ上で全ての $y$ を動かし，各行を重み $e/(2h)$ で数える．
+実際，$y$ の軌道長は $h/e$，
+\cite[補題2.2]{srEffective} の証明の通り $e=2$ でも，
+安定化群は基底に同時符号を除いて自明に作用する．
+$d>1$ では指定を保つ被覆の自己同型群は自明で，重みは $1/2$ とする．
+いずれも因子 $1/2$ は両方の向きをとったためである．
+複素共役は標識の向きを逆転し，相対周期の実形式を
+$k$ の符号の選び方を除き保つ．すなわち不変周期の実空間とその中の
+複素直線を運び，実形式は $k$ での値で決まる．
+従って一つの標識を表す行とその向きを逆転した行は，
+同じ $\theta_*$ を含む箱をもち，重みの合計はちょうど一である．
+
+\proofstep{区間の分離}
+$d,\varphi,V$ を固定する．箱が同時符号と整数平行移動を許して交われば
+辺を結ぶ．異なる連結成分間の距離は全て $1/300$ より大きいこと，
+各連結成分内で幅を指定すると重みの和は一以下となることを検査した．
+後者の和が正のものの数は次の通りである．
+\[
+\begin{array}{c|rrrr}
+ d & 1&2&3&6\\\hline
+ \text{形式と第二列の組}&386&76&98&7\\
+ \text{標識}&840&108&122&8
+\end{array}
+\]
+二つの幅を含む連結成分は命題の二つだけである．
+ここで区間が交わることから周期の等号を結論する必要はない．
+検査は \texttt{scripts/cohomology\_jumps.py} の \texttt{separate} に記した．
+例えば一次元の差区間を分子で $[l_0,r_0]$ とすると，
+$D_0=2^{192},\ a_0=l_0\bmod D_0$ に対し距離の分子は
+$\max(0,\min(a_0,D_0-a_0-r_0+l_0))$ である．
+\end{proof}
+
+\begin{lemma}\label{two}
+位数二の場合の全表は次である．最後の欄は $(u,v)$ の第一列の必要十分な
+整数条件である．
+\[
+\begin{array}{c|r|c|c}
+  \varphi&N&(i,j)&\text{条件}\\ \hline
+ {[4,0,5]}&10&(1,1)&5\nmid A\\
+ {[1,0,20]}&10&(0,1)&5\nmid A\\
+ {[2,0,3]}&12&(1,1)&\gcd(A,6)=1
+\end{array}
+\]
+ここで $(i,j)$ は $\theta_*=(i/2,j/2)$ を表す．いずれも $d=1$ であり，
+同じ $\varphi$ と重複度 $(1,1)$ で $g$ が $I_{N'}^*$ 型になる可能性が
+あるのは，第三行で $B$ が奇数のときに限る．
+\end{lemma}
+\begin{proof}
+初めの表は \cite[系17.1の証明]{srAdditive} の安定化群の三標識である．
+各形式の符号の選択を全て使っても同じ条件が得られる．
+$I_{N'}^*$ 型では \cite[定理16.1]{srAdditive} の格子上で
+$J$ と法四の基底を動かし，$(1,1)$ の寄与のある剰余を取り出す．
+この三形式との共通部分は $[2,0,3]$ で $(A,B)$ の偶奇が
+$(0,1),(1,1)$ のものだけである．
+\texttt{order\_two} はこの二つの検査である．
+\end{proof}
+
+
+\section{加法型との区別と復元の完結}\label{end}
+\begin{lemma}\label{star}
+$y$ の重複度が $(1,1)$ で，核の型が乗法型でないとする．
+$\lambda\notin\Gamma_X$ で $H_X^1(\lambda)>0$ なら
+\[
+       4d\lambda\in\Z+\tau\Z,\qquad
+       \frac{\Ima(d\lambda)}{\Ima\tau}\notin\Z .
+\]
+\end{lemma}
+\begin{proof}
+\proofstep{使う局所模型}
+\cite[第17節，定理16.1，命題14.2]{srAdditive} によれば，
+該当するのは $I_{N'}^*$ 型で二つの端の頂点を残す場合である．
+その局所模型のうち必要な点を記す．
+無限巡回被覆は有理二重点を許す曲面 $Z$ 上の
+$\C^*$ 束 $\el^\times$ で，巡回商の点では一様化近傍上の束を使う．
+$\el^b=\OO(D)$，$b\mid4$ であり，$D$ は残す二端の一方である．
+実際 $b$ は $r_y(u)$ の位数である．被覆変換 $T$ は $v$ の移動を表す．
+二端がともに一頂点の軌道なので，同稿命題14.2の $\bar q$ は零である．
+従って曲面上では Hamilton 場の正則な時間の流れであり，
+$\el^b$ 上では標準有理型切断を保つその持ち上げに
+$\ee(\tau)$ を掛ける．ここでは $v$ に $du$ を足しても指数は変わらない．
+
+二端の共通の点の一様化近傍で，底の座標は二つの半不変な局所方程式の
+積に単元を掛けた形である．各方程式の位数は二以上である．
+これは収縮する鎖の長さが変更後の幅に三を加えたもので，
+その両側の端から二番目の頂点に二曲線が付くため，位数五以上の
+巡回群での指標が基本指標の $\pm2$ 乗となることによる
+（同稿命題14.2の証明末尾）．
+従って Hamilton 場は一次部分をもたず，片方の方程式に対する
+対数微分も原点で消える．実際，二つの方程式の Poisson 括弧が
+原点で消え，単元を微分する項も消える．
+この流れから得る一様化近傍での持ち上げを選べば，$T$ は曲面の原点で
+微分が恒等で，束の乗法座標でのその点の倍率 $c$ は
+\[
+                         c^b=\ee(\tau)
+\]
+を満たす．具体的には束の $b$ 乗で流れに沿う倍率をとり，
+この近傍でその根を選ぶ．選択の違いは $b$ 乗根である．
+
+\proofstep{指標の検査}
+補題~\ref{vanish} により被約なファイバー上で切断があり，
+一方の成分で非零である．その成分は上記の共通の点に達する．
+補題~\ref{character} の束を無限巡回被覆で自明にし，一様化近傍に
+引き戻すと，束の乗法座標で Laurent 展開できる．原点の上でも
+芽として非零な係数がある．実際，一つの既約成分における非零切断は
+そのどの開集合にも恒等的に零とはならない．
+重み $k$ のそのような係数をとる．
+曲線の局所環で極大イデアルの冪による最初の非零項をとると，
+$T$ の底の作用はここで恒等である．これは接空間の作用が恒等で，
+随伴次数環が一次で生成されるからである．
+従って $c^k=\ee(d\lambda)$ となる．逆の規約なら $k$ の符号を変える．
+よってある $j\in\Z$ で
+\[
+                 d\lambda\equiv k(\tau+j)/b\bmod\Z
+\]
+である．虚部の比が整数なら $b\mid k$ で $\lambda\in\Gamma_X$ となる．
+\end{proof}
+
+\begin{proof}[定理~\ref{main} と系~\ref{set} の証明]
+\proofstep{乗法型であること}
+$H^0$ の一致により $X'$ でも可約な値があり，重複度は $(1,1)$，
+$d,\tau$ も一致する．
+$X$ では $d\lambda=\tau+\alpha$ とすれば格子外で $H^1$ は正となる．
+$R>4$ または無限なら補題~\ref{star} の第一条件に反するから
+$X'$ の核も乗法型である．
+$R=2$ で加法型が候補となる場合，補題~\ref{two} で $A,B$ がともに奇数で，
+$\Theta_y(u)=(A+B)/2\bmod\Z=0$ となる．よって \eqref{theta} の
+$s$ は整数である．これは補題~\ref{star} の第二条件に反する．
+
+\proofstep{二つの標識と円}
+命題~\ref{recover} により $\theta_*$ は一致し，
+$d=1$ なら命題~\ref{sep} により，幅を含む標識が一致する．
+$d>1$ なら $R\ne2$ なので命題~\ref{recover} で幅を求めてから
+命題~\ref{sep} を使う．
+従って原点つきの $(g,y)$ と基底 $(u,v)$ を同じものとしてよい．
+基底の同時符号は核の反転で調整する．
+
+$k$ の符号をそろえて $\Theta_y$ を固定する．
+$\{\alpha,\beta\}$ は順序を除き一致する．$R\ne2$ なら
+$\bar\alpha\ne-\bar\alpha$ により \eqref{theta} を満たす方は一意である．
+その高さ $s$ により $e_1+jk$ の $j$ は決まる．
+$R=2$ なら $\alpha,\beta$ を交換しても，底の対合の持ち上げが基底を保ち
+$s$ を $N-s$ に移す（\cite[補題2.2]{srEffective}）．
+同じ高さなら初めから同じ選択である．
+従っていずれでも充填は同じ軌道に属し，
+\cite[定理6.1]{esSemistable}，\cite[定理5.2]{srMixed} により同型である．
+$d=1$ では全ての手順で一次の正となる次数の集合しか使っていない．
+\end{proof}
+
+
+\begin{theorem}\label{small}
+定理~\ref{main} では一次について次の情報で足りる．
+$F$ を一とし \eqref{rays} の $d,\tau$ を用いる．
+$\lambda\notin\Gamma_X$，
+$H^1_X(\lambda)>0$，$\Ima\lambda>0$ の下で
+$\Ima\lambda$ が最小になる次数を一つ選ぶ．
+$X'$ で同じ次数が最小の一つであることを要求する．
+その次数を $\lambda_0$ とし
+\[
+           \alpha=d\lambda_0-\tau,\qquad s=\Ima\alpha/\Ima\tau
+\]
+とする．追加が必要になり得るのは命題~\ref{sep} の $d=2$ の二入力で
+$s\le1$ のときだけである．このときも
+\[
+                   \lambda_*=(3\tau-\alpha)/d
+\]
+の一つの次数で一次の次元の一致を要求すればよい．
+初めの最小値は $d\,\Ima\lambda_0/\Ima\tau\le21/2$ の範囲にある．
+\end{theorem}
+\begin{proof}
+\eqref{formula} よりこの $\alpha$ は式 \eqref{multipliers} のうち
+高さの小さい方を法一でとったものである．
+$N\le19$ なので $1+s\le1+N/2\le21/2$ である．
+定理~\ref{main} の証明で，加法型の排除にも $\theta_*$ の復元にも
+この一つの次数で足りる．幅が決まれば同じ $\alpha$ と合わせて
+$\beta$ も戻る．幅が決まらないのは $2,10$ がともに残るときだけで，
+$s>1$ なら $2$ は消える．
+
+従って $s\le1$ として，$N=2,10$ を区別する．両方の候補で
+$R>10^{26}$ または無限である．$d\lambda_*=3\tau-\alpha$ は
+正の虚部をもち格子の外にあり，次式が成り立つ．
+\[
+ H_X^1(\lambda_*)=
+   \#\{l\in\Z:l\ge2,\ ls\le2,\ l\bar\alpha=0\}
+                       +\mathbf1_{N=2}.
+\]
+実際，\eqref{formula} の $\gamma=\alpha$ では $l=m+1$ とおけば
+$r=3-ls$ であり，整数となることは $l\bar\alpha=0$ に含まれる．
+$\gamma=\beta$ では $m\equiv1\bmod R$ が必要であり，
+高さから $m=1$ しか残らず $r=3-N$ である．
+従って一つの値で決まる．なお $s\ge2\cdot10^{-26}$ であれば
+集合の個数は零だから，このときも消滅の有無だけでよい．
+\end{proof}
+
+\begin{corollary}
+$\Gamma_X$ が格子で $\Pic(X)/\Gamma_X$ の虚数乗法体が
+$\Q(\sqrt{-19})$ なら，有効半群と，格子外で一次コホモロジーが正となる
+直線束の集合が $X$ を決める．
+\end{corollary}
+\begin{proof}
+\cite[定理9.12，系9.15]{cpConstruction} によりこの条件で全ファイバーは
+被約正規交叉であり，$F$ は半群の二つの端の最小元の和である．
+従って \cite[定理1.1]{jcRings} より $H_X^0$ が分かり，系~\ref{set} を使える．
+\end{proof}
+
+\paragraph{再現}
+Python 3.8 以上の標準ライブラリで
+\begin{verbatim}
+python3 scripts/cohomology_jumps.py
+\end{verbatim}
+を最適化を無効にした通常の設定で実行する．\texttt{model\_checks} では
+\eqref{glue} の係数を直接同一視して得た次元を
+$|p|,|q|,h\le6,\ p\ne q,\ 1\le\nu\le7$ の $6552$ 通りで照合する．
+また定理~\ref{small} の最後の等式を，位数五から二十四の点を使った
+$8016$ 通りで検算する．これらは証明から独立した小さな例の検査である．
+標識の分離に使用する二つの区間表とその再計算については
+\cite[第5, 6節]{srEffective}，\cite[第9節]{srMixed} を参照されたい．
+\eqref{formula} と Laurent 級数の差による復元は有限の標識の計算とは
+独立である．全ファイバーの台が既約な場合や，
+加法型の可約な値をもつもの同士の識別は主張していない．
+
+\small
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}
