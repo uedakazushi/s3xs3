@@ -1,6 +1,6 @@
 # $S^3\times S^3$ 上の正則体積形式と変形
 
-2026-12-30 / v1.40　[研究方針](research/PLAN.md)・[研究ノート](research/NOTES.md)・[作業指示](AGENTS.md)・[文献](papers/references.bib)
+2026-12-30 / v1.41　[研究方針](research/PLAN.md)・[研究ノート](research/NOTES.md)・[作業指示](AGENTS.md)・[文献](papers/references.bib)
 
 正則な標準束が自明な $M_1$ の双正則同型類と変形同値類を分類する。$M_1=S^3\times S^3$、$M_N=\#_N(S^3\times S^3)$ とする。問題 C は $M_1$ 上で標準束自明かつ $\partial\bar\partial$ 補題を満たす複素構造の存在問題である。 代数次元が正の既知の例は問題 C の解にはならない。構成稿の公表、正の代数次元の完全分類、代数次元零での存在問題を独立の課題として進める。
 
@@ -41,6 +41,8 @@
 **射と標準束の変形**　[射の変形稿 定理1.1–1.3・2.1、系5.1–5.3](papers/deforming-pencils.tex)。第二 Betti 数零のコンパクト複素三次元多様体で $K_X$ が自明、$a(X)>0$ なら、全ての小変形で標準束の自明性と代数次元一が保たれる。非被約な底では、体積形式、代数的簡約、非捩れ直線束の延長条件は一つの二乗零の方程式である。このような点を一つ含む滑らかな固有な族で底が被約既約なら、どの点も $\partial\bar\partial$ 補題を満たさない。研究草稿。
 
 **代数次元の最小性と変形の鎖**　[第一 Betti 数零の特殊化稿 定理1.1–1.4](papers/specialization.tex)。任意次元で $b_1=0$ の滑らかな固有族は、底が既約被約なら非常に一般の代数次元が全体の最小値になる。$h^1(\mathcal O)$ は変わってよい。円板上で中心を任意に許すときは、非可算個の点で階数 $k$ 以上の線形系の第一 Chern 類が全空間の解消から来れば、中心の全ての既約成分で代数次元は $k$ 以上。$b_2=0$ の三次元で標準束が自明かつ代数次元が正なら、どんな滑らかな変形の鎖でもこれらの性質が保たれ、問題 C の解には至らない。証明は研究草稿で、対数の無数の枝を同時に延ばす定理2.1は単独でも使える。
+
+**階数二の局所分類**　[第二種積分稿 定理1.1・系1.2・命題5.3、6.1](papers/affine-fillings.tex)。体積形式をもつ二次元トーラスの退化で、加法型の被約な三型、滑らかな二重・三重、特異曲線一本の節点型二重を、表の格子と作用の仮定の下で周期から復元する。滑らかな三重では標識を固定して二通り、他は一通り。$M_1$、$K_X$ 自明、$a>0$、全台既約、$c=0$ なら階数二の全てが該当し、三重の二択も大域一次類の向きで決まる。証明は研究草稿。
 
 **実構造と体積最小な三次元多様体**　[実点集合稿 定理1.1–1.2](papers/real-loci.tex)。七反射稿の同じ複素構造で、二つの実構造の実点集合は無限基本群のグラフ多様体とレンズ空間になる。どちらも連結な有理ホモロジー球面で、同じ原始類の $44d+31$ 倍と $9d-4$ 倍を表す。一つのエルミート計量でともに全測地的であり、正則体積形式の実部により較正される。係数を互いに素のまま同時にいくらでも大きくできる。研究草稿。
 
@@ -176,6 +178,10 @@ latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/disconnected-translations.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/seven-cusps.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/rank-three-periods.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/seven-reflections.tex"
+latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/fixed-elliptics.tex"
+latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/cusp-widths.tex"
+latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/real-loci.tex"
+latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/affine-fillings.tex"
 ```
 
 PDF と SyncTeX は `build/` に出力する。VS Code はこのフォルダを単独で開き、LaTeX Workshop の既定レシピを使う。複数の課題を同時に動かすときは課題ごとに作業コピーを分ける。原稿の参照と引用が解決し、ログに欠字や組版エラーがないことを確認する。

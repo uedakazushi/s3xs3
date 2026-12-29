@@ -1,0 +1,763 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{\par\addvspace{0.5\baselineskip}%
+  \noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\DeclareMathOperator{\Pic}{Pic}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\el}{\mathcal L}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\TT}{\operatorname{Tor}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\hH}{\mathfrak H}
+\newcommand{\Bext}{\mathcal B}
+\newcommand{\Eff}{\mathcal E}
+\newcommand{\N}{\mathbb Z_{\ge0}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ee}{\mathbf e}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\fr}{\mathfrak m}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\AutC}{\operatorname{Aut}_C}
+\newcommand{\AutZ}{\operatorname{Aut}_{\Z}}
+\newcommand{\AutH}{\operatorname{Aut}_{\#}}
+\newcommand{\db}{\bar\partial}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Def}{\operatorname{Def}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\sg}{\varepsilon}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\vphi}{\varphi}
+\newcommand{\disk}{\mathcal D}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\reg}{\mathrm{reg}}
+\newcommand{\spc}{\operatorname{sp}}
+\title{二次元トーラスの階数二の退化\\第二種楕円積分による充填}
+\author{}
+\date{2026年12月30日\quad v1.0\quad 研究草稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+体積形式をもつ三次元多様体上の二次元トーラスの一径数退化を扱う．
+モノドロミーと恒等写像の差が階数二で，台が既約な六つの型について，
+局所模型の存在を周期の増大条件で判定し，標識つき同型類を決める．
+二つの実周期をほどいて一つの複素流で割ると，中心に加法型の
+楕円曲線をもつ場合にも固有な楕円曲面が得られる．
+零切断での一位の主要部を用い，その上の加法群の主束と
+被覆変換を復元する．応用として，一次不変サイクルをもたない
+$S^3\times S^3$ で多重ファイバーの局所の離散量が周期と
+一次類の向きから決まることを示す．
+\end{abstract}
+
+\section{局所問題}
+$Y$ を滑らかな連結複素三次元多様体，
+$f:Y\to\Delta_t$ を円板への固有全射とし，穿孔上は滑らかな
+二次元複素トーラスの族とする．$Y$ に零点のない正則三形式をとり，
+\[
+                \Omega=dt\wedge\vartheta_t
+\]
+と書く．相対二形式 $\vartheta_t$ を周期でも表す．一次ホモロジー格子
+$B$ と底の正周回 $M$ を使い，周期の行ベクトルは解析接続で
+右から $M^{-1}$ を掛けたものになるとする．
+原点は指定しない．格子の標識を保つ同型は穿孔上で平行移動を許す．
+局所では円板をいくら縮めてもよい．偏極は仮定しない．
+
+$\rank(M-1)=2$ で，固有値一で半単純とする．
+\[
+  I=B^M,\quad N=B\cap(M-1)B_\Q,\quad
+  \pi:B_\Q=I_\Q\oplus N_\Q\longrightarrow I_\Q,\quad
+       \Pi=\pi B,\qquad h=[\Pi:I]
+\]
+とおく．$q\in\Pi$ の持ち上げの $N_\Q$ 成分は
+\begin{equation}\label{R}
+              R:\Pi/I\hookrightarrow(N_\Q/N)^M
+\end{equation}
+を与える．$f^*0=mD$ で $D$ は既約とする．本稿の範囲は次の表である．
+$n$ は $M|_N$ の半単純部分の位数，$b$ は周期の極の指数，
+$J_0$ は後に作る楕円曲面の中心である．
+\begin{center}
+\begin{tabular}{cccccc}
+\toprule
+$D$ の横断型&$m$&$n$&$h$&$b$&$J_0$\\
+\midrule
+$A_2$ & 1 &6&1&$1/6$&$II$\\
+$A_3$ & 1 &4&2&$1/4$&$III$\\
+$D_4$ & 1 &3&3&$1/3$&$IV$\\
+滑らか & 2 &2&2&$1/2$&滑らか\\
+滑らか & 3 &3&3&$2/3$&滑らか\\
+$A_1$ & 2 &2&4&$1/2$&$I_2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+最後の行で $N$ は
+\begin{equation}\label{node}
+     Mu=-u,\qquad Mu'=-u'+u
+\end{equation}
+となる基底をもち，他の行では $M^n=1$ とする．
+$\det M=1$ である．最後の行では $\Pi/I$ は巡回群である．
+
+局所模型には次の条件を課す．
+\begin{enumerate}
+\item $I$ の周期ベクトルが正則相対場に延び，中心で
+$I_\R/I$ の局所自由な作用を与える．
+\item 初めの三行では $D$ の正規化は楕円曲線上の
+$\PP^1$ 束で，特異軌跡は楕円曲線一本，その逆像は一本の切断で，
+特異曲線を順に $1,2,3$ 重に覆う．
+\item $Y^*=f^{-1}\Delta_t^*$ の一次ホモロジーの自由商で
+正メリディアン $\mu$ は原始的である．
+\end{enumerate}
+底の正周回の持ち上げを $\delta$ とする．自由商の中で
+\begin{equation}\label{lambda}
+      \lambda=m\delta-\mu\in\Pi=B/N,\qquad
+                      [\lambda]\in\Pi/m\Pi
+\end{equation}
+とおく．$[\lambda]$ は持ち上げによらず，位数 $m$ をもつ．
+周期条件は第\ref{test}節に述べる．
+
+\begin{theorem}\label{main}
+表の格子データと穿孔上の周期を固定する．
+局所模型が存在する必要十分条件は第\ref{test}節の周期条件である．
+そのとき標識つき同型類は
+\[
+        [\lambda]\in\im(I\longrightarrow\Pi/m\Pi),\qquad
+                         \ord[\lambda]=m
+\]
+で分類される．すなわち初めの三行では一通り，多重度二でも一通り，
+滑らかな三重では互いに逆の二通りである．
+標識を保つ自己同型の群を正則相対場の指数で割ると
+$\Tor B_M=N/(M-1)B$ となり，滑らかな二重でのみ非自明で位数二である．
+\end{theorem}
+
+\begin{corollary}\label{sphere}
+$X$ が $S^3\times S^3$ に微分同相，$K_X\simeq\OO_X$，$a(X)>0$ で，
+代数的簡約の一般ファイバーの一次ホモロジーに大域不変元がなく，
+全てのファイバーの台が既約であるとする．
+階数二の全ての特異値で上の局所分類が適用できる．
+大域不変一次コホモロジーの原始生成元 $v$ の符号を
+第\ref{application}節のように決めれば，$L=\prod_x m_x$ として
+\begin{equation}\label{mer}
+            (L/m_x)v(\lambda_x)\equiv -1\pmod {m_x}
+\end{equation}
+が各類を一意に定める．多重な値で $v(I)=\Z$ である．
+\end{corollary}
+
+\paragraph{既知の結果との関係}
+\cite[定理9.28--9.29]{eqClassification} は系の仮定で
+トーラス作用，台の構造と重複度に関する制限を与えた．
+被約正規交叉で冪単な階数一の退化は \cite[定理1.1]{mfCycles}
+の巡回分割で扱える．一方，大域不変サイクルをもつ場合の多重値には
+\cite[定理1.2--1.3]{coFilling} の接続つき主束による構成がある．
+本稿では正則接続を仮定せず，楕円曲面の第二種積分が主束を測ることを使う．
+被約な加法型では，中心の一般点で実作用の軌道が複素曲線とは限らない．
+この場合にも被覆上の商とその逆構成の固有性を示す．
+最後に大域化のため，メリディアンに沿って消える整数二次類を計算する．
+
+
+\section{周期条件とその楕円曲面}\label{test}
+$\vartheta$ は $\Delta^*$ 上正則な $\bigwedge^2 B_\C^\vee$ 値の周期で，
+分解可能かつ $\vartheta\wedge\bar\vartheta\ne0$ とする．このとき
+二因子が張る平面を正則一形式の空間とするトーラスがある．
+一つの原始元 $\ell\in I$ を選び，
+\[
+         Z=\iota_\ell\vartheta,\qquad
+         \vartheta=X\wedge Z,\qquad X(\ell)=1
+\]
+と書く．$X$ の自由度は $Z$ の倍である．以下を満たす $X$ を要求する．
+行ベクトル $X,Z$ はともに周期として一価，すなわち
+指定の周回則に従うものとする．
+\begin{enumerate}
+\item $X(I),Z(I)$ は正則に延び，$X(0):I_\R\to\C$ は実同型である．
+\item $X(N)$ は有界である．
+\item $Z$ の $N$ 上の表示は次の通りである．
+節点型の二重を除いて
+\begin{equation}\label{Z}
+                  Z|_N=t^{-b}A(t)+t^{b}B_1(t)
+\end{equation}
+とする．ここで $A,B_1$ は正則な行ベクトルで，冪の周回則に対応する
+右からの $M^{-1}$ の固有空間に入り，$A(0):N_\R\to\C$ は実同型である．
+ただし滑らかな三重では第二項の指数を $b$ から $b-1$ に替え，
+滑らかな二重では第二項を省く．節点型の二重では
+\begin{equation}\label{log}
+       Z(u)=t^{-1/2}a(t),\qquad
+       Z(u')/Z(u)=\log t/(2\pi\ii)+a_1(t)
+\end{equation}
+とし，$a,a_1$ は正則，$a(0)\ne0$ とする．
+\end{enumerate}
+有界性などは偏角を有界にして測る．二通りの $X$ の差が $gZ$ なら，
+$Z|_N$ の表示から $g$ は正則に延び，$g(0)=0$ である．
+定理の証明から，条件は $\ell$ の選択によらない．
+
+\begin{lemma}\label{elliptic}
+$s^m=t,\ \zeta=e^{2\pi\ii/m}$ とし，
+\begin{equation}\label{scale}
+                 \omega_s=m s^{m-1}Z|_N
+\end{equation}
+を周期とする楕円曲線に原点をとる．表の $J_0$ をもつ滑らかな
+相対極小楕円曲面 $J\to\Delta_s$ と零点のない二形式
+$\eta=ds\wedge dz$ への延長があり，原点つきで一意である．
+ここで $z$ はこの二周期による加法座標である．写像
+\[
+                \rho:(s,z)\longmapsto(\zeta s,\zeta^{-1}z)
+\]
+も延びる．逆にこの型と $\eta$ をもつ楕円曲面から
+\eqref{scale} で得る $Z|_N$ が $t$ での周回則に従えば，
+上記の第三条件を満たす．
+\end{lemma}
+\begin{proof}
+滑らかな場合は $\omega_s$ は中心で実独立な正則な二周期である．
+初めの三行では $t=r^n$ とすると $r\omega_t$ がそのような二周期となる．
+従って $g_2,g_3$ は $t$ で一価でそれぞれ $O(|t|^{4/n}),O(|t|^{6/n})$，
+判別式の位数は $12/n$ である．節点型二重では周期比が
+$2\log s/(2\pi\ii)$ と正則関数の和で，第一周期は単元である．
+これらの最小 Weierstrass 方程式と解消が表の型を与える
+\cite[\S\S3--5, Table~1]{rf-SS}．相対双対化層の生成元を
+$dz$ とするので二形式は消えず，原点を保つ同型は最小方程式と
+最小解消に延びる \cite[補題4.1の証明]{coFilling}．
+
+逆に $\eta$ で微分を指定した短い最小方程式をとる．
+加法型では同じ表の係数の位数から $r^4,r^6$ で割って良い還元となり，
+$r\omega_t$ が正則に延びて中心でも格子をなす．周回則から
+\eqref{Z} となる．滑らかな中心でも同様に $\omega_s$ の Taylor 展開でよい．
+節点型では判別式の位数が二で，$j$ 関数の単純極における
+局所変数 $q$ が $s$ で二位の零点をもつ．消滅方向の周期は
+単元に延びる．実際，節点での $xy=s$ の表示で相対微分は
+単元倍の $dx/x$ であり，小円積分が非零の留数を与える．
+\eqref{node} と周回則を使えば \eqref{log} となる．
+\end{proof}
+
+\section{実周期をほどく}\label{quotient}
+局所模型から始める．$Y^*$ は底の円周上のトーラス束に縮み，
+$H_1(Y^*,\Z)=B_M\oplus\Z\delta$ である．台を入れると
+メリディアン一つで割る．従って
+\[
+   \Lambda=H_1(Y,\Z)/\Tor=\Pi+\Z\lambda/m,\qquad
+     \Pi\subset\Lambda\subset I_\Q,\qquad [\Lambda:\Pi]=m .
+\]
+$\Lambda$ を群とする被覆を $\widetilde Y$ とする．
+そこで $t$ は $s^m$ と書け，$s$ は中心でも正則である．
+実際，穿孔上で $\Lambda/\Pi$ への写像が底の周回数を法 $m$ で測る．
+一般ファイバーの逆像の各成分は群 $\Pi$，核 $N$ の被覆で，
+$s$ の各非零値に一成分ずつある．
+$\ell$ の周期の場を $w$ と書く．$Y$ でも被覆上でも完備である．
+
+\begin{lemma}\label{proper}
+$\widetilde Y$ 上の $w$ の複素流は自由かつ固有であり，
+商 $J$ は滑らかで $\Delta_s$ 上固有である．
+$-\iota_w\Omega$ は $J$ 上の零点のない二形式 $\eta$ を与える．
+$J$ は補題~\ref{elliptic} の楕円曲面である．
+\end{lemma}
+\begin{proof}
+$\Lambda$ に対応する閉一形式二つを $Y$ でとり，
+被覆で積分して $P:\widetilde Y\to\Lambda_\R$ を作る．
+$P$ は被覆変換で対応する格子分だけ動き，小閉円板上で固有である．
+中心上で時間 $\tau\in\C$ の流れに沿って
+\begin{equation}\label{linear}
+   P(\tau\cdot y)-P(y)=A\tau+O(1)
+\end{equation}
+となる実同型 $A:\C\to\Lambda_\R$ があり，誤差は点と時間によらず有界である．
+
+
+実際，多重なら $D$ の全ての点で $df=0$ だから，
+二つの周期の場はそこで複素従属である．これを見るには，
+両者で $\Omega$ を縮約した一形式が正則関数倍の $dt$ になることを使う．
+係数は底の関数であり，中心の一般点で $t=s^m$ と書けば極をもてない．
+$w$ は消えないので比例係数は $D$ 上正則で一定である．従って
+$w,\ii w$ は実トーラスの固定した二つの独立な生成場を与える．
+閉一形式をそのトーラスで平均しておけば \eqref{linear} は誤差零で成り立つ．
+軌道上の微分は $I\hookrightarrow\Lambda$ によって決まるからである．
+
+被約な三行では，正規化の線織面を切断に射影し，さらに特異楕円曲線 $E$ に
+写せば，$D$ から $E$ への連続な写像で $E$ で恒等となるものが得られる．これは一次ホモロジーの同型を誘導する．
+実際，切断から線織面への包含が一次の同型で，$D$ は切断を $E$ に
+貼り合わせた空間だからである．流れは正規化に持ち上がり，線織と
+切断を保つ．従ってこの射影は $E$ 上の非零定数場の流れと同変である．
+これを被覆で $E$ の普遍被覆へ持ち上げれば，$P$ と有界差の
+$\Lambda$ 同変写像となり，\eqref{linear} を得る．
+
+$P$ を時間平面で半径 $R_0$ の円板にわたって平均したものを $P_1$ とする．
+\eqref{linear} の誤差の平均の時間微分は境界積分により一様に
+$O(1/R_0)$ である．$R_0$ を固定して，中心での時間微分を
+$A$ に十分近づけておく．微分は $Y$ 上で連続なので近傍でも近い．
+従って流れの各軌道のパラメータから $P_1$ への写像は
+$A$ と Lipschitz 定数の小さい写像の和である．縮小写像の原理により
+これは一様な両側評価をもつ全単射である．
+よって作用は自由で固有であり，$P_1$ の零集合が全軌道に出会うから
+商は底上固有である．流れの局所座標により滑らかな複素曲面を得る．
+
+$\Omega$ は一般ファイバーでの平行移動により保たれるから，
+縮約は商に降り，消えない．一般ファイバーは格子 $N$ の楕円曲線であり，
+相対周期は \eqref{scale} となる．中心の $s$ の零因子は被約で，
+横断型は変わらない．一般点で沈め込みだから切断をもち，
+$\eta$ により相対極小である．従って Kodaira の表で，初めの五行は
+指定の中心となり，最後の行では $M^2|_N$ の幅二から $I_2$ である．
+補題~\ref{elliptic} が使える．
+\end{proof}
+
+\section{主束を与える第二種積分}\label{extension}
+$J$ に原点切断 $O$ を選び，$\iota_H\eta=-ds$ とする．
+$H$ は正則で，一般ファイバーでは $z$ 方向の単位の場である．
+$O$ の近傍でその時間を $z$ とし，$O$ 上で零にとる．
+短い Weierstrass 方程式の $x$ 座標を $W$ と書き，
+$W=\wp(z)=z^{-2}+O(z^2)$ の規約を使う．$W$ は
+$J\setminus O$ で正則である．
+
+\begin{lemma}\label{second}
+$J$ 上の正則な加法群の主束は，正則関数 $c(s)$ 一つにより
+\begin{equation}\label{principal}
+      x_1=x_0+c(s)/z
+\end{equation}
+で与えられる．ここで $x_0$ は $J\setminus O$，$x_1$ は
+$O$ の近傍での縦座標である．$H$ は
+\begin{equation}\label{H}
+    \widetilde H=H+c W\partial_{x_0}
+                =H+c(W-z^{-2})\partial_{x_1}
+\end{equation}
+に持ち上がる．$w=\partial_{x_j},\widetilde H$ の時間に関する
+一般ファイバーの周期は $a\in N$ について
+\begin{equation}\label{chi}
+       (c(s)\chi_s(a),\omega_s(a)),\qquad
+       \chi_s(a)=-\int_a W\,dz,\qquad
+                    \chi_s\wedge\omega_s=\kappa
+\end{equation}
+であり，$\kappa$ は $\det N^\vee_\C$ の非零定数である．
+\end{lemma}
+\begin{proof}
+各ファイバーは被約連結，算術種数一で双対化層が自明だから
+$R^1(J\to\Delta_s)_*\OO$ は階数一で基底変換と可換である．
+$O$ での主要部 $1/z$ はどのファイバーでも境界写像により生成元になる．
+実際，双対化層の生成元との積の留数が一である．
+円板は Stein だから $\OO$ の一次コホモロジーの記述として
+\eqref{principal} を得る．式 \eqref{H} は座標変換の微分であり，
+二位の極が相殺される．持ち上げた場は完備である．実際，底の $J$
+での軌道を追い，縦の座標は加法的に積分すればよい．
+
+楕円曲線上で $O$ を避けて閉路を動くと，$x_0$ のずれを戻すのに
+$-c\int_a W\,dz$ だけ縦に動く必要がある．$W\,dz$ の留数は零である．
+基本平行四辺形の周上で $z W\,dz$ を積分すると，各対辺からの項は
+二周期と二積分の行列式となり，内部での留数は一である．
+従って $\kappa$ は向きにより $\pm2\pi\ii$ である．
+\end{proof}
+
+\subsection{主束の係数の読み取り}
+補題~\ref{proper} の被覆はこの補題の主束 $P$ である．
+$\Delta^*$ の一つの枝で，周期を $w,m s^{m-1}\widetilde H$
+の時間で書けば，二行目は $Z$，一行目は $\ell$ に一を与える．
+従って
+\begin{equation}\label{coef}
+             G(t)=\vartheta|_{\wedge^2 N}/\kappa,\qquad
+                           c(s)=m s^{m-1}G(t) .
+\end{equation}
+左辺の $G$ は $t$ で一価であり，$c$ の正則性から極をもたない．
+特に $c(\zeta s)=\zeta^{-1}c(s)$ となる．
+
+
+$\rho$ は \eqref{principal} で $x_j$ に作用しない持ち上げ
+$\widehat\rho$ をもち，$w$ と $m s^{m-1}\widetilde H$ を保つ．
+実際，$W$ は $\rho$ で $\zeta^2$ 倍となる．
+$\Lambda$ の実際の作用もこの二場を保つ．一般ファイバーで比べれば，
+底の回転を除いた二つの持ち上げの差は $w$ と可換で，
+楕円曲線上で平行移動である．その平行移動を $\widetilde H$ で実現して引くと，
+残りは楕円曲線上の正則関数だから定数の縦移動である．
+従って二場は $Y$ に降り，$\calP=f_*T_{Y/\Delta_t}$ の枠となる．
+実際，この順で $\Omega$ に代入すると $dt$ になり，正則相対場の
+任意の対を代入しても正則関数倍の $dt$ であることは
+補題~\ref{proper} と同じである．
+
+この枠での第一周期を $X_*$ とする．$X_*(I),Z(I)$ は正則に延びる．
+第二の場は $m>1$ なら中心で零，$m=1$ なら中心の特異点上で零である．
+後者では $H=0$ で，最小方程式の尖点で $W=0$ だからである．
+実トーラスの局所自由性より $X_*(0)|_{I_\R}$ は実同型となる．
+一方 $X_*|_N=c\chi_s$ である．$\chi_s$ は良い還元で有界，
+加法型では $O(|t|^{1/n})$，節点型では $O(1+|\log s|)$ である．
+加法型の評価は格子を $t^{1/n}$ 倍したときの $\wp$ の変換則による．
+節点型では第一周期を一に直して，$\wp$ の第一周期に沿う積分は有界である．
+例えば $\wp$ の格子和を横一列ずつ足して得る
+$\pi^2/\sin^2(\pi z)$ とその平行移動の和を，実軸から一定だけ
+離れた水平線分で使えばよい（定数項も有界）．
+もう一方の評価は \eqref{chi} から従う．\eqref{coef} と合わせると
+$X_*|_N$ は零に収束する．これで周期条件が必要である．
+
+\subsection{周期からの復元}
+逆に周期条件を仮定する．有界な $X|_N$ で計算すれば
+$G=O(|t|^{-b}(1+|\log t|))$ で，$b<1$ により正則に延びる．
+\eqref{coef} の主束を作る．
+\[
+        X_*=X+gZ,\qquad X_*|_N=c\chi_s
+\]
+となる $g$ が一意にある．実際，$N$ 上の外積が \eqref{chi} により
+一致する．$X_*|_N$ は周回則に従う．これは $\widehat\rho$ が
+二場を保つことと $Z|_N$ の周回則からも分かる．
+よって $g$ は一価で，増大の比較より零で消える正則関数である．
+以後，$X_*$ を使う．
+$P$ には正則体積形式があり，局所的に $\eta$ と $dx_j$ の外積を
+符号を合わせてとればよい．$w,m s^{m-1}\widetilde H$ に関して
+$\Omega(w,m s^{m-1}\widetilde H,-)=dt$ である．
+
+\section{商の構成と一意性}\label{deck}
+まず $P$ の一般ファイバーで，$a\in B_\Q$ に対し，時間
+\begin{equation}\label{Ta}
+                  T_a=(X_*(a),m s^{m-1}Z(a))
+\end{equation}
+で $w,\widetilde H$ の流れを作用させる．$a\in N$ なら恒等である．
+
+\begin{lemma}\label{torsion}
+$(M^m-1)a\in N$ なら $T_a$ は $P$ に延びる．
+$\widehat\rho T_a\widehat\rho^{-1}=T_{Ma}$ である．
+\end{lemma}
+\begin{proof}
+$I_\Q$ 成分では正則時間の流れである．$N_\Q$ 成分は $J$ で捩れ点の
+切断の平行移動となり，中心を含めて延びる．実際，除法方程式により
+切断は最小方程式で有理型であり，その平行移動は共通解消上で
+$\eta$ を保つことから同型に延びる
+\cite[第5節]{coFilling}．この平行移動は主束の類を保つ．
+$R^1\OO$ の作用を一般ファイバーで計算すればよい．
+よって $w$ を保つ持ち上げがあり，二つの持ち上げは底上の正則関数の差をもつ．
+位数が $d$ のとき，持ち上げの $d$ 乗による縦移動の $1/d$ を引いて
+$d$ 乗が恒等となるようにでき，そのようなものは一意である．
+穿孔上の \eqref{Ta} も $d$ 乗が恒等なのでそれ自身が延びる．
+共役の式は穿孔上での時間の変換則による．
+\end{proof}
+
+
+\subsection{被覆変換}
+$\Pi$ は $q=\pi a,\ a\in B$ に $T_a$ を対応させて作用する．
+$R$ の与える点との和である．加法型では $(N_\Q/N)^M$ の捩れ点は
+成分群に同型に写る．単位成分が中心で加法群なので単射で，
+位数はともに $1,2,3$ である
+\cite[\S7, Lemma~7.8]{rf-SS}．最後の行では \eqref{node} より
+$(N_\Q/N)^M$ は $u/4+u'/2$ で生成される．
+その点は $I_2$ の二成分を交換し，二倍の $u/2$ は単位成分に入る．
+実際，成分は乗法座標の位数を法二で見たものである．
+
+$\lambda\in I$ を定理~\ref{main} の類の代表元とする．多重な場合
+\begin{equation}\label{delta}
+                   \lambda/m\ \longmapsto\ T_{\lambda/m}\widehat\rho
+\end{equation}
+によって $\Lambda$ の作用を得る．これは $\Pi$ と可換で，
+$m$ 乗は $\lambda$ の作用である．
+正則体積形式も保たれる．
+
+\begin{lemma}\label{quot}
+$\Lambda$ は自由かつ固有不連続に作用し，商は底上固有である．
+\end{lemma}
+\begin{proof}
+滑らかな加法群の主束として自明化し，その縦座標を $x$ とする．
+$\widetilde H$ の複素時間による $x$ の二つの実微分は
+$J$ 上の連続関数であり，小閉円板上で有界である．
+$m>1$ のとき，$i\in I_\R$ の時間 \eqref{Ta} での移動は，
+$x$ で測ると $X_*(0)(i)$ と，$i$ に関し Lipschitz 定数が
+いくらでも小さくなる項との和である．$s^{m-1}$ の因子による．
+
+$m=1$ のとき，$x$ を $\widetilde H$ の時間平面の大きな円板で
+平均した座標 $x'$ に替える．縦の平行移動の法則は変わらない．
+中心での二つの実微分は一様に小さくできる．実際，$J_0$ で
+$H$ の時間円板の平均測度をとると，出発点を動かしても半径が無限大に
+向かう部分列の弱極限は $\C$ 不変である．固定時間の平行移動で
+円板の対称差の相対面積が零に向かうためである．
+$J_0$ の各成分の滑らかな部分は加法群の軌道で有限不変測度をもたない．
+従って極限は特異点に集中する．その上では $\widetilde H=0$ だから，
+二つの実微分の平均は一様に零に向かう．半径を固定し近傍を縮めれば，
+$x'$ についても先と同じ Lipschitz 評価を得る．
+
+従って $I_\R$ の各軌道で縦座標は一様な両側評価をもつ全単射となり，
+格子 $I$ の作用は自由で固有不連続，商は底上固有である．
+$\Lambda$ はその捩れのない有限指数拡大だから主張が従う．
+\end{proof}
+
+$P/\Lambda$ の一般ファイバーの格子は指定の $B$ である．
+中心の既約成分は $\Pi$ だけでも推移的に動く．また $I_2$ では二重点も
+推移的に動く．実際，乗法座標の平行移動は二角形の向きを保ち，
+成分を交換する元は二重点も交換する．
+従って中心は指定の型の既約な台をもち，重複度は $m$ である．
+$I$ の作用は $I_\R$ の作用から誘導された周期を与えるので
+局所自由性が従う．加法型の正規化は一本の成分の持ち上げを
+その安定化群 $I$ で割ったもので，このときの線織を以下で確かめる．
+
+
+加法型の各成分の正規化 $\PP^1$ に戻すと主束は正則に自明となる．
+その縦座標について $\widetilde H$ の縦速度は正則関数であり，
+特異点の上で消えるので恒等的に零である．$I$ の縦への作用は
+$X_*(0)(I)$ の平行移動であるから，商は楕円曲線上の $\PP^1$ 束となる．
+特異点は各成分から一本の切断を与える．
+特異点の上での $N_\Q$ の捩れ点の作用は有限位数の縦移動なので恒等で，
+切断から特異曲線への次数は $[\Pi:I]=h$ である．
+
+被覆の群 $\Lambda$ は実際に一次ホモロジーの自由商である．
+穿孔上の $B$ から $\Pi$，および底の正周回のある持ち上げから
+$\lambda/m$ への写像で全射となる．中心を入れれば正メリディアン
+一つで割るから階数は二であり，その自由商からの全射は同型である．
+よってメリディアンは自由商で $m\delta-\lambda$ であり，
+$[\lambda]$ の位数から原始的である．
+
+\subsection{他の模型との比較}
+局所模型から作った $\widetilde Y$ を，零切断を選んで $P$ と同一視する．
+$\Pi$ の作用は周期の指定によって既に決まる．
+滑らかな台のとき $\mu$ は境界の基本群
+$B\rtimes_M\langle\delta\rangle$ で中心元である．実際，境界は
+法円周束である．$\delta$ と可換であることから $m\delta-\mu$ の
+格子成分は $I$ にとれる．
+節点型では $\delta$ の誘導する二成分の置換は平方が恒等である．
+その平方は $\Pi$ の $\lambda$ の置換であり，$R(\lambda)$ は
+零か $u/2$ である．従って $\lambda\in I+2\Pi$ である．
+いずれも $\lambda\in I$ とし直せる．
+$\Pi/I$ が位数 $m$ または四の巡回群だから多重なら
+$I$ の $\Pi/m\Pi$ での像は位数 $m$ である．
+
+$m>1$ で $\Lambda$ の残りの生成元 $\lambda/m$ の作用を
+\eqref{delta} と比較する．$J$ 上での差は滑らかな部分への切断の
+平行移動である．実際，$\eta$ を保ち，底への作用が既知なので，
+原点の像を引けば一般ファイバーで線形部分は決まる．
+切断の平行移動は $J$ 上の同型となる．
+切断の芽の群を $\cT$ とし，$\rho$ による作用も $\rho$ と記す．
+差 $q$ はノルム $1+\rho+\cdots+\rho^{m-1}$ で消える．
+原点を移せば差を $(1-\rho)\cT$ だけ変えられる．
+
+滑らかな中心では $1-\rho$ は楕円曲線への全射である．
+節点型では $\rho$ は $I_2$ の単位成分 $\C^*$ で反転だから
+そこへの $1-\rho$ も全射である．この場合に差が非単位成分に入らない
+ことが重要である．仮に入れば，$u'/2$ の切断を引いた残りは
+単位成分に入る．しかし $u'/2$ のノルムは $u/2$ であり，
+中心で非自明な位数二の点である．単位成分の中心でのノルムは零だから
+矛盾する．ここで $u'/2$ は $M^2$ 不変な捩れ点として考えた．
+従ってまず中心で差を消せる．中心で単位元となる切断は
+$H$ の正則時間で，その時間は零で消え，一意である．
+このベクトル空間では有限群の平均で残りの差を消せる．
+
+この原点の選び直しには，主束の類が平行移動で不変であることも使える．
+新たに \eqref{principal} で主束を表せば $c$ は同じで，
+二場での周期も \eqref{coef} と $X_*$ の一意性により同じである．
+$J$ 上で一致した後の $P$ での差は，底の正則関数による縦移動である．
+$m$ 乗の一致から再びノルムで消えるので，平均により縦座標を移して
+取り除ける．こうして全作用が一致する．
+
+
+\subsection{標識を保つ自己同型}
+このような自己同型は穿孔上で平行移動であり，対数の周回差は
+$B_M$ の元である．$t=s^m$ の正規化は $P/\Pi$ である．
+実際，有限被覆で穿孔上は指定の基底変換となり，滑らかである．
+ここには $w,\widetilde H$ が降り，中心の射の滑らかな部分では
+独立である．この部分は連結で，二場の複素時間の作用は推移的である．
+連結性は被約な中心の成分への $\Pi$ の推移性から従う．
+自己同型はこの基底変換に持ち上がる．中心の滑らかな点を
+その像に移す時間を選んでから，その点を通る切断と陰関数定理により，
+正則時間 $a(s),d(s)$ で持ち上げた自己同型を表せる．
+実際，一般ファイバーでは一点での値が移動を決める．
+元の二場に対する時間は
+\[
+                         a(s),\qquad d(s)/(m s^{m-1})
+\]
+なので，$m$ 個の枝を足せば正則に延び，自己同型の $m$ 乗の
+対数を与える．よって周回差は捩れである．差が零なら穿孔上の
+一価な対数の $m$ 倍と今の対数との差は不変周期であり，
+もとの対数も正則に延びる．
+
+他方，$q\in (N_\Q/N)^M$ の与える $T_q$ は全作用と可換で，
+周回差は符号を除いて $(M-1)q\bmod (M-1)B$ である．
+従って $\Tor B_M$ の全てが得られる．その位数は
+$|\det(1-M|_N)|/h$ である．これで定理~\ref{main} を証明した．
+
+
+\begin{proposition}\label{family}
+表，格子と $[\lambda]$ を固定し，周期条件の正則な係数が
+補助円板の変数にも正則に依存するとする．局所模型は補助変数に
+ついて同時に構成でき，全空間から補助円板への射は滑らかである．
+\end{proposition}
+\begin{proof}
+各補助点の近くで構成する．補題~\ref{elliptic} の短い方程式の係数も
+補助変数に正則である．$II$ は滑らかで，$III,IV,I_2$ の方程式の
+特異点は順に $A_1,A_2,A_1$ である．特異点の切断の爆発で
+同時最小解消となる．実際，特異点は最小方程式で順に尖点，
+尖点，節点にあり，爆発の各座標で二次の共通因子を除けば
+各パラメータでの通常の解消となる．中心の各成分もこの表示で
+滑らかな有理曲線の族をなす．
+
+捩れ点の平行移動の同時延長を補足する．群 $R(\Pi/I)$ による
+零切断の軌道の和をとり，その各項を全曲面族で閉じて因子 $D'$ とする．
+各項は有理型切断である．実際，除法方程式の分母を払った
+多項式で穿孔上の有限被覆を閉じ，底を支配する成分をとればよい．
+一価な枝は別成分をなす．これは切断の座標が，固定した次数の
+一変数多項式の根の評価で，判別式の冪を掛けると局所有界に
+なることからも従う．有理型切断は底の余次元二を除き正則だから，
+一般の補助点では $D'$ は各中心成分に正の次数をもつ．
+ここで捩れ点が成分を推移的に動かすことを使った．
+全曲面族は滑らかなので $D'$ は Cartier で，成分上の次数は一定である．
+従って全てのファイバーで豊富であり，相対豊富である．
+
+平行移動は加法公式により双有理型であり，$\eta$ と補助変数の
+微分の外積を保つ．よって共通解消で両側の例外因子が一致し，
+余次元一で同型である．$D'$ を保つから，Hartogs 延長により
+全ての正倍の相対切断環に作用し，相対豊富性から同型となる．
+主束の持ち上げは補題~\ref{torsion} の証明で Stein な二円板を使えばよい．
+\eqref{coef} と $g$ の延長は各係数の Laurent 展開から同時に成り立つ．
+補題~\ref{quot} では一つの補助点で半径を選び，連続性で
+近くでも同じ評価を使える．
+\end{proof}
+
+\paragraph{接続を課した場合との違い}
+初めの三行で $I$ の基底を $\ell,i$ とし，
+$X$ は $I$ で $(1,\ii)$，$N$ で零，
+$Z$ は $I$ で $(0,1)$，$N$ で $t^{-1/n}A$，$A$ は非零定数固有ベクトルとする．
+これは周期条件を満たす．一方，$\beta(w)=1,\ d\beta=-\iota_w\Omega$
+となる正則一形式があれば，相対周期は $X+gZ$ でその微分は $Z\,dt$
+となる．$i$ で $g'=1$，$N$ で $g'-g/(nt)=1$ となり不可能である．
+ここで $\Omega$ と $w$ は指定したものを使った．
+
+\section{球面の積への適用と整数二次}\label{application}
+\begin{proof}[系~\ref{sphere} の証明]
+\cite[定理9.1，9.22，9.28--9.29]{eqClassification} より，
+代数的簡約は $C=\PP^1$ への正則写像である．階数二のときの
+六つの横断型，重複度，$n$，トーラス作用と正規化の条件，
+多重な場合の $h$ は同定理と証明から得られる．
+$[D]=0$ がメリディアンの原始性を与える．実際，台付き完全列で
+メリディアンに一を与える一次類がある．
+被約な三行では $H_1(D,\Z)$ が特異曲線の格子だから，
+$\Tor B_M=0$ であり，$h=|\det(1-M|_N)|$ となる．
+節点型では $h=4$ である．補題~\ref{proper} の商を作る議論は
+\eqref{node} の幅を使う直前までそのまま使える．
+正規化の一次ホモロジーの $H_1(D,\Z)$ での指数は二である
+\cite[定理9.29の証明]{eqClassification}．従って被覆中心の
+正規化の成分は二つであり，連結な複素流で割った $J$ の中心も
+二成分である．ゆえに $I_2$ となり $M^2|_N$ の幅が二，
+すなわち \eqref{node} である．
+
+$U$ を正則値の集合とし，$\pi_1(U)$ の余不変群を添字 $\pi_1$ で書く．
+$H_1(X,\Z)=H_2(X,\Z)=0$ より，$H_1(f^{-1}U,\Z)$ の基底は
+各正メリディアン $\mu_x$ である．底に射影すれば $m_x$ 倍の各周回が
+$H_1(U,\Z)$ を生成するから $m_x$ は対ごとに互いに素である．
+底はグラフに縮むので $B_{\pi_1}$ はこの射影の核であり，その生成元は
+\[
+                          k=\sum_x(L/m_x)\mu_x
+\]
+となる．$v(k)=1$ で符号を定める．各多重な値で
+$m_x$ を法として見れば \eqref{mer} を得る．
+$v(\Pi)=\Z$ で，$v(I)$ の指数は $h$ を割り，その素因子は $m_x$
+の素因子である．従って \eqref{mer} は $v(I)=\Z$ を与え，
+$I$ の像の位数が $m_x$ だから $[\lambda_x]$ を決める．
+\end{proof}
+
+
+\begin{proposition}\label{H2}
+$P^*=Y^*$ とし，局所境界での積を使う．トーラス束から
+\[
+ 0\longrightarrow(\textstyle\bigwedge^2 B)_M\longrightarrow H_2(P^*,\Z)
+       \xrightarrow{p} I\longrightarrow0
+\]
+がある．$A=\ker(H_2(P^*,\Z)\to H_2(Y,\Z))$ とすれば
+\[
+           p(A)=I,\qquad A\cap(\textstyle\bigwedge^2 B)_M
+             =\begin{cases}
+                \im(\lambda\wedge N)& D\text{ が滑らかな二重},\\
+                0&\text{その他}
+              \end{cases}
+\]
+である．$\lambda\in I$ は上の代表元でよい．
+\end{proposition}
+\begin{proof}
+特異曲線を除いても全空間の第二ホモロジーは変わらない．
+Thom 同型より $A$ は $\mu$ と台の滑らかな部分の閉路に沿う
+法円周束の積トーラスで生成される．境界の基本群は
+$B\rtimes_M\langle\delta\rangle$，境界は非球面的である．
+零切断とその上の $x_1=0$ を使って $\delta$ を選ぶと，
+\[
+                         \mu=(-\lambda)\delta^m
+\]
+である．実際，$s$ 上で零切断を一周するとき，
+\eqref{delta} を $m$ 回使った持ち上げから格子移動 $\lambda$ を
+除けば，縦座標も含めて原点に戻る道を得る．
+被約なら $\lambda=0$ とする．
+積 $\mu\times\gamma$ は中心化群 $Z(\mu)$ の元 $\gamma$ について
+定義され，そのアーベル化をさらに $\mu$ で割った群を経由する．
+これは $\Z\times Z(\mu)$ から境界の基本群への積写像による
+\cite[命題5.1の証明]{dtCone}．
+
+被約な三行では $Z(\mu)=I\times\langle\delta\rangle$ であり，
+$I$ との積は実トーラス作用で法円板を動かせば埋まる．
+その射影は $I$ に同型である．
+滑らかな台では境界全体が法円周束で，
+中心化群は全体である．積の射影は
+\[
+            B_M\oplus\Z\longrightarrow I,\qquad
+                    (a,j)\longmapsto m\pi a+j\lambda .
+\]
+実際，$\delta^m$ との積は $1+M+\cdots+M^{m-1}$，
+$\delta$ を第二因子とする積は $\lambda$ を与える．
+$m\Pi+\Z\lambda=I$ であり，自由商の核はメリディアン一つである．
+捩れ $N/(M-1)B$ の与える積は $-\lambda\wedge N$ である．
+$\delta^m$ と $N$ の元との積は，既に $N\rtimes\langle\delta\rangle$
+の二次ホモロジーで零となる．この二次は $\bigwedge^2 N=\Z$ で，
+積は有限群 $N/(M-1)N$ を経由するからである．
+
+節点型二重では
+\[
+  Z(\mu)=B^{M^2}\rtimes\langle\delta\rangle,\qquad
+  B^{M^2}=I+\Z u+\Z a,\qquad
+                 a=q+u/2,\quad q\in\Pi,\quad R(q)=u/2
+\]
+である．$Ma=a-u$ だからアーベル化で $u$ が消える．
+$\delta$ との積も $a$ との積も埋まる．実際，両者に対応する被覆変換は
+$J_0$ の零成分を保つ．その滑らかな部分の上で点と像を結び，
+法円周束に道を持ち上げればよい．周回数は $\mu$ で直せばそれぞれ
+一と零にでき，被覆の群への像も指定通りである．従って得られる
+中心化群の元との差は $B^{M^2}\cap N=\Z u$ に入る．
+射影は $I$ の元に対し二倍，$a$ には $2q$，$\delta$ には
+$\lambda$ である．$2q$ は $I/2I$ で $I\cap2\Pi$ の像を生成し，
+$\lambda$ はこれに入らない．よって全射である．アーベル化は
+$(I+\Z q)\oplus\Z\delta$ で，射影の核はやはり
+$-\lambda+2\delta$ だけである．
+\end{proof}
+
+\small
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}
