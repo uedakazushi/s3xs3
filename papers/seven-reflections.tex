@@ -1,0 +1,790 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{\par\addvspace{0.5\baselineskip}%
+  \noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\DeclareMathOperator{\Pic}{Pic}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\el}{\mathcal L}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\TT}{\operatorname{Tor}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\hH}{\mathfrak H}
+\newcommand{\Bext}{\mathcal B}
+\newcommand{\Eff}{\mathcal E}
+\newcommand{\N}{\mathbb Z_{\ge0}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ee}{\mathbf e}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\fr}{\mathfrak m}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\AutC}{\operatorname{Aut}_C}
+\newcommand{\AutZ}{\operatorname{Aut}_{\Z}}
+\newcommand{\AutH}{\operatorname{Aut}_{\#}}
+\newcommand{\db}{\bar\partial}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Def}{\operatorname{Def}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\sg}{\varepsilon}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\vphi}{\varphi}
+\newcommand{\disk}{\mathcal D}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\Sing}{\operatorname{Sing}}
+\newcommand{\Kc}{K_C}
+\newcommand{\vol}{\varpi}
+\newcommand{\Del}[1]{\cE_{#1}}
+\newcommand{\kt}{\mathbf k}
+\newcommand{\ea}{\mathbf a}
+\newcommand{\eb}{\mathbf b}
+\newcommand{\ec}{\mathbf c}
+\newcommand{\ed}{\mathbf d}
+\newcommand{\HHt}{\mathscr H}
+\newcommand{\Hil}{\mathcal H}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Op}{\mathcal T}
+\newcommand{\diskU}{\mathbb D}
+\newcommand{\xx}{\mathbf X}
+\newcommand{\yy}{\mathbf Y}
+\title{七つの特異値をもつ \texorpdfstring{$S^3\times S^3$}{S³×S³} の複素構造\\
+三角形と空間四辺形の反射による構成}
+\author{}
+\date{2026年12月30日\quad v1.0\quad 研究草稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+正則体積形式をもつ $S^3\times S^3$ で，
+代数的簡約の特異値が七つあり，全ファイバーが既約被約正規交叉である
+複素構造を無限個の変形同値類にわたって構成する．
+一般トーラスの一次ホモロジーに不変元はなく，全自己同型群は位数二，
+倉西局所環は双対数環である．構成には，円板上の正則写像で
+実部の境界が空間四辺形を，虚部の射影の境界が三角形を描くものを使う．
+異なる七点で反射の方向と平面が切り替わる．
+境界値問題を二つの積分条件とノルムが一未満の積分作用素に帰着し，
+一つの三角多項式による区間評価で無限系列を同時に扱う．
+\end{abstract}
+
+\section{七特異値の実現}\label{intro}
+連結コンパクト複素三次元多様体 $X$ で
+\begin{equation}\label{hyp}
+         X\simeq_{\mathrm{diff}} S^3\times S^3,\qquad
+         K_X\simeq\OO_X,\qquad a(X)>0
+\end{equation}
+とする．分類稿 \cite[定理9.1，9.22，系9.5]{eqClassification} により，
+代数的簡約は一般ファイバーが二次元トーラスである
+正則写像 $f:X\to\PP^1$ である．
+一般トーラスの一次ホモロジーに不変元をもつ場合には，
+全て被約なら六つの特異値が現れ，底は二つの双曲曲面に分かれる
+\cite[定理1.1--1.2]{abSix}．他方，七つの非自明な周回は
+数の上で最大の場合であり，このとき不変な一次サイクルはない．
+階数三の周期稿 \cite[定理1.1--1.5，系1.6]{rtThree} は，
+この場合の整数表現と周期の条件を与えたが，
+正則条件と実の符号条件を同時に満たす配置の存在を残した．
+
+\begin{theorem}\label{result}
+\eqref{hyp} を満たし，$f$ の特異値が七つで，全ファイバーが
+既約被約正規交叉であるものが無限個の変形同値類に存在する．
+ここで変形同値は途中に制約を課さない固有滑らかな正則族の有限鎖による．
+構成する各 $X$ で次が成り立つ．
+\begin{enumerate}
+\item 一次ホモロジーにおいても，不変一次コホモロジー類の核である
+階数三の格子においても，七つの局所周回はいずれも恒等との差が階数一で幅一の冪単変換である．
+七つの特異ファイバーは各々一本の楕円曲線で自己交叉する．
+\item $\Aut(X)\simeq\Z/2$ で，対合は底でも非自明である．
+双有理型自己写像も全て双正則である．
+\item $H^0(X,T_X)=0$ で，倉西局所環は
+$\C\{s\}/(s^2)$ である．各変形同値類には一つの双正則同型類しかない．
+\end{enumerate}
+\end{theorem}
+
+以下の定理~\ref{disk} は整数格子と独立な境界値問題である．
+定理~\ref{result} にはそのうち一つの合同類を用いる．
+存在証明の数値部分を第\ref{cert}節に分けた．
+その内容は四次の区分三角多項式に対する有限個の不等式で，
+\texttt{scripts/reflection\_bounds.py} による外向き丸めの計算を使う．
+特異値を指定して近似的な周期の図を描くだけでは，
+整数係数での拡大や実部と虚部の独立性は保証されない．
+
+\subsection{七つの反射}
+$\diskU$ を単位円板とし，境界の座標を $s\in\R/(2\pi\Z)$，
+円周の近くでの正則座標を $w=s+\ii y$，$z=\exp(\ii w)$ とする．
+従って $y$ は内側に増加する．
+$p=\pi/3$ とおき，平面を指定する三つの弧を
+\[
+ S_1=(-p,p),\qquad S_2=(p,\pi),\qquad S_3=(\pi,2\pi-p)
+\]
+とする．一方，$0<\alpha<p<\beta<\pi$ を選び，四つの弧
+\begin{equation}\label{arcs}
+ I_A=(\alpha,\beta),\quad I_B=(\beta,2\pi-\beta),\quad
+ I_C=(-\beta,-\alpha),\quad I_D=(-\alpha,\alpha)
+\end{equation}
+にそれぞれ $\R^3$ の列
+\begin{equation}\label{vectors}
+  \ea=\begin{pmatrix}2\\2\\1\end{pmatrix},\quad
+  \eb=\begin{pmatrix}-9\\2\\2\end{pmatrix},\quad
+  \ec=\begin{pmatrix}2\\1\\2\end{pmatrix},\quad
+  \ed=\begin{pmatrix}2\\-d\\-d\end{pmatrix}
+\end{equation}
+を対応させる．これを $\kt(s)$ と書く．$S_i$ 上で $n_i=e_i^\vee$ とすれば
+常に $n_i\kt(s)=2$ である．
+切り替え点は $p,\pi,-p$ と $\pm\alpha,\pm\beta$ の七つである．
+
+\begin{theorem}\label{disk}
+実数 $d\ge 2\cdot10^9$ に対し，$R=(d+2)/2$ とすると，
+\[
+           \frac{1}{R}<\alpha<\frac{20}{R},\qquad
+                       2<\beta<\frac{17}{8}
+\]
+と，閉円板で連続で内部で正則な写像
+$A=\xx+\ii\yy:\overline{\diskU}\to\C^3$ が存在し，次を満たす．
+\begin{enumerate}
+\item 開いた七つの弧で実解析的に
+\begin{equation}\label{boundary}
+               \xx_s=h(s)\kt(s),\qquad
+                      Y_i=n_i\yy=0\quad(s\in S_i)
+\end{equation}
+である．$h$ は偶関数で切り替え点以外では $h>0$，平均は一であり，
+$\pm\alpha,\pm\beta$ を越えて実解析的である．
+$p,\pi,-p$ では $h$ は $-\log|s-s_0|$ に正の係数を掛けたものと
+有界な項の和である．
+\item 底の反転 $z\mapsto\bar z$ と，$\R^3$ の第二，第三座標の
+交換 $P$ に対し $\yy(\bar z)=P\yy(z)$ とできる．
+境界の $[\yy]$ は三角形 $Y_i\ge0$ の周を一周し，
+内部の $[\yy]$ はその内部への実解析的微分同相である．
+\item 任意の正則座標 $s+\ii y$ で
+\begin{equation}\label{jac}
+                           \det(\yy,\yy_s,\yy_y)\ne0
+\end{equation}
+が内部と開いた弧で成り立つ．七点ではその対数項の係数は非零である．
+また $w=0$ で $A_w,A_{ww}$ は独立である．
+\end{enumerate}
+\end{theorem}
+
+
+\section{反射から複素構造を得る}\label{apply}
+\begin{proof}[定理~\ref{disk} から定理~\ref{result} を導く証明]
+\proofstep{アフィン表現}
+$\kt,n$ が一定の開いた弧で $\xx$ の一点を $x$ とする．
+\eqref{boundary} は $A$ の値が反正則な反射
+\begin{equation}\label{refl}
+   a\longmapsto x+(\kt n-I)\overline{a-x}
+\end{equation}
+で固定されることをいう．これは $x$ を同じ辺の他の点に替えても
+変わらない．Schwarz の反射により，七点を除いた射影直線上に
+$A$ を多価正則に延長できる．両側で円板の正則写像とその反射を使うので，
+周回は二つの反射の積で与えられ，平行移動は実である．
+隣り合う反射は $\xx$ の共通の端点を固定する．
+線形部分は周回の順序による逆転を除いて
+\begin{equation}\label{mon}
+          I+\kt(n'-n)\quad\text{または}\quad
+                  I+(\kt-\kt')n
+\end{equation}
+である．基点を内側にとれば，境界を順に一周する七つの積は一となる．
+
+平行移動の類は零ではない．実際，零なら全ての隣接積に
+共通する実固定点がある．この点を七つの反射で移した像は全て同じなので，
+中点は全反射で固定される．従って $\xx$ の四辺を含む直線が一点を通る．
+しかし隣り合う二辺は平行でなく，接続点は正の長さの辺で隔てられている．
+これは矛盾である．
+
+\proofstep{整数と端}
+$d\equiv3\bmod70$ の整数をとる．\eqref{vectors} の四列は全て原始的で，
+最初の三列の行列式は $35$，第一，第三，第四列では $4d+6$ であり，
+この二つは互いに素である．
+七つの像の生成元は
+\[
+       \ea,\eb,\ec,\quad
+       \ea-\eb,\ \eb-\ec,\ \ec-\ed,\ \ed-\ea
+\]
+であり，全て原始的である．共変ベクトルは前三つでは座標の差，
+後四つでは $n_2,n_3,n_1,n_1$ である．
+従って階数三の周期稿 \cite[第2節]{rtThree} の二つの整数生成条件を満たす．
+いずれの幅も一で，恒等な周回はない．
+
+各端の座標を $t$ とし，共通固定点を $x$，周回の差を $N$ とする．
+$A-x$ の対数枠での表示
+$(I-(\log t)/(2\pi\ii)N)(A-x)$ は一価である．
+$A$ は偏角を制限すれば有界だから，これは端まで正則で，
+中心値は $N$ で消える．従って $dA$ は標準延長において正則な一形式である．
+\eqref{jac} は反射後も保たれる．実際，虚部は $I-\kt n$ で移り，
+これは可逆である．行列式は，端で有界な項と
+$\log|t|$ に定数を掛けた項の和になる．
+詳しくは，$A-x$ の正則部分の定数項を $N$ が消すので，
+$A_t$ の先頭の対数項の方向は $N$ の像の実直線にあり，
+行列式に二乗項は出ない．偏角の変化による項は有界である．
+従って係数の検査は内側から開いた弧に沿って行えばよい．
+
+\proofstep{対合と剛性}
+これで \cite[系1.6]{rtThree} を適用できる．さらに
+$z\mapsto 1/z$ は七点と整数データを保つ．
+実際，円板で $s\mapsto-s$ の反転を行うと，二つの分割は保たれ，
+$\kt$ と $n$ はともに $P$ によって移る．境界での反射を合成すると
+底では $1/z$ となり，階数三の枠の変化は $P$ と $I-\kt n$ の積である．
+これは整数可逆であり，弧の選び方の差は周回である．
+あるいは \eqref{boundary} の微分から
+$A(\bar z)=-P\overline{A(z)}+\text{実定数}$ として，
+\eqref{refl} と合成してもよい．
+正則な固定点 $z=1$ で $A_w,A_{ww}$ が独立なので
+同じ系から $H^0(X,T_X)=0$ である．
+同稿定理1.1--1.2により各変形同値類は一つの同型類で，
+底を固定する群は自明，全自己同型群は上の対合で生成される．
+双有理型写像と倉西局所環は \cite[系10.7，定理10.8]{eqClassification}
+による．
+
+最後に $d$ をこの合同類で無限大に送れば $\alpha\to0$ である．
+$\pm\alpha$ に対応する二点は合流し，例えば $p,\pi$ に対応する
+二点はそれぞれ異なる極限をもつ．この四点の複比は
+$0,1,\infty$ の一つに近づくので，配置は射影変換と順序を除いても
+無限にある．\cite[定理1.1]{rtThree} から変形同値類の主張を得る．
+\end{proof}
+
+\begin{proposition}\label{integral}
+定理~\ref{result} の階数四の局所系には次の整数表示を使える．
+$S_1\cap I_A$ から始め，正の向きで次の弧に移るたびに，
+前の反射と後の反射の積をとる．
+\eqref{mon} の列と行を $q_j,l_j$ とすれば，
+階数四の周回は $I+(q_j,0)^{\mathsf t}(l_j,a_j)$ である．
+ただし $(q_j,0)^{\mathsf t}$ は $q_j$ の末尾に零を加えた列を表し，
+\begin{equation}\label{integers}
+          (a_1,\dots,a_7)=(13d+2,\ 4d+6,\ 0,\ 0,\ 9d+31,\ 35,\ 0)
+\end{equation}
+とする．
+\end{proposition}
+\begin{proof}
+順に $q_j$ は
+$\ea,\ea-\eb,\eb,\eb-\ec,\ec,\ec-\ed,\ed-\ea$ であり，
+最後の一列に関する積条件は
+\[
+  \sum_j A_1\cdots A_{j-1} q_j a_j=0,\qquad A_j=I+q_j l_j
+\]
+である．\eqref{integers} を代入して直ちに確認できる．
+$(l_j,a_j)$ の第六行から第七行を引き，また
+第二行と第三行の和から第四行を引くと，
+前三成分が零で末尾がそれぞれ $35,4d+6$ となる．
+従って行は双対格子を生成する．
+\cite[命題2.1]{rtThree} の一意性によりこの表示でよい．
+\end{proof}
+
+以下，定理~\ref{disk} を示す．
+\section{ヒルベルト変換と四つの質量}\label{equation}
+$\CT(t)=\cot(t/2)$ とする．円周のヒルベルト変換の符号を
+\[
+       \Hil h(s)=\operatorname{pv}\!\int_0^{2\pi}
+               \CT(s-t)h(t)\,\frac{dt}{2\pi}
+\]
+とする．これは Fourier 係数で $-\ii\sgn(n)$ を掛ける変換であり，
+$L^2$ で平均零の部分の等長写像である．この記述は三角多項式で
+核の積分を計算し，極限をとればよい．以下，偶関数，奇関数の
+$L^2$ ノルムにはいずれも $[0,\pi]$ 上の $dt/\pi$ を使う．
+密度 $h$ は平均一の偶関数とし，
+\[
+                 m_j=\int_{I_j}h(t)\,\frac{dt}{2\pi}
+                   \quad(j=A,B,C,D)
+\]
+を質量と呼ぶ．$m_A=m_C$ である．
+$\kt h$ が平均零となる条件は
+\begin{equation}\label{mass}
+     m_B=\frac{2}{11},\qquad
+           m_D=\frac{35}{44(R-1/4)} .
+\end{equation}
+実際，一行目は $2-11m_B$，二行目は $2-m_C-2R m_D$ であり，
+$m_C=(1-m_B-m_D)/2$ を代入すればよい．
+
+\begin{lemma}\label{hol}
+\eqref{mass} と
+\begin{equation}\label{flat}
+             \Hil(n_i\kt h)=0\quad\text{on } S_i
+\end{equation}
+が成り立てば，境界の実部の微分と虚部が \eqref{boundary} を満たす
+正則写像 $A$ が存在する．$\yy(\bar z)=P\yy(z)$ とできる．
+\end{lemma}
+\begin{proof}
+$\kt h+\ii\Hil(\kt h)$ は正の周波数だけをもち，角度についての
+原始関数をとれば Fourier 係数が絶対総和可能だから，
+閉円板まで連続な正則写像を得る．
+\eqref{flat} より各 $Y_i$ は $S_i$ で定数であり，加法定数で零にできる．
+この規格化で反転と座標交換による対称性が従う．
+開いた七つの弧での正則延長は，境界の実部が固定した直線に入り，
+虚部が固定した平面に入ることから \eqref{refl} による．
+\end{proof}
+
+
+\subsection{積分作用素}
+$g=\Hil h$ とおけば，$g$ は奇関数で $h=1-\Hil g$ である．
+$s\in[0,p]$ を第一行，$s\in[p,\pi]$ を第二行と呼び，
+端では片側の値を使う．以下の表示で引数が零の核は使わない．
+\begin{align}
+ G_1(s)&=\CT(s-\pi),& G_2(s)&=\CT(s),\label{G}\\
+ K_1(s,t)&=\tfrac{11}4
+       \bigl(\CT(s+t)+\CT(s-t)-2\CT(s-\pi)\bigr),\quad &\beta<t<\pi,
+       \label{k1}\\
+ K_2(s,t)&=\tfrac14\bigl(\CT(s+t)-\CT(s)\bigr),
+                    &0<t<\beta,\label{k2}\\
+ K_D(s,t)&=\tfrac R2\bigl(\CT(s+t)+\CT(s-t)-2\CT(s)\bigr),
+                    &0<t<\alpha .\label{kd}
+\end{align}
+奇関数への作用素 $\Op$ を偶関数 $h$ に対して
+\begin{equation}\label{operator}
+   (\Op h)(s)=
+   \begin{cases}
+       \displaystyle\int_\beta^\pi K_1(s,t)h(t)\,\frac{dt}{\pi},
+                                              &0<s<p,\\[5pt]
+       \displaystyle\int_\alpha^\beta K_2(s,t)h(t)\,\frac{dt}{\pi}
+                 +\int_0^\alpha K_D(s,t)h(t)\,\frac{dt}{\pi},
+                                              &p<s<\pi
+   \end{cases}
+\end{equation}
+で定める．$G$ も \eqref{G} から奇関数に延ばす．
+\begin{lemma}\label{operatorlemma}
+\eqref{mass} の下で \eqref{flat} は
+\begin{equation}\label{fix}
+                      g=G+\Op(1-\Hil g)
+\end{equation}
+と同値である．
+\end{lemma}
+\begin{proof}
+$S_1$ では $n_1\kt=2-11\,1_{I_B}$ より
+$g=\tfrac{11}2\Hil(1_{I_B}h)$ とすればよい．
+$\tfrac{11}2m_B=1$ を使って核から $\CT(s-\pi)$ を引く．
+$S_2$ では $n_2\kt=2-1_{I_C}-2R\,1_{I_D}$ であり，
+$\tfrac12 m_C+R m_D=1$ により $\CT(s)$ を引く．
+偶性で積分を正の側に移せば \eqref{operator} が得られる．
+第三の弧の条件は第二の弧の条件から従う．
+\end{proof}
+
+二つの核の引き算は，質量の条件を先に式に入れて作用素を小さくするための
+ものである．$\Op_\infty$ では \eqref{operator} の第二行を
+$\int_0^\beta K_2(s,t) h(t)\,dt/\pi$ に替える．
+$K_D$ に $R$ が掛かっていても，$\alpha=O(1/R)$ の範囲で
+$\Op_\infty$ は良い近似となる．
+
+\section{境界方程式の解}\label{solve}
+以下では
+\begin{equation}\label{rectangle}
+     R\ge10^9,\qquad 1/R\le\alpha\le20/R,\qquad
+             b_0=2\le\beta\le17/8=b_1
+\end{equation}
+を使う．行ごとの最大値はそれぞれの閉区間でとる．
+
+\subsection{同じ近似解での評価}
+区分三角多項式 $g_*$ を次で固定する．
+$S_1$ では $10^{-6}\sum_{n=1}^4 u_n\sin(ns)$，
+$S_2$ では $x=s-2p$ として
+$10^{-6}\sum_{n=0}^4(a_n\cos(nx)+b_n'\sin(nx))$ とし，
+残りを奇関数で決める．
+\[
+\begin{array}{c|rrrrr}
+ n&0&1&2&3&4\\\hline
+ u_n&0&-1391578&645037&-184581&25145\\
+ a_n&2290585&-2624188&1020926&-247974&28847\\
+ b_n'&0&-1970412&1073813&-337201&48744
+\end{array}
+\]
+$h_*=1-\Hil g_*$，
+$L(t)=\log|2\sin(t/2)|$，$E=\{p,\pi,5p\}$ とおく．
+
+\begin{lemma}[区間評価]\label{bounds}
+$\beta$ が \eqref{rectangle} の範囲にあるとき，以下が成立する．
+\begin{enumerate}
+\item $g_*$ の $E$ での跳び（右極限から左極限を引く）は全て $0.21$ より大きく，
+\begin{equation}\label{barrier}
+ h_*(t)-\frac{0.08}{\pi}\sum_{e\in E}|L(t-e)|>0.38\quad(t\notin E),
+ \qquad h_*(t)<1.1\quad(|t|\le2\cdot10^{-8}).
+\end{equation}
+\item $\Op_\infty$ の核とその $s$ 微分の $t$ に関する $L^2$ ノルムは，
+第一行ではそれぞれ $0.49,0.97$，第二行では $0.30,0.28$ 未満である．
+\item $U=G+\Op_\infty h_*-g_*$ とおくと
+\[
+        \|U\|_2<0.008,\qquad
+        \|U\|_\infty<0.022,\qquad \|U'\|_\infty<0.06 .
+\]
+\item $\int_{\beta}^{\pi} h_*\,dt/\pi-2/11$ は
+$\beta=b_0$ で $0.011$ より大きく，$\beta=b_1$ で $-0.011$ より小さい．
+\end{enumerate}
+\end{lemma}
+証明は第\ref{cert}節で行う．
+
+\begin{proposition}\label{solveprop}
+\eqref{rectangle} の各点で \eqref{fix} はただ一つの奇な $L^2$ 解 $g$ をもち，
+\begin{equation}\label{err}
+     \|g-g_*\|_2<0.012,\qquad \|g-g_*\|_\infty<0.03,\qquad
+                \|g'-g_*'\|_\infty<0.08
+\end{equation}
+である．$h=1-\Hil g$ は $E$ の外で $h>0.23$，
+$[0,2\cdot10^{-8}]$ では $h<2$ であり，
+\eqref{mass} を満たす長方形の内点が存在する．
+\end{proposition}
+\begin{proof}
+\proofstep{収束}
+$\Op_\infty$ の二行が互いに素な積分区間を使うので，
+補題~\ref{bounds} により
+\[
+    \|\Op_\infty\|_{2\to2}^2
+          \le\max\{0.49^2/3,\ 2\cdot0.30^2/3\}<0.29^2 .
+\]
+$0<t<\alpha$ での $K_D-K_2$ とその $s$ 微分は絶対値が
+$4\cdot10^{-6}$ 未満である．実際，$\CT(s\pm t)$ の
+一階，二階，三階微分を $2.5,5,17$ で抑え，
+対称な差に対して $t^2$ を使えば，
+それぞれ $(5R/2)t^2+2.5t/4$，$(17R/2)t^2+5t/4$ で抑えられる．
+従って $\|\Op\|_{2\to2}<0.30$ であり，等長性から
+\eqref{fix} は縮小写像による方程式である．
+
+$h_*$ は正で平均一だから \eqref{fix} の $g_*$ での残差は，
+$U$ と各行で微分を含めて $4\cdot10^{-6}$ 未満しか違わない．
+従って $\|g-g_*\|_2<(0.008+4\cdot10^{-6})/0.70<0.012$ である．
+もう一度 \eqref{fix} の右辺に戻して核とその微分の行ごとの
+$L^2$ 評価を使えば \eqref{err} の残りを得る．
+各行の解は積分核の正則性から閉区間まで実解析的であり，
+第一行は零の近くでも奇関数として実解析的である．
+
+\proofstep{符号}
+区分的に滑らかな $g$ には
+\begin{equation}\label{log}
+   \Hil g(t)=\frac1\pi\sum_{e\in E}[g]_e L(t-e)
+            +\frac1\pi\int_0^{2\pi}L(t-s)g'(s)\,ds
+\end{equation}
+が部分積分で成り立つ．$[g]_e$ は跳びで，$\|g-g_*\|_\infty$ の
+二倍の評価により全て正である．
+$\pi^{-1}\int_0^{2\pi}|L|\,ds\le\pi/\sqrt3$ である．
+実際，$L$ の Fourier 級数 $-\sum_{n\ge1}\cos(ns)/n$ から
+二乗平均は $\pi^2/12$ である．従って \eqref{barrier}，\eqref{err} より
+\[
+                    h>0.38-0.08\pi/\sqrt3>0.23
+\]
+を得る．零の近くの上界も \eqref{log} を差に適用すれば従う．
+また $\Hil g$ は各開区間で実解析的である．
+例えば $\CT(t-s)$ の特異項に対して $g(s)-g(t)$ を使えばよい．
+各端の近くでも $g$ の二つの解析的延長にこれを別々に使えば，
+$h$ は解析的な係数をもつ対数と解析的な項の和である．
+
+\proofstep{二つの質量}
+核は $\alpha,\beta$ に関し $L^2$ で連続である．
+縮小率は一様だから $g,h$ も $L^2$ で連続で，
+二つの質量も連続となる．
+$m_B=\int_\beta^\pi h\,dt/\pi$ に対する近似による誤差は
+$0.012\sqrt{(\pi-2)/\pi}<0.008$ なので，
+補題~\ref{bounds} の両端の符号が保たれる．
+$m_D=\int_0^\alpha h\,dt/\pi$ は $\alpha=1/R$ では
+$2/(\pi R)$ 以下，$\alpha=20/R$ では $4.6/(\pi R)$ 以上であり，
+\eqref{mass} の右辺を挟む．
+従って長方形において二条件は同時に満たせる．
+実際，$\alpha$ から第二の質量の過剰分を引き，
+$\beta$ に第一の質量の過剰分を加え，
+各座標を閉区間に戻す写像の不動点をとればよい．
+Brouwer の不動点定理と四辺の狭義の符号から従う．
+\end{proof}
+
+
+\section{虚部の射影と符号}\label{geometry}
+命題~\ref{solveprop} の解をとる．
+補題~\ref{operatorlemma}，\ref{hol} により写像 $A$ を得る．
+境界の射影が三角形の周を戻らずにたどることを証明する．
+ここでは正の密度と四つの方向の順序だけを使い，
+近似解の微分を使う必要がない．
+
+\subsection{二方向の正結合}
+$s\in S_i\cap I_j$ で $\kt_j=\kt(s)$ とし，
+$\Pi=I-\kt_j n_i/2$ とおく．
+$T_r$ を $I_r$ での $\CT(s-t)$ の $h(t)dt$ による平均とする
+$(r\ne j)$．
+$j$ の次，対角，前の弧の添字をそれぞれ $+,0,-$ と略記する．
+円周を正の向きに進むと $\CT(s-t)$ は $(s,s+2\pi)$ で増加するので
+\[
+                         T_+<T_0<T_- .
+\]
+$\yy_s=\Hil(\kt h)$ は $n_i$ で消え，$\Pi\kt_j=0$ であり，
+$\sum_r m_r\kt_r=0$ だから
+\begin{equation}\label{cone}
+     \yy_s=L_-\Pi\kt_- - L_+\Pi\kt_+,\qquad
+     L_-=m_-(T_--T_0)>0,\quad L_+=m_+(T_0-T_+)>0 .
+\end{equation}
+さらに各 $I_j$ の中で $L_-/L_+$ の微分は狭義に負である．
+実際，大きい方の核値 $c$ と小さい方の核値 $b$ に対し
+$(c-b)'/(c-b)=-(c+b)/2$ である．
+$T_--T_0$ では二つの核値の和が，
+$T_0-T_+$ でとり得るどの和よりも大きい．
+これは前，対角，次の三弧での値がこの順に大きいからである．
+差の二重積分を微分して正の重みで平均すれば
+$(\log L_-)'<(\log L_+)'$ を得る．
+この比較では $s$ を $I_j$ の内部に固定しており，微分は正当である．
+
+\subsection{三つの辺}
+\eqref{cone} の二つの列を次の表に示す．
+第一の辺では座標 $(Y_2,Y_3)$，
+第二の辺では $(Y_1,Y_3)$ を使う．第三の辺は対称性で決まる．
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+平面と弧& & $\Pi\kt_-$ & $-\Pi\kt_+$\\
+\midrule
+$S_1$&$I_C$ & $(13/2,11)$ & $(d+1,d+2)$\\
+     &$I_D$ & $(d+1,d+2)$ & $(-d-2,-d-1)$\\
+     &$I_A$ & $(-d-2,-d-1)$ & $(-11,-13/2)$\\
+$S_2$&$I_A$ & $(d+2,-d/2)$ & $(11,-1)$\\
+     &$I_B$ & $(11,-1)$ & $(-13/2,-1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+$S_2$ では $Y_3$ は狭義減少で，$\pi$ で零だから内部では正である．
+$Y_1$ は $I_A$ で狭義増加であり，$I_B$ でもそうであることを示す．
+$\pi$ の左での $\yy_s$ を $(a,0,-b)$ とすれば $b>0$ である．
+実際，$\pi$ は $I_B$ の内部で \eqref{cone} の二係数は
+片側の極限でもともに正である．
+右の微分は対称性から $(-a,b,0)$ で，その差は $\eb$ の倍である．
+最後の主張は $\yy_s=\Hil(\kt h)$ で $\eb\,g$ を引くと
+残りが $\pi$ を越えて解析的だからである．
+よって $a=9b/4>0$ であり，$L_-/L_+$ の狭義減少性から
+$S_2\cap I_B$ で $Y_1'>0$ を得る．
+従って $Y_1$ は $p$ の零から増加し，第二の辺は $[e_3]$ から
+$[e_1]$ へ向き，射影の微分も消えない．
+第三の辺は $[e_1]$ から $[e_2]$ へ向く．
+
+$S_1$ では $(Y_3-Y_2)'>0$ である．対称性により
+$s<0$ では $Y_3<Y_2$ である．
+$Y_3$ は $-p$ の零から $I_C$ で増加し，$I_D$ の前半でも増加する．
+実際，$s=0$ で対称性により $L_-=L_+$ で，
+その手前では $L_->L_+$ だからである．
+従ってこの半分では $Y_2,Y_3$ は内部で正であり，
+\[
+             Y_2 Y_3'-Y_3 Y_2'
+             =(Y_2-Y_3)Y_3'+Y_3(Y_3'-Y_2')>0 .
+\]
+残りの半分も対称性で同じ符号をもつ．
+これで第一の辺が $[e_2]$ から $[e_3]$ へ向くことも分かった．
+また $\yy_y=\xx_s=h\kt$ は各弧の平面に横断的なので，
+開いた七つの弧で \eqref{jac} が従う．
+
+\subsection{内部の行列式}
+各 $Y_i$ は非負の境界値をもつ調和関数であり，内部で正である．
+従って $\yy$ を座標和で割った写像は開三角形に入る．
+もし内部で射影の微分の階数が二未満なら，
+ある非零実線形形式 $\ell$ に対し $\ell(\yy)$ が
+その点で微分とともに零となる．
+この調和関数は恒等的に零ではなく，境界の射影上では
+三角形の内部を横切る直線を使ったので，相異なる二点だけで消える．
+従って正の弧と負の弧が一つずつある．
+一方，内部の臨界零点の近くでは正負の領域が交互に少なくとも四つ現れる．
+これは不可能である．実際，正の各成分は最大値原理により
+境界の正の弧に達し，弧の内側の近傍を通じて一成分につながる．
+負の成分も同様である．内部の臨界点の正の二つの扇形を正の領域内の
+単純弧で結び，端を臨界点に延ばすと Jordan 曲線となり，
+その内側にある負の扇形は境界に達しない．
+従って内部で \eqref{jac} が成立する．
+射影は開三角形への固有局所微分同相となり，単連結性から微分同相である．
+
+\subsection{七つの対数項と正則固定点}
+$p,\pi,-p$ では $\yy_y=h\kt$ の対数係数は非零である．
+$\yy_s$ の片側極限と頂点の位置ベクトルは独立である．
+これは第二の辺で $p$ の側では $Y_1'>0$，
+$\pi$ の側では $Y_3'<0$ が極限でも狭義であることと
+第一の辺での表から分かる．
+従って $\kt$ の横断性により行列式の対数係数は非零である．
+
+$\pm\alpha,\pm\beta$ では $h$ が正の実解析関数であるから，
+$\yy_s=\Hil(\kt h)$ の $-\log|s-s_0|$ の係数は
+\[
+               \frac{h(s_0)}{\pi}(\kt_{\text{前}}-\kt_{\text{後}})
+\]
+である．これは \eqref{log} の局所計算による．
+この列もそれぞれの平面で位置ベクトルと独立である．
+$\beta$ では $(11,-1)$，$-\alpha$ では $(d+1,d+2)$ で，
+後者の点で $0<Y_3<Y_2$ を使えばよい．他の二点は対称である．
+$\yy_y$ は両側でそれぞれこの平面に横断的なので，
+やはり行列式の対数係数は非零である．
+
+最後に $s=0$ では $h'=0$ であり，
+$\yy_{ss}\ne0$ である．実際，$I_D$ で \eqref{cone} の二列は独立で，
+$L_-/L_+$ の微分が狭義に負だからである．
+$A_{ww}=\ii\yy_{ss}$ は第一成分が零だが，
+$A_w$ の第一成分は $2h(0)>0$ である．従って両者は独立である．
+これで補題~\ref{bounds} を除いて定理~\ref{disk} が証明された．
+
+
+\section{有限区間による証明}\label{cert}
+\begin{proof}[補題~\ref{bounds} の証明]
+外向き丸めによる検算はリポジトリの直下で
+\begin{center}
+\texttt{python3 scripts/reflection\_bounds.py}
+\end{center}
+と実行する．Python 3.12，\texttt{python-flint} 0.9.0 の
+\texttt{arb}，\texttt{acb} を精度128ビットで用いた．
+以下に，検査する式と有限の検査から一様評価を得る手順を記す．
+
+\proofstep{近似密度の明示式}
+各弧 $[a,b]$ で $g_*(s)=\Rea\sum_{n=0}^4 c_n e^{\ii ns}$ とする．
+異なる弧での式をそれぞれ三角多項式として延長し，
+$e\in E$ の右の式から左の式を引いたものを $J_e(t)$ とおく．
+$v=e^{\ii t}$，$M_k(a,b)=\int_a^b e^{\ii ks}ds$ とする．
+\begin{align}
+ \Hil g_*(t)
+ &=\frac1\pi\sum_{e\in E} J_e(t)L(t-e)+\Rea Q(v),\label{formula}\\
+ Q(v)&=-\frac{\ii}{2\pi}\sum_{[a,b]}\sum_{n=1}^4 c_n
+     \sum_{j=0}^{n-1}\bigl(M_j(a,b) v^{n-j}
+                    +M_{j+1}(a,b)v^{n-1-j}\bigr).\notag
+\end{align}
+実際，弧ごとに $g_*(t)$ をその弧の式で一定項として引くと，
+定数の積分から対数が出る．残りには $u=e^{\ii s}$ に対し
+$\CT(t-s)=\ii(v+u)/(v-u)$ を使う．
+これがコードの \texttt{regular} と \texttt{hstar} である．
+
+\texttt{density} は $J_e(e)>0.21$ と，零の近くの上界を直接調べる．
+\eqref{barrier} の下界は $[0,p],[p,\pi]$ から始め，
+評価が確定しなければ二等分する．
+$2|\sin((t-e)/2)|<1$ かつ $J_e(t)>0.08$ の区間では，
+$-(J_e(t)-0.08)L(t-e)$ を下から抑えるために正弦の絶対値の上界を使う．
+従って端を含む区間でもその端以外について下界が得られる．
+二等分の結果，合計56区間で下界を確認した．
+
+\proofstep{積分の保証}
+$t$ に関する積分は
+\[
+          [0,p],\quad[p,b_0],\quad[b_0,b_1],\quad[b_1,\pi]
+\]
+のいくつかを使い，各々を16等分する．
+$p,\pi$ に接する小区間は，長さを $d_0$ として
+端からの距離が $[2^{-j-1}d_0,2^{-j}d_0]$ となる56区間
+$(0\le j<56)$ に替える．
+積分するのは $h_*$，$K_i h_*$，$(\partial_s K_i)h_*$，
+$K_i^2$，$(\partial_s K_i)^2$ である．
+それぞれの積分には各小区間で32点 Gauss--Legendre 則を使う．
+コードの \texttt{legendre\_p\_root} が与える節点と重みの区間も
+演算の誤差に含める．
+
+正規化した積分全体につき半径 $10^{-8}$ を加えれば十分である．
+次の通り粗い定数で確認できる．各小区間の半長を $r$ とし，
+その中点の半径 $2r$ の複素円板をとる．$2r<0.07$ で，
+対数の端点とその周期移動からの距離は $r$ 以上かつ $10^{-20}$ 以上である．
+$\log(\pm2\sin((t-e)/2))$ の符号を実軸上で正の引数になるよう選べば
+この円板で絶対値は $55$ 未満である．
+実際，符号つきの正弦は右半平面にあり，実部の下界には
+最も近い零点から実軸方向の距離の $2/\pi$ 倍を使える．
+各弧の実三角係数の絶対値の和は $10$ 未満であり，
+三角多項式の複素化では $e^{4\cdot0.07}<1.33$ を掛ければよい．
+\eqref{formula} から $|\Rea Q|$ の実軸上の式の正則延長は
+$8\cdot10\cdot1.33$ 以下，$|h_*|<2000$ が従う．
+積分核の余接は実軸上で極から $0.95$ 以上離れた引数を使うので，
+複素円板上でも $\CT$ とその一次微分はそれぞれ $3,5$ 以下である．
+従って全ての被積分関数について円板上 $10^7$ が上界になる．
+
+中点で63次まで Taylor 展開した余りは実区間で
+$2\cdot10^7\,2^{-64}$ 以下である．
+32点の重みが正で63次まで正確であることから，
+正規化した全積分での誤差は $4\cdot10^7\,2^{-64}$ 以下となる．
+ここで正確さは Legendre 多項式での除法と直交性，
+重みの正値性は各補間基底の二乗の積分による．
+省いた三つの先端は各長さ $10^{-18}$ 未満であり，
+端からの距離を $u$ として被積分関数は
+$10^5(1+|\log u|)$ で抑えられる．
+これは \eqref{formula} で一つの対数だけを残して同じ上界を使えば従う．
+両誤差の和は $10^{-8}$ 未満である．
+
+\proofstep{作用素の評価と質量}
+第一行には
+\begin{equation}\label{ksimple}
+    K_1(s,t)=-\frac{11}2\tan(s/2)
+                   \frac{1+\cos t}{\cos s-\cos t}
+\end{equation}
+を使う．これは $0\le s\le p$，$2\le t\le\pi$ で非正で，
+絶対値は $s$ の増加凸関数である．
+実際，$\tan(s/2)$ と $(\cos s-\cos t)^{-1}$ がともにそうである．
+従って核と一次微分の二乗積分は，$s=p,\beta=b_0$ で上から抑えられる．
+第二行では
+$-4 K_2=\CT(s)-\CT(s+t)>0$ $(t>0)$ が $s$ について凸である．
+$\CT'''<0$ より従う．
+従って核と一次微分の絶対値はいずれも $s=p,\pi$ での値の
+大きい方で抑えられる．二乗の和を $0<t<b_1$ で積分して評価した．
+\texttt{norms} がこの二行の上界と，(4) の両端の質量を検査する．
+同時に
+\begin{equation}\label{strip}
+               \int_{b_0}^{b_1}h_*(t)\,\frac{dt}{\pi}<0.023
+\end{equation}
+も検査する．
+
+\proofstep{残差の上界}
+各行で $s$ を刻み $\delta=p/192$ でとり，両端を含める．
+各格子点で $\beta=b_0,b_1$ の二つの $U,U'$ を計算する．
+\texttt{integrals} では \eqref{ksimple} と
+$\CT(s+t)=(\CT(s)\CT(t)-1)/(\CT(s)+\CT(t))$ を使っている．
+\texttt{residual} の検査により，これらの点で
+$|U|<0.0211$，$|U'|<0.049$，第二行ではさらに $|U'|<0.016$
+である．両方の核は非正で $h_*>0$ だから，途中の $\beta$ でも
+$U$ の値は両端の値の間に入る．第一行では微分についても同じである．
+第二行では $|\partial_s K_2|<0.5$ と \eqref{strip} により，
+途中の微分の上界を $0.016+0.5\cdot0.023$ とできる．
+
+各行で $|U'''|<900$ である．実際，$\CT$ の使う範囲で
+$|\CT'''|<17$，$h_*$ は正で全質量一，
+$g_*$ の三階微分は $4^3\cdot10$ 以下である．
+従って $U'$ の一次補間の誤差は $900\delta^2/8<0.004$ であり，
+$\|U'\|_\infty<0.06$ となる．
+各小区間で，両端の二つずつの $|U|$ の最大値に
+$0.06\delta/2$ を加えたものが一様上界となる．
+これは $0.022$ より小さく，その二乗に $\delta/\pi$ を掛けて
+足したものが $0.008^2$ より小さいこともコードの最後で確認する．
+以上で補題~\ref{bounds} と二つの主定理の証明を終える．
+\end{proof}
+
+\section{残る場合}
+本稿では七つの周回全てが階数三でも非自明で，大域場のない例を構成した．
+大域場があれば，\cite[定理1.1，1.4--1.5]{rtThree} の
+有界凸領域，実直線を張る二点および接次元の跳びの判定が使える．
+本稿の対称な構成では正則な固定点での二階微分が場の存在を妨げる．
+大域場のある七点型，とりわけ七点変形稿 \cite[定理1.1]{svSeven}
+の非被約な二次元の倉西空間の実現は別の問題である．
+
+\small
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}
