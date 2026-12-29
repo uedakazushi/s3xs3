@@ -1,6 +1,6 @@
 # $S^3\times S^3$ 上の正則体積形式と変形
 
-2026-12-30 / v1.33　[研究方針](research/PLAN.md)・[研究ノート](research/NOTES.md)・[作業指示](AGENTS.md)・[文献](papers/references.bib)
+2026-12-30 / v1.34　[研究方針](research/PLAN.md)・[研究ノート](research/NOTES.md)・[作業指示](AGENTS.md)・[文献](papers/references.bib)
 
 正則な標準束が自明な $M_1$ の双正則同型類と変形同値類を分類する。$M_1=S^3\times S^3$、$M_N=\#_N(S^3\times S^3)$ とする。問題 C は $M_1$ 上で標準束自明かつ $\partial\bar\partial$ 補題を満たす複素構造の存在問題である。 代数次元が正の既知の例は問題 C の解にはならない。構成稿の公表、正の代数次元の完全分類、代数次元零での存在問題を独立の課題として進める。
 
@@ -41,6 +41,8 @@
 **射と標準束の変形**　[射の変形稿 定理1.1–1.3・2.1、系5.1–5.3](papers/deforming-pencils.tex)。第二 Betti 数零のコンパクト複素三次元多様体で $K_X$ が自明、$a(X)>0$ なら、全ての小変形で標準束の自明性と代数次元一が保たれる。非被約な底では、体積形式、代数的簡約、非捩れ直線束の延長条件は一つの二乗零の方程式である。このような点を一つ含む滑らかな固有な族で底が被約既約なら、どの点も $\partial\bar\partial$ 補題を満たさない。研究草稿。
 
 **代数次元の最小性と変形の鎖**　[第一 Betti 数零の特殊化稿 定理1.1–1.4](papers/specialization.tex)。任意次元で $b_1=0$ の滑らかな固有族は、底が既約被約なら非常に一般の代数次元が全体の最小値になる。$h^1(\mathcal O)$ は変わってよい。円板上で中心を任意に許すときは、非可算個の点で階数 $k$ 以上の線形系の第一 Chern 類が全空間の解消から来れば、中心の全ての既約成分で代数次元は $k$ 以上。$b_2=0$ の三次元で標準束が自明かつ代数次元が正なら、どんな滑らかな変形の鎖でもこれらの性質が保たれ、問題 C の解には至らない。証明は研究草稿で、対数の無数の枝を同時に延ばす定理2.1は単独でも使える。
+
+**七特異値型の倉西環（条件付き）**　[七点変形稿 定理1.1・系1.2–1.3](papers/seven-cusps.tex)。$b_2=0$、標準束自明、$a>0$ の三次元で、被約正規交叉の七特異値を仮定する。大域場がある場合、分類稿命題10.20の $q=1$ でのみ倉西環が非被約になる。接触形式がなければ $\mathbf C\{s,t,y\}/(y(y+2s),s^2 y)$ で、射は全ての一次変形に延びるが二次で延びない変形がある。接触点では四変数四式で、射を延ばすイデアルは点に台をもつ部分を含む。大域場が延びるのは被約化までで、跳びの点では自己同型の単位成分が倉西接空間に忠実に作用する。証明は研究草稿。七特異値型の存在、特に跳びの実現は未決。
 
 **平行移動の成分群と固定楕円曲線**　[非連結な平行移動群の稿 定理1.1–1.2、系1.3、定理1.4](papers/disconnected-translations.tex)。標準束自明かつ $a>0$ の $M_1$ で $c=1$ なら、底を固定する群は $\mathbf C^*$ と位数1、2、3の巡回群の積で、三つとも全自己同型群として実現する。跡 $9r-1$（$r\ge1$）で三成分、跡10で二成分、跡14で二本の節点曲線をもつ二重と $A_2$ の五重を実現した。これで多重の局所型は全て大域例がある。有限位数の非恒等な平行移動の固定集合は空か楕円曲線一本。各素数位数で固定点をもつ部分群は高々二つで、対合で達成する。証明は研究草稿。整数行列と固定部分群、非対称な帯での Fourier 評価を検算した。
 
@@ -161,6 +163,7 @@ latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/specialization.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/abelian-fillings.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/cone-periods.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/disconnected-translations.tex"
+latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/seven-cusps.tex"
 ```
 
 PDF と SyncTeX は `build/` に出力する。VS Code はこのフォルダを単独で開き、LaTeX Workshop の既定レシピを使う。複数の課題を同時に動かすときは課題ごとに作業コピーを分ける。原稿の参照と引用が解決し、ログに欠字や組版エラーがないことを確認する。
@@ -230,6 +233,7 @@ python3 scripts/zero_dimension.py
 | [affine_e8.py](scripts/affine_e8.py) | 二重・三重稿 §§4,6,10。拡大 $E_8$ の部分図、巡回群での指標、メリディアンと基底、重複度の交換。Python 3.8 以上の標準ライブラリのみ |
 | [elliptic_fields.py](scripts/elliptic_fields.py) | 固定商稿 §6 の35例を島田・張の表2と小平型からの上界に照合。Python 3.8 以上の標準ライブラリのみ |
 | [elliptic_cm.py](scripts/elliptic_cm.py) | 分類稿定理 9.10・系 9.11 の小平型の整数列挙。Python 3.8 以上の標準ライブラリのみ |
+| [seven_cusps.py](scripts/seven_cusps.py) | 七点変形稿 §§2–3、6。外積の符号、四つの二次式、冪零元の積と消去。Python 3.8 以上と SymPy。七点型の実現の検証は含まない |
 | [disconnected_translations.py](scripts/disconnected_translations.py) | 非連結な平行移動群の稿 §§3–4、6。境界の共役、平行移動項の二つの符号、格子の捩れと消滅、固定部分群。Python 3.8 以上と SymPy |
 | [collar_bounds.py](scripts/collar_bounds.py) | 同稿 §5。跡10、14での面積の不等式、40項ずつの区間評価と尾部。Python と python-flint 0.9.0 |
 | [cone_periods.py](scripts/cone_periods.py) | 円錐面稿 §§9–11。跡3で多重のある場合の平方条件、一次・二次の Smith 標準形、射影、メリディアンとその軌道、横断性の定数。Python 3.8 以上と SymPy |

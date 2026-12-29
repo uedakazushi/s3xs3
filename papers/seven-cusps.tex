@@ -1,0 +1,893 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{\par\addvspace{0.5\baselineskip}%
+  \noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\DeclareMathOperator{\Pic}{Pic}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\el}{\mathcal L}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\TT}{\operatorname{Tor}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\hH}{\mathfrak H}
+\newcommand{\Bext}{\mathcal B}
+\newcommand{\Eff}{\mathcal E}
+\newcommand{\N}{\mathbb Z_{\ge0}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ee}{\mathbf e}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\fr}{\mathfrak m}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\AutC}{\operatorname{Aut}_C}
+\newcommand{\AutZ}{\operatorname{Aut}_{\Z}}
+\newcommand{\AutH}{\operatorname{Aut}_{\#}}
+\newcommand{\db}{\bar\partial}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Def}{\operatorname{Def}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\sg}{\varepsilon}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\vphi}{\varphi}
+\newcommand{\disk}{\mathcal D}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cRr}{\mathcal R}
+\newcommand{\Lie}{\mathcal L}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\HHh}{\mathcal H}
+\newcommand{\sq}{\mathfrak z}
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\Spp}{\operatorname{Spec}}
+\title{七本の臨界楕円曲線と三次元多様体の倉西環\\射の延長を妨げる二次の類}
+\author{}
+\date{2026年12月30日\quad v1.0\quad 研究草稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+第二 Betti 数が零で正則体積形式をもつコンパクト複素三次元多様体で，
+代数的簡約が七つの特異値をもち全ファイバーが被約正規交叉の場合を扱う．
+正則場のある場合に，接次元の跳びが起きる点を含めて倉西環を決定する．
+跳びの点では，被約化の二変数のうち一変数だけが冪零元の台を定める．
+接触形式がなければ，射は全ての一次変形に延びるが，
+二次で延びない変形があり，倉西環には三次の関係式が必要になる．
+接触形式のある点では，射の延長イデアルにその点だけに台をもつ部分がある．
+これらは七特異値型を仮定する結果で，その存在は仮定に含む．
+\end{abstract}
+
+\section{倉西環と射を保つ部分芽}\label{intro}
+
+$X$ は連結なコンパクト複素三次元多様体とし，
+\begin{equation}\label{hyp}
+ b_2(X)=0,\qquad K_X\simeq\OO_X,\qquad a(X)>0
+\end{equation}
+とする．代数的簡約は正則写像 $f:X\to C=\PP^1$ で，
+正則値上のファイバーは二次元トーラスである
+\cite[定理9.1，9.22]{eqClassification}．本稿ではさらに
+\begin{equation}\label{seven}
+ \text{$f$ の全ファイバーは被約正規交叉で，特異値は七つである}
+\end{equation}
+とする．ここで自己交叉を許す．各特異ファイバーは既約で，
+その特異軌跡は一本の滑らかな楕円曲線である．実際，局所周回の差の
+階数は各々一，従って一般ファイバーの一次コホモロジーの不変次元は一，
+一次ホモロジーの不変次元は零であり，既約性と二重曲線の記述が従う
+\cite[系9.5，補題10.2--10.3]{eqClassification}．
+$Z\subset X$ を七本の臨界楕円曲線の和とし，
+\[
+ D=f^*T_C,\qquad
+ W=\ker\left(H^1(X,D)\to H^1(Z,D|_Z)\right),\quad q=\dim W
+\]
+とおく．$R$ を $X$ の倉西局所環，$\sq\subset R$ を
+$f$ を延ばせる最大の閉部分芽の定義イデアルとする．
+\cite[定理1.1，1.3]{rdPencils} により $\sq$ は単項で
+$\sq^2=0$，体積形式を延ばせる部分芽も同じイデアルで決まる．
+
+$h^0(T_X)=0$ の場合は \cite[定理10.8]{eqClassification} が
+$R=\C\{z\}/(z^2)$，$\sq=(z)$ を与える．
+残りの仮定を
+\begin{equation}\label{field}
+        h^0(T_X)=1,\qquad \epsilon=h^0(\Omega_X^1)
+\end{equation}
+と書く．このとき $q,\epsilon$ はそれぞれ零か一で，
+$\epsilon=1$ は正則接触形式の存在と同値である．
+\cite[定理10.16，10.17，命題10.20]{eqClassification} は
+\[
+                   h^1(T_X)=2+q+\epsilon q
+\]
+を与え，$q=1$ の条件を双対の周期の原始関数で表す．
+
+\begin{theorem}\label{main}
+\eqref{hyp}--\eqref{field} の下で $q=0$ なら $R=\C\{s,t\}$，
+$\sq=0$ である．$q=1$ なら次の通りである．
+\begin{enumerate}
+\item 接触形式があるとき
+\begin{equation}\label{four}
+     R\simeq
+     \C\{s,t,y,z\}/\bigl(z^2,\ (y+s)z,\ y^2-tz,\ y(y+2s)\bigr),
+                         \qquad\sq=(z).
+\end{equation}
+\item 接触形式がないとき
+\begin{equation}\label{three}
+     R\simeq\C\{s,t,y\}/\bigl(y(y+2s),\ s^2y\bigr),
+                         \qquad\sq=(y^2).
+\end{equation}
+\end{enumerate}
+いずれの場合も $q=1$ であれば，$R/\sq$ は
+$\C\{s,t,y\}/(y^2,sy)$ である．被約化は滑らかな二次元で，
+その中で $s=0$ は $q=1$ となる曲線である．
+\end{theorem}
+
+\begin{corollary}\label{nil}
+$q=1$ のとき冪零根基は二乗が零でなく，三乗が零である．
+$\epsilon=1$ なら $\sq$ の中に閉点に台をもつ長さ一の部分加群がある．
+特に $\epsilon=0$ なら，$f$ が全ての一次変形に延び，
+$\C[e]/(e^3)$ 上で $f$ が延びない変形がある．
+この変形の一次部分は零でない．
+\end{corollary}
+\begin{proof}
+\eqref{three} の環は $\C\{s,t\}$ と
+$\C\{s,t\}/(s^2)$ の直和に後者の生成元を $y$ として積を入れたものである．
+$y^2=-2sy\ne0,\ y^3=0$ である．$s=e,\ y=-2e,\ t=0$ とすればよい．
+\eqref{four} では $s^2z=0$（$sy=-tz/2$ に $z$ を掛ける），
+$y^3=-stz$ である．また $sy=-tz/2$ に $y$ を掛けると
+$stz=stz/2$ なので $stz=0$，従って根基の三乗は零である．
+$t$ を可逆にすると $z=y^2/t$ で，残りの関係は
+$y(y+2s)=s^2y=0$ と同値である．従って $y^2$ はそこで消えない．
+一方 $sz$ は極大イデアルで消える．これが非零であることは，
+四つの二次関係の一次結合に $sz$ が入らないことから従う．
+\end{proof}
+\begin{corollary}\label{extends}
+\eqref{hyp}--\eqref{field} の下で，任意の複素解析的な芽の上の変形に
+非零の大域場が延びるための必要十分条件は，倉西芽への分類写像が
+被約化を経由することである．
+$q=1$ なら自己同型群の単位成分は $\C$ であり，
+倉西接空間に忠実に作用する．非自明な Jordan ブロックは
+$\epsilon=1,0$ の順に大きさ三，二のもの一つである．
+\end{corollary}
+この系は最後に示す．
+
+\paragraph{問題と証明の概要}
+\cite[系10.18]{eqClassification} は不変一次サイクルのある六特異値型で，
+接触形式のある曲線に沿ってのみ冪零元が残ることを示した．
+七特異値型では，接触形式と独立に，特異値を動かす一次方向が
+現れることが障害である．本稿では存在を仮定する型の中で，この一次方向と
+射を延ばせない方向の高次での関係を求める．七特異値型や $q=1$ の例を
+構成するものではない．
+
+第\ref{pairing}節では接触平面の一次コホモロジーの上で，
+Reeb 場の作用が長さ三の Jordan 鎖を与えることを示す．
+第\ref{quadratic}節でこの作用と積から四つの二次式を得る．
+\cite[補題2.4の証明]{trResolved} の二重交換子を，
+ここでは $\partial:H^{1,1}\to H^{2,1}$ の項を残して使う．
+第\ref{transfer}節では正則値上の局所比較によって
+接触形式のない点の二次式を決定する．
+第\ref{relative}節で相対的な $W$ の方程式を $\sq$ 係数で用いる．
+この段階で，二次の括弧だけからは見えない三次の関係を得る．
+最後に第\ref{ring}節で収束冪級数の座標を直す．
+
+\section{接触平面と一次コホモロジー}\label{pairing}
+
+\subsection{滑らかな二変数族}
+以後 $q=1$ とする．$q=0$ の結論は既に引用した接次元と
+\cite[定理10.8]{eqClassification} の二変数族による．
+$\OO=\OO_X$ と略記する．$\xi$ を
+$f^*\OO_C(m)$ の対数が定める $H^1(\OO)$ の生成元とする．ここで
+$m>0$ は第一 Chern 類が整数係数で零となるようにとる．
+$\Omega$ を体積形式，$w$ を消えない大域場とし，
+$\rho=\iota_w\Omega$ とする．
+\cite[定理9.24，10.16，系10.18の証明]{eqClassification}
+の次の構成を使う．
+
+$J=\cI_Z D$ とおくと
+\begin{equation}\label{twoSeq}
+ 0\to\cN=\OO w\oplus D^{-1}\to T_X\xrightarrow{df}J\to0,
+              \qquad 0\to J\to D\to D|_Z\to0 .
+\end{equation}
+$D^{-1}$ に値をとる平行移動場により，底上の
+$H^1(C,K_C)=\C$ のコサイクルで貼り替えると，一直線の族を得る．
+その原点だけで接触形式があり，そこで
+\[
+                   \eta(w)=1,\qquad d\eta=\rho,\qquad
+                           \Omega=\eta\wedge d\eta
+\]
+と規格化する．各点の近くでこれに独立な変数をとれる．
+その一次方向は $w\smile\xi$ で，平行移動の貼り替えの方向を加えてもよい．
+実際，$\xi$ の加法主束上で加法方向と $w$ の定数倍の和の流れで割ると，
+$f$ と $\Omega$ を保ち，周期 $b$ を
+\begin{equation}\label{bshift}
+             b_\sigma=b+\sigma v
+\end{equation}
+に移す．$b$ は $\eta$ のトーラス上の周期であり，$v$ は
+一次実コホモロジーの不変部分の生成元である．
+ここでは変数を定数倍している．接触形式のない点でも，
+底座標の近傍ごとに $\eta$ があり，差は底の一形式だから同じ $b$ がある．
+これら二つの変形は合わせて滑らかな二変数族をなし，
+特異値を動かさず，$w$ は族に延びる．
+
+$q=1$ の条件は \eqref{bshift} の $\sigma=0$ に限る．
+この事実の一次での強さを使う．
+\begin{lemma}\label{slope}
+$\sigma^2=0$ とし，この一次族で $D,Z$ を相対的にとる．
+$W$ の生成元は，相対的な $H^1(D)$ で $Z$ への制限が零となる
+元には延びない．貼り替えの方向には一定に延びる．
+\end{lemma}
+\begin{proof}
+\cite[命題10.20，特に構造層の順像との比較]{eqClassification} の
+周期による表示を使う．$V$ を一般ファイバーの一次実コホモロジーの局所系とし，
+$\cE_V$ を冪単標準延長，$F_\sigma\subset\cE_V$ を
+$b_\sigma$ と $\nabla b_\sigma$ の係数で張られる束とする．
+$\nabla$ は平坦接続である．ここでは特異値も局所系も固定されている．
+$\cE_V/F_\sigma\simeq R^1 f_*\OO$ であり，端での楕円曲線への
+制限は，周回差の像の生成元 $n_i$ の像を核とする．
+これらは滑らかな二変数族での束の写像である．実際，局所不変周期による写像は
+底変数と変形変数に関し正則で，端でも生成することは中心で確かめればよい．
+標準延長の対数項を引いた周期の延長も，固定した小円上で Laurent 係数を
+とれば各パラメータでの可除性から同時に従う．
+従って双対の記述も一次まで成り立つ．すなわち $W$ の延長は
+$\cE_V^\vee$ の大域切断で，
+$F_\sigma$ を消し，各端で $n_i$ を消すものに対応する．
+ここで $\det R^1 f_*\OO=K_C$ による階数二の双対を用いた．
+
+最後の条件は共変微分が留数をもたないことである．
+$H^0(K_C\otimes\cE_V^\vee)$ は一次元で
+$\lambda=v\wedge b\wedge\nabla b$ が生成し，これは $\sigma$ によらない．
+大域平坦双対切断は零で，$\nabla a=\lambda$ となる大域切断 $a$ が一意にある．
+従って延長は $a$ の単元倍である．
+同命題により $a(b)=0$ かつ $a(v)\ne0$ であるから，
+$a(b_\sigma)=\sigma a(v)$ が一次の障害を与える．
+貼り替えではこれらの周期は全て変わらない．
+\end{proof}
+\subsection{場で割った接束}
+$E=T_X/\OO w$ とする．$\rho$ によって $E\simeq E^\vee$ であり
+\[
+                  0\to D^{-1}\to E\to J\to0 .
+\]
+$H^1(J)$ の中で $H^1(D)$ への写像の核を
+$U_0=H^0(D|_Z)/H^0(D)$ とする．これは特異値の動きの空間である．
+\begin{lemma}\label{H}
+$\dim H^1(E)=3$ である．$H^1(E)$ の基底 $T,Y,Z_1$ を
+次のようにとれる．
+\begin{enumerate}
+\item $T$ は $H^1(C,K_C)\simeq H^1(D^{-1})$ から来る．
+\item $Y$ は $H^1(J)$ で $U_0$ に非零に写る．
+\item $Z_1$ は $H^1(D)$ で $W$ の生成元に写る．
+\end{enumerate}
+接触点では $H^1(T_X)=\C S\oplus H^1(E)$，$S=\xi w$ であり，
+$H^1(E)$ の持ち上げに $\ker\eta$ を使う．それ以外の点で
+$H^1(T_X)$ は $S$ と $T,Y$ の持ち上げで張られる．
+\end{lemma}
+\begin{proof}
+$H^1(D)$ は四次元，$U_0$ も四次元である．
+\cite[定理10.17の証明，二重曲線での評価]{eqClassification} から
+$H^1(J)\to H^2(D^{-1})$ は $U_0$ を $W^\perp$ に写し，その像を尽くす．
+$H^1(J)$ 全体の像も同じである．実際，$E$ の行列式の自明化により，
+$x\in H^1(J)$ の連結像と $H^1(D)$ での像 $\bar x$ の対は零である．
+これは $E$ 値の持ち上げの行列式をとる同定理の証明であり，
+$T_X$ から $E$ を分裂させることはこの計算には不要である．
+$\bar x\ne0$ なら $W$ を張るので結論を得る．
+$H^0(J)=0$ と $h^1(D^{-1})=1$ から基底が得られる．
+また $H^0(E)=0$ だから $H^1(\OO)w$ は $H^1(T_X)$ に単射する．
+$df$ の階数は $\epsilon$ なので最後の主張が従う．
+\end{proof}
+
+\subsection{対称形式と Reeb 場}
+$(0,1)$ 形式を左から掛ける規約で，多重ベクトルとの縮約を
+次数零の導分 $i_A$ で表す
+\cite[第2節]{trResolved}．
+$A\in H^1(E)$ について $\theta_A=i_A\rho$ と書く．
+局所的に $T_X$ に持ち上げてよく，$\theta_A$ は $w$ を消す．
+$\partial\xi$ を底の $H^1(K_C)$ の元として引き戻し，
+\begin{equation}\label{thetaT}
+          \theta_T=\partial\xi \quad\text{in } H^1(E^\vee)
+\end{equation}
+と $T$ の倍率を選ぶ．実際，$\xi$ は引き戻した束の対数であり，
+$D^{-1}\to E^\vee$ は $\rho$ で同定すると $D^{-1}\to E$ の定数倍である．
+$\theta_T$ の $\Omega_X^1$ での像は接触点の外では零になる．
+
+$H^1(E)$ 上に対称形式
+\begin{equation}\label{Q}
+             Q(A,B)=\int_X \xi\wedge i_A i_B\rho\wedge\Omega
+\end{equation}
+を定める．$\xi$ には滑らかな代表を使う．
+\begin{lemma}\label{chain}
+接触点で $w$ の Lie 微分が $H^1(E)$ に誘導する作用を $N$ とすると，
+$Y,Z_1$ を調整して
+\begin{equation}\label{Jordan}
+ \begin{gathered}
+     NT=0,\qquad NY=m_0 T,\qquad NZ_1=n_0 Y,\\
+   Q=\begin{pmatrix}0&0&b_0\\0&k_0&0\\b_0&0&0\end{pmatrix},
+            \qquad m_0 b_0=-n_0 k_0\ne0 .
+ \end{gathered}
+\end{equation}
+$Z_1$ はさらに以下の $D_\Omega(Z_1)=1$ と規格化できる．
+\end{lemma}
+
+$H^{p,q}=H^q(X,\Omega_X^p)$ と書く．
+$\alpha_A=i_A\Omega$ で $H^1(T_X)$ を $H^{2,1}$ と同一視し，
+\[
+   \partial\alpha_A=\Omega\wedge D_\Omega(A)\xi,\qquad
+   \alpha_{B(\theta)}=\partial\theta\quad(\theta\in H^{1,1})
+\]
+によって $D_\Omega:H^1(T_X)\to\C$ と
+$B:H^{1,1}\to H^1(T_X)$ を定める．最初の等式はコホモロジーである．
+\begin{proof}[補題~\ref{chain} の証明]
+\cite[定理10.17の証明の末尾]{eqClassification} により
+$D_\Omega$ の核は $S,T,Y$ の張る空間であり，
+$Q(T,Z_1)\ne0$ である．後者は
+$Z_1\lrcorner\partial\xi\ne0$ と Serre 双対性から従う．
+同じ対で $Q(T,T)=Q(T,Y)=0$ である．
+実際，$\partial\xi$ は底から来て，$T,Y$ の $H^1(D)$ での像は零である．
+
+$\ker B=\C\partial\xi$ である．Frölicher スペクトル系列で
+$(1,1)$ に二頁以後の入射はなく，出射の可能な $(3,0)$ は
+$\Omega$ で張られ，$\int\Omega\wedge\bar\Omega\ne0$ から生き残る．
+$b_2=0$ なので主張を得る．接触点では
+$\theta_0=\eta\wedge\xi$ と $\theta_T,\theta_Y,\theta_{Z_1}$ が
+$H^{1,1}$ の基底である．直接計算で
+\begin{equation}\label{B}
+       B(\theta_0)=S-T,\qquad
+       B(\theta_A)=-D_\Omega(A) S+N A\quad(A\in H^1(E)).
+\end{equation}
+実際，$\alpha_A=\eta\wedge\theta_A$ であり，
+$\rho\wedge\theta_A=0$ だから
+$\partial\alpha_A=-\eta\wedge\partial\theta_A$ である．
+これで $S$ 成分が決まる．$w$ を入れると
+$\iota_w\partial\theta_A=\Lie_w\theta_A=\theta_{NA}$，
+$\iota_w\alpha_A=\theta_A$ だから残りも得られる．
+
+$N$ は $T$ を消す．$U_0$ 上でも作用は自明である．
+実際，$w$ の流れは底を保ち，各臨界曲線上の定数に自明に作用する．
+同様に $H^1(D)$ の $W$ 上も自明で，正則値上の平行移動によって
+$R^1f_*\OO$ に恒等だからである．
+従って $NY=m_0 T$，$NZ_1\in\langle T,Y\rangle$ である．
+$\theta_Y\notin\ker B$ と \eqref{B} から $m_0\ne0$ となる．
+一方，流れは $\rho,\Omega,\xi$ を保つので $N$ は $Q$ に関し歪対称である．
+$Y,Z_1$ の対から $m_0 b_0+n_0 k_0=0$ を得る．
+ここで $b_0=Q(T,Z_1)$，$k_0=Q(Y,Y)$，$n_0$ は $NZ_1$ の $Y$ 係数である．
+従って $k_0,n_0\ne0$ である．
+$Z_1$ を $D_\Omega(Z_1)=1$ とし，$Y,T$ の倍数を順に加えて
+$Q(Y,Z_1)=Q(Z_1,Z_1)=0$ とする．歪対称性により
+$NZ_1$ の $T$ 係数も零となる．
+\end{proof}
+\section{二重交換子と四つの二次式}\label{quadratic}
+
+\subsection{三重積}
+三次形式と双線形形式を
+\[
+    \mathcal Y(A,B,C')=\int_X i_A i_B i_{C'}\Omega\wedge\Omega,\qquad
+    P(A,\theta)=\int_X\alpha_A\wedge\xi\wedge\theta
+\]
+で定める．三次形式の引数は $H^1(T_X)$ にある．
+$\theta=\theta_B$ のとき $P(A,\theta_B)=Q(\bar A,B)$ である．
+ここで $\bar A$ は $E$ での像で，共役を表さない．実際，
+$i_A(\Omega\wedge\theta_B)=0$ を展開して得られる．
+また $\mathcal Y(S,A,B)=Q(\bar A,\bar B)$ である．
+
+\begin{lemma}\label{primary}
+倉西方程式の二次部分の張る空間は，
+$H^1(T_X)$ の変数 $\mu$ に対し
+\begin{equation}\label{bracket}
+   \mathcal Y(\mu,\mu,B(\theta))+2D_\Omega(\mu)P(\mu,\theta),
+                                   \qquad\theta\in H^{1,1}
+\end{equation}
+で与えられる．方程式の生成元の個数は $h^2(T_X)$ 以下である．
+\end{lemma}
+\begin{proof}
+倉西法の二次部分は $[\mu,\mu]/2$ である．ここで用いるのは次の
+標準的な構成である（\cite[定理IV.36]{zdMan} の冪零底での記述も参照）．形式的には $\db$ 複体を像，コホモロジーの代表，
+像への同型な補空間の三つに分け，座標変更で一次コチェインの像成分を
+消しておく．Maurer--Cartan 方程式の二次コチェインの像成分を
+各次数で一次コチェインの補空間を使って解く．残るコホモロジー成分が
+方程式であり，それが消えれば残差の $\db$ は残差と一次以上の項の
+括弧だから次数ごとの帰納法で残差全体が消える．
+この方法で小拡大ごとの持ち上げ性もある．すなわち，下で指定された
+座標変更を持ち上げ，核を係数とする座標変更で再び像成分を消す．
+接写像が同型なので，半普遍芽 \cite{GrauertDef} の完備化と接写像を
+固定して同型であり，生成元の上界と二次部分は収束環でも同じである．
+
+二重交換子の計算
+\cite[補題2.4の証明]{trResolved} により
+\[
+ \pm i_{[\mu,\mu]}\Omega
+        =\partial i_\mu^2\Omega-2i_\mu\partial i_\mu\Omega .
+\]
+第一項に $\theta$ を掛けて積分すると，
+$i_\mu^2\Omega$ は全次数三だから
+$\int i_\mu^2\Omega\wedge\partial\theta$ となる．さらに
+$i_{B(\theta)}(i_\mu^2\Omega\wedge\Omega)=0$ より
+$-\mathcal Y(\mu,\mu,B(\theta))$ である．
+第二項の積分は $-2D_\Omega(\mu)P(\mu,\theta)$ である．
+Serre 双対性により主張を得る．
+\end{proof}
+
+\subsection{接触点での計算}
+$S,T,Y,Z_1$ の係数を順に $x,u,y,z$ と書く．
+接触平面は階数二なので，$\mathcal Y$ は引数が全てその平面から
+来れば零となる．$P(\mu,\theta_0)=0$ も明らかである．
+補題~\ref{chain} と式 \eqref{B} により
+\eqref{bracket} の二次式は次の表になる．
+\begin{equation}\label{raw}
+\begin{array}{c|l}
+     \theta&\text{二次式}\\\hline
+     \theta_T & 2b_0 z^2\\
+     \theta_Y & 2m_0 b_0 xz+2k_0 yz\\
+     \theta_0 &k_0 y^2+2b_0(u-x)z\\
+     \theta_{Z_1}&-k_0 y^2+2n_0 k_0 xy
+\end{array}
+\end{equation}
+最終行では $-2b_0uz$ と $2b_0uz$ が消し合う．
+従って
+\begin{equation}\label{basis}
+                  s=-n_0 x,\qquad t=-2b_0(u-x)/k_0
+\end{equation}
+とすると \eqref{four} の四式になる．
+これは二次部分としての計算である．
+$h^2(T_X)=h^{1,1}=4$ で四式は独立だから，それぞれを先頭に
+もつ式を選べば全ての方程式を生成する．
+
+\subsection{射を保つ関係}
+$\sq=(z)$ としてよい．実際，$\sq$ の生成元の一次部分は
+$D_\Omega$ の非零定数倍である．
+前述の二変数族を $y=z=0$，その中の貼り替えの直線を $s=0$ とする．
+これらは接空間で指定した部分空間をもち，半普遍性による
+分類写像は一次で単射であるから，収束座標をとれる．
+\begin{lemma}\label{volcontact}
+接触点で $R/\sq=\C\{s,t,y\}/(y^2,sy)$ である．
+\end{lemma}
+\begin{proof}
+$z=0$ でのイデアルは $(y)$ に入り，二次項は $y^2,sy$ を含む．
+さらに $t$ 軸に沿って $Y$ 方向の一次変形を，射を保って延ばせる．
+この点を確認する．$Y$ は原点で射を保ち，貼り替えは一つの正則値を
+囲む円環上の相対場 $r$ の流れで書ける．実際，二つの円板を重なりが
+その円環となるようにとれば，底の $H^1(K_C)$ をそこで表せる．
+$Y$ の一次変形で円環上の $r$ は相対場に延びる．
+各トーラス上では平行移動場が任意の一次変形に延びるからである．
+実際，トーラスでは定数係数の $(0,1)$ 形式に値をとる定数ベクトルで
+全ての一次類が表され，その貼り替えで平行移動場は不変である．
+従って底の開集合上の持ち上げの障害は各点で零である．
+厳密には穿孔のない正則値上で $R^1f_*\mathcal N$ が
+局所自由で基底変換と可換だから，局所で持ち上がり，
+円環は Stein なので全体で持ち上がる．
+この持ち上げの流れで貼れば，射を保つ変形が
+$\C\{t,e\}/(e^2)$ 上で得られる．時間の変数を小さくとり，
+閉部分円環に縮めてよい．
+
+半普遍性により $e=0$ で指定した $t$ 軸への分類写像を保って
+この変形の分類写像を形式的に選べる．実際，$t$ の各有限次で，
+一つ前の次数の同一視同士の差は中心上恒等な自己同型である．
+$t$ 軸に沿って延びた $w$ の流れを $t$ の各冪の係数に順に
+用いれば，その差を持ち上げて同一視を合わせられる．
+従って \cite[系10.18の証明]{eqClassification} と同様に，
+$t$ 軸と一つ前の次数の和から小拡大の持ち上げ性を使える．
+$z$ は零に，$y$ は $e$ の単元倍に移る．
+ゆえに $z=0$ での方程式を $y$ で割ったものは全て $t$ 軸で消える．
+
+以上より $z=0$ でのイデアルは $(y^2,sy)$ に含まれ，
+二次部分に中山の補題を使えば等しい．
+\end{proof}
+\section{貼り替えと二次式の比較}\label{transfer}
+
+以下，接触点を原点とする貼り替えの直線の任意の点を考える．
+この節では $S,T,Y,Z_1$ の文字を原点と同じ役割の元にも用いる．
+$T$ は \eqref{thetaT} により固定する．
+
+\subsection{射を保つ変形の移動}
+\begin{lemma}\label{translate}
+貼り替えの直線上の各点で，局所 Artin 底上の射を保つ変形を
+他の任意の点へ移せる．これは底の特異値の動きと各円板上での
+射の変形を保つ．$q=1$ で，接触形式がないときも，
+$s,t,y$ を \eqref{basis} と同じ一次項でとり
+\[
+                        R/\sq=\C\{s,t,y\}/(y^2,sy)
+\]
+とできる．ここで $z$ 方向はなく，$Y$ は原点から移した一次類である．
+\end{lemma}
+\begin{proof}
+補題~\ref{volcontact} の円環の議論を小拡大に用いる．
+実際，正則値のトーラス上では，定数係数で形式的に全ての変形が
+与えられる．これは，定数係数の Maurer--Cartan 方程式が恒等的に満たされ，
+任意の底の小拡大で二つの持ち上げの差が同じく定数係数の一次類で
+表されることから，帰納的に従う．この表示では相対場は全て
+平行移動場であり，持ち上がる．後者も中心での主張から
+各小拡大で定数係数の場を引けばよい．
+円環上の障害は各トーラスで零だから，中心の局所自由な
+$R^1 f_*\cN$ を使って持ち上がる．
+このようにして貼り替えの流れを延ばせる．
+有限な時間でも，中心で平行移動場が完備であり，核係数での補正は
+線形の方程式だから延びる．
+
+移された一次類についてもう少し詳しく述べる．
+$Y$ は二つの円板上で原点の $Y$ と同じ射の一次変形を与える．
+$S$ も同様に移せる．移すときの選択は貼り替えの方向 $T$ の加算にしか
+影響しない．実際，二つの局所同一視の差は円環での相対場で，
+$H^1(C,f_*\cN)=H^1(C,K_C)$ から来る．
+$T$ のみの変形は二円板で自明である．射の一次持ち上げの選択は
+底の場を除いて一意であり，必要なら三つの特異値で規格化できる．
+$Y$ の特異値の動きは射影変換を除いて非零である．
+$S$ は特異値を動かさず，一般ファイバー上では
+$\xi w$ の非零の一次類を与える．従って $T$ を法とした
+これらの二方向は独立である．
+
+原点以外では定理10.17により $R$ の接次元は三で，全ての一次変形に
+射が延びる．補題~\ref{volcontact} と同じく滑らかな二変数族と
+貼り替えの軸に沿う $Y$ 方向を使えば，$R/\sq$ のイデアルは
+$(y^2,sy)$ に入る．二次の普遍変形，すなわち $R/\sq$ で極大イデアルの
+三乗を零とした変形を接触点に移す．
+接触点の $s,y$ 座標の一次部分は元の $s,y$ に等しく，
+これは上の二円板の比較による．貼り替えの軸の変形はこの二座標を
+一次で動かさない．補題~\ref{volcontact} により二次では $y^2,sy$ が
+ともに零である．従って中山の補題から主張を得る．
+\end{proof}
+
+\subsection{三重積と微分の局所比較}
+$\epsilon=0$ の点をとる．このとき
+$\partial\xi=0$ が $H^{1,1}$ で成り立つ．
+$0\to E^\vee\to\Omega_X^1\to\OO\to0$ で $1$ の連結像は
+$\theta_T$ の非零定数倍である．これは局所の接触形式の差の
+コサイクルである．従って $\theta_Y,\theta_{Z_1}$ の像が
+$H^{1,1}$ の基底である．実際，平行移動による非自明な貼り替えで
+$1$ は持ち上がらず，$h^{1,1}=2$ である
+\cite[系9.25，定理10.17]{eqClassification}．
+$B$ は単射である．これは $\ker B$ が $\partial\xi$ の張る空間になる
+補題~\ref{chain} の議論による．
+
+\begin{lemma}\label{Bt}
+原点から移した $S,Y$ を用い，補題~\ref{H} の $Z_1$ を
+その $H^1(D)$ での値が原点と同じとなるようにとると
+\[
+           B(\theta_Y)=0,\qquad
+           B(\theta_{Z_1})=-S+n_0Y\qquad\bmod\C T .
+\]
+また $Q(T,Y)=Q(T,T)=0,\ Q(Y,Y)\ne0$ であり，
+$\mathcal Y$ は三引数がいずれも $T,Y$ の線形結合なら零である．
+\end{lemma}
+\begin{proof}
+\proofstep{二円板での比較}
+$R^1f_*\OO$ は原点と同一視され，$H^1(D)$ も同じである．
+これは貼り替えが正則値のみに支持され，交わりでは平行移動が
+構造層のコホモロジーに恒等に作用することによる．
+$H^1(D)$ への写像を考えると，それぞれの円板上での
+$Z_1$ は原点と $H^1(J)$ で同じにできるとは限らない．
+しかし正則値の小円板上での差は $H^1(D^{-1})$ から来る．
+$\theta$ にした差は従って，底の座標 $r$ を用いて $dr$ と
+構造層の一次類の積である．この差の $\partial$ は
+$H^1(\Omega_X^2)$ で零である．実際，$dr$ を掛けるので構造層の
+一次類の相対微分だけを見ればよい．各トーラスでこの微分は零であり，
+$R^1f_*\Omega^1_{X/C}$ が局所自由で，円板が Stein だから主張を得る．
+よって正則値の小円板上で，$B(\theta_{Z_1})$ は原点のものと同じである．
+$Y$ については，移した一次類と $\rho$ の両方が
+二円板上で同じなので，$B(\theta_Y)$ は両円板で零である．
+
+\proofstep{特異値の動き}
+$Z_1$ の比較には特異値の近くでの情報も要る．
+$E$ への射影で $B(\theta_A)$ の像は $NA$ となる．
+これは \eqref{B} の証明の $w$ による縮約だけで従い，
+$N$ はやはり $E$ 上の Lie 微分である．
+$H^1(J)$ での $NZ_1$ の像は原点と一致する．
+実際，$Z_1$ の $H^1(J)$ での像は
+$H^1(D)$ で同じだから，その選択に伴う $U_0$ の差は $N$ が消す．
+この比較を二つの空間の間で行うには，$H^1(D)$ で指定した共通の元を
+各臨界曲線を含む近傍で同じコサイクルで表せばよい．
+各近傍では同じ $J$ 値の持ち上げを使える．
+Lie 微分を $D$ で完全にする零次コチェインの臨界曲線上の値が，
+$U_0$ に来る元である．この零次コチェインの比較を次に与える．
+
+二円板の逆像を $V_1,V_2$ とし，臨界曲線は全て $V_1$ に入れる．
+$H^1(J)$ での元は，各部分で $\db$ 閉な $D$ 値の形式 $b_i$，
+臨界曲線上でその原始関数，および重なりで $b_1-b_2=\db h$ となる
+滑らかな切断 $h$ で表せる．これは \eqref{twoSeq} の第二の列を
+$D\to D|_Z$ の二項複体で計算したものである．
+両空間で $b_i$ と臨界曲線上の原始関数を同じにする．
+重なりだけで貼り替えに従って $h$ を取り直す．
+$\Lie_w b_i=\db g_i$ となる $g_i$ は両空間で共通にとれる．
+実際，各円板で $H^1(D)$ への作用は零である．
+$g_1-g_2-\Lie_w h$ は重なりで正則，従って底から来る．
+その値はトーラス上の Haar 確率測度で平均して求まる．
+$\Lie_w h$ の平均は零であり，$g_i$ の平均は平行移動で変わらない．
+従ってこの正則な差の値も共通である．底の $H^1(T_C)=0$ により
+共通の補正で差を零にできるから，臨界曲線での比較を得る．
+
+よって $B(\theta_{Z_1})$ と $-S+n_0Y$ の差は
+$H^1(\cN)$ の像にある．その $S$ 成分は先の正則値上での比較で零である．
+実際 $S$ は小円板上で局所の $\eta$ と対にすると非零の $\xi$ となり，
+$T$ はそこで零である．$B(\theta_Y)$ でも同じ結論になる．
+
+\proofstep{積の非消滅}
+$Q(T,Z_1)$ は $\xi$ と $\theta_T$，$W$ の元の積であり，原点と同じく非零である．
+実際，$Z_1$ との縮約には $H^1(D)$ での像だけを使い，
+$H^2(\OO)$ での非消滅は底の一次と $R^1 f_*\OO$ の積で決まる．
+$Q(T,Y)=Q(T,T)=0$ も同様である．
+$B$ の単射性から $B(\theta_Y)$ は $T$ の非零倍である．
+従って $NY$ は $T$ の非零倍であり，$NZ_1=n_0Y\bmod\C T$
+である．\eqref{Q} に関する歪対称性は今も成り立つから
+$Q(Y,Y)\ne0$ を得る．
+
+\proofstep{水平な代表}
+局所の $\eta_i$ の差は底の一形式である．これを底の滑らかな
+$(1,0)$ 形式の差として消し，全域で滑らかな $(1,0)$ 形式
+$\eta_*$ を作れば，$\eta_*(w)=1$ で $\db\eta_*$ は底から来る．
+$T$ の代表は $D^{-1}$ 値で，$\eta_*$ がこれを消す．
+$Y$ については，$df(Y)$ が底の滑らかな $(0,1)$ 形式に値をとる
+場の引き戻しとなるよう代表をとる．実際，$Y$ の射の変形で，
+臨界値を動かす底の場を各臨界値近くで正則にとり，
+正則値上だけで切り落とせば，その $\db$ が $U_0$ の元を表す．
+$\cN\to T_X\to J$ での持ち上げでもこの表示を使える．
+具体的には，臨界値近くで射の一次変化は一定値の移動を除いて
+局所座標で消せる．これは節点の式 $uv=t$ において，
+変化の臨界曲線での値が定数で，残りが $(u,v)$ に入るためである．
+こうした座標による一次自明化を底の切り落としに合わせてとり，
+その差を滑らかな垂直場で分割して貼ればよい．
+
+$\eta_*(Y)$ は $\db$ 閉となる．実際，$\db\eta_*$ との縮約には
+$df(Y)$ だけが現れ，底で二つの反正則微分の積となる．
+この類は正則ファイバー上で零である．移す前の $Y$ は $\ker\eta$
+に代表をもち，二円板上での射の変形を同じにとり，
+底の変化を取り除く際の場も $\ker\eta$ でとれる．
+詳しくは，局所の射の一次変化から上記の底の場を引いた関数を
+$df$ で持ち上げるとき，$w$ の倍数を引いて必ず
+$\ker\eta$ に入れられる．この構成を移す前後で同じにすれば，
+正則値の小円板で二つの自明化の差は垂直場であり，
+その $\db$ は $\eta_i$ で縮約しても完全な項しか与えない．
+$\eta_*-\eta_i$ は底の形式だからファイバー上のこの計算には影響しない．
+$H^1(\OO)$ から一般ファイバーへの制限は単射なので，
+$\eta_*(Y)$ は完全である．従って $w\eta_*(Y)$ を引けば
+閉性と類を保ったまま $\eta_*$ の核の中に代表がとれる．
+階数二なので三重積についての結論を得る．
+\end{proof}
+
+\begin{corollary}\label{onequad}
+$\epsilon=0$ の点では，倉西方程式の二次部分は
+$y(y+2s)$ の張る一次元空間である．$\sq$ は二次で
+$y^2$ の非零倍により生成される．
+\end{corollary}
+\begin{proof}
+$D_\Omega=0$ なので \eqref{bracket} の第一項だけを使う．
+補題~\ref{Bt} より $\theta_Y$ では零，$\theta_{Z_1}$ では
+$-Q(Y,Y)(y^2-2n_0xy)$ となる．
+補題~\ref{translate} で $\sq$ を零にすると二次部分が二つになるので，
+$\sq$ の生成元は二次で $y^2$ の非零倍である．
+\end{proof}
+\section{射の障害を係数とする臨界曲線への制限}\label{relative}
+
+$\bar R=R/\sq$ と書く．$\sq$ は $\bar R$ 加群である．
+以下では $\bar R$ 上の射の変形を固定して，この加群に対する
+一つの関係式を得る．
+
+\begin{lemma}\label{relativeW}
+$\bar R$ 上で $H^1(D)\to H^1(D|_Z)$ に対応する
+階数四と七の自由加群の間の射 $M$ がある．これは剰余体上で階数三である．
+その四次小行列式で生成されるイデアルを $\kk$ とすると，
+\[
+                 \kk\sq=0 .
+\]
+また $\kk\subset(s,y)$ であり，$\kk$ の一次部分には
+$s$ 係数の非零な式がある．
+\end{lemma}
+\begin{proof}
+\proofstep{臨界曲線と基底変換}
+$\bar R$ 上では射が延びるので，底は必要に応じて座標変更する．
+臨界集合は七本の楕円曲線の滑らかな変形であり，像は七つの切断である．
+これを冪零底まで確かめる．中心の各点で臨界方程式のうち横断二変数の
+二本を解けば，残る変数一つの関数の微分だけが残る．
+小拡大の下で関数が定数なら，定数の一つの持ち上げを引いた残りは，
+横断二方程式の解に評価して，中心の曲線上の核係数の正則関数となる．
+局所の解の選択によらない．実際，二つの持ち上げを比べると
+その差は核に入り，一次の評価差には中心の微分が掛かって零である．
+従って残りも定数であり，帰納法で主張を得る．この議論は完備化での
+恒等式を与えるから，解析的な局所環でも成り立つ．
+
+各局所 Artin 底で $R^1 f_*\OO$ は曲線上の階数二の束で，
+小拡大に対し基底変換できる．実際，小円板の逆像の定数層の一次類が
+中心でこれを生成する．正則値ではトーラスによる．節点でも
+実三次元の不変一次類が中心の構造層の一次に実単射する
+\cite[命題10.20の証明]{eqClassification}．
+定数のコサイクルは全て持ち上がるから，構造層の小拡大の列で
+帰納できる．零次は定数一，二次は一次の外積を同様に持ち上げればよい．
+従って $H^1(D)$ は $T_C\otimes R^1 f_*\OO$ の大域切断で計算できる．
+中心でこの束は $\OO_C(2)\oplus\OO_C$ だから，大域切断も基底変換できる．
+臨界曲線についても同様に，零次の定数が持ち上がり一次は自由である．
+よって両側とも，$\bar R$ の有限加群を係数としても，対応する
+自由加群とのテンソル積で計算できる．
+解析的な順像については，この確認を全ての有限次で行えば十分である．
+実際，全空間と臨界曲線の底 $\bar R$ への射は固有滑らかで，
+相対 Dolbeault 複体を自由な有限複体に縮約できる
+\cite[命題4.1の証明]{rdPencils}．中心での微分が零の表示で
+関係する微分が全ての有限次で零だからである．
+これで解析的行列 $M$ が得られる．
+
+\proofstep{障害の位置}
+$R\to\bar R$ の核 $\sq$ は二乗零だから，射の延長の障害は
+$\sq$ を係数とする $H^1(D)$ の元 $o$ である．
+局所的に射を持ち上げたものの差で表される．
+制限 $M o$ は零である．実際，七つの臨界値をそれぞれ一つの方法で
+$R$ まで持ち上げ，臨界曲線上で評価した局所の持ち上げとの差を
+零次コチェインにとる．この評価で臨界曲線を局所的に持ち上げる任意性は，
+$\bar R$ 上で微分が零だから影響しない．
+従って制限した差はこの零次コチェインの境界である．
+
+$o$ の成分は $\sq$ 全体を生成する．さもなければ，
+成分で生成される部分加群を $R$ のイデアルとして割ると
+障害が零になり，$\sq$ の像が非零でも射が延びてしまう．
+これは \cite[定理1.1]{rdPencils} に反する．
+この議論は各 Artin 商でも，その商での $\sq$ の像を使って行える．
+従って四次小行列式は余因子行列によって $\sq$ を消す．
+
+\proofstep{一次部分}
+貼り替えだけでは制限写像は不変なので $\kk\subset(s,y)$ である．
+中心で階数三なので，単元小行列式で三変数を消去すると残りは一列で，
+その成分が $\kk$ を生成する．その $s$ 方向の微分の少なくとも一つは
+非零である．さもなければ $W$ の生成元がその一次変形に延び，
+補題~\ref{slope} に反する．
+\end{proof}
+
+\begin{proposition}\label{linrel}
+接触点でもそれ以外でも，$\kk$ は一次部分が $s+y$ となる
+元を含む．
+\end{proposition}
+\begin{proof}
+接触点では式 \eqref{raw} により，$z$ と一次式との積の二次関係は
+$z^2,(s+y)z$ の線形結合だけである．従って補題~\ref{relativeW}
+から結論を得る．
+
+接触形式がなければ，$S,Y$ の二変数の一次族を接触点から
+補題~\ref{translate} の方法で移す．
+このとき $H^1(D)$ と臨界曲線への制限写像は，その一次族の間でも
+同一視される．二円板上では同一の射を用い，重なりの相対平行移動は
+$R^1 f_*\OO$ で恒等である．実際，正則値上の一次のトーラスの変形で
+定数係数の表示を用いれば，構造層の一次は不変形式で表せる．
+各点の上の双対数環での確認で十分なのは，重なりの束が局所自由で
+変形底が曲線方向と独立な一次底だからである．
+底の一次の座標変更による自明化の差は，射を同一視して比較するか，
+三つの特異値で規格化して取り除ける．
+臨界曲線の近くでは貼り替え自体がない．
+従って制限写像の小行列式の一次部分も同じである．
+$T$ 方向では微分は零なので，$T$ の加算の任意性は影響しない．
+\end{proof}
+\section{収束倉西環の決定}\label{ring}
+
+\begin{proof}[定理~\ref{main} の証明]
+\proofstep{接触点}
+$z$ は $\sq$ の生成元であるから $z^2=0$ である．
+命題~\ref{linrel} によって
+\[
+                        (y+s U(s,t))z=0,\qquad U(0,0)=1
+\]
+と書ける．実際，$\bar R$ で $s y=y^2=0$ であり，選んだ小行列式の
+組み合わせは $s=y=0$ で零となる．$y$ の係数で割ればよい．
+$s U$ を改めて $s$ とする．
+
+補題~\ref{volcontact} と \eqref{raw} より，残りの二式として
+\[
+                      y^2=F(s,t)z,\qquad sy=G(s,t)z
+\]
+をとれる．$z$ に掛かる級数には $z=0,\ y=-s$ を代入してよい．
+$F,G$ の一次項はそれぞれ $t,-t/2$ である．
+四つの二次項が独立だから，補題~\ref{primary} でこれら四式は
+全ての方程式を生成する．
+$F$ を新しい $t$ にとる．$sy=Gz$ に $z$ を掛けると $s^2z=0$
+なので，$G$ は $s^2$ を法としてとればよい．
+$G$ の一次項が $-t/2$ だから $G=tH$ ととれ，
+$H(0,0)=-1/2$ である．最後に
+\[
+             a=\frac1{2(1+H)},\qquad s'=a s+(a-1)y
+\]
+とする．$(s'+y)z=0$ を保ち，
+$s'y=(aH+a-1)tz=-tz/2$ が従う．
+逆にも同じ式で各関係が従うので \eqref{four} を得る．
+
+\proofstep{接触形式がない点}
+$R$ を $s,t,y$ の収束冪級数環の商として表す．
+補題~\ref{translate} よりそのイデアル $\cI$ は $(y^2,sy)$ に入る．
+系~\ref{onequad} の二次式をもつ関係を $y$ で割り，$y$ の係数で割れば，
+\[
+                    F_1=y(y+sV(s,t,y)),\qquad V(0)=2
+\]
+を $\cI$ の元にとれる．$sV/2$ を $s$ に直す．
+この式を法として $\sq$ は $sy$ で生成される．実際，
+$y^2=-2sy$ であり，$\sq$ の生成元の二次項は零でないからである．
+命題~\ref{linrel} の元は $\bar R$ で
+$sU_1(s,t)+yU_2(t)$ と書け，$U_1(0)=U_2(0)=1$ とできる．従って
+\[
+              0=(sU_1+yU_2)sy=s^2y(U_1-2U_2).
+\]
+最後の係数は単元だから $s^2y\in\cI$ を得る．
+これは $F_1$ の二次部分の一次式倍ではないので，
+$F_1,s^2 y$ は $\cI/\fr\cI$ で一次独立である．
+$h^2(T_X)=h^{1,1}=2$ と補題~\ref{primary} から他の関係は不要で，
+\eqref{three} を得る．
+
+両環で被約化は最初の滑らかな二変数族である．実際，選んだ表示で
+その二変数族を切る座標は冪零である．
+その中で $s=0$ が $q=1$ の貼り替えの軸であることは補題~\ref{slope}
+と \eqref{bshift} による．
+\end{proof}
+
+\begin{proof}[系~\ref{extends} の証明]
+被約な二変数族上で $w$ が相対場に延びることは
+第\ref{pairing}節の構成による．$q=0$ ならこれでよい．
+$q=1$ とする．接触点では補題~\ref{chain} によって
+$w$ の倉西接空間への作用は，$S$ 上で零，残りで長さ三の
+Jordan 鎖である．接触点以外でも $S,T$ は消される．$S$ は
+$\xi w$ であり，$T$ は $w$ と可換な相対場による貼り替えである．
+一方，$Y$ の像は $S,T$ の張る部分に入り，$E$ で見れば
+補題~\ref{Bt} の証明によって $T$ の非零倍である．
+よって作用はこの場合も主張の形である．
+大域場が張る単位成分の普遍被覆 $\C$ 上の表現はこの作用の
+指数関数であり，非自明な冪零行列だから，核は零である．
+
+相対接束の順像複体を中心のコホモロジーの次元の自由複体に縮約する．
+零次の自由加群の階数は一だから，場の延長の方程式は
+最初の微分の成分である．その一次項は $w$ との括弧である．
+実際，局所の座標変換を一次で動かしたとき，局所の場の
+同一視のずれはその導分との括弧で表される．
+従って \eqref{four} では $y,z$，\eqref{three} では $y$ を
+一次で検出する．方程式は被約化で消えているので，中山の補題から
+冪零根基そのものを生成する．この方程式は底変換と可換である．
+\end{proof}
+
+\paragraph{代数計算の検算}
+\texttt{scripts/seven\_cusps.py} は外積の符号，
+\eqref{raw} の導出と \eqref{basis} による書き換え，
+二つの環での冪零元の積と $t$ を可逆にしたときの消去を検算する．
+
+\paragraph{存在の問題}
+$q=1$ の七特異値型が一つあれば，貼り替えの直線の原点と
+それ以外で二つの環がともに現れる．
+必要なのは，七つの局所周回をもつ階数四の格子で周期が存在し，
+\cite[命題10.20]{eqClassification} の原始切断 $a$ に対して
+$a(b)=0$ となることである．$a(v)\ne0$ なので，この最後の等式は
+周期の移動の中で高々一点にしか成立しない．
+そこで実構造との横断性が保たれるかどうかは別の問題である．
+
+\small
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}
