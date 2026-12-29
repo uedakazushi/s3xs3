@@ -1,18 +1,18 @@
 # $S^3\times S^3$ 上の正則体積形式と変形
 
-2026-12-28 / v1.7　[研究方針](research/PLAN.md)・[研究ノート](research/NOTES.md)・[作業指示](AGENTS.md)・[文献](papers/references.bib)
+2026-12-29 / v1.8　[研究方針](research/PLAN.md)・[研究ノート](research/NOTES.md)・[作業指示](AGENTS.md)・[文献](papers/references.bib)
 
 正則な標準束が自明な $M_1$ の双正則同型類と変形同値類を分類する。$M_1=S^3\times S^3$、$M_N=\#_N(S^3\times S^3)$ とする。問題 C は $M_1$ 上で標準束自明かつ $\partial\bar\partial$ 補題を満たす複素構造の存在問題である。 代数次元が正の既知の例は問題 C の解にはならない。構成稿の公表、正の代数次元の完全分類、代数次元零での存在問題を独立の課題として進める。
 
 | 課題別の開始指示とノート | 最初の目標 | 主な編集先 |
 | --- | --- | --- |
-| [2　構成と剛性](research/tasks/construction.md) | 虚数乗法体 $\mathbf Q(\sqrt{-19})$ の内在的分類と各周期の個数の確定 | [構成稿](papers/s3xs3.tex) §§1–9 |
+| [2　構成と剛性](research/tasks/construction.md) | 乗法型の極大楕円 K3 での整数格子と充填の実現判定 | [構成稿](papers/s3xs3.tex) §§1–9 |
 | [3　正の代数次元](research/tasks/positive-dimension.md) | 多重ファイバーの大域実現と非存在 | [既約台](papers/sections/irreducible-fibres.tex)・[横断曲線の商](papers/sections/multiple-critical.tex)・[臨界スキーム](papers/sections/critical-algebra.tex)・[剛性](papers/sections/reduced-rigidity.tex) |
 | [4　代数次元零](research/tasks/zero-dimension.md) | balanced 計量の変分と一次変形の非消滅 | [体積枠束・曲率・一次変形](papers/sections/zero-dimension-fields.tex) |
 
 ## 論文
 
-[主稿 s3xs3.tex](papers/s3xs3.tex) は正則三形式の構成と剛性の論文である。[分類稿 classification.tex](papers/classification.tex) は $b_2=0$ の三次元多様体を扱い、接触形式、非剛な変形族、実 Reeb 流を含む。分類稿は [特殊化の第I部 v1.0](https://github.com/uedakazushi/algebraic-specialization/blob/42c38704e1b5980bd4a1b4859465097393d25d08/papers/algebraic-specialization.tex) の続編として第9節から始める。第I部の定理8.7の正規性・有理特異点・相対次元二の仮定と証明中の対数計量の評価を参照する。[位相の短稿 brauer-index.tex](papers/brauer-index.tex) は六次元の Brauer 類の実現次数を扱い、構成稿の命題11.2で用いる。
+[主稿 s3xs3.tex](papers/s3xs3.tex) は正則三形式の構成と剛性の論文である。[相対周期稿 cusp-periods.tex](papers/cusp-periods.tex) は楕円 K3 曲面上で六つの相対周期を計算する。三次元の構成から独立に検証できる定理1.1と、構成稿の定理9.12・系9.15への応用（定理1.2）を分けた。[分類稿 classification.tex](papers/classification.tex) は $b_2=0$ の三次元多様体を扱い、接触形式、非剛な変形族、実 Reeb 流を含む。分類稿は [特殊化の第I部 v1.0](https://github.com/uedakazushi/algebraic-specialization/blob/42c38704e1b5980bd4a1b4859465097393d25d08/papers/algebraic-specialization.tex) の続編として第9節から始める。第I部の定理8.7の正規性・有理特異点・相対次元二の仮定と証明中の対数計量の評価を参照する。[位相の短稿 brauer-index.tex](papers/brauer-index.tex) は六次元の Brauer 類の実現次数を扱い、構成稿の命題11.2で用いる。
 
 ## 標準束が正則に自明な $S^3\times S^3$
 
@@ -20,7 +20,9 @@
 
 **局所同型類の分類**　[構成稿 9.3–9.8](papers/sections/translation-twists.tex) で固定した局所同型類のうち全空間が球面の積となるものは、双有理型を除いて整数一つで尽くされる。基底と充填も動かすと、二つの Hopf 成分の直線束から得られる周期は $(1+i\sqrt{19})/2$ のモジュラー群軌道を動く。各点の逆像は18個か19個で、実 K3 曲面上の相対周期の評価から両方の個数が無限回現れる。これは可約な値が幅19にある系列の個数である。
 
-**内在的な判定と分類**　$K_X$ 自明、整数 $H^2=H^4=0$、$a(X)>0$ の下で、代数的簡約のファイバーの $H_1$ の捩れの位数の最大値は19以下。[構成稿 定理9.9](papers/sections/i19-recognition.tex) は等号と上の系列を同値にする。さらに可約ファイバーをもち固定商の虚数乗法体が $\mathbf Q(\sqrt{-19})$ となる範囲を、定理9.12で相対周期により分類した。幅一で可約となる場合は、幅19での非分裂格子に対して巡回商を作る。この場合も標準積であり、全ファイバーの $H_1$ に捩れがない。[命題9.13・系9.14](papers/sections/real-cusp.tex) は実の幅一で実現し、両系列を合わせて無限個の周期に少なくとも20例を与える。[系9.15](papers/sections/i19-recognition.tex) は有効直線束の半群だけでこの範囲を判定する。Picard 群の複素線形座標で $\mathbf Z_{\ge0}(1+\tau)+\mathbf Z_{\ge0}(-\tau)$ となる半群を指定すると、上の軌道の各 $\tau$ に対し18個以上24個以下である。非実の四点での消滅判定と他の虚数乗法体の分類は残る。9.9以降は分類稿 §§9–10 を用いる。新しい証明は研究草稿であり形式化はしていない。
+**内在的な判定と分類**　$K_X$ 自明、整数 $H^2=H^4=0$、$a(X)>0$ の下で、代数的簡約のファイバーの $H_1$ の捩れの位数の最大値は19以下。[構成稿 定理9.9](papers/sections/i19-recognition.tex) は等号と上の系列を同値にする。さらに可約ファイバーをもち固定商の虚数乗法体が $\mathbf Q(\sqrt{-19})$ となる範囲を、定理9.12で相対周期により分類した。幅一で可約となる場合は、幅19での非分裂格子に対して巡回商を作る。この場合も標準積であり、全ファイバーの $H_1$ に捩れがない。[命題9.13・系9.14](papers/sections/real-cusp.tex) は実の幅一で実現し、両系列を合わせて無限個の周期に少なくとも20例を与える。[系9.15](papers/sections/i19-recognition.tex) は有効直線束の半群だけでこの範囲を判定する。Picard 群の複素線形座標で $\mathbf Z_{\ge0}(1+\tau)+\mathbf Z_{\ge0}(-\tau)$ となる半群を指定すると、上の軌道の各 $\tau$ に対し18個以上24個以下である。9.9以降は分類稿 §§9–10 を用いる。新しい証明は研究草稿であり形式化はしていない。
+
+**二十四個の実現**　[相対周期稿 定理1.1–1.2](papers/cusp-periods.tex)。$\tau_0=(1+i\sqrt{19})/2$ とし $\tau=(c+d\tau_0)/(a+b\tau_0)$、$ad-bc=1$ と書く。非実の四点も含めて消滅円の積分を評価し、$\max(|a|,|b|)\le 10^{14}$ なら $2a+b=0$ で22個、他は24個と決めた。例えば全ての整数 $k$ で $k-1/\tau_0$ なら24個。整数平行移動を除きこの高さ順で数えると24個となる自然密度は $1-10^{-26}$ より大きい。全ての高さでの整数関係や無理性は未決。定理1.1の [区間と整数関係の証明書](scripts/cusp_periods.py) は Python の整数演算で検査できる。
 
 **存在の新規性**　[文献比較](research/tasks/construction.md#標準束自明な一個の積についての文献判定) と構成稿 §1 を参照。標準束が正則に自明な一個の積の先行例は確認できていない。通常の Clemens 型平滑化は $b_3\ge4$、既知の同じ積上のトーラス族は標準束が非自明。単連結な三次元多様体上の大域正則接触形式には K3 上の主楕円束に先例があり、$b_2=20$ である。優先権は未確定。
 
@@ -96,6 +98,7 @@
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/s3xs3.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/classification.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/brauer-index.tex"
+latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/cusp-periods.tex"
 ```
 
 PDF と SyncTeX は `build/` に出力する。VS Code はこのフォルダを単独で開き、LaTeX Workshop の既定レシピを使う。複数の課題を同時に動かすときは課題ごとに作業コピーを分ける。原稿の参照と引用が解決し、ログに欠字や組版エラーがないことを確認する。
@@ -108,6 +111,7 @@ python3 scripts/cm_orders.py
 python3 scripts/contact_sphere.py
 python3 scripts/angle_change.py
 python3 scripts/real_period.py
+python3 scripts/cusp_periods.py
 python3 scripts/reeb_period.py
 python3 scripts/zero_dimension.py
 ```
@@ -118,6 +122,7 @@ python3 scripts/zero_dimension.py
 | [cm_orders.py](scripts/cm_orders.py) | 分類稿命題 9.12・系 9.17・10.13。島田・張の表2の格子データ、局所条件、判別形式の埋込みと被約二元形式の計算。Python 3.8 以上の標準ライブラリのみ |
 | [reeb_period.py](scripts/reeb_period.py) | 分類稿 §15 の周期恒等式、Hessian の行列式、Fourier 係数の倍率、反転係数の第7次までと法 1–128 の原始剰余類数、15.15 の局所因子と形式的な鏡像対の順序付き計数。Python 3 と SymPy |
 | [angle_change.py](scripts/angle_change.py) | 構成稿 §§9, 13 の局所反転、メリディアンの向き、直線束の周期、四つの錐の単模性と射影行列式。Python 3 と SymPy |
+| [cusp_periods.py](scripts/cusp_periods.py) | 相対周期稿の境界係数・Taylor 級数の余項・六つの60桁区間と有界な整数関係の排除。Python 3.8 以上の標準ライブラリのみ |
 | [real_period.py](scripts/real_period.py) | 構成稿補題 9.8 の多項式、根の範囲、対数不等式と命題9.13の交点数・双対格子を有理数で検算。Python 3.8 以上と SymPy |
 | [elliptic_cm.py](scripts/elliptic_cm.py) | 分類稿定理 9.10・系 9.11 の小平型の整数列挙。Python 3.8 以上の標準ライブラリのみ |
 | [contact_sphere.py](scripts/contact_sphere.py) | 分類稿 §11 の整数格子、平行移動、外積の不変部分を検査する。Python 3 と SymPy |

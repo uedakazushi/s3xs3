@@ -1,0 +1,525 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{\par\addvspace{0.5\baselineskip}%
+  \noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\DeclareMathOperator{\Pic}{Pic}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\el}{\mathcal L}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\title{極大楕円 K3 曲面の相対周期と\\
+\texorpdfstring{$S^3\times S^3$}{S3 × S3} 上の有効直線束の半群}
+\author{}
+\date{2026年12月29日\quad v1.0\quad 研究草稿}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+$I_{19}+5I_1$ 型の楕円 K3 曲面で，特異ファイバーの環を境界にもつ
+整数二鎖の周期を計算する．有限の特異値には，他の二点から消滅円を運び，
+モノドロミーから境界の係数を決めて原始な境界を作る．積分の両端が
+正則特異点でも，非斉次方程式の正則解との交代積で積分できる．
+この方法で得た六つの実数について，指定した高さまでの整数関係を
+有理数の不等式で排除する．応用として，標準束が自明で正の代数次元をもつ
+球面の積の分類式において，同じ有効半群をもつ双有理型の上限二十四を実現する．
+第一基底ベクトルの二係数が絶対値で $10^{14}$ 以下なら，
+同時符号を除く一方向で二十二個，他は全て二十四個となる．
+\end{abstract}
+
+\section{六つの相対周期}
+
+楕円曲面上でファイバーの閉路を道に沿って運ぶと二鎖を得る．一端で閉路が
+一点に縮み，他端で節点曲線の環を一周すれば，正則二形式の積分から
+環の相対周期が得られる．実際には複数回まわることがある．例えば以下の
+実の有限特異値から上半平面の二特異値に向かう線分では四回と五回である．
+そのまま回数で割ると，整数周期を法とする値に曖昧さが残る．本稿では
+各点に向かう二本の線分を組み合わせ，整数係数でこの問題を解く．
+
+切断つき極小楕円 K3 曲面 $g:S\to\mathbf P^1$ として，
+Schütt--Top \cite[Proposition~1.1]{vsST} の Iron--Shioda 模型を使う．
+座標を定数倍して
+\[
+ z^2=C_t(u)=u^3-3F(t)u+2G(t),\qquad
+ \sigma=dt\wedge\frac{du}{2z}
+\]
+と書く．ここで
+\begin{align*}
+ F={}&t^8+6t^7+21t^6+50t^5+86t^4+114t^3+109t^2+74t+28,\\
+ G={}&t^{12}+9t^{11}+45t^{10}+156t^9+408t^8+846t^7+1416t^6\\
+ &+1932t^5+2136t^4+1873t^3+(2517t^2+1167t+299)/2,\\
+ P={}&4t^5+15t^4+38t^3+61t^2+62t+59,\qquad G^2-F^3=27P/4.
+\end{align*}
+$P$ の根は実根 $x$ と $y_1,\bar y_1,y_2,\bar y_2$ である．$y_1,y_2$ は
+虚部が正で，実部の小さい順にとる．$D_j=g^{-1}(j)$ は五根で $I_1$，
+無限遠で分裂した $I_{19}$ となる．$\sigma$ は正則二形式に延びる．
+
+\paragraph{積分の規格化}
+$R=S(\R)$ を $\sigma$ で向き付け，$\omega=3\sigma/\int_R\sigma$ とする．
+$\tau_0=(1+\ii\sqrt{19})/2$，$\mathcal A=\Z+\tau_0\Z$ とおく．
+各 $D_j$ の $H_1(D_j,\Z)\simeq\Z$ の生成元を境界にもつ整数相対二サイクル
+$\Gamma_j$ をとる．$j\ne\infty$ では $D_\infty$ を避けてとる．
+$Z_j=\int_{\Gamma_j}\omega$ は，境界の向きと代表の選択に応じて
+\[
+ Z_j\bmod\mathcal A\quad(j\ne\infty),\qquad
+ Z_\infty\bmod (1/\sqrt{-19})\mathcal A
+\]
+として符号を除き定まる（第\ref{sec:lattice}節）．有限の点で
+無限遠を避ける条件が法の格子を変える．
+
+\begin{theorem}\label{thm:period}
+上の条件を満たす $\Gamma_j$ をとって
+\[
+ Z_\infty=\nu,\qquad Z_x=-\ii\sqrt{19}\,\mu,\qquad
+ Z_{y_j}=\alpha_j+\ii\sqrt{19}\,\beta_j,\qquad
+ Z_{\bar y_j}=\overline{Z_{y_j}}\quad(j=1,2)
+\]
+とできる．各数 $v$ は下表の整数 $d$ に対し $d<10^{60}v<d+1$ を満たす．
+\begin{center}\small
+\begin{tabular}{cl}
+\toprule
+$v$ & \multicolumn{1}{c}{$d$}\\
+\midrule
+$\nu$ & \texttt{623343264539845641199879479161369368473277574384590766509703}\\
+$\mu$ & \texttt{125155557553505226044922688864752629776531369895113576619457}\\
+$\alpha_1$ & \texttt{126687369499988612565506668404582802689064295907404259749884}\\
+$\beta_1$  & \texttt{152625321691221174334114646299952773764533947724357363070646}\\
+$\alpha_2$ & \texttt{105133833387451739538272868370738003275669512189984542727397}\\
+$\beta_2$  & \texttt{175849204834685585252613652297341115366619370142038107779916}\\
+\bottomrule
+\end{tabular}
+\end{center}
+特に $v=\nu,\mu$ について $0<|m|\le10^{27}$ なら $mv\notin\Z$，
+$j=1,2$ について
+\[
+ 0<\max(|l|,|m|)\le3\cdot10^{14}
+ \quad\Longrightarrow\quad l\alpha_j+m\beta_j\notin\Z
+ \qquad(l,m\in\Z)
+\]
+である．
+\end{theorem}
+
+\paragraph{三次元への応用}
+$X$ は $S^3\times S^3$ 上の複素構造で $K_X\simeq\OO_X$，$a(X)>0$ とする．
+$\Pic(X)$ は複素直線である．$\tau\in\operatorname{PSL}_2(\Z)\cdot\tau_0$ に対し，
+適当な複素線形座標で有効直線束の半群が
+\[
+                  \Z_{\ge0}(1+\tau)+\Z_{\ge0}(-\tau)
+\]
+となる $X$ の双有理型の個数を $N(\tau)$ とする．
+$\tau=(c+d\tau_0)/(a+b\tau_0)$，$ad-bc=1$ と表示し，
+$h(\tau)=\max(|a|,|b|)$ とおく．$(a,b)$ は同時符号を除き一意で，
+$\tau$ を整数だけずらしても変わらない．
+
+\begin{theorem}\label{thm:count}
+構成稿 \cite[定理9.12，系9.15]{cpConstruction} の分類式の下で，
+$M=2a+b$，$[s]=\mathbf 1_{s\in\Z}$ と書くと
+\begin{equation}\label{eq:count}
+ N(\tau)=24-[M\nu]-[M\mu]
+        -\sum_{j=1}^2\sum_{\eps=\pm1}[b\alpha_j+\eps M\beta_j].
+\end{equation}
+$h(\tau)\le10^{14}$ なら，$M=0$ のとき二十二個，それ以外は二十四個である．
+特に全ての整数 $k$ に対し
+\[
+ N\bigl(k+\tau_0/(1-2\tau_0)\bigr)=22,\qquad N(k-1/\tau_0)=24 .
+\]
+整数平行移動を除き，高さ順に数えると各個数の自然密度は有理数として存在し，
+二十四個となる密度は $1-10^{-26}$ より大きい．
+\end{theorem}
+
+\paragraph{先行研究と依存関係}
+Doran--Kostiuk \cite[\S\S4.2--4.3]{adDK} は楕円曲面の放物コホモロジーと
+非斉次 Picard--Fuchs 方程式を論じ，Mezzarobba \cite[\S\S3--4]{cpMez} は
+正則特異点間の接続を含む誤差保証つきの解析接続を扱う．本稿で必要なのは
+特異ファイバーの整数境界を指定した積分である．端点の対数解を展開せずに
+境界と積分を別々に求め，短い漸化式と有理数だけで検算できるようにした．
+構成稿では実相対サイクルを二つ用い，各 $\tau$ に対して十八以上二十四以下，
+ある系列で二十以上を得た．本稿の定理~\ref{thm:period} は三次元の分類に
+依存しない．定理~\ref{thm:count} だけが構成稿を通じて分類稿
+\cite[第9,10節]{vsPositive} に依存する．高さの制限を外した整数関係の
+決定や無理性は主張しない．
+
+\section{積分の格子と実の成分}\label{sec:lattice}
+
+ファイバーと零切断が張る平面を $U$，無限遠の零切断と交わらない
+十八成分が張る負定値格子を $D$ とする．$U$ はユニモジュラーで，
+$U\oplus D$ は階数二十，判別式の絶対値十九だから原始的で
+Néron--Severi 格子を尽くす．超越格子 $L=(U\oplus D)^\perp$ は
+正定値偶格子で，基底 $e,f$ をとり
+\[
+ \begin{pmatrix}2&1\\1&10\end{pmatrix}
+\]
+を交叉行列とできる \cite[Table~2, No.~112]{adSZ}．実際，被約基底の
+第一ベクトルの平方は $\sqrt{4\cdot19/3}$ 以下の偶数で，四なら
+行列式は法八で三にならない．
+
+\begin{lemma}\label{lem:real}
+$[R]=3e$，$\int_e\omega=1$，$\int_f\omega=\tau_0$ とできる．
+閉二サイクルの $\omega$ の周期格子は $(1/\sqrt{-19})\mathcal A$ で，
+$D_\infty$ を避ける閉二サイクルの周期格子は $\mathcal A$ である．
+\end{lemma}
+\begin{proof}
+複素共役は $S$ の向きを保ち，実定義の複素曲線の向きを反転する．
+無限遠の全成分は実定義である \cite[Proposition~1.1 とその証明]{vsST}．
+従って $[R]\in L$ である．$D_x$ では小さい二根が合流し実の孤立節点となる．
+実際，$P$ の実根は $-1.869<x<-1.868$ に一つで，そこで $G<0$
+（第\ref{sec:cert}節の根の評価，または \cite[補題9.8]{cpConstruction}）．
+実ファイバーの Euler 数は $x$ で一，無限遠で十九の円を輪に
+つないだ位相により $-19$，他で零である．従って
+$[R]^2=-\chi(R)=18$ である．負号は複素構造による接束と法束の同定が
+向きを反転するためである．$L$ で平方十八の元は $\pm3e$ しかない．
+同時符号を選べば $\int_e\omega=1$ となり，$\omega^2=0$ と，
+必要なら $f$ を $e-f$ に替えることにより第二周期も得る．
+
+K3 格子のユニモジュラー性と $L$ の原始性により整数二次類の直交射影は
+$L^\#=\operatorname{Hom}(L,\Z)\subset L_\Q$ を尽くす．双対基底
+\[
+ e^\vee=(10e-f)/19,\qquad f^\vee=(-e+2f)/19
+\]
+の周期に $1-2\tau_0$ を掛けると $-\tau_0,1$ となる．一方，無限遠を避ければ
+全成分と直交するので，ファイバー類の整数倍を引いて $L$ に入る．
+逆に $L$ の各元の Poincaré 双対は $D_\infty$ への制限が零である．対の
+完全列と $H^2(S,D_\infty;\Z)=H^2_c(S\setminus D_\infty;\Z)$ の双対性により
+補集合内の閉二サイクルをとれる．
+\end{proof}
+
+\paragraph{無限遠の境界}
+$t<x$ では $C_t$ の根を $l<m<h$ とする．実楕円曲線の有界成分は
+$[l,m]$ の逆像で，$x$ では一点に縮む．これを集めたものの $S$ での閉包に
+$R$ の向きを与えて $\Gamma_\infty$ とする．その境界は
+$H_1(D_\infty,\Z)$ の生成元である．実際，Weierstrass 模型への縮約は
+十八成分の鎖を一点につぶすだけなので一次ホモロジーを保つ．
+$u'=u/t^4,z'=z/t^6$ では中心で $z'^2=(u'-1)^2(u'+2)$ となる．
+正規化座標 $z'/(u'-1)$ の区間 $[-\sqrt3,\sqrt3]$ は両端が節点に移り，
+内点の一つ一つに実成分が一枚だけ達する．ゆえに環を一回まわる．
+ここでは実半代数的な閉包と境界に適合する三角形分割を使える．
+
+$V(t)$ を実ファイバーの非有界成分（無限遠点を含む成分）上の
+$du/(2z)$ の正の周期とする．$x$ でもこの成分は滑らかな部分にあり，
+周期は解析的に続く．$t<x$ の二成分の周期は平行移動で等しい．従って
+\begin{equation}\label{eq:principal}
+ v_x=V/V(x),\qquad
+ I=\int_{-\infty}^x v_x\,dt,\quad J=\int_x^\infty v_x\,dt,\quad
+ A=2I+J,\qquad \nu=3I/A.
+\end{equation}
+実際，$\int_R\sigma=V(x)A$，$\int_{\Gamma_\infty}\sigma=V(x)I$ である．
+
+\section{消滅円を運ぶ積分}
+
+\subsection{微分方程式と端点}
+
+\begin{lemma}\label{lem:eq}
+$du/(2z)$ の周期 $v$ は
+\begin{equation}\label{eq:pf}
+ \el v=(Pv')'+Qv=0,\qquad
+ Q=16t^3+36t^2+48t+115/4
+\end{equation}
+を満たす．$P$ の単根 $s$ で値一の正則解 $v_s$ が一意にある．
+$a_s=G(s)/F(s)$，$r_s=1/\sqrt{-a_s}$ とすれば，消滅円の向きを選んで
+その周期は $(\pi/\sqrt3)r_s v_s$ となる．
+\end{lemma}
+\begin{proof}
+$u\,du/(2z)$ の同じ閉路上の積分を $w$ とおく．$A_0=-P'/12,\ B_0=-19/3$
+に対して
+\[
+ P\binom{v'}{w'}=
+ \begin{pmatrix}A_0&B_0\\-FB_0&-A_0\end{pmatrix}\binom{v}{w}.
+\]
+実際，分岐点と無限遠点を避け，$u$ 平面上で道を固定して微分すれば，
+両辺の被積分形式の差は $d_u(H_i/(2z))$ で
+\[
+ H_0=4FB_0+2A_0u-2B_0u^2,\qquad
+ H_1=4GB_0-2FB_0u+2A_0u^2
+\]
+となる．これは $2FG'-3F'G=-513$ を使っても，直接展開してもよい．
+$P(Q+A_0')+A_0^2-B_0^2F=0$ なので $w$ を消去して \eqref{eq:pf} を得る．
+
+単根での冪級数解の第 $n$ 係数は $P'(s)n^2$ で割って決まる
+（収束は第\ref{sec:cert}節でも従う）．$C_s(u)=(u-a_s)^2(u+2a_s)$
+であり，合流する二根を囲む小円の一方の持ち上げは原始消滅円である．
+その周期は正則で，中心の留数から $\pm\pi\ii/\sqrt{3a_s}$ に収束する．
+平方根の実部が正となるよう $r_s$ を選び，符号を向きで合わせる．
+$x$ では有界成分の極限を用い，\eqref{eq:principal} と一致する．
+\end{proof}
+
+異なる二根 $s,t_0$ を結ぶ線分に内部の特異値がないとする．
+$s$ の消滅円を $t_0$ まで運ぶ二鎖を $\Gamma_{s,t_0}$ とする．
+具体的には両端近くで節点の標準座標 $ab=t-s$ または $ab=t-t_0$ を使う．
+始点では $|a|=|b|$ の円を縮める．終点では消滅円と円筒を横断する閉路の
+整数結合で表す．後者の円筒内は $a,b$ の偏角を固定して
+$|a|$ を定数から $|t-t_0|$ の定数倍まで動かし，中心では二つの半径を
+節点でつなぐ．外側の弧は滑らかに動かせる．途中で代表を変える差は一つの
+ファイバー内の二鎖で埋め，そこでは $\sigma$ が零である．従ってこの
+相対サイクルは無限遠を避け，積分は
+\begin{equation}\label{eq:int}
+ Z_{s,t_0}=\int_{\Gamma_{s,t_0}}\omega
+       =\frac{3r_s}{Ar_x}\int_s^{t_0}v_s(t)\,dt
+\end{equation}
+となる．端の標準座標では横断する弧に沿う積分が高々対数増大なので
+極限が存在する．
+
+\begin{lemma}\label{lem:wronskian}
+向きを終点ごとに選ぶと，$\partial\Gamma_{s,t_0}$ の環の係数は
+\begin{equation}\label{eq:mono}
+ n_{s,t_0}=\frac{2\pi\ii\,r_s}{r_{t_0}}\,
+      \frac{P(v_s'v_{t_0}-v_s v_{t_0}')}{P'(t_0)}\in\Z .
+\end{equation}
+また $\el w=1,\ w(t_0)=0$ なる正則解に対して
+\begin{equation}\label{eq:primitive}
+ \int_{t_0}^{t}v_s(\zeta)\,d\zeta=P(t)(v_sw'-v_s'w)(t).
+\end{equation}
+いずれも右辺は線分の途中で計算できる．
+\end{lemma}
+\begin{proof}
+$P(v_s'v_{t_0}-v_s v_{t_0}')$ は定数である．これを $Pv_{t_0}^2$ で割ると
+$(v_s/v_{t_0})'$ だから，$t_0$ での留数の $2\pi\ii$ 倍が正の一周での増分である．
+周期の倍率を戻すと \eqref{eq:mono} を得る．実際，節点の正の一周で
+円筒を横断する元には消滅円が一回加わり，消滅円自身は不変である．
+前者は中心の環の生成元，後者は零に特殊化する．このときの前者の向きを使う．
+\eqref{eq:primitive} の右辺を微分すると $v_s$ であり，$w$ は一次以上で消え，
+$v_s$ は高々対数増大，$Pv_s'$ は有界なので積分定数も合う．
+\end{proof}
+
+\subsection{原始な境界}
+
+$y_0=x$ と書き，添字 $i,j$ を $y_i,y_j$ の略記とする．
+これら三点の作る三角形の辺には他の根がない．第\ref{sec:cert}節で
+保証する係数は，行を始点，列を終点として
+\[
+ (n_{ij})=
+ \begin{pmatrix}
+ * &4&-5\\
+ -4&*&-3\\
+ 5&3&*
+ \end{pmatrix}.
+\]
+従って次の三つの周期は原始な境界をもつ二鎖から来る．
+\begin{equation}\label{eq:bezout}
+ Z_x=Z_{10}+Z_{20},\qquad Z_{y_1}=Z_{01}-Z_{21},\qquad
+ Z_{y_2}=Z_{02}-2Z_{12}.
+\end{equation}
+下半平面では二鎖の複素共役を使う．$x$ では節点の二枝を複素共役が
+交換するので，環の向きを反転する．従って $Z_x+\overline{Z_x}$ は
+無限遠を避ける閉二サイクルの周期で，補題~\ref{lem:real} から整数である．
+二鎖の境界の和が鎖として零でないときには $D_x$ 内で埋めればよい．
+下記の評価で $|\Rea Z_x|<1/4$ なので，実部は厳密に零である．
+
+\section{有理数による証明書}\label{sec:cert}
+
+定理~\ref{thm:period} の区間を与える有限計算を記す．
+対応する \texttt{scripts/cusp\_periods.py} は Python 3.8 以降の標準ライブラリ
+のみを使い，最終判定も含めて浮動小数点演算を使わない．
+\eqref{eq:pf} の多項式恒等式は別に \texttt{scripts/real\_period.py} で検算できる．
+
+\subsection{端点と漸化式}
+
+\proofstep{根．}
+$S_0=2^{352}$ とする．中心が
+$-1.868,\ -0.906+1.713\ii,\ -0.035+1.449\ii$ の半径 $0.002$ の円板に
+順に $x,y_1,y_2$ が一つずつあり，残る二根は共役である．
+具体的には各中心から Newton 法八回で得た近似値を $c$ とし，
+$\delta=2^{24}/S_0$，$P(c+z)=\sum p_i z^i$ として
+\[
+ |p_0|+\delta^2\sum_{i\ge2}|p_i|<\delta|p_1|
+\]
+を確かめる．近似値は初期中心から $0.001$ 以内にある．Rouché の定理で
+半径 $\delta$ 以内にただ一つの根があるので，Newton 法の収束は仮定しない．
+
+\proofstep{常点と単根．}
+$\el v=\lambda$，$\lambda=0,1$ とする．中心 $c$ で $P,Q$ を展開した係数を
+$p_i,q_i$ とし，$s=\operatorname{ord}_c P=0,1$ とする．
+歩幅 $h\ne0$ に対する展開 $v(c+2hX)=\sum b_n X^n$ の初期値は
+$b_0=v(c)$ および $s=0$ なら $b_1=2hv'(c)$ である．
+$A_i=p_{i+s}(2h)^i/p_s$，$B_i=q_i(2h)^{i+2-s}/p_s$ として，
+$n\ge2-s,\ m=n-1+s$ に対し
+\begin{equation}\label{eq:rec}
+ mn b_n=-m\sum_{i\ge1}(n-i)A_i b_{n-i}
+ -\sum_{i\ge0} B_i b_{m-1-i}
+ +\mathbf1_{m=1}\lambda (2h)^{2-s}/p_s .
+\end{equation}
+負の添字の $b$ は零とする．$N=208$ とし，
+\begin{equation}\label{eq:major}
+       \sum_{i\ge1}|A_i|+\frac{\sum_{i\ge0}|B_i|}{N(N+1)}<1
+\end{equation}
+を確かめてから進む．実際，$n>N$ では $mn\ge N(N+1)$ であり，
+右辺の各係数の絶対値の和を $mn$ で割れば一より小さい．
+$k=\max(\deg P-s,\deg Q+2-s)$ とし，最後の $k$ 項
+$b_{N-k+1},\ldots,b_N$ の絶対値の上界を $B$ とすれば，
+帰納的に以後全ての係数も $B$ で抑えられる．これは級数の収束も与える．
+$X=1/2$ での値，$h$ 倍した導関数，$h$ で割った一歩の積分は
+\[
+ \sum_{n=0}^{N}2^{-n} b_n\left(1,n,\frac1{n+1}\right)
+\]
+の三成分に，絶対値でそれぞれ $2^{-N}B$，$(N+2)2^{-N}B$，
+$2^{-N}B$ 以下の誤差を加えたものである．
+
+\proofstep{線分と無限遠．}
+\eqref{eq:int} の終点を $t_0$ とし $h=(s-t_0)/64$ とする
+（ここで $s$ は始点）．$s$ から $t_0+h$ まで，残る差を $2^k$ で割った
+歩幅で \eqref{eq:major} の検査を通る最小の $k\ge0$ を使う．
+終点からの一歩に \eqref{eq:mono}, \eqref{eq:primitive} を使い，
+始点からの積分から終点からの積分を引く．係数 $n_{ij}$ は
+$3.14<\pi<3.15$ だけで表示した整数との差が $1/2$ 未満となる．
+
+\eqref{eq:principal} では $x$ から $\pm32$ まで同じ方法で進む．
+$z=1/t,\ v(t)=z^2u(z)$ とすると $v\,dt=-u\,dz$ で，
+$\widehat P=z^5P(1/z),\ \widehat Q=z^3Q(1/z)$ に対し
+\[
+ \el v=z\left\{(z\widehat P u')'+
+       \left(2\widehat P'+\frac{\widehat Q-4\widehat P}{z}\right)u\right\}.
+\]
+括弧内の係数は多項式である．この作用素に対し $z=0$ から
+$z=\pm1/32$ まで \eqref{eq:primitive} を用いる．実際，$t$ から
+同じ側の無限遠への積分は $0$ から $1/t$ への $u$ の積分である．
+
+\proofstep{誤差の伝播．}
+複素数は $(a+\ii b)/S_0$ を中心としノルム $|z|_1=|\Rea z|+|\Ima z|$ で
+半径 $r/S_0$ の閉球で包む．$a,b,r$ は整数である．乗法では中心 $u,v$，
+半径 $e,f$ に対し誤差を $|u|_1 f+|v|_1e+ef$ で抑える．
+逆数は $D=|1/u|_1$ として $De<1$ のとき誤差を $D^2e/(1-De)$ で抑える．
+これらに中心の二座標の切り捨てに対する $2/S_0$ を加え，
+半径は上に丸める．正の平方根は両端の整数平方根から囲み，
+複素平方根は実部 $\sqrt{(|z|+\Rea z)/2}$ とこれの二倍で虚部を割る式を使う．
+\eqref{eq:major} と漸化式の上界には $|\cdot|_1$ を使ってよい．
+以上で \eqref{eq:bezout} と \eqref{eq:principal} に代入すると，
+定理の六つの開区間への包含を得る．
+
+\subsection{整数関係の排除}
+
+$x$ から最近の整数を引いたものを $\langle x\rangle$ と書く．
+以下は定理~\ref{thm:period} の表の六区間だけで確かめられる．
+\[
+\begin{array}{c|rr}
+ &q_1&q_2\\ \hline
+ 0 &9832477135237883287613900792&9280248502188595623601390066\\
+ 1 &406385128721719838918717624719&703499878908221398304855574753\\
+ 2 &157253295662695899076939072728&142967181295536336890787005313
+\end{array}
+\]
+第零行では $(q,v)=(q_1,\nu),(q_2,\mu)$ の双方で
+$0<|\langle qv\rangle|<10^{-27}$ である．従って $mv\in\Z$ なら
+$m\langle qv\rangle$ は整数であり，$0<|m|\le10^{27}$ は不可能である．
+
+第 $j$ 行（$j=1,2$）では
+\[
+ T_j=\begin{pmatrix}
+ \langle q_1\alpha_j\rangle &\langle q_1\beta_j\rangle\\
+ \langle q_2\alpha_j\rangle &\langle q_2\beta_j\rangle
+ \end{pmatrix}
+\]
+の各行の絶対値和が $1/(3\cdot10^{14})$ 未満で，$\det T_j\ne0$ である．
+実際，区間の中点で引く整数を決め，両端で評価すればよい．
+$l\alpha_j+m\beta_j\in\Z$ なら $T_j(l,m)^{\mathsf t}$ は整数ベクトルである．
+指定した範囲では両座標が零となり，可逆性から $l=m=0$ を得る．
+これで定理~\ref{thm:period} の証明が完結する．
+
+\section{有効半群の上の個数}
+
+\begin{proof}[定理~\ref{thm:count} の証明]
+\proofstep{分類式に入る二つの格子．}
+構成稿 \cite[定理9.7, 9.12，系9.15]{cpConstruction} の仮定
+$K_X\simeq\OO_X,\ H^2(X,\Z)=H^4(X,\Z)=0,\ a(X)>0$ は満たされている．
+本稿の半群を指定すれば，代数的簡約の可約な値は一つあり，
+固定楕円商の虚数乗法体は $\Q(\sqrt{-19})$ となる．逆向きにこの分類式が
+数える全空間は標準の球面の積に微分同相である．各周期の個数は
+幅十九での十九通りと各有限点での一通りから，それぞれの相対指標が
+零となるたびに一を引いたものである．
+
+具体的に，無限遠では $b_1=ae+bf\in L$，
+有限点では $c_1=-b e^\vee+a f^\vee\in L^\#$ を使う．
+これは $L$ 上の周期座標が $(0,2)$ への射影，従って $\omega$ との対であり，
+補題~\ref{lem:real} の $1-2\tau_0$ 倍で $c_1$ が $b_1$ に移るためである．
+この二つの基底の比は同一である．
+
+\proofstep{整数の補正．}
+構成稿の補題9.8，命題9.13の相対比較で，$c\in L_\R$ の
+実分裂は，その絶対類を表す $\Rea\omega,\Ima\omega$ の実線形結合を
+相対類としたものである．これを $s_j(c)$ と書く．
+ここで使う比較は，$H^1(D_j,\Z)$ の境界像による拡大で，
+実分裂と整数の持ち上げの差をこの核の係数で読むものである．
+有限点の比較に実構造は不要である．実際，全成分で消える相対類を
+底の相対二次類で割り，構造層への写像をとるとき，
+正則二形式の相対類は零に写る．各枝上で消える局所形式の複体に
+放射収縮を使えば節点でもこれが成り立つ．従って実部と虚部の張る
+平面の像は複素直線になり，分類式で使う一意の実分裂を与える．
+
+無限遠では整数の持ち上げの $\Gamma_\infty$ での評価は整数である．
+有限点では，$c\in L^\#$ を $c+q_c$，$q_c\in D_\Q$ の形の
+整数二次類に持ち上げる．これは補題~\ref{lem:real} の原始性と
+$U$ のユニモジュラー性による．$D_j$ は既約で，この類はその上で消える．
+整数相対類に持ち上げてから，無限遠に台をもつ $q_c$ の相対類を引く．
+この持ち上げは無限遠を除けば整数であり，構成稿の命題9.13の証明でいう
+整数条件を満たす．$\Gamma_j$ は無限遠を避けているので評価は整数である．
+底の相対二次類は経路の外の点で表せるので寄与しない．
+さらに全ての境界が原始的だから，指標は符号を除き
+$\int_{\Gamma_j}s_j(c)\bmod\Z$ となる．
+
+\proofstep{六つの線形形式．}
+無限遠では $\Gamma_\infty$ が実であり，$\int_e s_\infty(b_1)=2a+b=M$
+だから指標は $M\nu$ である．有限点では $e,f$ での評価が $-b,a$ だから
+\[
+            s_j(c_1)=-b\,\Rea\omega+\frac{M}{\sqrt{19}}\Ima\omega .
+\]
+従って実根で $-M\mu$，共役な二根では $-b\alpha_j\pm M\beta_j$ を得る．
+これで \eqref{eq:count} が従う．$h\le10^{14}$ なら定理~\ref{thm:period}
+により後四者は全て非零で，前二者が消えるのは $M=0$ のときに限る．
+原始性よりその方向は $\pm(1,-2)$ だけである．
+
+\proofstep{全ての高さでの密度．}
+$\tau$ を整数平行移動で割った集合は原始整数対 $(a,b)$ を同時符号で
+割った集合である．六つの例外集合はいずれも $\Z^2$ から $\R/\Z$ への
+準同型の核を原始元に制限したものである．階数一以下の部分群には
+原始方向は高々一つしかない．階数二ならある $q\Z^2$ を含む．
+この場合，原始対は法 $q$ の原始剰余類に等分布する．実際，原始性を
+Möbius 反転で課すと各剰余類で共通の主項
+\[
+   \frac{4H^2}{q^2}\sum_{(d,q)=1}\frac{\mu_{\mathrm M}(d)}{d^2}
+\]
+と $O_q(H\log(2H))$ の誤差を得る（$\mu_{\mathrm M}$ は Möbius 関数）．
+全ての階数二の核に共通の $q$ をとれば，各個数の密度は有理数である．
+
+最初の二つの核は，階数二であれば $M$ が $10^{27}$ より大きい
+ある整数の倍数という条件である．従ってそれぞれ全整数対の中での
+密度が $10^{-27}$ 未満である．後の四つの核には高さ $10^{14}$ 以下の
+非零元がない．従って一辺に $10^{14}+1$ 個の格子点をもつ正方形に
+それぞれ高々一点であり，密度は $10^{-28}$ 未満となる．
+原始対の密度が $6/\pi^2$ なので，原始対での例外の割合は
+\[
+             \frac{\pi^2}{6}\left(2\cdot10^{-27}+4\cdot10^{-28}\right)
+                  <10^{-26}
+\]
+より小さい．
+\end{proof}
+
+\begin{corollary}
+二十四個となる密度が一であることは，$\nu,\mu$ がともに無理数であり，
+各 $(\alpha_j,\beta_j)$ の少なくとも一方が無理数であることと同値である．
+この場合，二十四個にならない周期は整数平行移動を除いて高々五つである．
+\end{corollary}
+\begin{proof}
+各核の指数が有限となるのは，対応する二係数がともに有理数のときである．
+有限指数の場合，準同型の像は有限巡回群だから核に原始元がある．
+実際，係数を共通分母で表して分子の対に直交する原始元をとればよい．
+その剰余類だけでも正の密度をもつ．逆に全て無限指数なら前二者の核は
+$M=0$ に一致し，後四者はそれぞれ高々一方向を与える．
+\end{proof}
+
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}

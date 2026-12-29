@@ -14,6 +14,20 @@ def check_polynomials():
     p = Poly.from_list([4, 15, 38, 61, 62, 59], t).as_expr()
     assert expand(4*(g**2-f**3)-27*p) == 0
     assert expand(p.diff(t)-5*(2*t**2+3*t)**2) == 69*t**2+122*t+62
+
+    # Picard--Fuchs equation in the companion paper cusp-periods.tex.
+    u = symbols("u")
+    cubic = u**3-3*f*u+2*g
+    a, b = -p.diff(t)/12, -Rational(19, 3)
+    assert expand(2*f*g.diff(t)-3*f.diff(t)*g) == -513
+    for k, (row, h) in enumerate([
+        (a+b*u, 4*f*b+2*a*u-2*b*u**2),
+        (-b*f-a*u, 4*g*b-2*f*b*u+2*a*u**2),
+    ]):
+        assert expand(-p*u**k*cubic.diff(t)-2*row*cubic
+                      -2*h.diff(u)*cubic+h*cubic.diff(u)) == 0
+    q = 16*t**3+36*t**2+48*t+Rational(115, 4)
+    assert expand(p*(q+a.diff(t))+a**2-b**2*f) == 0
     assert 122**2 < 4*69*62
     for expr in [f**3-361*p, 7*f.subs(t, -2-t)-3*f, -5*p.subs(t, -2-t)-p]:
         assert min(Poly(expr, t).all_coeffs()) >= 0
@@ -81,5 +95,5 @@ def check_cusp():
 if __name__ == "__main__":
     check_polynomials()
     check_constants()
-    print("Discriminant, coefficient bounds, root interval and log inequalities verified.")
+    print("Picard--Fuchs equation, discriminant, coefficient, root and log bounds verified.")
     check_cusp()
