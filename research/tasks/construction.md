@@ -1,13 +1,13 @@
 # 課題2　正則体積形式の構成と剛性
 
-2026-12-29 / v1.24　[研究方針](../../research/PLAN.md)・[研究ノート](../../research/NOTES.md)・[作業指示](../../AGENTS.md)・[文献](../../papers/references.bib)
+2026-12-29 / v1.25　[研究方針](../../research/PLAN.md)・[研究ノート](../../research/NOTES.md)・[作業指示](../../AGENTS.md)・[文献](../../papers/references.bib)
 
 ## 開始指示
 
 [構成稿](../../papers/s3xs3.tex) は標準の滑らかな $M_1=S^3\times S^3$ 上の正則体積形式と剛性を扱う。定理1.1–1.2・系1.3に加え、局所同型な族の分類と充填の個数を中心に公表を目指す。問題 C にはさらに $\partial\bar\partial$ 補題が必要であり、構成例は満たさない。
 
 1. [定理9.9・補題9.10–9.11・定理9.12](../../papers/sections/i19-recognition.tex) と [命題9.13](../../papers/sections/real-cusp.tex) を公表向けに再検証する。特に可約点で一周する経路の原始性、幅19を既約とする巡回商、双対格子の整数相対類を確認する。構成稿の9.8までは分類稿を使わない。逆問題では [分類稿 v1.4](https://github.com/uedakazushi/s3xs3/blob/f2b462dbd538fab4ae04f49cc3d6eb96b5cc42a0/papers/classification.tex) §§9–10 を用いる。
-2. [平行移動稿](../../papers/translation-ranks.tex) の例の変形と正の二平面の動きを比較する。[解消変形稿](../../papers/resolved-deformations.tex) 定理1.4の無限位数の平行移動は有限指数の部分群を生成する。[平行移動稿 系3.4](../../papers/translation-ranks.tex) から異なる冪はホモトピー類も異なる。その指数を決める。[全切断環稿](../../papers/section-rings.tex) で同じ環をもつ加法型の例を、直線束の一次コホモロジーで区別できるか調べる。[相対周期稿](../../papers/cusp-periods.tex) の全高さでの個数には六実数の整数関係が残る。小数桁を増やすだけでは無理性を証明できない。
+2. [周期変形稿](../../papers/period-shears.tex) で楕円 K3 からの変形を決定した。成分の整数類が消えないとき、巡回列の各節点を動かす一次変形を積分できるか調べる。[解消変形稿](../../papers/resolved-deformations.tex) 定理1.4の無限位数の平行移動は有限指数の部分群を生成する。[平行移動稿 系3.4](../../papers/translation-ranks.tex) から異なる冪はホモトピー類も異なる。その指数を決める。[全切断環稿](../../papers/section-rings.tex) で同じ環をもつ加法型の例を、直線束の一次コホモロジーで区別できるか調べる。[相対周期稿](../../papers/cusp-periods.tex) の全高さでの個数には六実数の整数関係が残る。小数桁を増やすだけでは無理性を証明できない。
 3. [定理8.3・系8.4](../../papers/sections/infinitesimal-picard.tex) の組の形式変形と標準束の切断を、線形系の変形と区別する。先行研究の刊行版、特に Lu–Tian 原著の範囲と局所模型の既知部分を再照合する。後半の特殊化についての未検証箇所を主結果の前提にしない。
 
 **幅19の極の分離。** [平行移動稿](../../papers/translation-ranks.tex) §§4–6 では元の二次元格子のコサイクルを分かれた全ての周回で同時に零とする。これで移送後の格子は放物型コホモロジーで原始的になる。穿孔上での飽和との商は巡回群であり、この弱い条件で整数二次の捩れの消滅に足りる。幅一まで分けるときは相対周期稿の $\nu$ が整数でないことを使う。
