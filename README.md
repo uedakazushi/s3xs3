@@ -1,12 +1,12 @@
 # $S^3\times S^3$ 上の正則体積形式と変形
 
-2026-12-29 / v1.24　[研究方針](research/PLAN.md)・[研究ノート](research/NOTES.md)・[作業指示](AGENTS.md)・[文献](papers/references.bib)
+2026-12-29 / v1.25　[研究方針](research/PLAN.md)・[研究ノート](research/NOTES.md)・[作業指示](AGENTS.md)・[文献](papers/references.bib)
 
 正則な標準束が自明な $M_1$ の双正則同型類と変形同値類を分類する。$M_1=S^3\times S^3$、$M_N=\#_N(S^3\times S^3)$ とする。問題 C は $M_1$ 上で標準束自明かつ $\partial\bar\partial$ 補題を満たす複素構造の存在問題である。 代数次元が正の既知の例は問題 C の解にはならない。構成稿の公表、正の代数次元の完全分類、代数次元零での存在問題を独立の課題として進める。
 
 | 課題別の開始指示とノート | 最初の目標 | 主な編集先 |
 | --- | --- | --- |
-| [2　構成と剛性](research/tasks/construction.md) | 解消の小変形の自己同型群と加法型の直線束 | [構成稿](papers/s3xs3.tex) §§1–9・[巡回被覆稿](papers/additive-fibres.tex) |
+| [2　構成と剛性](research/tasks/construction.md) | 平行移動の階数を達成する例の変形と加法型の直線束 | [構成稿](papers/s3xs3.tex) §§1–9・[巡回被覆稿](papers/additive-fibres.tex) |
 | [3　正の代数次元](research/tasks/positive-dimension.md) | 全ての台が既約な場合の大域実現と非存在 | [既約台](papers/sections/irreducible-fibres.tex)・[横断曲線の商](papers/sections/multiple-critical.tex)・[臨界スキーム](papers/sections/critical-algebra.tex)・[剛性](papers/sections/reduced-rigidity.tex) |
 | [4　代数次元零](research/tasks/zero-dimension.md) | balanced 計量の変分と一次変形の非消滅 | [体積枠束・曲率・一次変形](papers/sections/zero-dimension-fields.tex) |
 
@@ -39,6 +39,8 @@
 **半安定な場合の分類**　[半安定稿 定理1.1–1.2・6.1](papers/semistable.tex)。$K_X$ 自明、整数 $H^2=H^4=0$、$a(X)>0$ で、代数的簡約が全て被約正規交叉で可約な値 $y$ をもつ場合を扱う。対応する極大楕円 K3 の Mordell–Weil 群が $y$ の成分群に単射で、各非零切断が少なくとも三点で非単位成分に会うことが実現の必要十分条件。全て標準積で、双有理型と双正則同型類が一致する。特異値を指定した K3 は800同型類、固定楕円曲線商は386同型類、乗法環の判別式は122種。定理5.1で幅一での相対周期の非消滅を一様に示す。個々の基底での分類は合同式と実相対周期を使う。証明は研究草稿で、有限列挙を二通りで照合した。
 
 **射と標準束の変形**　[射の変形稿 定理1.1–1.3・2.1、系5.1–5.3](papers/deforming-pencils.tex)。第二 Betti 数零のコンパクト複素三次元多様体で $K_X$ が自明、$a(X)>0$ なら、全ての小変形で標準束の自明性と代数次元一が保たれる。非被約な底では、体積形式、代数的簡約、非捩れ直線束の延長条件は一つの二乗零の方程式である。このような点を一つ含む滑らかな固有な族で底が被約既約なら、どの点も $\partial\bar\partial$ 補題を満たさない。研究草稿。特殊化で代数次元が落ち得るかはこの証明からは分からない。
+
+**整数コホモロジーとホモトピー**　[平行移動稿 定理1.1–1.2・3.1](papers/translation-ranks.tex)。$K_X$ 自明、$b_1=0$、$H^0(T_X)=0$ の三次元多様体で、代数的簡約が射影直線上の正則な二次元トーラス族となりファイバーの実類が零なら、自己同型群は階数 $b_2$ 以下の自由可換群を有限指数で含む。幅19の極を分け、各 $0\le r\le18$ で $b_2=r$、全自己同型群が $\mathbf Z^r$ の単連結な例を得る。全て整数コホモロジーに自明に作用し、写像トーラスでの二次類の積により異なる元はホモトピックでない。解消変形稿定理1.4の非中心ファイバーの群は有限指数で無限巡回となる。
 
 **解消の変形と無限位数の自己同型**　[解消変形稿 定理1.1–1.4・2.1](papers/resolved-deformations.tex)。以下の固定曲線をもつ対合の商の解消では倉西環は $\mathbf C\{s,t\}/(t^2,st)$。射と体積形式は $t=0$、例外因子は $s=0$ に延びる。Artin 底で直線束は $ks=tz$、$k$ は整数第一 Chern 類。被約曲線で中心を離れると Picard 群は加法群で、同じ双有理型となるのは $s$ と $-s$ に限り、この二点は同型である。中心の自己同型群が位数二なら、近くの全ての非中心ファイバーには大域正則ベクトル場がない一方、整数コホモロジーに自明に作用する無限位数の自己同型がある。研究草稿。
 
@@ -140,6 +142,7 @@ latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/cohomology-jumps.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/involution-quotients.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/deforming-pencils.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/resolved-deformations.tex"
+latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/translation-ranks.tex"
 ```
 
 PDF と SyncTeX は `build/` に出力する。VS Code はこのフォルダを単独で開き、LaTeX Workshop の既定レシピを使う。複数の課題を同時に動かすときは課題ごとに作業コピーを分ける。原稿の参照と引用が解決し、ログに欠字や組版エラーがないことを確認する。
@@ -175,6 +178,7 @@ python3 scripts/contact_sphere.py
 python3 scripts/angle_change.py
 python3 scripts/real_period.py
 python3 scripts/cusp_periods.py
+python3 scripts/split_poles.py
 python3 scripts/reeb_period.py
 python3 scripts/zero_dimension.py
 ```
@@ -185,6 +189,7 @@ python3 scripts/zero_dimension.py
 | [cm_orders.py](scripts/cm_orders.py) | 分類稿命題 9.12・系 9.17・10.13。島田・張の表2の格子データ、局所条件、判別形式の埋込みと被約二元形式の計算。Python 3.8 以上の標準ライブラリのみ |
 | [reeb_period.py](scripts/reeb_period.py) | 分類稿 §15 の周期恒等式、Hessian の行列式、Fourier 係数の倍率、反転係数の第7次までと法 1–128 の原始剰余類数、15.15 の局所因子と形式的な鏡像対の順序付き計数。Python 3 と SymPy |
 | [angle_change.py](scripts/angle_change.py) | 構成稿 §§9, 13 の局所反転、メリディアンの向き、直線束の周期、四つの錐の単模性と射影行列式。Python 3 と SymPy |
+| [split_poles.py](scripts/split_poles.py) | 平行移動稿 補題4.1。幅19の極を分ける変形の小行列式と中心を移した係数、定理1.2 の階数の式の検算。Python 3.8 以上の標準ライブラリのみ |
 | [cusp_periods.py](scripts/cusp_periods.py) | 相対周期稿の境界係数・Taylor 級数の余項・六つの60桁区間と有界な整数関係の排除。Python 3.8 以上の標準ライブラリのみ |
 | [real_period.py](scripts/real_period.py) | 構成稿補題 9.8 の多項式、根の範囲、対数不等式と命題9.13の交点数・双対格子を有理数で検算。Python 3.8 以上と SymPy |
 | [semigroups.py](scripts/semigroups.py) | 有効半群稿 §§2,6。保存した[区間](scripts/data/semistable_angles.tsv)を用いる整数検算。--table で形式、法、上限と該当剰余対数、例外と減少前後の個数。--count a b c A B で原始被約形式と互いに素な方向を指定。Python 3.8 以降。 |

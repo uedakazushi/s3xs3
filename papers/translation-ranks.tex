@@ -1,0 +1,907 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{\par\addvspace{0.5\baselineskip}%
+  \noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\DeclareMathOperator{\Pic}{Pic}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\el}{\mathcal L}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\TT}{\operatorname{Tor}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\hH}{\mathfrak H}
+\newcommand{\Bext}{\mathcal B}
+\newcommand{\Eff}{\mathcal E}
+\newcommand{\N}{\mathbb Z_{\ge0}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ee}{\mathbf e}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\fr}{\mathfrak m}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\AutC}{\operatorname{Aut}_C}
+\newcommand{\AutZ}{\operatorname{Aut}_{\Z}}
+\newcommand{\AutH}{\operatorname{Aut}_{\#}}
+\newcommand{\db}{\bar\partial}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\sgn}{\operatorname{sgn}}
+\title{整数コホモロジーに自明な自己同型の階数と\\トーラスをファイバーにもつ三次元多様体の写像トーラス}
+\author{}
+\date{2026年12月29日\quad v1.0\quad 研究草稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+正則体積形式をもち正則ベクトル場をもたないコンパクト複素三次元多様体で，
+代数的簡約が射影直線上のトーラス族となる場合を調べる．第一 Betti 数が零で
+ファイバーの実コホモロジー類が零なら，自己同型群は第二 Betti 数以下の
+階数の自由可換群を有限指数で含む．零から十八まで各階数で，等号を達成する
+単連結な例を構成する．これらの例では全自己同型群がこの自由可換群で，
+整数コホモロジーに自明に作用する．一方，恒等写像にホモトピックな元は
+恒等写像だけである．この差は，各自己同型の写像トーラスで
+二次類の積をとると検出できる．
+\end{abstract}
+
+\section{階数とホモトピー}
+
+コンパクト複素多様体 $X$ の双正則自己同型群を $\Aut(X)$，
+そのうち全整数コホモロジーに自明に作用する部分群を $\AutZ(X)$，
+連続写像として恒等写像にホモトピックな部分群を $\AutH(X)$ と書く．
+次の条件を考える．
+\begin{enumerate}
+\item[(a)] $X$ は連結なコンパクト複素三次元多様体で，
+$K_X\simeq\OO_X$，$b_1(X)=0$，$H^0(X,T_X)=0$．
+\item[(b)] 代数的簡約が正則全射 $f:X\to C=\PP^1$ であり，
+ファイバーは連結，正則値上では二次元複素トーラスである．
+\item[(c)] $f^*:H^2(C,\R)\to H^2(X,\R)$ は零である．
+\end{enumerate}
+$U$ を正則値の集合，$j:U\hookrightarrow C$ を包含，
+$B$ を正則ファイバーの整数一次ホモロジーの局所系とする．
+$P(B)=H^1(C,j_*B)$ とおく．
+$\AutC(X)$ は底を固定する自己同型群である．
+
+\begin{theorem}\label{bound}
+(a)--(c) の下で，$\AutC(X)$ は $\Aut(X)$ の有限指数の有限生成可換部分群で
+\[
+        \rank\AutC(X)\ \le\ \rank P(B)\ \le\ b_2(X).
+\]
+特異ファイバーの多重度，台の正規交叉性，一般ファイバーの偏極を仮定しない．
+\end{theorem}
+
+\begin{theorem}\label{examples}
+各整数 $0\le r\le18$ に対して，(a)--(c) を満たし，
+\begin{equation}\label{topology}
+ X\simeq_{\mathrm{diff}}\ \#_{r}(S^2\times S^4)\ \#\
+                                   \#_{r+1}(S^3\times S^3)
+\end{equation}
+となる $X$ で，次が成り立つものがある．
+\begin{equation}\label{aut}
+     \Aut(X)=\AutC(X)=\AutZ(X)\simeq\Z^r,\qquad
+                        \AutH(X)=1 .
+\end{equation}
+正確には，$f$ のファイバーは全て被約正規交叉で，
+一つが二成分，他の $r+5$ 個の特異ファイバーは既約である．
+$\varphi\in\Aut(X)$ が恒等でなければ，その写像トーラスで
+二乗が零でない有理二次類が存在する．
+\end{theorem}
+
+ここで $r=0$ のとき第一の連結和は省く．全ての例で
+$\chi_{\mathrm{top}}(X)=0$ である．滑らかなファイバーの双対類は
+底の面積類の引き戻しで零なので Kähler ではない．
+また (c) から全ての曲線が垂直となる．
+
+\paragraph{既存の結果}
+Catanese--Liu \cite[第1節，定理1.2]{vsCL} は
+$\AutH(X)\subset\AutZ(X)$ を含む一連の部分群を研究し，
+Kähler の場合の Lieberman の有限性定理を述べている．
+すなわち Kähler 類を固定する自己同型の群は恒等成分を有限指数で含む．
+特に大域正則ベクトル場をもたないコンパクト Kähler 多様体では
+$\AutZ$ は有限である．
+また Hashimoto--Sano \cite[定理1.1]{vsHS} は，
+代数次元一で単連結，標準束が自明で第二 Betti 数がいくらでも大きい
+三次元多様体を構成した．同稿の定義には構造層の中間コホモロジーの消滅があり，
+その例の位相的 Euler 数は負である．本稿の例では
+$f^*\OO_C(1)$ が構造層の非零の一次類の指数であり，
+$H^2(X,\OO_X)$ も消えない．
+
+\paragraph{階数の由来}
+$b_2=0$ で標準束が自明，代数次元が正の場合，
+\cite[定理9.22, 9.28, 9.31]{eqClassification} は正則トーラス族を与え，
+大域場の消滅と自己同型群の有限性が同値であることを示した．
+一方，\cite[定理1.2, 1.4]{trResolved} の対合の商の解消の小変形では
+$b_2=1$ で無限位数の自己同型が現れる．
+定理~\ref{bound} はこの場合，自己同型群が有限指数の無限巡回部分群を
+もつことを示す．そこでの (c) は解消前の二重被覆への引き戻しと
+小変形での位相的不変性による．
+
+本稿では，各特異値での平行移動の局所対数を，経路に沿う積分と
+一次周期の延長だけで作る．\cite[定理9.31の証明]{eqClassification} では
+相対場の正則な枠の行列式を用いた．本稿の仮定ではその行列式が特異値で
+消えないことを前提とせず，多価な一次形式を一価に直して評価する．すると平行移動の群が，有限群の差を除いて
+放物コホモロジーに入る．等号の例には
+\cite[第2--6節]{cpConstruction} と \cite[第3--4節]{esSemistable} の
+局所構成を用いる．その出発点の楕円 K3 曲面を変形するとき，
+特異値を一つ増すたび，二次のホモロジーと平行移動の双方に
+一つずつ自由な生成元が増す．
+最後に，写像トーラス上での積を，ファイバーの一次局所系で計算する．
+この計算から，これらの新しい生成元が全てホモトピー類で区別される．
+
+
+\section{平行移動の対数}\label{rankproof}
+
+\subsection{一次の不変元}
+
+以下，定理~\ref{bound} の仮定を置く．$V=B^\vee_\R$，
+$\cA=R^1 f_*\R$ と書く．
+\begin{lemma}\label{invariants}
+\[
+ H^0(U,B_\R)=0,\quad H^0(C,\cA)=\R v,\quad
+               \dim P(V)\le b_2(X).
+\]
+$v$ は $U$ 上零でない．底を固定する自己同型は，正則値上で
+平行移動である．
+\end{lemma}
+\begin{proof}
+正則体積形式を $\Omega=dt\wedge\eta_t$ と書く．各特異値を $t=0$ として，
+偏角を有界にした平坦枠で
+\begin{equation}\label{growth}
+                  [\eta_t]=O(|t|^{-1+\eps})
+\end{equation}
+となる $\eps>0$ がある．ここでは \cite[式(9.2)]{eqClassification} の
+局所的な評価を用いた．仮定は全空間が滑らか，写像は円板上固有で
+穿孔上滑らか，相対次元二である
+（\cite[定理8.7の証明，対数計量と半径方向の流れ]{vsPartI}）．
+正則トーラス上の実一次サイクル $e$ を，その周期に対応する
+平行移動場 $p(e)$ に移す．実時間一で恒等となる規約を使う．
+$\iota_{p(e)}\eta_t$ の周期は，$[\eta_t]$ を $e$ で縮約したものである．
+もし $e$ がモノドロミー不変なら，\eqref{growth} と
+\cite[補題9.27]{eqClassification} で $dt\wedge\iota_{p(e)}\eta_t$
+は全空間の正則二形式に延びる．$\Omega$ は消えないので
+$p(e)$ も正則に延びる．よって $H^0(T_X)=0$ が最初の等式を与える．
+
+$\cA\to j_*V$ は単射である．小円板の逆像の一次類が穿孔上で
+ファイバーに零なら底から来るが，成分の正メリディアンで測れば
+底での周期の正の整数倍が零になる．また因子を除くとき一次の制限は単射である．
+Leray の低次の完全列と (a), (c) により
+\[
+        d_2:H^0(C,\cA)\simeq H^2(C,\R)
+\]
+である．従って生成元 $v$ は底を固定する自己同型で不変である．
+$\cA\to j_*V$ の余核は有限集合に台をもち，
+$H^1(C,\cA)\to P(V)$ は全射である．左辺は Leray で生き残るから
+次元の不等式が従う．
+
+最後に，自己同型の一般トーラス上の線形部分を $A$ とする．
+$v(A-1)=0$ なので，$A-1\ne0$ なら核と像は実階数二である．
+実際，各ファイバーで複素線形である．これらは格子と複素構造による
+向きを保つ局所系だから面積形式をもつ．$v$ が核で非零なら
+核の面積形式により大域不変な実一次サイクルが生ずる．
+零なら $v$ は商に降り，像の面積形式で同じ矛盾を得る．
+従って線形部分は恒等である．
+\end{proof}
+
+特異値は三つ以上ある．実際，二つ以下なら一次系のモノドロミーは
+高々一つの行列で生成される．その双対に非零の不変元があれば元の表現にも
+非零の不変元があり，補題~\ref{invariants} に反する．
+よって $\AutC(X)$ は $\Aut(X)$ の有限指数の可換部分群である．
+
+\subsection{局所対数の存在}
+
+\begin{lemma}\label{logs}
+各特異値の小円板上で，任意の $\varphi\in\AutC(X)$ のある正冪が
+正則相対ベクトル場の時間一の流れである．冪指数は $\varphi$ によらずにとれる．
+\end{lemma}
+\begin{proof}
+\proofstep{経路による対数}
+一つの既約成分の重複度を $m$ とする．その滑らかな部分で他の成分を
+除いたところでは，$t=s^m$ の底変換の正規化は元の全空間に対して
+エタールで，$s$ は沈め込みである．中心のこの部分の逆像の一つの
+連結成分を選ぶ．$s$ を保つ持ち上げがこれを保つように
+$\varphi$ を正冪に替える．この操作の冪は有限個の成分の置換の位数の
+公倍数で足りる．以下，この新しい元を再び $\varphi$ とする．
+
+選んだ成分の点とその像を結ぶ滑らかな道をとる．
+始点を通る正則切断とその像を端点として，この道を近くのファイバーに
+動かしたものを $\gamma_s$ とする．このとき相対一次形式の積分により
+平行移動 $\varphi$ の対数 $w(s)$ が定まる．すなわち，各トーラスの
+任意の正則一形式 $\alpha$ に対し
+\[
+                   \alpha(w(s))=\int_{\gamma_s}\alpha .
+\]
+これは穿孔上で一価正則である．実際，経路のコンパクトな像を
+有限個の沈め込み座標で覆い，重なりに正則切断をとって，
+相対原始関数の差を足せばよい．
+
+\proofstep{多価な一形式の評価}
+平坦な一次サイクル $e$ ごとに $\alpha_e=\iota_{p(e)}\eta_t$ とおく．
+示すべき評価は
+\begin{equation}\label{arc}
+                  t\int_{\gamma_s}\alpha_e\longrightarrow0 .
+\end{equation}
+これは閉路の評価を端点のある道に用いる段階である．
+$e$ を一価と仮定することはできない．
+
+局所モノドロミーは準冪単である．これは
+\cite[系9.5の証明]{eqClassification} の通り，対数解消上の
+近接サイクルの各コホモロジー層で，重複度の公倍数乗が恒等になることによる．
+$m$ の倍数 $d$ を十分大きくとり，$t=u^d$ の後で
+モノドロミーが冪単，$d\eps>2$ となるようにする．
+この底変換の正規化を解消する．穿孔と先の経路を動かす沈め込みの
+領域では，正規化は既に滑らかであり，解消で変更しない．
+$e$ の平坦枠のモノドロミーの対数を $N$ とし，
+$z=\log u/(2\pi\ii)$ とする．平坦枠に行列 $\exp(-zN)$ を作用させ，
+一価化した枠の各元を $e'$ と書く（右作用の規約）．
+その係数および逆行列は $\log u$ の多項式である．
+一価な相対一形式
+\[
+                         u^{d-2}\alpha_{e'}
+\]
+は \eqref{growth} から周期が零に収束する．周期ベクトルの写像は
+複素線形に延長している．
+従って \cite[補題9.27]{eqClassification} を今の円板で用いると，
+$du\wedge u^{d-2}\alpha_{e'}$ は正則に延びる．
+沈め込み領域では相対一形式自体が正則に延び，
+動かした道に沿うその積分は有界である．
+再び平坦枠に戻せば，\eqref{arc} の左辺は
+$O(|u|^2(1+|\log|u||)^a)$ となる．
+
+\proofstep{元の底}
+$\gamma_s$ の積分を定めた式から
+\[
+     \int_e\iota_{w(s)}\eta_t=-\int_{\gamma_s}\alpha_e
+\]
+である．$\sum_{\zeta^m=1} w(\zeta s)$ は元の底上で一価な
+$\varphi^m$ の対数である．この対数を $\eta_t$ に入れた一形式は
+\eqref{arc} の評価を満たす．再度同じ補題を用いて，
+$dt$ を掛けた二形式の正則延長，従って正則相対場への延長が得られる．
+流れはコンパクトファイバー上完備であり，時間一の一致は中心にも延びる．
+\end{proof}
+
+\begin{proof}[定理~\ref{bound} の証明]
+全ての特異値で局所対数をもつ部分群は，対数の差により
+$P(B)$ に単射する．実際，差は正則値上では局所不変な整数周期であり，
+補題~\ref{invariants} の証明により全域に延びる．差のコサイクルが
+余境界なら，大域的な対数がとれ，(a) より自己同型は恒等となる．
+補題~\ref{logs} により，ある一定の正整数 $h$ で
+$h\AutC(X)$ がこの部分群に入る．$h$ 倍の核は一般ファイバーの
+$h$ 捩れ点に入るので有限である．従って有限生成性と第一の不等式を得る．
+第二は補題~\ref{invariants} と $P(B_\R),P(V)$ の双対性から従う．
+この双対性は，穿孔上のコンパクト台つき一次から通常の一次への像が
+$P$ であることと Poincaré 双対性による．
+\end{proof}
+
+
+\section{写像トーラスによる検出}\label{detect}
+
+実係数を使う．(a)--(c) に加えて，次を仮定する．
+\begin{enumerate}
+\item[(d)] $H^2(X,\R)$ の各元は各値の十分小さな円板の逆像上で消え，
+Leray の写像により
+\[
+        H^2(X,\R)=H^1(C,\cA)
+                      \xrightarrow{\ \sim\ }P(V)
+\]
+である．
+\item[(e)] $b_2(X)>0$ で，$v$ との外積
+\[
+        P(V)\longrightarrow H^1(U,\textstyle\bigwedge^2 V)
+\]
+は零写像でない．
+\end{enumerate}
+(d) の最初の等号では (c) を使っている．
+各二次類は底次数一以上なので，三つの積は零である．
+よって双対性で $H^2(X,\R)$ の二元の積は常に零である．
+
+\begin{theorem}\label{mapping}
+(a)--(e) の下で $\varphi\in\AutC(X)$ が無限位数なら，
+ある正冪 $\varphi^h$ の写像トーラスでは二乗が零でない有理二次類がある．
+特に $\varphi$ は恒等写像にホモトピックでない．
+全ての特異値で $\varphi$ が局所対数をもつなら $h=1$ にとれる．
+\end{theorem}
+
+\begin{proof}
+補題~\ref{logs} によって必要なら冪に替え，$\varphi$ 自身が
+各値で局所対数をもつとする．対数の差の類を
+$\ell\in P(B_\R)$ とする．定理~\ref{bound} の証明により $\ell\ne0$ である．
+\[
+     Z=(X\times\R)/((x,t+1)\sim(\varphi x,t)),\qquad
+                    F:Z\to C,\qquad \theta=[dt]
+\]
+と書く．$\varphi^*$ は (d) により二次に自明に作用する．
+実際，$U$ 上では平行移動だから $V$ に恒等に作用する．
+$H^1(X,\R)=0$ と円周上の Leray から，各 $a\in H^2(X,\R)$ に対し，
+制限が $a$ となる $\widetilde a\in H^2(Z,\R)$ が一意にある．
+
+\proofstep{ファイバーへの制限}
+各小円板上で，対数の流れにより $Z$ は $X$ と円の積になる．
+従って $\widetilde{\cA}=R^1 F_*\R$ は完全列
+\begin{equation}\label{localclass}
+             0\to\R\theta\to\widetilde{\cA}
+                              \to\cA\to0
+\end{equation}
+をもち，$R^2F_*\R\to R^2 f_*\R$ の核は
+$\theta\wedge\cA$ に標準的に等しい．
+(d) により $\widetilde a$ のファイバーへの制限はこの核に入り，
+ある線形汎関数 $\lambda$ を用いて
+\[
+                        \theta\wedge\lambda(a)v
+\]
+と書ける．これが零となる条件は，$a\in H^1(C,\cA)$ が
+$H^1(C,\widetilde{\cA})$ に持ち上がることである．
+実際，Leray の底次数一，ファイバー次数一の箇所には出入りする
+高次微分がなく，$Z$ の底次数一からの制限は \eqref{localclass} での写像である．
+逆にここで持ち上がれば，$Z$ の二次の元に持ち上げた後，
+$X$ への制限が $a$ であることを (c) により確認できる．
+
+\proofstep{汎関数の非消滅}
+\eqref{localclass} の境界写像
+$H^1(C,\cA)\to H^2(C,\R)$ は，(d) の同型の下で，
+符号を除き $\ell$ との放物コホモロジーの対である．
+実際，二つの対数の差を周期 $b$ とすれば，積表示の差は
+円周の時刻 $t$ での $tb$ の平行移動である．
+従って一次類 $u$ の表示は $\langle u,b\rangle\theta$ だけ異なる．
+この式は正則値上で確認すれば十分である．
+$\cA$ は $j_*V$ の部分層であり，定数層への評価は稠密開集合で決まる．
+従って境界は $\cA\otimes j_*B_\R\to\R$ でのカップ積である．
+これは放物コホモロジーでの対である．
+詳しくは $\ell$ を穿孔上のコンパクト台つき一次から持ち上げて積をとれば，
+自然性により同じ値となる．完全性と $\ell\ne0$ より
+\begin{equation}\label{kernel}
+               \ker\lambda=\ell^\perp,\qquad\lambda\ne0 .
+\end{equation}
+
+\proofstep{穿孔上での積}
+$\widetilde V=\widetilde{\cA}|_U$ と書く．$F$ の穿孔上のファイバーは
+実五次元トーラスである．ここでそのトーラス束を，
+零切断のある平坦な実トーラス束として扱える．
+実際，$X_U$ は滑らかな切断をもつ．底はグラフのホモトピー型で，
+ファイバーは連結だからである．原点をこれにとれば
+$X_U=B_\R/B$ と滑らかに同一視できる．
+平行移動量の局所対数を $w$ として，写像トーラスの座標
+$(x,t)$ を $(x+tw,t\bmod\Z)$ に移せば，重なりでの変換は
+整数周期の差による線形な変換である．
+
+平坦な実トーラス束のコホモロジーは，ファイバー方向に平行移動不変な
+形式で計算できる．実際，この部分複体の包含は底の可縮な近傍上で
+同型を誘導し，底の一の分割が使える．その微分は底上の局所系の
+微分であり，積は符号を除き底の積と外積である．
+従って $Z_U$ の二次は
+\[
+      H^0(U,\textstyle\bigwedge^2\widetilde V)
+                    \oplus H^1(U,\widetilde V)
+\]
+である．$\widetilde a$ の第一成分は $\lambda(a)\theta\wedge v$，
+第二成分の $H^1(U,V)$ における像は $a$ である．
+前者の外積で $v$ の持ち上げ方は問わない．
+従って $\widetilde a^2$ の $H^1(U,\bigwedge^3\widetilde V)$ 成分は
+符号を除いて
+\begin{equation}\label{square}
+                     2\lambda(a)\,\theta\wedge v\wedge a
+\end{equation}
+である．$\theta\wedge-$ は
+$H^1(U,\bigwedge^2 V)$ からここへの単射である．実際，
+$\bigwedge^3\widetilde V$ を $\theta\wedge\bigwedge^2 V$ で割ると
+$\bigwedge^3 V$ であり，その大域切断は
+自明な行列式を使って $H^0(U,B_\R)=0$ と同一視できる．
+
+\proofstep{ホモトピー}
+\eqref{kernel} と (e) により，二つの真部分空間を避けて
+\eqref{square} が非零になる $a$ をとれる．有理類をとることもできる．
+一方，$\varphi$ が恒等写像にホモトピックなら，そのホモトピー $H_t$
+を $H_0=\id,\ H_1=\varphi$ ととると，
+$[x,t]\mapsto H_t(x)$ $(0\le t\le1)$ で $Z\to X$ が得られる．
+引き戻しの一意性から $\widetilde a$ はこの写像による引き戻しなので
+$\widetilde a^2=0$ である．冪に替えた場合も，元が恒等写像に
+ホモトピックならその冪もそうなので，結論を得る．
+\end{proof}
+
+
+\section{一つの極を分ける楕円 K3 曲面}\label{poles}
+
+\subsection{消滅円を変えずに分ける}
+
+$0\le r\le18$ とし $N=19-r$ とおく．
+Schütt--Top \cite[命題1.1]{vsST} の模型を
+\cite[第1節]{cpPeriods} の座標で書く．
+\[
+       y^2=x^3-3F(t)x+2G(t),\qquad
+       4(G^2-F^3)=27(4t^5+15t^4+38t^3+61t^2+62t+59).
+\]
+$z=1/t$ で $F_*=z^8 F(1/z),\ G_*=z^{12}G(1/z)$ とおく．
+昇冪順の係数は
+\[
+\begin{aligned}
+ F_*&=(1,6,21,50,86,114,109,74,28),\\
+ 2G_*&=(2,18,90,312,816,1692,2832,3864,4272,3746,2517,1167,299).
+\end{aligned}
+\]
+$\infty$ に $I_{19}$，他の五点に $I_1$ がある．
+
+\begin{lemma}\label{split}
+この模型の任意に近くで，$\infty$ に $I_N$，他に $r+5$ 個の
+$I_1$ だけをもつ切断つき楕円 K3 曲面 $g:S\to C$ が得られる．
+$\infty$ を固定し $g$ の $j$ 関数を保つ底の自己同型は自明である．
+\end{lemma}
+\begin{proof}
+$G_*^2-F_*^3$ の $z^{19}$ を法とする微分は
+\[
+                  -3F_*^2\,\delta F_*+2G_*\,\delta G_* .
+\]
+$\delta F_*$ の次数零から八，$\delta G_*$ の次数零から九の順に
+係数をとると，この $19$ 行 $19$ 列の行列式は
+$6537992721058278$，法五で三である．
+すなわち，二つの表示した係数列から作った
+$-3F_*^2,2G_*$ をそれぞれ $0,\ldots,8$，$0,\ldots,9$ だけずらし，
+次数十八で切った列の行列式である．検算には
+\texttt{scripts/split\_poles.py} を使える．
+
+Weierstrass 準備定理により，$z=0$ の近くで判別式は単元と
+次数十九のモニック多項式の積である．この多項式の下位十九係数への
+微分は上の写像に単元の逆を掛けたものなので全射である．
+従って多項式を
+\[
+                 z^N\prod_{i=1}^{r}(z-a_i)
+\]
+とできる．$a_i$ は相異なる十分小さな非零複素数である．
+もとの五つの単純零点は単純零点のままである．
+$F,G$ は共通零点をもたず，極小解消は所望の乗法型ファイバーをもつ．
+Weierstrass 方程式の基本直線束が $\OO_C(2)$ なので
+標準束は自明，$R^1g_*\OO_S=\OO_C(-2)$ なので $h^1(\OO_S)=0$ である
+（楕円曲面の公式は \cite[第4, 6節]{rf-SS}）．
+
+底の変換はアフィン変換で，$j$ の零因子，従って $F$ の零因子を保つ．
+$F$ の根の平均を原点とし，最高係数を一としたとき，
+もとの $t^6,t^5$ の係数はそれぞれ $21/4,11/4$ である．
+近くでも両方非零であるから，変換の倍率の二乗と三乗は一である．
+\end{proof}
+
+\subsection{二つの類の移送}
+以後，変形後も $F,G$ と書き，$\infty$ を $y_0$ と記す．
+特異値を除く開集合を $U$ とし，楕円曲線の一次ホモロジーの
+局所系 $W$ を交叉対でその双対と同一視する．
+\[
+       A=H^1(U,W),\quad L=H^1(C,j_*W),\quad
+           W_c=H_0(U,W)
+\]
+とおく．変形前の $L$ を $L_0$ とする．
+$y_0$ の小円板に $y_0,a_1,\ldots,a_r$ があり，他の五つの値は外にある．
+この円板の中では，消滅円 $k$ が一価であり，
+モノドロミーは $w\mapsto w+\det(k,w)k$ のそれぞれ $N,1,\ldots,1$ 乗である．
+実際，もとの節点近傍の Weierstrass 模型では，一つの節点の変形パラメータが
+判別式と単元倍の差であり，この変形の引き戻しになっている．
+外の局所系は元と同一視できる．
+
+\begin{lemma}\label{lsub}
+$W_c=0$ であり，$A$ と $L$ は自由，$\rank L=2+r$ である．
+$L_0$ のコサイクルを円板内の全周回で零として延ばすと，
+$L$ に原始的な階数二の部分格子 $\Lambda$ が得られる．
+また $\Lambda$ の $A$ での飽和を $\bar\Lambda$ とすれば，
+$\bar\Lambda/\Lambda$ は巡回群である．
+\end{lemma}
+\begin{proof}
+元の $W_c=0$ は \cite[補題2.1]{cpConstruction} による．
+外側の周回だけでも元の全モノドロミーを与えるので，変形後も零である．
+従って $A$ はグラフ上の普遍係数定理で自由である．
+$L$ は $A$ から各端の $W/(M-1)W$ への制限の核である．
+ここで $M$ は各局所モノドロミーを表す．
+端の対の完全列でこの制限は全射，または放物 Euler 標数の式
+\cite[式(9.1)]{eqClassification} により，
+$\rank L= -4+(6+r)=2+r$ となる．
+
+$L_0$ の元は，円板の外周での値が零となるコサイクルで表される．
+値を零にする調整の差は $k$ の倍数による余境界なので，
+円板内の全周回でも値が零である．従って延長は同値類で定まり，
+外への制限で元に戻る．
+$r>0$ のときにこの像の原始性を示す．あるコサイクルの $m$ 倍が
+円板内の全周回で一つの $b\in W$ の余境界に等しいとする．
+単純な周回があるから $\det(k,b)$ は $m$ で割れる．
+よって $b=mb'+h k$ と書ける．$b'$ の余境界を引けば，
+もとのコサイクル自身がこれらの周回で同時に零になる．
+これが $L$ の元なら $L_0$ の延長である．
+$r=0$ では自明である．$A/L$ の捩れは $y_0$ の境界から来る
+$\Z/N$ に入るので，最後の主張も従う．
+\end{proof}
+
+\subsection{周期と幅一の条件}
+
+$\cH=R^1g_*\OO_S=\OO_C(-2)$，$G_0=H^1(C,\cH)$ とし，
+周期写像を
+\[
+                 \rho:L\longrightarrow G_0
+\]
+と書く．これは $j_*W\to\cH$ から誘導される．
+$G_0$ は複素一次元である．
+補題~\ref{lsub} の $\Lambda\subset L$ を連結写像とする局所系の拡大を
+\begin{equation}\label{ext}
+             0\to W\to B\to\Lambda\to0
+\end{equation}
+とする．$\Lambda$ は右辺では定数局所系である．
+全ての端でこの拡大は整数上分裂する．
+
+\begin{lemma}\label{angle}
+十分小さい変形で，$\rho:\Lambda_\R\to G_0$ は実同型である．
+$B$ の周期を与える正則ベクトル束として
+\begin{equation}\label{periodbundle}
+  0\to\cH\to\calP\to G_0\otimes\OO_C\to0,\qquad
+                   \calP\simeq\OO_C(-1)^{\oplus2}
+\end{equation}
+がとれる．$y_0$ で $k$ の周期を $(0,1)$ にし，
+$\Lambda$ の向きつき基底 $\lambda_1,\lambda_2$ の不変な持ち上げを
+$e_1,e_2$，その周期を $(1,U_1(z)),(\tau,U_2(z))$ と規格化する．
+$\Ima\tau>0$ である．基底と持ち上げを適切にとれば
+\begin{equation}\label{strict}
+              0<\frac{\Ima(\tau U_1(0)-U_2(0))}{\Ima\tau}<1
+\end{equation}
+である．特に $N=1$ のときにも上端を厳密に避けられる．
+\end{lemma}
+\begin{proof}
+\proofstep{周期束}
+\cite[第3節]{esSemistable} の方法を $\Lambda$ の部分だけに適用する．
+$\calP$ は連結写像が $-\id_{G_0}$ の拡大であり，
+大域切断がなく次数 $-2$ なので表示した通りに分裂する．
+$\lambda\in\Lambda$ のコサイクルを $c_{ij}\in j_*W$ とし，
+束の拡大のコサイクルを $h_{ij}$ とすれば，局所的な持ち上げの周期は
+$(\rho(\lambda),U_{\lambda,i})$ であり，
+\[
+       U_{\lambda,i}-U_{\lambda,j}=c_{ij}+h_{ij}\rho(\lambda)
+                              \quad\text{in }\cH
+\]
+を解いて得る．右辺の類が零であり $H^0(\cH)=0$ なので一意である．
+正則値上では $\rho|_{\Lambda_\R}$ が実同型なら，この周期の像は
+実階数四の格子となる．
+
+
+\proofstep{極が分かれる極限}
+元の $\rho|_{L_0}$ の実延長は同型である
+（\cite[第2節]{cpConstruction}）．
+これらの周期と $U_j(0)$ が変形のパラメータに正則に依存することを確認する．
+小円板全体を一つの開集合とし，外の五つの特異値にも
+少し大きい固定した円板をとる．各円板内では \eqref{ext} の
+選んだ分裂を使う．重なりを特異値のない所にとり，必要ならさらに
+可縮な開集合で覆えば，$c_{ij}$ は変形の間同じ整数閉路で与えられる．
+実際，内側の円板では補題~\ref{lsub} で全ての周回値を同時に零にした．
+$\cH$ は Weierstrass 微分の双対で同じ $\OO(-2)$ に同定される．
+重なりでの周期は正則に動く．従ってそのコホモロジー類も零類の
+分裂の解も正則に動く．例えば固定した一の分割で Dolbeault 表示に移し，
+$\OO(-2)$ 上の調和射影と $\db$ の右逆をその像上で用いればよい．
+$k$ の周期は円板上で正則で，極が分かれるときも零にならない．
+節点の環状部分で $dx/x$ の非零の留数を積分することによる．
+従って規格化後にも連続性が成り立つ．
+
+\proofstep{最初の基底}
+元の格子 $L_0$ で \cite[補題2.1，第5節の六つの線形形式]{cpPeriods} の
+基底を $e,f_0$ と記す．第一元を $a e+b f_0$ としたとき，
+\eqref{strict} の中央の量は法一で符号を除き $(2a+b)\nu$ である．
+これは同稿の相対周期と
+\cite[補題9.8]{cpConstruction} の不変な持ち上げとの比較による．
+$a=0,b=1$ とすれば，\cite[定理1.1]{cpPeriods} の区間より
+$0.62<\nu<0.63$ である．
+従って $\lambda_1=f_0$ とし，向きを合わせて基底を補い，
+$e_1$ に $k$ の整数倍を加えて \eqref{strict} を満たせる．
+前項の連続性で変形後も成立する．
+\end{proof}
+
+\section{コンパクト化と位相}\label{compact}
+
+\subsection{ファイバーの二つの充填}
+
+\begin{proposition}\label{build}
+\eqref{periodbundle} の周期をもつトーラス族から，正則体積形式をもつ
+コンパクト複素三次元多様体 $X$ と $f:X\to C$ が得られる．
+$y_0$ のファイバーは滑らかな二成分が二本の楕円曲線で交わり，
+他の特異ファイバーは既約で一本の二重曲線をもつ．
+全て重複度一である．平行移動場の束は $\calP$ となる．
+\end{proposition}
+\begin{proof}
+正則値上では $\calP/B$ を使う．端の充填は
+\cite[命題3.2]{esSemistable} のうち，$y_0$ 以外の幅が一の
+局所構成である．ここで $L=\Lambda$ である必要がないことを詳しく記す．
+不変な周期は各点で正則な場として与えられ，外の各点の
+モノドロミー差の像は原始消滅円で生成される．
+局所的に $W$ の第二周期の正則部分を底座標の変更で吸収すれば，
+その周期は $(0,n\log t/(2\pi\ii))$ で，$n$ はその点の幅である．
+
+幅一の他の点では，$k_x$ の周期を $(0,1)$ としてこの方向で指数座標を
+とり，$\lambda_1,\lambda_2$ の持ち上げの平行移動と単元倍で降下する．
+一つの節点の模型は $ab=t$ であり，第二周期は鎖を一つずらす．
+従って既約で自己交叉のあるファイバーとなる．
+$y_0$ では
+\[
+          n_1=e_1,\qquad n_2=Nk-e_1,\qquad
+                         \Gamma=B^{M_{y_0}}=\Z k+\Z e_1+\Z e_2
+\]
+を使う．$n_1,n_2$ に対する二つの指数座標で同じ節点の鎖を作り，
+$W$ の第二周期（双方の指数座標に $t$ を掛ける移動），
+$k$ の位数 $N$ の作用，および $e_2$ の移動で割る．
+二つの円は原始的で，乗数の絶対値が必要な側に来る条件は
+\eqref{strict} の中央が $0$ と $N$ の間にあることである．
+このとき作用が自由固有，商が固有となる座標計算は
+\cite[第4節]{cpConstruction} の通りである．
+同所の幅十九は二円の張る格子の指数として使われており，
+一般の $N$ での表示は \cite[命題3.2，第6節]{esSemistable} による．
+体積形式は $\det\calP=K_C$ により定まり，節点の処方では
+$t=ab$ と $dt\wedge da/a=-da\wedge db$ で零点なく延びる．
+最後に正則値 $o$ の小円板との貼り合わせを，
+$(\log t/(2\pi\ii))\tilde e_2$ の平行移動で変える．
+ここで $\tilde e_2$ は $\lambda_2$ の平坦な持ち上げである．
+この貼り合わせは体積形式も周期も保つ．
+
+局所座標の指数方向の二つの定数場は中心にも相対場として延びる．
+正則値上で相対場は平行移動であり，この枠での係数は底の関数となる．
+各成分の一般点では二つの場が独立なため，係数も中心まで正則である．
+従って相対接層の順像は $\calP$ である．
+\end{proof}
+
+
+\subsection{整数二次ホモロジー}
+
+\begin{proposition}\label{hom}
+$X$ は単連結で，自然な同型
+\[
+             H_2(X,\Z)\simeq P(B)\simeq L/\Lambda\simeq\Z^r
+\]
+がある．実係数の二次コホモロジーについて，各特異ファイバーの小近傍への制限と
+正則ファイバーへの制限は零である．
+\end{proposition}
+\begin{proof}
+\proofstep{放物コホモロジー}
+\eqref{ext} で連結写像は単射なので $H^0(U,B)=0$，
+$W_c=0$ より $H_0(U,B)=\Lambda$ である．また
+$P(B)$ は $H^1(U,B)$ で境界への制限が零の部分である．
+$\Lambda$ は定数だから，そのような元の $\Lambda$ 係数での像は
+全ての周回で消えて零となる．従って $A=H^1(U,W)$ の元から来る．
+各端で \eqref{ext} は整数分裂するから，この持ち上げは $L$ に入る．
+逆も明らかで，持ち上げの差は $\Lambda$ なので $P(B)=L/\Lambda$ は
+補題~\ref{lsub} により自由である．
+
+\proofstep{メリディアン}
+特異値と $o$ の小円板の内部を除いた曲面を $\Sigma$，
+$P=f^{-1}(\Sigma)$ とする．
+$\pi_1(P)=B\rtimes\pi_1(\Sigma)$ から $\pi_1(X)$ への写像は全射である．
+各特異値で零切断の正周回 $\delta_x$ が消え，
+$y_0$ の別の成分ではさらに $n_1\delta_{y_0}$ が消える．
+これは二つの指数座標で $(1,1)$ と $(t,1)$ の切断の差をとる計算である．
+$o$ では $\tilde e_2\delta_o$ が消える．
+底の周回の積は一なので全ての $\delta$ が消え，
+余不変群 $\Lambda$ の基底も消える．従って $X$ は単連結である．
+
+Thom 同型で $H_2(X,P)$ は除いたファイバーの成分の個数を階数とする
+自由群である．実際，交叉曲線を除くときは実余次元四であり，
+取り除いた後は滑らかな因子の非交和が残る．
+これは $H_1(P)=\Lambda\oplus H_1(\Sigma)$ と同じ階数なので，
+$H_2(X,P)\to H_1(P)$ は同型である．特に
+\begin{equation}\label{surj}
+                       H_2(P)\longrightarrow H_2(X)
+                              \quad\text{は全射}
+\end{equation}
+となる．
+
+\proofstep{境界から来る積トーラス}
+グラフ上の束のホモロジーにより
+\[
+  0\longrightarrow K_B=(\textstyle\bigwedge^2 B)_{\pi_1(U)}
+           \longrightarrow H_2(P)\longrightarrow H_1(\Sigma,B)
+           \longrightarrow 0
+\]
+がある．\eqref{surj} の核は，各メリディアン $\mu$ と
+$\gamma\in B^{M_x}$ の積トーラスで生成される
+（\cite[定理4.1の証明前半]{esSemistable}）．
+実際，$\gamma$ の周期による円作用で横断円板を動かせば，この積は埋まる．
+逆に交叉曲線の除去は二次ホモロジーを変えないので，
+核は各成分の滑らかな部分での閉路の法円周束から来る．
+その閉路を持ち上げた元は $\mu$ を中心化する．
+$\mu$ の底での巻き数は一だから，局所写像トーラスの基本群で
+その中心化群は $\langle\mu\rangle\times B^{M_x}$ である．
+写像トーラスは非輪状の普遍被覆をもつので，積の類はこの記述で決まる．
+
+各値で一成分だけを使った積は右辺で境界からの写像
+\[
+           H_1(\partial\Sigma,B)\longrightarrow H_1(\Sigma,B)
+\]
+を与える．ここで，この写像は単射で余核が $P(B)$ である．
+実際，対の完全列で $H_2(\Sigma,\partial\Sigma;B)=H^0(\Sigma,B)=0$，
+また相対一次への像は双対性で $H^1(\Sigma,B)$ から境界への
+制限の核である．$o$ はこの核に影響しない．
+$y_0$ で二成分の積の差をとると，$K_B$ の中の $n_1\wedge\Gamma$ となる．
+これは $\gamma$ が局所写像トーラスの基本群の中心に入ることからも分かる．
+従って
+\begin{equation}\label{residual}
+           0\to K_B/(n_1\wedge\Gamma)
+              \to H_2(X,\Z)\to P(B)\to0
+\end{equation}
+である．右端が必ずしも零でない点が極大な曲面のときとの違いである．
+
+\proofstep{ファイバーの外積}
+左端が零であることを，$\Q/\Z$ 値の指標で示す．
+$B$ の不変な交代形式 $\gamma$ で $\gamma(n_1,\Gamma)=0$ のものをとる．
+$W$ への制限を $a\det$ とする．任意の $\lambda\in\Lambda$ に対し
+持ち上げ $e$ を選び，$w\mapsto\gamma(e,w)$ のモノドロミー差をとると，
+$Me-e$ と $a\det$ の対が得られる．従って
+$\lambda\otimes a$ は
+$H^1(U,W\otimes\Q/\Z)=A\otimes\Q/\Z$ で零となる．
+ここでグラフ上のコチェインを使った．
+$\bar\Lambda/\Lambda$ が巡回群なので，階数二の $\Lambda$ は
+$A$ の原始元を一つ含む．従って $a=0$ である．
+次に $W_c=0$ だから混合項も零で，形式は $\Lambda$ 上から来る．
+$\gamma(n_1,e_2)=0$ により最後の項も零である．
+これで \eqref{residual} が主張の同型を与える．
+
+\proofstep{制限}
+正則ファイバーの二次は $K_B$ を経由するので，その像は零である．
+特異値の近傍からの制限については，$H_2(X)$ の記述に双対な
+コホモロジーの類を使う．
+$H^2(X,\R)$ の $P$ への制限は，底次数一で
+$H^1(\Sigma,V)$ のうち境界の一次で消えるものに入る．
+従って境界全体で零である．実際，境界は円周上の束であり，
+ファイバー次数二の成分も零である．
+一方，円板の逆像の二次から境界への制限の核は
+各成分の基本類で生成される．各基本類は全体の因子類の制限であり，
+\eqref{surj} により全体で零である．従って円板の逆像への制限も零である．
+\end{proof}
+
+\subsection{微分同相型と代数次元}
+
+\begin{proposition}\label{manifold}
+命題~\ref{build} の $X$ は (a)--(d) を満たし，
+微分同相型は \eqref{topology} である．
+\end{proposition}
+\begin{proof}
+\eqref{surj} で $P$ の底が境界のある曲面だから (c) を得る．
+また任意の有効因子の一般ファイバーへの制限の実第一 Chern 類は
+命題~\ref{hom} で零となる．トーラスは Kähler だからその制限は空である．
+従って有理型関数は一般ファイバーで一定となり，
+$f_*\OO_X=\OO_C$ により底上の有理型関数から来る．
+これで (b) が従う．
+自己同型は代数的簡約を保ち，底では有限個の特異値を置換する．
+特異値は三つ以上あるので恒等成分は底で恒等であり，
+大域場は相対場である．$H^0(C,\calP)=0$ から (a) を得る．
+
+命題~\ref{hom} で二次類の各ファイバーでの制限は零である．
+従って Leray により $H^2(X,\R)=H^1(C,\cA)$ となる．
+ここから $P(V)$ への全射が同型であることは，
+$P(V)$ の双対が $P(B_\R)$ でその次元も $r$ であることによる．
+従って (d) が成り立ち，実二次類の二つの積は常に零である．
+
+特異ファイバーは，二重曲線上とその補集合で別々に Euler 数をとれば
+いずれも零である．実際，二重曲線は楕円曲線で，各成分の滑らかな部分は
+指数座標で $\C^2$ を離散部分群で割ったもので，少なくとも一つの
+円周因子をもつ．従って $\chi_{\mathrm{top}}(X)=0$ で $b_3=2r+2$ を得る．
+整数ホモロジーは単連結性と命題~\ref{hom}，双対性から全て自由である．
+
+$K_X$ が自明だから $X$ はスピンである．$P$ 上で接束は底からの
+二つの引き戻し $f^*\calP,f^*T_C$ の拡大である．
+従って $p_1(X)|_P=0$ となる．各二次類は命題~\ref{hom} により
+$P$ の内部に台をもつ代表元をもつから，$p_1(X)$ と各二次類の積は零である．
+双対性と捩れの消滅により $p_1(X)=0$ であり，整数二次類の積も零である．
+これらの不変量は \eqref{topology} の右辺のものと一致するので，
+Wall \cite[定理5]{Wall} の分類を適用できる．
+\end{proof}
+
+\section{階数を達成する平行移動}\label{full}
+
+\subsection{底と充填を保つこと}
+
+\begin{lemma}\label{alltrans}
+命題~\ref{build} の $X$ では
+\[
+                   \Aut(X)=\AutC(X)\simeq P(B).
+\]
+\end{lemma}
+\begin{proof}
+代数的簡約に誘導される自己同型は唯一の可約な値 $y_0$ を固定する．
+また $W$ は $B$ から余不変群への写像の核だから，楕円部分トーラス
+$W_\R/W$ は各自己同型で保たれる．従って底で $g$ の $j$ 関数が保たれる．
+補題~\ref{split} により底の自己同型は自明であり，
+補題~\ref{invariants} により正則値上で平行移動となる．
+
+$y_0$ で二成分を交換することもない．実際，局所写像トーラスの
+整数一次ホモロジーの二つのメリディアンは
+$\delta_{y_0}$ と $\delta_{y_0}+n_1$ である．
+その差 $n_1$ は $\Lambda$ への像が $\lambda_1$ なので無限位数である．
+平行移動はファイバーからの像に恒等に作用し，
+メリディアンを正の向きで写すから，差を負にできない．
+他の各特異値ではもともと一成分しかない．全て重複度一だから
+補題~\ref{logs} の証明で冪をとる必要がない．
+従って定理~\ref{bound} の証明は $\AutC(X)\hookrightarrow P(B)$ を与える．
+
+逆に $j_*B$ の周期は $\calP$ の切断である．$H^1(C,\calP)=0$ より
+周期の任意の一次コサイクルは，局所的な正則相対場の差で書ける．
+後者の時間一の流れは正則値上，従って全体で貼り合う．
+この自己同型の局所対数の差の類はもとの類そのものである．
+\end{proof}
+\subsection{三次と放物コホモロジー}
+
+\begin{lemma}\label{third}
+$X$ の全自己同型は整数コホモロジーに自明に作用する．
+\end{lemma}
+\begin{proof}
+整数コホモロジーは自由なので実係数で調べる．二次では (d) を用い，
+四次では双対性を用いれば，残るのは三次である．
+$D=\bigwedge^2 V$ とおく．これは外積対で自己双対である．
+モノドロミー不変な交代形式は $\Lambda_\R$ からの引き戻しに限る．
+実際，命題~\ref{hom} の外積の計算を実係数で行えば，
+$\Lambda\to A$ の単射性が $W$ 上の成分の消滅を与え，
+$W_c=0$ で混合項も消える．従って $H^0(U,D)$ は一次元である．
+各局所モノドロミーは $B$ 上で大きさ二の冪単ブロック一つと
+大きさ一のブロック二つをもつ．よって $D$ 上の差の階数は二である．
+放物 Euler 標数の式から
+\[
+                    \dim P(D)=-12+2+2(r+6)=2r+2 .
+\]
+
+$X_U=f^{-1}(U)$ として
+\[
+                 H^3_c(X_U,\R)\longrightarrow H^3(X,\R)
+                             \longrightarrow H^3(X_U,\R)
+\]
+の合成の像は $P(D)$ に自然に等しい．実際，コンパクト台つきの
+Leray では底次数零がなく，通常のものでは底次数二がない．
+底次数一は双方で高次微分がなく，この間の写像は
+$H^1_c(U,D)\to H^1(U,D)$ である．従って主張を得る．
+像の次元は $b_3(X)$ に等しいので，中央の空間はこの像と同型である．
+平行移動は $D$ に自明に作用するから結論が従う．
+\end{proof}
+
+\subsection{ホモトピー類の分離}
+
+\begin{proof}[定理~\ref{examples} の証明]
+命題~\ref{manifold}，補題~\ref{alltrans}，\ref{third} により，
+残るのは $r>0$ のときの写像トーラスについての主張である．
+条件 (e) の外積が単射であることを示す．
+
+$v$ は $\Lambda_\R^\vee$ から来る．$V'=V/\R v$ とおく．
+$H^1(U,\R v)$ の像と $P(V)$ の交わりは零である．実際，各端で
+\eqref{ext} は分裂するので $\R v$ は局所的な直和因子である．
+従って像が放物的なら，もとの $\R v$ 係数の類も全ての周回で零である．
+底は射影直線から有限点を除いたものだから，この類は零となる．
+これで $P(V)\to H^1(U,V')$ は単射である．
+
+さらに $v\wedge V\simeq V'$ で，
+$(\bigwedge^2 V)/(v\wedge V)=\bigwedge^2 V'\simeq(V')^\vee$ となる．
+ここで $\det V'$ の自明化を一つ選んだ．
+$(V')^\vee$ は $B_\R$ の部分系なので大域切断をもたない．
+従って $H^1(U,V')\to H^1(U,\bigwedge^2 V)$ も単射である．
+条件 (e) を得た．全ての元が既に局所対数をもつから，
+定理~\ref{mapping} を冪に替えずに適用できる．
+\end{proof}
+
+\small
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}
