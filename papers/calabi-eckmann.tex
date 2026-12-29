@@ -1,0 +1,694 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{\par\addvspace{0.5\baselineskip}%
+  \noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\DeclareMathOperator{\Pic}{Pic}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\el}{\mathcal L}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\TT}{\operatorname{Tor}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\hH}{\mathfrak H}
+\newcommand{\Bext}{\mathcal B}
+\newcommand{\Eff}{\mathcal E}
+\newcommand{\N}{\mathbb Z_{\ge0}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ee}{\mathbf e}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\fr}{\mathfrak m}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\ddc}{dd^{\,c}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Vol}{\operatorname{vol}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\cyc}{\mathcal C}
+\newcommand{\Cstar}{\C^*}
+\newcommand{\HHol}{\mathscr H}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\ssym}{\mathfrak S}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Res}{\operatorname{Res}}
+\title{Calabi--Eckmann 型の球面の積の有理型写像\\
+冪零部分と因子の周回}
+\author{}
+\date{2026年12月30日\quad v1.0\quad 研究草稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+二つの奇数次元球面の積で，対角作用に可換な多項式の
+加法群作用を加えた複素構造を考える．
+有理型関数体は純超越で，代数次元は変数の総数から
+全ての重みの有理階数と非自明な冪零部分の有無を引いた数である．
+同次元の二つの商の間の非定数有理型写像は有限正則であり，
+その全てを多項式で記述する．次数一より大きい自己写像が
+存在することと冪零部分が零であることは同値である．
+$S^3\times S^3$ では自己写像の次数を決定する．
+また二次元の滑らかな底上で，非常に一般のファイバーの
+全有効因子を延ばす最小被覆の群として，任意の有限群を実現する．
+\end{abstract}
+
+\section{結果と変形の例}
+$p,q\ge2$，$d=p+q$ とし，
+\[
+     U=(\C^p\setminus0)\times(\C^q\setminus0),\qquad
+     z=(x_1,\ldots,x_p,y_1,\ldots,y_q)
+\]
+とおく．重み $w=(a_1,\ldots,a_p,b_1,\ldots,b_q)$ には
+\begin{equation}\label{angle}
+                     \Ima(\bar a_i b_j)>0\quad(\forall i,j)
+\end{equation}
+を課す．次の多項式ベクトル場とその複素時間の流を使う．
+\begin{equation}\label{field}
+   W=S+N,\qquad
+   S=\sum_{\nu=1}^d w_\nu z_\nu\partial_{z_\nu},
+       \qquad [S,N]=0,\qquad \Phi_t=\exp(tW).
+\end{equation}
+$N$ は $\C[z]$ 上局所冪零，すなわち各多項式が $N$ のある冪で
+消えるものとし，二つのイデアル $(x_1,\ldots,x_p)$，
+$(y_1,\ldots,y_q)$ を保つとする．
+$\Phi_t$ は対角作用と $\exp(tN)$ の積であり，
+後者の各座標は $t,z$ の多項式である．
+\[
+        X=X(W)=U/\C,\qquad
+        r=\dim_\Q\Span_\Q\{w_1,\dots,w_d\},\qquad
+        \epsilon=\begin{cases}0&N=0,\\1&N\ne0\end{cases}
+\]
+と書く．
+
+\begin{theorem}\label{ring}
+作用は自由かつ固有で，$X$ は $S^{2p-1}\times S^{2q-1}$ と
+微分同相なコンパクト複素多様体である．指標 $e^{\lambda t}$ の束
+$L_\lambda$ によって $\Pic X=\C$ と同定でき，
+その全切断環と有理型関数体は
+\[
+     \bigoplus_{\lambda\in\C} H^0(X,L_\lambda)
+        \simeq \ker(N:\C[z]\to\C[z]),\qquad
+     \cM(X)\simeq \C(t_1,\ldots,t_{d-r-\epsilon})
+\]
+である．環の次数は $\deg z_\nu=w_\nu$ から誘導される．
+また $K_X=L_{-\sum w_\nu}$ であり，その正冪は非零切断をもたない．
+\end{theorem}
+
+\begin{theorem}\label{maps}
+二つのこのような商 $X,X'$ が同じ複素次元をもつとする．
+非定数有理型写像 $X\dashrightarrow X'$ があれば $p=p',q=q'$ であり，
+写像は有限正則全射である．全ての非定数写像は $\lambda\in\Cstar$ と
+多項式写像 $F:\C^d\to\C^d$ で次の条件を満たすものから得られる．
+\begin{align}
+               S F_\nu &=\lambda w'_\nu F_\nu,&
+          N F_\nu &=\lambda (N' z'_\nu)(F),\label{lin}\\
+             F_x^{-1}(0)&=\{x=0\},&
+             F_y^{-1}(0)&=\{y=0\}.\label{blocks}
+\end{align}
+$F=(F_x,F_y)$ である．同じ写像を与える違いは
+標的の $\Phi'_c$ を合成することだけである．
+特に双有理型なら双正則同型である．
+\end{theorem}
+
+\begin{theorem}\label{self}
+$N\ne0$ なら非定数有理型自己写像は全て自己同型である．
+$N=0$ ならそのような自己写像の次数全体は，
+次の条件を満たす $\lambda>0$ に対する $\lambda^{p+q}$ の全体である．
+\begin{equation}\label{hall}
+     \#\{j:\lambda a_j\in\sum_{i\in I}\N a_i\}\ \ge |I|
+               \quad(\varnothing\ne I\subset\{1,\ldots,p\})
+\end{equation}
+および $b$ の組に対する同じ条件を課す．
+常に $\lambda^p,\lambda^q$ は正整数であり，
+全ての正整数 $\lambda$ は使える．
+\end{theorem}
+
+\begin{corollary}\label{four}
+$S^3\times S^3$ の $N=0$ の場合，正の次数は全ての四乗数に加え，
+次の条件を満たす平方数でない正整数 $m$ に対する $m^2$ である．
+\[
+       \sqrt m\,a_1/a_2,\quad \sqrt m\,a_2/a_1,\quad
+       \sqrt m\,b_1/b_2,\quad \sqrt m\,b_2/b_1
+                              \quad\text{が全て正整数．}
+\]
+例えば $(1,\sqrt{2},\ii,\sqrt{2}\,\ii)$ では次数四がある．
+\end{corollary}
+
+\begin{theorem}\label{groups}
+通常の Calabi--Eckmann 多様体を中心とする二次元の滑らかな
+底の芽上の固有な滑らかな族で，非常に一般のファイバーの
+全ての有効因子を延ばす最小正規有限被覆の Galois 群として
+任意の有限群を実現できる．
+非常に一般の代数次元は零にできる．
+$p,q$ を固定した通常の Calabi--Eckmann 多様体の小変形では
+可能な群は $\ssym_p\times\ssym_q$ の部分群であり，
+この中の全ての部分群が実現できる．
+従って $S^3\times S^3$ のこの場合，最小次数はちょうど $1,2,4$ である．
+\end{theorem}
+
+\paragraph{従来の記述との関係}
+通常の Calabi--Eckmann 多様体では，$a_i=1,b_j=\tau$，
+$\Ima\tau>0,N=0$ である．Akao \cite[第2--3節，第5節の定理]{ceAkao} は
+二つの行列 $A,B$ の指数による商を用い，
+$\det A=1$ で規格化した完全な変形族を与えた．
+線形の場合の \eqref{field} はこれらの行列の Jordan 分解で得られる．
+同論文の命題2(3) は，印刷された式では $p+q$ から $A$ と $B$
+それぞれの固有値の有理階数を引いている．
+この式には修正が必要である．たとえば
+\[
+            A=I_2,\qquad B=\begin{pmatrix}\ii&\delta\\0&\ii\end{pmatrix}
+                      \quad(0<|\delta|\ll1)
+\]
+は同論文の $U'$ の中にある．印刷式の値は二であるが，
+定理~\ref{ring} によれば代数次元は一である．
+直接にも $\ker N=\C[x_1,x_2,y_2]$ であり，同じ重みの比は
+$x_1/x_2$ の有理式となる．
+また二組の固有値の間にも有理関係があり得るので，
+有理階数は合わせて計算する必要がある．
+
+対角型での一般の重みに関しては
+Panov--Ustinovskiy--Verbitsky \cite[定理4.15，系4.16]{cePUV} が
+より一般のモーメントアングル多様体で因子の座標性と
+代数次元零を示した．Taroyan \cite[命題9.1.4]{ceTaroyan} は
+通常の Calabi--Eckmann 多様体の自己同型群を計算している．
+Vu \cite[第4.2節]{ceVu} は二組の同次数の斉次多項式からの
+自己写像を挙げている．本稿では多項式の冪零部分を許し，
+非定数の有理型写像を先に分類してから自己写像の次数を求める．
+最小被覆には \cite[定理6.1]{ceLattices} を使う．
+$K_X$ については，ここでの複素構造は正則体積形式をもつ
+\cite[定理1.1]{dpConstruction} の複素構造とは異なる．
+
+\section{作用と直線束}\label{action}
+\subsection{共通の切片}
+\eqref{angle} により全ての重みの偏角を
+\begin{equation}\label{order}
+      \min\arg a\le\max\arg a<\min\arg b\le\max\arg b
+                                      <\min\arg a+\pi
+\end{equation}
+と選べる．実際，一つの $b$ の直前の開半円に全ての $a$ を置けば，
+それら全てに対する次の開半円の共通部分に全ての $b$ が入る．
+従って全ての重みに正の実線形形式がある．
+
+$N$ の線形部は二組の変数を保ち，同じ重みの間だけに現れる．
+局所冪零性から原点の余接空間の作用も冪零である．
+線形部を各重みの中で狭義三角にとり，基底の倍率で十分小さくする．
+さらに全変数の同時拡大縮小で二次以上の項の係数も十分小さく
+できる．こうして，二つの単位球面の積で $N$ が一様に小さいと
+仮定する．$0\le c\le1$ について
+$\Phi_t^c=\exp(tS)\exp(ctN)$ と書き，一つの $z\in U$ に対し
+\[
+       F_z^c(t)=
+       \big(\log\|(\Phi_t^c z)_x\|,\log\|(\Phi_t^c z)_y\|\big)
+                          \quad (t\in\C)
+\]
+を考える．
+
+この写像は $c$ と，コンパクト部分を動く $z$ について一様に固有である．
+実際，どの単位複素数 $e$ についても，一方の組では
+$\Rea(e w_\nu)$ が全て同符号で零から離れている．
+そうでなければ二つの組の凸包から平行な二ベクトルをとることができ，
+\eqref{angle} に反する．単位円のコンパクト性で離れ方も一様である．
+$\exp(ctN)z$ の二つのノルムは，$1+|t|$ の冪を用いて上から，
+その逆数の定数倍で下から抑えられる．
+下界は逆の多項式写像でも各組のイデアルが保たれ，
+例えば各 $x_i$ が像の $x$ 座標の多項式係数の一次結合になる
+ことによる．従って $e=t/|t|$ として先の組で指数関数の増減が勝つ．
+
+$c=0$ のとき微分は，各組での重みの凸結合を $u,v$ として
+$h\mapsto(\Rea(uh),\Rea(vh))$ である．
+\eqref{angle} により至るところ可逆であり，固有な局所微分同相
+だから微分同相である．一般の $c$ でも零点での微分は，
+単位球面の積にある点で計算するので，先の可逆な行列の
+一様に小さい摂動である．従って零点の符号は変わらない．
+固有ホモトピーによる写像度の不変性から零点はただ一つである．
+これで各軌道には球面の積の点が時間も含めてただ一つずつ現れる．
+陰関数定理により，流は球面の積と $\C$ の直積から $U$ への
+微分同相を与える．商と正則主 $\C$ 束 $P:U\to X$ を得る．
+
+\subsection{一次の計算}
+次の層の列は完全である．
+\begin{equation}\label{push}
+    0\longrightarrow\OO_X\longrightarrow P_*\OO_U
+          \xrightarrow{W}P_*\OO_U\longrightarrow0 .
+\end{equation}
+局所的に $\C$ 上の微分であり，原始関数をとればよい．
+また $P$ の高次順像は局所的に Stein の積を使って零である．
+$U$ の正則関数は Hartogs により整関数で，
+$W$ の大域切断での余核は定数だけである．
+実際，全ての $\Rea(e w_\nu)$ を正とする $e$ をとれば，
+$h(0)=0$ に対して
+\[
+             g(z)=e\int_0^\infty h(\Phi_{-se}z)\,ds
+\]
+は整関数で $Wg=h$ となる．流の多項式部分に指数減衰が勝つので
+コンパクト上一様収束する．
+
+\begin{lemma}\label{inj}
+$H^1(U,\OO_U)$ で $W$ は単射である．
+\end{lemma}
+\begin{proof}
+各組で一つの座標が零でない開集合を用い，二組の被覆の
+二重 \v Cech 複体をとる．全ての交わりは Stein である．
+各組の Laurent 展開により，一次に寄与するのは次の二種類だけである．
+\begin{enumerate}
+\item $p=2$ のとき，$x$ の指数は全て負で，$y$ の指数は全て非負．
+\item $q=2$ のとき，$y$ の指数は全て負で，$x$ の指数は全て非負．
+\end{enumerate}
+実際，各組で負指数の座標集合を固定すると，その集合を含む交わりの
+単体複体になる．空なら定数項側の次数零，全体なら最高次に残り，
+それ以外は残りの一頂点による縮約がある．
+指数の符号による有限個の級数への分解は，正規収束する
+Laurent 展開の正負部分をとるので，縮約も正則関数上で行える．
+ベクトル場の作用は微分してから，この残る部分への射影をとる．
+
+第一の場合，$-a_i,b_j$ の全てに正の値をとる実線形形式がある．
+これは \eqref{order} の二組の間を原点を通る直線で分ければよい．
+よって現れる重みは零でなく，一つの重みをもつ単項式は有限個である．
+第二の場合にも同様である．
+各重み空間上で $N$ は冪零となる．実際，二次以上の項は普通の
+全次数（負指数も含む）を増やし，線形部は狭義三角にとってあるので，
+同じ全次数の中で各項の指数を辞書式順序で一方向にだけ動かす．
+二組のイデアルを保つから，残らない指数を経由して作用が戻る
+こともない．具体的には，他の座標が非負である項に微分を施しても
+その座標の負の冪は作れない．
+したがって各重みで $W$ は非零スカラーと冪零作用の和である．
+係数ごとに核が零であることが従う．
+\end{proof}
+
+\eqref{push} と補題~\ref{inj} から $h^1(\OO_X)=1$ である．
+定数 $1$ の連結像は流の時間の局所切片の差で表される．
+従って $P$ の主束の類は $H^1(\OO_X)$ の基底を与える．
+$H^1(X,\Z)=H^2(X,\Z)=0$ だから指数写像が $\Pic X$ をこれに同定する．
+明示的に $L_\lambda$ は
+\[
+           (z,u)\ \sim\ (\Phi_t z,e^{\lambda t}u)
+\]
+によって定義する．その切断は $Wf=\lambda f$ を満たす整関数である．
+
+\section{全切断環と有理型関数体}
+\begin{lemma}\label{weight}
+ある $k\ge1$ で $(W-\lambda)^k f=0$ を満たす整関数 $f$ は，
+重み $\lambda$ の多項式である．
+\end{lemma}
+\begin{proof}
+全ての重みに正の実線形形式を使えば，Taylor 展開での各重み空間は
+有限次元である．重みごとに $W-\lambda$ は重みの差と
+冪零作用の和であり，$\lambda$ と異なる重みでは可逆である．
+\end{proof}
+
+\begin{proof}[定理~\ref{ring} の証明の完了]
+補題~\ref{weight} により全切断環は $\ker N$ である．
+$\iota_W(dz_1\wedge\cdots\wedge dz_d)$ は商の標準束の引き戻しを
+生成し，流で $\exp(t\sum w_\nu)$ 倍される．
+実際 $\exp(tN)$ は多項式逆写像をもち，その Jacobian は $z,t$ の
+多項式で単元だから一である．従って標準束には逆の重みが対応する．
+全重みに正の実線形形式により，その正冪には非零切断がない．
+
+有理型関数は極因子の束の二切断の比である．従って全て，
+$\C(z)$ の中で $N$ と $S$ の両方が消す関数である．
+逆にそのような有理関数は流で不変で，局所切片に沿って商上の
+有理型関数を与える．この二つの不変条件を順に計算する．
+
+$N\ne0$ とする．正の実線形形式で小さい順に変数を並べ，
+同じ重みの線形部を三角にとる．非線形項は一つずつ見ると
+出力の変数より小さい変数だけで書かれるから，
+$N z_i$ は先立つ変数の式となる．
+$N z_j=h\ne0$ となる最初の変数をとると，
+$s=z_j/h$ は重み零で $Ns=1$ である．
+\[
+                 u_i=\sum_{k\ge0}\frac{(-s)^k}{k!}N^k z_i
+                                \qquad(i\ne j)
+\]
+は $N$ で消され，重みは $w_i$ である．
+逆に，第 $j$ 座標が零で他の座標が $u_i$ の点に
+$\exp(sN)$ を施せば $z$ が得られるので，これは $s$ と合わせて
+有理座標である．$N$ 不変体は $\C(u_i:i\ne j)$ であり，
+$h$ の単項式のため，残る重みも同じ有理階数 $r$ をもつ．
+
+最後に，対角作用の有理不変体は重み零の Laurent 単項式で
+生成される．実際，互いに素な分子分母に $S$ を施すと，
+各々が自分の微分を割り切り，全次数により商は同じ定数になる．
+従って分子分母の全項をそのうちの一項で割ればよい．
+重み零の指数格子は階数 $d-\epsilon-r$ であり，その基底に対応する
+単項式は代数独立である．$N=0$ のときは最初からこの最後の計算だけを使う．
+\end{proof}
+
+\section{写像の持ち上げ}
+\begin{proof}[定理~\ref{maps} の証明]
+\proofstep{正則性と主束}
+$\PP^1$ から $X'$ への正則写像は必ず定数である．
+$H^1(\PP^1,\OO)=0$ により $U'$ へ持ち上がり，座標関数が定数に
+なるからである．不定性を滑らかな中心のブローアップの列で解消すると，
+最後のブローアップの各ファイバー上で写像は定数であり，
+固有性と正規性により降下する．これを繰り返すと
+もとの写像 $f$ は正則である．
+
+主 $\C$ 束の類に対して $f^*[P']=\lambda[P]$ となる
+$\lambda\in\C$ が一意に定まる．$\lambda=0$ なら $f$ 自身が
+$U'$ へ持ち上がって定数となる．よって $\lambda\ne0$ で，
+時間を $\lambda$ 倍した主束が引き戻しに同型であることから，
+\begin{equation}\label{lift}
+                    F\Phi_t=\Phi'_{\lambda t}F
+\end{equation}
+を満たす $F:U\to U'$ を得る．この同型の自由度は
+$H^0(X,\OO)=\C$ だけである．
+
+\proofstep{多項式性}
+Hartogs により $F$ は整写像に延びる．\eqref{lift} を微分し，
+$z'_\nu$ に $W'-w'_\nu$ を繰り返し施せば零になることを用いると，
+$(W-\lambda w'_\nu)^k F_\nu=0$ が十分大きい $k$ で成立する．
+補題~\ref{weight} より $F$ は多項式で \eqref{lin} を満たす．
+とくに $F(0)=0$ である．
+
+\proofstep{二つの零集合}
+$F_x$ または $F_y$ の $k$ 個の座標の共通零集合を $Z$ とする．
+$Z\setminus0$ は空でなく連結であることを示す．
+各多項式内の単項式の重みの等しさは，重みに対する
+有理係数の線形等式である．全ての $w_i$ に正の実線形形式を
+施すとその正の実解があるから，有理数で近似し分母を払って
+正の整数解 $(m_i)$ を得る．$z_i=u_i^{m_i}$ と代入すれば
+各式は通常の斉次式になる．
+
+ここで $k\le d-2$ なので $\PP^{d-1}$ におけるこれらの共通零集合
+$Z_0$ は正次元で連結である．実際，次元は高さ定理による．
+補集合は高々 $k$ 個のアフィン開集合で被覆され，
+全ての交わりもアフィンである．正則 de Rham 複体と
+Cartan の定理 B から交わりの複素係数コホモロジーは次数 $d-1$ を
+超えると消える．よって被覆のスペクトル系列で補集合の
+$(2d-3)$ 次は消える．実際 $d-1+k-1\le2d-4$ である．
+Poincar\'e 双対性でコンパクト台の一次が消え，
+相対完全列で $H^0(Z_0,\C)=\C$ を得る．
+従って原点を除く円錐も連結で，その像 $Z\setminus0$ も連結である．
+
+この集合は $\{x=0\}$ と $\{y=0\}$ の和集合に含まれるので，
+原点を除いた一方の中だけにある．二組の零集合が同じ側にあれば，
+他方の座標平面の中の一本の座標軸上で，二組の出力は共に零でない．
+従って $\lambda a'_i,\lambda b'_j$ のある二つが同じ重みの
+正整数倍となり，\eqref{angle} に反する．
+二組は異なる側にあり，零集合の余次元はそれぞれ $p',q'$ 以下で，
+$p+q=p'+q'$ だから次元は一致し，各零集合は座標平面全体になる．
+しかも二組が入れ替わることはない．実際，各組から一本ずつ
+座標軸をとると，対応する出力の重みは入力の重みの正整数倍であり，
+複素数 $\lambda$ の乗法は \eqref{angle} の符号を保つ．
+これで $p=p',q=q'$ と \eqref{blocks} を得る．
+
+\proofstep{有限性}
+全ての $w_i$ に正の実線形形式 $\ell$ をとり，
+$c_i=\ell(w_i),\ c'_i=\ell(\lambda w'_i)$ とおく．
+全座標多項式は非零である（零ならば上の余次元に反する）．
+従って $c'_i>0$ である．
+$\rho_c(z)=\max_i|z_i|^{1/c_i}$ とおけば，
+$\rho_c(z)=1$ はコンパクトで $F$ はそこで零点をもたない．
+$z_i\mapsto R^{c_i}z_i$，$R>0$ に関する斉次性で
+\[
+              C^{-1}\rho_c(z)\le \rho_{c'}(Fz)\le C\rho_c(z)
+\]
+を得る．従って $F$ は固有で，ファイバーはアフィン空間内の
+コンパクト解析集合だから有限であり，次元から全射である．
+\eqref{blocks} で $F^{-1}(U')=U$ である．
+\eqref{lift} と $\lambda\ne0$ により $U\to U'$ は主束の局所座標で
+底の写像と時間方向のアフィン同型を与える．
+従って $f$ も同じ次数の有限全射である．
+逆に \eqref{lin} を積分すると \eqref{lift} が従うので，
+\eqref{blocks} と合わせて十分である．有限双有理型写像の
+結論は正規性による．
+\end{proof}
+
+
+\section{自己写像の次数}
+\begin{proof}[定理~\ref{self} の証明]
+$\lambda$ 倍は全ての重みが生成する閉凸錐を自身に入れる．
+この錐の角度は正で $\pi$ 未満だから，偏角の区間を見て
+$\lambda$ は正の実数である．
+
+\proofstep{次数の計算}
+$F$ の次数は原点での多重度である．実際，原点の逆像は原点だけで，
+孤立零点の局所写像度は局所環の商の長さである．
+これは多項式環を座標多項式で割ったベクトル空間の次元に等しい．
+前節の $c_i$ を用い，実次数 $u$ の項に $e^{-su}$ を掛ける．
+$s>0$ なら級数は絶対収束する．
+座標多項式はパラメータ系なので正則列であり，商での級数は
+\[
+                  \prod_{i=1}^d
+                 \frac{1-e^{-s\lambda c_i}}{1-e^{-s c_i}}
+\]
+となる．$s\downarrow0$ で求める次元は $\lambda^d$ である．
+$F_x(x,0),F_y(0,y)$ についても同じ計算を行えるから
+$\lambda^p,\lambda^q$ は正整数である．
+
+\proofstep{冪零部分による制約}
+$N\ne0$ とする．前節の比較は $\rho_c(Fz)\asymp\rho_c(z)^\lambda$
+となる．$z\ne0$ に対し
+\[
+        \gamma(z)=\lim_{t\to+\infty}
+           \frac{\log\rho_c(\exp(tN)z)}{\log t}
+        =\max_i\frac{\deg_t(\exp(tN)z)_i}{c_i}
+\]
+とおく（恒等的に零の座標は無視する）．
+これは全ての点で共通の上界をもち，一部の点で正である．
+\eqref{lin} から $F\exp(tN)=\exp(\lambda tN)F$ であるから
+$\gamma(Fz)=\lambda\gamma(z)$ となる．
+反復すれば $\lambda>1$ は不可能である．
+よって $\lambda=1$ で，定理~\ref{maps} により自己同型となる．
+
+\proofstep{対角の場合}
+$N=0$ とする．$F_x(x,0)$ のうち $I$ の座標部分空間に制限して
+非零になり得る式の数が \eqref{hall} の左辺である．
+原点だけを共通零点とするから高さ定理で \eqref{hall} は必要である．
+
+逆に $x$ だけを用いて指定の各重みの多項式を独立に選ぶ．
+全係数の空間を $\C^M$ とする．台がちょうど $I$ の点が共通零点
+であるという条件を，$\C^M\times(\Cstar)^I$ で考える．
+点を固定すると各使用可能な単項式の値は非零だから，
+係数についての独立な線形条件の数は \eqref{hall} の左辺に等しい．
+従ってこの対応は次元 $M$ 以下である．
+しかも係数を固定して一点でも解があれば正の実数による
+重み付き拡大で無限個あり，その代数的ファイバーは正次元である．
+よって係数空間への像の Zariski 閉包は真部分集合である．
+有限個の $I$ を同時に避ければよい．$y$ でも同様に選び
+二組を合わせると \eqref{blocks} が従う．
+正整数 $\lambda$ なら各座標の $\lambda$ 乗でよい．
+\end{proof}
+
+\begin{proof}[系~\ref{four} の証明]
+$m=\lambda^2$ が平方数でなければ，一つの座標軸で使える出力は
+同じ組の他方の座標だけである．これで四つの整数条件を得る．
+逆にその整数を指数として，それぞれの組で変数を交換してから
+冪をとればよい．
+\end{proof}
+
+
+\begin{proposition}\label{between}
+定理~\ref{maps} の非定数写像があれば，$N=0$ と $N'=0$ は同値である．
+両方が非零ならば，二つの商を固定して $\lambda$ と写像度は
+写像の選び方によらない．球面の積への同定で，写像は各因子の
+自己写像の直積にホモトピックであり，各因子の次数はそれぞれ
+\[
+       \prod_{i=1}^p\frac{c'_i}{c_i},\qquad
+       \prod_{i=p+1}^d\frac{c'_i}{c_i}
+\]
+である．ただし $c_i,c'_i$ は定理~\ref{maps} の証明のものとする．
+\end{proposition}
+\begin{proof}
+入力の各座標軸上で少なくとも一つの出力が非零だから，
+$\lambda$ 倍した標的の重み錐は入力の重み錐全体に等しい．
+従って $\lambda=R\eta$ とすると単位複素数 $\eta$ は決まる．
+標的で $\ell(\eta w'_i)$ を用いて $\gamma'$ を定義すれば，
+前の成長比較から $\gamma'(Fz)=R\gamma(z)$ となる．
+全射性より両辺の最大値が一致し，一方だけが恒等的に零にはなれない．
+正ならば $R$ も一意に定まる．
+
+主束の射影はホモトピー同値であり，定理~\ref{ring} の同定に対応する
+逆は球面の積の包含でとれる．線形座標変換による規格化も
+各組の一般線形群の連結性からこの対応を変えない．
+$U$ 上で $(F_x(x,ty),F_y(tx,y))$，$1\ge t\ge0$ と変形すれば
+\eqref{blocks} によって常に $U'$ の中にある．
+二つの球面の写像度はそれぞれ原点での局所写像度で，
+先の正則列の計算を $c'_i$ で行えばよい．
+\end{proof}
+
+\begin{proposition}\label{progression}
+$N=0$ とする．可能な $\lambda$ の集合は有限集合と有限本の
+無限等差数列の合併である．より正確には，重みを正の有理数倍の
+同値関係で分け，重複度も込めて二組の同値類のリストを
+それぞれ保つ乗法の群を $G\subset\R_{>0}/\Q_{>0}$ とする．
+この群は位数が $\gcd(p,q)$ を割る有限アーベル群である．
+各元に対し一意的に
+\[
+           \theta=\prod_{\ell\ {\rm prime}}\ell^{e_\ell},
+           \qquad 0\le e_\ell<1,\quad e_\ell\in\Q
+\]
+と代表元を選べる（有限積）．可能な $\lambda$ はこの $\theta$ の
+正整数倍であり，それぞれの $\theta$ で，倍率の集合は
+最終的に周期的で，十分割り切れる正整数を全て含む．
+\end{proposition}
+\begin{proof}
+一つの同値類の全添字で \eqref{hall} を使うと，その類に移る
+出力の数は入力の数以上である．和をとると等号となるので
+$\lambda$ の類は $G$ に入る．逆に \eqref{hall} は一つの類に含まれる
+部分集合だけで調べれば十分である．各類が使う出力は互いに交わらない．
+$G$ の作用は同値類の集合上自由なので，群は有限で位数は $p,q$ を割る．
+逆に位数が $\gcd(p,q)$ を割る有限アーベル群は全て現れる．
+巡回因子ごとに異なる素数をとり，位数 $n$ の因子をその素数の
+$n$ 乗根で実現する．得た群の代表元のリストとその $\ii$ 倍を，
+それぞれ必要回数繰り返して二組の重みにすればよい．
+
+各元には正整数冪が有理数になるという性質があるので，
+素数の指数の整数部分を除いて表示の代表元を得る．
+$\lambda^p$ が整数であることから $\lambda/\theta$ も整数である．
+一つの入力の類とそこへ移る出力の類を固定し，
+入力と $\theta$ 倍した出力を共通の複素数で割って
+全て正整数にする．$\lambda=k\theta$ に対する各判定は
+固定した整数 $h$ と有限個の正整数 $s_i$ を用いて
+\[
+                         kh\in\sum_i\N s_i
+\]
+と書ける．右辺は十分大きいところで $\gcd(s_i)$ の倍数に一致する．
+実際，一つの $s_i$ を法とする像は部分群であり，各剰余の最小元に
+$s_i$ を加えていけばよい．以上より周期性と十分割り切れる倍率での
+成立が従う．
+\end{proof}
+
+
+\section{最小被覆の群}
+\subsection{根の置換としての記述}
+通常の Calabi--Eckmann 多様体の
+$(I_p,\tau I_q)$ 近傍での二行列による完全族
+\cite[第5節の定理]{ceAkao} を使う．
+$\det A=1$ は時間の倍率の取り方であり，
+二行列を同じ非零定数倍しても商は変わらない．
+
+ここで完全性は第~\ref{action}節の計算からも次のように確かめられる．
+中心では $\lambda=0,1,\tau$ について，\eqref{push} を
+$W-\lambda$ の列に変えると核は $L_\lambda$ となる．
+$U$ の高次コホモロジーは，Laurent 展開で一組または二組が
+全て負指数となる．その重みは $m+n\tau$ で，$m$ または $n$ は
+負である．従って $W-\lambda$ はそこで同型である．
+実際 $\Z+\Z\tau$ は離散だから逆数を掛けても正規収束が保たれる．
+よって $H^1(L_\lambda)$ は整関数の重み $\lambda$ の部分で，
+$H^2(\OO)=0$ である．従って主束の接束の列
+\[
+      0\longrightarrow\OO\xrightarrow{W}
+               L_1^{\oplus p}\oplus L_\tau^{\oplus q}
+                       \longrightarrow T_X\longrightarrow0
+\]
+から
+\[
+          H^1(T_X)=
+          \big(\End(\C^p)\oplus\End(\C^q)\big)/\C(I_p,\tau I_q)
+\]
+を得る．主束の局所切片の間の時間差を $t_{ij}$ とする．
+流を行列方向 $H$ に微分すると，重なりでの接ベクトルは
+$t_{ij}Hz$ の商への像になる（時間差自体の微分は縦方向で消える）．
+従って上の同定が Kodaira--Spencer 写像を与え，
+$\det A=1$ を課すと同型である．滑らかな底からのこの族で
+倉西空間の全接方向が得られるから，逆写像定理により完全性も従う．
+
+\begin{proof}[定理~\ref{groups} の証明]
+\proofstep{必要性}
+正規な底上の小変形に完全族を引き戻す．行列表示での主束 $P$ が
+族全体にあり，$[P]$ が $R^1\pi_*\OO$ を生成する．
+実際，各点の計算は第~\ref{action}節で行い，底変換が成立する．
+従って Picard 群の正則座標として指標の $\lambda$ が使える．
+各点で有効半群は $A,B$ の固有値が生成する半群そのものである．
+定理~\ref{ring} により一方の包含が従い，逆には各固有値に対して
+双対側に一次の固有ベクトルがあることを用いる．
+
+相異なる根の数が一定で最大の開集合上で根を局所的に正則に選ぶ．
+非常に一般の点ではこれらの間の整数関係は恒等的な関係だけである．
+従って \cite[定理6.1]{ceLattices} の有効類の群の局所系は，
+相異なる根の張る群の解析接続で記述される．実際，有効類を
+延ばした局所切断は非常に一般の点で根の非負整数結合であり，
+可算個の正則な候補の一つに恒等的に等しくなる．
+逆に根は全て有効類として現れる．
+よって根を非自明に置換すればこの群に非自明に作用する．
+二つの組の間で根が移ることはないから，求める群は
+$\ssym_p\times\ssym_q$ の部分群である．
+
+\proofstep{二変数での実現}
+$H\subset\ssym_p\times\ssym_q$ を任意にとる．
+連結なコンパクト Riemann 面の Galois 被覆
+$\pi_0:C\to\PP^1_z$ で群が $H$，無限遠で不分岐なものをとる．
+実際，生成元とその逆元を対にして相異なる有限点のまわりの
+周回に指定して正則被覆を作り，局所的に冪写像で埋めればよい．
+$H$ は $C$ に左から作用するとする．
+
+添字 $1,\ldots,d$ に対応して $C$ 上の有理型関数 $f_i$ をとり，
+\[
+                f_{gi}=f_i\circ g^{-1},\qquad
+                (f_i)_\infty\le m\,\pi_0^*(\infty)
+\]
+を満たし，かつ $f_i$ 全てが $\Q$ 上一次独立となるようにできる．
+実際，各軌道の代表 $i$ で安定部分群による商曲線上に関数をとる．
+共通の一つの自由軌道上での値は，この商上で異なる点である限り
+独立に指定できる．これは $m$ を十分大きくして
+Riemann--Roch を適用すればよい．こうして同じ一点で全ての
+$f_i$ の値を $\Q$ 上一次独立とできる．
+
+$(s,t)$ を二変数とし，二つの組それぞれで根を
+\[
+                          s^m f_i(t/s)
+\]
+とするモニック多項式を作る．第 $k$ 基本対称式は $z$ 上の
+次数 $km$ 以下の多項式に $z=t/s$ を代入し $s^{km}$ を掛けたもの
+だから，係数は原点でも正則である．この二つの多項式の
+同伴行列を $C_a,C_b$ とおいて
+\[
+                   A=I_p+sC_a,\qquad B=\tau I_q+sC_b
+\]
+とする．小さい双円板上で求める固有値の組をもつ固有な滑らかな
+商の族を得る．必要なら両行列に $(\det A)^{-1/p}$ を掛けて
+規格化する．
+
+$s\ne0$ を十分小さく固定すると，$t/s$ の有界な領域内で
+全ての周回の生成元を実現できる．余分な根の一致する有限点を
+避けることができる．従って根の置換の群は $H$ 全体である．
+逆の包含には，$s=0$ も除いた上での置換は被覆 $\pi_0$ から来る
+ことを使う．しかも $z=t/s$ を固定して $s$ を動かし，
+$s^{m+1}$ の係数を比較すると，固有値の間に恒等的な有理関係はない．
+従って非常に一般の点では $r=d$ であり代数次元は零である．
+最後に全ての有限群はある置換群に埋め込まれ，
+$\ssym_2\times\ssym_2$ の部分群の位数は $1,2,4$ である．
+\end{proof}
+
+\footnotesize
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}
