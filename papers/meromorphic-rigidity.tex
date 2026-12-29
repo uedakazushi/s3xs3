@@ -1,0 +1,692 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{\par\addvspace{0.5\baselineskip}%
+  \noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Hom}{\operatorname{Hom}}
+
+\newcommand{\OO}{\mathcal O}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\MC}{\mathcal C}
+\newcommand{\id}{\operatorname{id}}
+\title{\texorpdfstring{正則体積形式をもつ $S^3\times S^3$ への支配的有理型写像\\
+\large 双有理型モデルの一意性，次数の有界性と同型定理}
+{正則体積形式をもつ球面の積への支配的有理型写像}}
+\author{}
+\date{2026年12月30日\quad v1.0\quad 研究草稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+標準束が自明で代数次元が正の $S^3\times S^3$ を標的とする．
+正規で標準因子が捩れのコンパクト複素三次元空間からの
+支配的有理型写像の次数には，標的の整数モノドロミーから計算できる
+上限がある．写像も始域の双有理型変更を除き有限個であり，
+次数一なら必ず双正則同型である．特に支配的自己写像は全て自己同型になる．
+代数的簡約に可約ファイバーがあるか，全ての台が滑らかまたは
+正規交叉なら，始域によらず全ての支配的写像が同型となる．
+また標的と同じクラス内で，支配的写像を順逆にたどって
+到達できる同型類は有限個である．
+\end{abstract}
+
+\section{結果}
+$\MC$ を次を満たす連結コンパクト複素三次元多様体 $Y$ のクラスとする．
+\begin{equation}\label{class}
+   Y\simeq_{\mathrm{diff}} S^3\times S^3,\qquad
+        K_Y\simeq\OO_Y,\qquad a(Y)>0 .
+\end{equation}
+代数的簡約は二次元複素トーラスを一般ファイバーとする
+正則写像 $f:Y\to C=\PP^1$ であり，全てのファイバーは連結である
+\cite[定理9.1，9.22]{eqClassification}．
+$Z$ は正規連結なコンパクト複素三次元空間で
+\begin{equation}\label{source}
+              \omega_Z^{[m]}\simeq\OO_Z\qquad(m>0)
+\end{equation}
+とする．角括弧は反射的冪を表す．
+以下で写像の次数は一般点の逆像の個数をいう．
+
+\begin{theorem}\label{main}
+$Y\in\MC$ を固定する．\eqref{source} の下で次が成り立つ．
+\begin{enumerate}
+\item 双有理型写像 $Z\dashrightarrow Y$ は全て双正則同型である．
+\item 支配的有理型写像 $\phi:Z\dashrightarrow Y$ は，
+始域の双有理型変更を除き有限個である．その次数は
+$f$ の整数一次モノドロミーだけから計算できる正整数を割る．
+\item 代数的簡約に可約ファイバーがあれば，
+どの支配的有理型写像 $\phi:Z\dashrightarrow Y$ も双正則同型である．
+全てのファイバーの被約な台が滑らかまたは正規交叉の場合も同じである．
+\end{enumerate}
+\end{theorem}
+第二項の同値とは，$\phi_i:Z_i\dashrightarrow Y$ に対して
+$\phi_1=\phi_2\circ\psi$ となる双有理型写像
+$\psi:Z_1\dashrightarrow Z_2$ があることをいう．
+従って始域の双有理型自体も有限個である．
+
+\begin{corollary}\label{self}
+$Y\in\MC$ の全ての有理型自己写像は正則である．
+支配的自己写像は自己同型であり，残る非定数写像は $f$，
+$\PP^1$ の非定数自己写像，一つの鉛直有理曲線の正規化写像の
+合成に尽きる．
+\end{corollary}
+\begin{proof}
+支配的なら全ての反復に定理~\ref{main} (2) を使って次数一となり，
+(1) が使える．非支配的な場合は \cite[命題8.1]{emSemi} と
+代数的簡約の定義による．
+\end{proof}
+
+二つの $Y$ を支配的有理型写像がある向きに結ぶ．
+\begin{theorem}\label{order}
+$\MC$ の同型類において，支配的有理型写像の存在は半順序を定める．
+一つの同型類に対し，それに写る同型類も，それが写る同型類も有限個である．
+両端を固定したとき，支配的有理型写像は始域の自己同型を除き
+有限個である．さらに，矢印の向きを忘れてつないだ各連結成分は有限集合である．
+\end{theorem}
+
+\paragraph{既知の結果と本稿の範囲}
+Lazi\'c--Peternell \cite[定理A]{vsLP} は射影的な Calabi--Yau 多様体
+または既約シンプレクティック多様体から滑らかな射影多様体への
+支配的有理写像について，次元が下がるか，同次元で余次元一に分岐があれば，
+標的が有理連結であることを示した．本稿の標的は非 K\"ahler で，
+標準因子の仮定から正則な部分での分岐は起こらない．
+問題は，標的にある有理曲線のために不定集合が残り得ることである．
+
+\cite[定理1.5，1.7，系1.8]{cpConstruction} は幅十九の極大楕円 K3 曲面から
+構成した例とその有限商への写像を決定した．
+定理~\ref{main} (1) は \cite[系10.7]{eqClassification} の再録であり，
+そこでは \eqref{class} の位相の仮定を $b_2(Y)=0$ に緩めている．
+ここでの課題は，多対一の写像である．始域に第二 Betti 数，基本群，
+代数次元，特異点の型の制限を課さず，標的は \eqref{class} 全体を動く．
+藤野 \cite[系1.3，注意1.5]{adRCC} の有理鎖連結性を用い，
+さらに各素数で被覆が与える格子の商を調べる．
+可約な値があるときは局所制限の核の非飽和性と
+二元体上の分裂の可能性を扱う必要がある．
+全台既約の場合には，非自明な次数に必要な有限体上の指標を
+定理~\ref{character} で与える．この指標が存在しても写像があると
+結論するものではない．
+
+\section{底と不定点}\label{base}
+$f$ の正則値の集合を $U$ とし，$C\setminus U$ を $\Sigma$ と書く．
+$x\in\Sigma$ で $f^*x$ の各成分の重複度の最大公約数を $m_x$ とする．
+
+\begin{lemma}\label{geometry}
+$\Sigma$ は空でなく，可約な値は高々一つである．
+$m_x>1$ の値は高々二つで，対ごとに互いに素な重複度をもつ．
+可約なファイバーには有理曲線がない．
+\end{lemma}
+\begin{proof}
+第一文は \cite[第9節]{eqClassification} による．
+重複度の互いに素性は，二点で共通の素因子 $p$ があれば，
+それら二点だけで全分岐する次数 $p$ の被覆を引き戻して正規化し，
+$Y$ の連結エタール被覆ができることからも分かる．
+局所的に $p$ 乗根がとれ，正則値上のファイバーは連結だからである．
+
+全て既約なら，一次ホモロジーの不変次元 $c$ は零または一である．
+$c=0$ では重複度は $1,2,3$ のみ \cite[第2節]{fiPeriods}，
+$c=1$ では二枚の円板それぞれに一つずつしか多重な値がない
+\cite[定理1.1]{dtCone}．
+可約な値 $y$ がある場合は \cite[第17節]{srAdditive} の分類を使う．
+$y$ 以外の多重な値は二重と三重が高々一つずつである．
+両方あるとき $m_y=1$ となる．実際，滑らかな二重があれば
+\cite[定理1.1，命題1.3]{sdDouble} による．他の場合も
+$m_y$ は $1,2,3$ のいずれかである
+\cite[第2，5，10，14節]{srAdditive}．
+
+最後は \cite[系10.7直後]{eqClassification} による．
+要点は，成分の正規化 $S$ 上で，他成分との交わりが
+非零で実 Chern 類零の有効因子を与えることである．
+$S$ は滑らかな非 K\"ahler 曲面で，導手公式と随伴公式から
+$\kappa(S)=-\infty$，従って $b_1(S)=1$ である．
+共通固定点のない局所実トーラス作用で Euler 数も零となり
+$b_2(S)=0$ を得る．有理曲線があれば $S$ に持ち上がる．
+任意の正則生成場とそのパラメータ表示の微分の外積は，
+$\OO_{\PP^1}(2)$ から次数零への射なので消える．
+従って有理曲線は不変となり，その正規化上に共通固定点ができてしまう．
+\end{proof}
+
+\begin{proposition}\label{stein}
+定理~\ref{main} の支配的写像 $\phi$ に対し，$Z$ は標準特異点しかもたず，
+$\omega_Z\simeq\OO_Z$ である．$h=f\phi$ は連結ファイバーをもつ正則写像に
+延びる．$f^{-1}x$ に有理曲線がなければ，$x$ の近傍上で
+$\phi$ は有限エタールである．
+\end{proposition}
+\begin{proof}
+\cite[第9，10節]{cpConstruction} と同様に，$Z$ の正則点で
+$\phi$ が正則なところで $Y$ の体積形式を引き戻す．
+余次元二以上の補集合を越えて反射的三形式を得る．
+その $m$ 乗は \eqref{source} において非零定数である．
+従って $\phi$ はこの開集合で局所同型，反射性から
+$\omega_Z$ は自明である．さらにグラフの解消上でこの形式は正則だから
+標準特異点しかない．被約グラフの両射影を
+$p:\Gamma\to Z,\ q:\Gamma\to Y$ とする．
+\cite[系1.3，注意1.5]{adRCC} が使えて $q(p^{-1}z)$ は有理鎖連結となる．
+$H^2(Y,\R)=0$ より曲線は全て鉛直であるから，$fq$ は $p$ の各ファイバーで
+一定であり，正規性により $h$ を得る．
+
+$f^{-1}x$ に有理曲線がないと，$h^{-1}x$ 上では $p$ は有限双有理型で，
+従って近傍上で同型である．そこでは $\phi$ は正則であり，
+$Y$ の各座標ベクトル場を $Z$ の滑らかな部分に移し，各局所関数への
+作用を正規性で延ばすと $Z$ 上の導分になる．その局所流は特異集合を保ち，
+$\phi$ で座標方向の局所流に移る．特異集合は次元一以下なので，
+その像は全ての座標方向を含み得ず，空である．これで固有な局所同型を得た．
+
+$h$ の Stein 分解の有限部分を $\rho:C'\to C$ とする．
+各 $x'\in\rho^{-1}x$ 上の各成分は二次元なので一般点で $\phi$ は局所同型であり，
+分岐指数は対応する像の成分の重複度を割る．可約な値の上では
+補題~\ref{geometry} により $\phi$ は有限エタールで，$x'$ 上のファイバーは
+$f^{-1}x$ 全体に全射するので，ここでも分岐指数は $m_x$ を割る．
+従って $\rho$ は高々二点で分岐する．二点を除いた球面の連結有限被覆は
+両点で全分岐するから，互いに素性により $\rho$ は同型となる．
+\end{proof}
+
+\section{シートへのアフィン作用}\label{sheets}
+$\pi=\pi_1(U)$，$B=H_1(f^{-1}t,\Z)$ $(t\in U)$ とする．
+局所系とその一つのファイバーを同じ文字で表し，
+正周回を $B$ 上で $M_x$ と書く．加群の添字 $\pi$ は余不変群を表す．
+\begin{proposition}\label{subgroup}
+部分群と有限群を
+\[
+ G=\pi_1(f^{-1}U),\qquad H=\phi_*\pi_1(h^{-1}U),\qquad
+                 B_0=H\cap B,\qquad Q=B/B_0
+\]
+とおく．このとき
+\begin{equation}\label{coin}
+ G=B\rtimes\pi,\qquad G=BH,\qquad [G:H]=|Q|=\deg\phi,\qquad Q_\pi=0 .
+\end{equation}
+ここで半直積の表示には分裂を選ぶ．$G/H$ は $Q$ と同定され，
+$G$ は $\pi$ の作用を線形部分とするアフィン変換で作用する．
+$f^{-1}\Sigma$ の各既約成分の正メリディアンはこの作用で固定点をもつ．
+可約な値での両正メリディアンは恒等変換である．
+\end{proposition}
+\begin{proof}
+前節より $h^{-1}U$ は連結有限エタール被覆である．
+$U$ はグラフのホモトピー型をもつので $B$ は $G$ に単射し，
+自由群 $\pi$ への射は分裂する．$h$ はこの開集合上で連結ファイバーの
+固有沈め込みだから $H\to\pi$ も全射である．従って $B$ はシート上で推移的で，
+可換性から $B_0$ は全シートを固定する．これが $B$ の作用の核なので
+$\pi$ 不変であり，$G$ の作用についても主張を得る．
+
+既約な台の値では，始域のファイバーの一般点で局所同型なので，
+そこに横断的な円板の小円周から正メリディアンの共役が $H$ に入る．
+可約な値では被覆がエタールに延びることを用いる．
+$Y$ は単連結であるから，正メリディアンは $G$ を正規部分群として生成する．
+よって $H_{\mathrm{ab}}\to G_{\mathrm{ab}}$ は全射である．双方を $\pi_{\mathrm{ab}}$ に写すと，
+核はそれぞれ $(B_0)_\pi,B_\pi$ なので，この間も全射であり
+$Q_\pi=0$ となる．
+\end{proof}
+
+\begin{lemma}\label{finite}
+$\deg\phi$ が有界なら定理~\ref{main} (2) の有限性が従う．
+\end{lemma}
+\begin{proof}
+有限生成群 $G$ の指数の有界な部分群は有限個である．同じ共役類に
+属する二つの連結被覆は正則同型になる．二つのグラフの $Y$ 上の
+ファイバー積で，この同型のグラフを含む既約成分をとる．
+正則値上では被覆のファイバー積の一つの連結成分であり，
+両方の始域への射影は固有双有理型である．これが必要な同値を与える．
+\end{proof}
+
+\section{可約な値があるとき}\label{reducible}
+\begin{proposition}\label{red}
+$f$ に可約な値 $y$ があれば $Q=0$ である．
+\end{proposition}
+\begin{proof}
+滑らかな台の二重があれば \cite[命題1.3]{sdDouble} の場合で，
+他の二つの特異値は滑らかな台の三重と可約な値である．
+従って有理曲線がなく，命題~\ref{stein} と単連結性から結論を得る．
+
+\proofstep{固定商への拡大}
+残りの場合に用いる分類の整数データを明記する．
+固定楕円商の格子を $\Lambda$ として
+\[
+       0\longrightarrow W\longrightarrow B\longrightarrow
+                         \Lambda\longrightarrow0,\qquad B_\pi=\Lambda
+\]
+であり，$W,\Lambda$ の階数は二である．$W$ は極大な楕円 K3 曲面の
+一次ホモロジーである．
+\[
+ A=H^1(U,W),\quad D_x=\Tor(W/(M_x-1)W),\quad
+ A_D=\{a\in A:r_x(a)\in D_x\ \text{for all }x\in\Sigma\}
+\]
+とおく．ここで $r_x$ は局所制限である．上の列の連結写像で
+$\Lambda$ を $A$ の部分群とみなすことができ，
+\begin{equation}\label{sat}
+     J=r_y(\Lambda),\qquad
+            \Lambda=A_D\cap r_y^{-1}J,\qquad \rk A_D=2 .
+\end{equation}
+$y$ 以外は $I_n$，および高々一つずつの $I_1^*,IV^*$ である．
+これらは $f$ で重複度 $1,2,3$ に対応する．
+$y$ で $I_N$ の場合は \cite[第2，6節]{esSemistable}，
+\cite[命題5.1，定理5.2]{srMixed}，
+$I_N^*$ で $m_y=2$ の場合は \cite[定理3.1]{fcStar}，
+\cite[第5節]{mfCycles}，残りは \cite[第2，7，12，16節]{srAdditive}
+による．$y$ の二成分の重複度を $m_y m,m_y n$ として
+\begin{equation}\label{primitive}
+              u=m\mu_j-n\mu_i\quad\text{in }\Lambda
+\end{equation}
+は原始元である．実際，$H_1(f^{-1}U,\Z)$ は $H_2(Y)=H_1(Y)=0$
+により正メリディアンを基底とし，$u$ は底への像が零である．
+
+\proofstep{法 $p$ の単純商}
+$p$ を $|Q|$ の素因子とし，$Q/pQ$ の単純商 $R$ を一つとる．
+\eqref{coin} より $R$ は非自明である．$B_0$ は $\Lambda$ に全射するので
+$R$ は $W/pW$ の商である．一次元なら，$I_n$ の周回は冪単で，
+$I_1^*,IV^*$ の周回の指標値の位数はそれぞれ $2,3$ を割る．
+$y$ では両メリディアンが恒等なので位数は $m_y$ を割る．
+積は一であり，これらの整数は対ごとに互いに素なので全て一となり矛盾する．
+
+よって $\dim R=2$ であり，$\pi$ 同変な準同型
+\[
+                 P:B\longrightarrow W/pW,\qquad P|_W=\id\bmod p
+\]
+がある．拡大が法 $p$ で分裂するから $\Lambda\subset pA$ であり，
+$A_D$ は $A$ で飽和しているので $\Lambda\subset pA_D$ となる．
+従って $A_D/\Lambda$ の法 $p$ 次元は二以上である．
+\eqref{sat} よりこれは $D_y/J$ の部分群である．
+$D_y$ は巡回群か，$I_N^*$ で $N$ が偶数のときの $(\Z/2)^2$ なので，
+残るのは
+\[
+                     p=2,\qquad I_N^*,\quad 2\mid N,\qquad J=0
+\]
+のみである．
+
+\proofstep{法二での持ち上げ}
+$M=M_y$ とする．$J=0$ より $B=W\oplus B^M$，
+$(M-1)B=2W$ である．$u$ の $M$ 不変な整数持ち上げを $\tilde u$ とする．
+ここで
+\begin{equation}\label{kill}
+                                P(\tilde u)=0
+\end{equation}
+を示す．二つの正メリディアンはアフィン作用で恒等なので，
+局所群 $B\rtimes\langle\delta\rangle$ の中で
+$\mu_j^m\mu_i^{-n}\in B$ は $P$ で消える．その $\Lambda$ 成分は
+$u$ であり，$W/2W$ 成分を調べればよい．
+
+$m_y=2$ なら非単純な台では $J$ が位数二になるので単純な台の場合に限る．
+このとき $m=n=1$ であり，\cite[式(4.4)]{fcStar} で
+$\mu_j\mu_i^{-1}=\tilde u+Nk$，$k$ は $W$ の消滅円である．
+$m_y=1$ なら \cite[命題14.2，第16節の局所の有限表]{srAdditive}
+で $c=q=0,\ \beta=1,\ W'=W$ である．$N$ は偶数なので
+$(m,n)=(2,1)$，残る頂点は零切断の端と $B_N$ である．
+実際，反対側に三価の頂点を残せない．不変持ち上げ $\tilde u$ の円で割った
+楕円曲面上で，両メリディアンの成分群での値はそれぞれ
+$0,Na$ である \cite[式(14.1)]{srAdditive}．
+ここでは $W$ への射影は，$W\oplus\Z\tilde u$ を
+$\Z\tilde u$ で割る射そのものであり，成分群は $W/2W$ である．
+従っていずれの場合も \eqref{kill} が従う．
+
+最後に \cite[定理15.2の証明]{srAdditive} と同じ原始性の議論を使う．
+任意の $\gamma\in\pi$ について $M_\gamma\tilde u-\tilde u$ は
+$W$ に属し，\eqref{kill} によって $2W$ に属する．
+このコサイクルを二で割ると $A_D$ に類を与え，$y$ では零だから
+\eqref{sat} より $\Lambda$ に入る．その二倍が $u$ となり
+\eqref{primitive} に反する．
+\end{proof}
+
+\section{整数環から計算する次数の倍数}\label{integer}
+以下，全ての台を既約とする．$V=B^\vee$ とおき，
+\begin{equation}\label{Bpi}
+      B_\pi\xrightarrow[\sim]{v}\Z,\qquad
+              K=\ker v,\qquad c=\rk B^\pi\in\{0,1\}
+\end{equation}
+と書く．最初の同型は，正メリディアンが $H_1(f^{-1}U,\Z)$ の基底で
+あることから分かる．$\pi$ の像が単位元とともに生成する
+$\Z$ 代数を $\cA\subset\End(B)$ とし，
+\[
+              K_*=\{w\in K:w\otimes v\in\cA\}
+\]
+と定める．
+
+\begin{theorem}\label{index}
+$D=[K:K_*]$ は有限であり，$\deg\phi\mid D$ となる．
+$D$ はモノドロミーの有限生成系から整数線形代数で計算できる．
+\end{theorem}
+\begin{proof}
+必要な表現の性質を先に確認する．$c=0$ なら
+$K_\C$ は既約である \cite[命題2.1]{fiPeriods}．
+$c=1$ なら $B^\pi=\Z\ell\subset K$ であり，
+$W=K/\Z\ell$ の行列式は自明で，$W_\C$ は既約である
+\cite[第2，4節]{abSix}\cite[定理1.1，第4節]{dtCone}．
+ここではこれらの文献での階数二の商の双対を使う．
+実際，通常のカスプの周回は非自明な冪単変換だから，共通の不変直線が
+あれば有理的である．ところが二枚の円板の間の境界の周回は双曲的で，
+行列式一の整数行列として有理直線を保たない．
+さらに $(\bigwedge^2 B_\C)^\pi$ は一次元で非退化な元で生成される．
+従って $\ell$ と $v$ で一に写る元とが張る平面は不変になれない．
+不変ならその外積が分解可能な非零不変元になるからである．
+
+\proofstep{階数一の作用素}
+$c=0$ なら $L=0$，$c=1$ なら $L=\C\ell$ とし，
+$E=K_\C/L$ とおく．$\cA_\C$ の $E$ への像は
+$\End(E)$ である．これは複素既約な行列代数についての Burnside の
+定理である．確認のため，独立な $u_1,\ldots,u_k$ を任意の $k$ 個の
+ベクトルに同時に写せることを示す．$k=1$ は既約性である．
+最初の $k-1$ 個を消す元による $u_k$ の像の空間は不変だから，
+全体なら帰納法でよい．零なら $u_k$ の像は最初の $k-1$ 個の像に
+対する加群準同型 $E^{k-1}\to E$ で決まる．各成分は固有空間を考えれば
+スカラーなので，単位元に適用して独立性に反する．
+従って群環の増大イデアルの像も
+$\End(E)$ となる．実際，非自明な作用なので非零両側イデアルとなる．
+よって $L,B_\C/K_\C$ 上で零，$E$ 上で恒等な $a\in\cA_\C$ をとれる．
+$P=a^2$ は射影である．$a$ の像は $K_\C$ に入り，$K_\C$ 上では
+$a-1$ の像が $L$ に入るからである．
+
+$P\cA_\C(1-P)$ は $K_\C$ で零，像は $E'=\im P$ に入る．
+この空間は零でない．さもないと $\ker P$ は不変で，
+$c=0$ なら不変ベクトル，$c=1$ なら先に排除した不変平面が得られる．
+$P\cA_\C P$ は $E'$ 上の全行列だから，$w\otimes v$ は
+$w\in E'$ の全てについて $\cA_\C$ に入る．
+$c=1$ のとき $E'$ も不変になれない．実際，不変なら
+$\bigwedge^2 E'$ が行列式自明性により分解可能な不変元を与える．従って
+$(1-P)\cA_\C P$ は非零であり，$E'$ を $L$ に写すその元を
+先の作用素に左から掛けて $\ell\otimes v$ も得られる．
+これで $K_\C\otimes v\subset\cA_\C$ となった．
+
+\proofstep{整数への帰結}
+有理連立一次方程式の解の存在を得たので $K_*$ は有限指数である．
+\eqref{coin} と \eqref{Bpi} より $v(b)=1$ なる $b\in B_0$ がある．
+$B_0$ は $\cA$ 加群なので $K_*\subset B_0$ を得る．よって
+\[
+                      Q=K/(K\cap B_0)
+\]
+の位数は $D$ を割る．計算には単位行列から始め，モノドロミー生成元と
+その逆を掛けてできる行列を加群に追加し，安定したら止めればよい．
+$\End(B)$ は階数十六の自由アーベル群なので停止する．
+\end{proof}
+
+次数一の場合は \cite[系10.7]{eqClassification} による．
+従って命題~\ref{red}，定理~\ref{index} と補題~\ref{finite} により
+定理~\ref{main} のうち正規交叉までの一般化を除く部分が従った．
+
+\section{局所位数と有限体上の指標}\label{local}
+全ての台を既約とし，引き続き \eqref{Bpi} の記号を使う．$n_x$ を
+$M_x$ の半単純部分の位数とする．
+\begin{theorem}\label{character}
+$\deg\phi$ の任意の素因子 $p$ に対し，非自明な指標
+$\chi:\pi\to\FF_p^*$ があって，次の二条件を満たす．
+\begin{enumerate}
+\item $B/pB$ か $\bigwedge^2(B/pB)$ の一次元商である．
+\item $x$ での値は一，または第 $n_x$ 円分多項式の根である．
+\end{enumerate}
+特に次数は奇数である．$n_x$ が対ごとに互いに素なら $\phi$ は同型である．
+\end{theorem}
+
+\subsection{外積で消える元}
+$B_p=B/pB$ と書き，他の格子にも同じ添字を使う．
+$c=0,1$ に応じた局所の表は
+\cite[第2節]{fiPeriods}，\cite[第4節]{dtCone} である．
+$r_x=\rk(M_x-1)$ は一または二であり，一なら冪単，
+二なら一以外の二根の部分の特性多項式は
+\[
+       (X+1)^2\quad(n_x=2),\qquad
+                     \Phi_{n_x}(X)\quad(n_x=3,4,6)
+\]
+である．階数二の点では添字を省略して
+\[
+       M=M_x,\quad m=m_x,\quad I=B^M,\quad
+       N=B\cap(M-1)B_\Q,\quad \Pi=\operatorname{pr}_{I_\Q}(B)
+\]
+と書く．射影は $N_\Q$ に沿ってとる．
+
+ここで整数条件の一部をまとめておく．
+\begin{equation}\label{ext}
+    (\textstyle\bigwedge^2 B)_\pi/K_0\simeq
+       \begin{cases}0&c=0,\\ \Z&c=1 .\end{cases}
+\end{equation}
+$K_0$ は次の二種の元で生成される．$\delta$ は底の正周回の適当な持ち上げである．
+\begin{itemize}
+\item $c=0$ の滑らかな台の二重と $c=1$ の滑らかな台の全多重について，
+$\mu=(-\lambda)\delta^m$ と書いたときの $\lambda\wedge N$．
+ここで $\lambda\in I$，$v(\lambda)$ は $m$ と互いに素である．
+\item $c=1$ の節点型二重について，$N$ の基底を
+$u,u'$，$Mu=-u,\ Mu'=-u'+2u$ とするときの
+$b\wedge u$．ここで
+$\mu=(-b)\delta^2,\ b=\lambda+u/2\in B,\ \lambda\in\Pi$ ととる．
+\end{itemize}
+$c=0$ については \cite[式(2.5)，命題3.1]{fiPeriods}，
+\cite[第5，6節]{irAffine}，$c=1$ では
+\cite[命題5.1]{abSix} と \cite[第4節，式(5.1)，命題5.1]{dtCone}
+による．$c=1$ のとき，この巡回群の双対は $B$ 上の原始不変交代形式
+$\theta$ で生成され，符号を選べば
+\begin{equation}\label{contraction}
+       \iota_\ell\theta=dv,\qquad
+          d=\prod_{\text{滑らかな台の多重}}[\Pi:I]
+\end{equation}
+である．
+
+\subsection{単純商の次元}
+\begin{proof}[定理~\ref{character} の証明]
+$R$ を $Q/pQ$ の単純商とし，射影を $P:B\to R$ と書く．
+命題~\ref{subgroup} より $R$ は非自明で $K_p$ からも全射される．
+$G$ の $Q$ 上の作用を $R$ に降ろせる．特に
+$\mu=(-b)\delta^m$ の固定点の存在から
+\begin{equation}\label{norm}
+           P(b)\in (1+M+\cdots+M^{m-1})R
+\end{equation}
+を得る．実際，その固定点を原点にとり $\delta$ の平行移動部分を使えばよい．
+
+\proofstep{次元三の排除}
+$c=1$ なら $P(\ell)=0$ だから不可能である．
+$c=0$ で次元三なら $K_p\to R$ は同型で，$B_p\to R$ の核は
+$v$ が同型を与える不変直線である．
+\cite[命題2.1，式(3.3)]{fiPeriods} により，$V_\pi$ は滑らかな台の
+二重がない限り零で，その場合にもその点から
+$\Tor V_M\to V_\pi$ が同型で，位数二である．
+$B_p^\pi=\Hom(V_\pi,\FF_p)$ を使うと，可能性があるのは
+$p=2$ でこの二重がある場合だけである．さらにその非零不変元は
+$I$ から来ない．$I$ から来れば $\Tor V_M$ 上の値が零となるからである．
+一方 \eqref{norm} より $\lambda-(1+M)b'$ で $P$ が消えるものを
+$b'\in B$ でとれる．これは $M^2=1$ から $I$ に属し，
+$v$ で奇数に写るので矛盾する．
+
+\proofstep{次元二で行列式一の場合}
+$R$ の面積形式を引き戻すと，$B_p$ 上に非零不変交代形式 $A$ を得る．
+これが $K_0$ を消すことを確認する．
+$c=0$ の滑らかな二重では，$P(\lambda)$ は
+$(1+M)R$ に入り，$P(N)$ は $-1$ 固有空間に入る．
+奇標数では一と負一の固有値の共存は行列式一に反するので，
+一方が零である．標数二では $M=1$ なら $P(\lambda)=0$，
+それ以外では両方が同じ固定直線に入る．
+$c=1$ なら $R=(K/\Z\ell)_p$ である．滑らかな台の多重では
+$m=n_x=3,4,6$ のいずれかであり，この階数二の格子では
+ノルム作用素が零なので $P(\lambda)=0$ である．
+節点型二重では $P(b)=(1+M)r$ とすると
+$(M+1)^2=0$ が $R$ で成り立ち，
+\[
+       P(u)=(1-M)P(b)=2P(b)
+\]
+となる．これで $K_0$ を消すことが分かった．
+
+\eqref{ext} より $c=0$ は不可能で，$c=1$ なら $A$ は
+$\theta\bmod p$ の非零倍である．$P(\ell)=0$ より \eqref{contraction}
+で $p\mid d$ となる．滑らかな台の多重で $[\Pi:I]$ は，
+$m=3,4,6$ それぞれに対して一または $3,2,1$ である．
+重複度は対ごとに互いに素だから，指数が $p$ である点がちょうど一つあり，
+$p^2\nmid d$ である．そこでは $v(\Pi)=\Z$ で，
+$v(\lambda)$ は $p$ と互いに素なので $v(I)=\Z$ である．
+従って $\Pi$ は $I$ と $\ell/p$ で生成される．
+$\ell/p$ に射影される $a\in B$ をとる．$I$ と $N$ は
+$\theta$ に関して直交するので
+\[
+                 \theta(\lambda,a)=-d v(\lambda)/p
+\]
+は法 $p$ で非零となる．これは $P(\lambda)=0$ に反する．
+
+\proofstep{指標}
+以上より $\chi=\det R$ は非自明で $\dim R=1,2$ だから第一条件を得る．
+局所の固有値は一以外のものがあっても互いに逆の一対だけなので
+第二条件も従う．$\FF_2^*$ は自明であり，また $n_x$ が対ごとに
+互いに素なら指標値の積が一となり得ない．
+\end{proof}
+
+全ての台が滑らかまたは正規交叉なら，階数二は滑らかな台の多重か
+節点型二重で，いずれも $n_x=m_x$ である．従って
+補題~\ref{geometry} により定理~\ref{main} の証明が完了する．
+
+\section{写像を順逆にたどる}\label{zig}
+以下，始域 $X$ も $\MC$ に属するとし，その代数的簡約を $f_X$ と書く．
+被覆の格子を比較するときは，基点を動かしても同じ局所系に戻るよう
+全モノドロミーとともに扱う．
+
+\begin{lemma}\label{rational}
+支配的写像 $\phi:X\dashrightarrow Y$ は代数的簡約の底の同型を誘導し，
+特異値の集合を対応させる．可約な値があるかどうかは一致する．
+全て既約の場合は各点の重複度も一致し，
+\[
+                B_X\hookrightarrow B_Y,\qquad v_X=v_Y|_{B_X}
+\]
+となる．ただし $v$ の符号は $L_0=\prod_x m_x$ として
+$v(\sum_x(L_0/m_x)\mu_x)=1$ に定める．
+\end{lemma}
+\begin{proof}
+$h$ は $f_X$ を経由し，命題~\ref{stein} より底は同型になる．
+標的が可約な値をもてば既に示した同型定理を使う．
+他の場合にも，$U$ 上では $h$ は滑らかであり，滑らかなトーラス間の
+有限エタール写像は平行移動を除き同種写像だから上の有限指数の包含を得る．
+有理局所系は同型なので標的の各特異値の非自明な周回は始域にも現れる．
+しかも $B_\Q$ の余不変次元は一であり，可約な値をもつ場合の二と異なる．
+従って始域の台も全て既約である．各成分の一般点で $\phi$ は局所同型なので
+重複度が一致し，正メリディアンも対応する．これで $v$ の符号も分かる．
+\end{proof}
+
+\begin{lemma}\label{bounded}
+全て既約な一つの多様体から写像を順逆にたどり，底と有理局所系を
+補題~\ref{rational} で同定する．このとき同じ有理空間の中で起こる
+整数格子 $B$ は有限個である．
+\end{lemma}
+\begin{proof}
+まず整数表現の同型類が有限個であることを示す．
+$c=0$ の場合，$K_\C$ は既約なので，初めの格子 $K^{(0)}$ に対し
+$\Z[\pi]$ の作用の像はある $a>0$ について
+$a\End(K^{(0)})$ を含む．$K_\Q$ の任意の不変格子を有理数倍して
+$K^{(0)}$ に入れ，座標全体の最大公約数を一にする．
+行列単位の $a$ 倍を作用させるとこの格子は $aK^{(0)}$ を含む．
+従って $K$ の可能性は同型を除いて有限個である．
+\cite[第2節，命題2.1]{fiPeriods} により $B$ への拡大は
+局所の動く格子を指定すると同型を除き一意である．
+その格子は $(M_x-1)B$ であり，周回差の有理像を $K$ で飽和させたもの，
+または滑らかな二重の場合に $(M_x-1)K$ である．
+従って $K$ 上で周回差が零の端も含め，既に固定した有理像と
+$K$ から有限個に決まる．
+
+$c=1$ なら $F_t=H^{1,0}(f^{-1}t)$ は同種写像で同定される．
+$\ell$ の直線と $v$ の直線は有理表現で決まるので，
+$F_t\cap\ker\ell$ を $(\ker\ell/\C v)$ に射影した点も対応する．
+よって \cite[定理1.1]{dtCone}，\cite[第3，4節]{abSix} の
+実射影直線の逆像である円周も，その境界周回の跡 $T$ も共通である．
+\cite[定理1.2，第8節]{abSix}，\cite[定理1.2]{dtCone} の
+跡を固定したときの有限性により整数表現の同型類は有限個となる．
+ここでは特異値のついた底を固定しており，その正則自己同型も有限個しかない．
+
+\proofstep{同型類から部分格子へ}
+$\cA$ は，固定した有理空間の自己準同型環の中で周回から生成した
+同じ整数環である．特に $K_*$ は全てに共通である．実際，環の中の
+$w\otimes v$ は $v$ の各格子での原始性から，$w$ 自身が各格子に入る．
+定理~\ref{index} の有限指数は整数表現の同型類だけで決まるから，
+ある共通の正整数 $D_0$ に対し
+\[
+                         K_*\subset K\subset D_0^{-1}K_*
+\]
+となる．初めの $B$ で $v(e)=1$ とする．隣り合う $B$ は一方が
+他方を含むから，それぞれで一に写る元を選ぶと，その差は大きい側の
+$K$ に入る．従って任意の長さの鎖でも
+\[
+                B\subset\Z e+D_0^{-1}K_*,\qquad
+              [\Z e+D_0^{-1}K_*:B]\le D_0^3
+\]
+であり，主張が従う．
+\end{proof}
+
+\begin{lemma}\label{glue}
+補題~\ref{bounded} の同定の下で，格子ごとに到達できる同型類は有限個である．
+\end{lemma}
+\begin{proof}
+有理局所系の複素化で周期平面 $F_t$ は全て等しい．
+また $u=h^0(T)=h^0(\Omega^2)$ は矢印の両端で等しい．
+実際，正則二形式の引き戻しは不定集合を越えて正則に延び，単射である．
+逆向きには，グラフの解消に引き戻し，そこから標的にカレントとして
+押し出す．$\bar\partial$ 閉な $(2,0)$ カレントだから正則である．
+この跡は零でない二形式を零にしない．正則値上で二形式は鉛直な大域場を
+体積形式に入れたものであり，$dt$ とトーラスの平行移動不変な
+一形式との外積である．同種写像の全ての逆分枝でこの外積の像は一致する．
+
+底と格子と $F_t$ を与えると，局所模型の選択は有限個である．
+通常の点では \cite[定理1.1]{mfCycles} の一辺の場合，
+残りは \cite[定理1.1]{irAffine} と \cite[定理1.1--1.3]{coFilling}
+による．局所の型や剰余も一つずつ指定して比較する．
+全空間を得るために残る貼り合わせは，巻き数を正メリディアンの
+条件で固定すると，$u=0$ では一意であり，$u=1$ なら
+$H^1(C,K_C)$ 上の主等質空間である
+\cite[第7節]{fiPeriods}\cite[第7節]{abSix}\cite[第7節]{dtCone}．
+
+\proofstep{二番目のパラメータの保存}
+$u=1$ のとき，任意の非零正則二形式 $\rho$ に対して
+\cite[定理9.24の証明]{eqClassification} の局所正則一形式をとる．
+底の開被覆に関して
+\begin{equation}\label{localforms}
+       d\beta_i=\rho,\qquad \beta_j-\beta_i=f^*\gamma_{ij},\qquad
+       b_t=[\beta_i|_{f^{-1}t}],\qquad
+       \lambda=[\gamma_{ij}]\in H^1(C,K_C)
+\end{equation}
+である．$(b,\lambda)$ は $\rho$ で決まる．実際，二つの選択の差は
+閉形式であり，ファイバーでの周期は平坦な大域 $(1,0)$ 類となる．
+$v$ が実で不変次元が一だからこれは零である．従って差は底の正則一形式の
+引き戻しである．多重点でも一般点の座標 $t=z^m$ で延長が分かる．
+
+$\phi$ のもとで \eqref{localforms} の一形式自身を引き戻し，
+余次元二を越えて正則に延ばせる．従って矢印のどちらへ進むときも，
+二形式を引き戻しで対応させることで $b$ と $\lambda$ を
+同時に保つことができる．一方，固定した周期と局所模型に対し
+この二つは貼り合わせを一意に決める．実際，$b$ から
+$\nabla b$ により正則値上の $\rho$ が分かる．
+正則値上で $\rho=dt\wedge\eta_t$ と書くとき
+$\nabla b=dt\otimes[\eta_t]$ だからである．
+$\rho$ と $\beta_i$ により
+\[
+           \iota_{w_\gamma}\rho=f^*\gamma,\qquad
+                           \beta_i(w_\gamma)=0
+\]
+で決める相対場の流れで貼り替えると，$b$ は変わらず，
+$\lambda$ は貼り替えの類だけ変わる．
+これは $\mathcal L_{w_\gamma}\beta_i=f^*\gamma$ による．
+この操作は上記主等質空間の全てを与えるので，有限性が従う．
+\end{proof}
+
+\begin{proof}[定理~\ref{order} の証明]
+支配的写像は合成でき，両向きにあれば合成が自己同型なので
+次数は一である．定理~\ref{main} (1) により反対称性を得る．
+可約な値がある場合は補題~\ref{rational} と命題~\ref{red} により
+一点だけである．残りの場合は補題~\ref{bounded} と補題~\ref{glue} を
+合わせればよい．両端固定の主張は定理~\ref{main} (1)，(2) による．
+\end{proof}
+
+\paragraph{残された問題}
+定理~\ref{character} が残すのは，既約な台に尖点，二枝の二次接触，
+三枝の交点のいずれかがあり，二つ以上の局所位数に共通因子がある場合である．
+格子上で許される指数が実際の写像の次数になるには，
+正則値上の同種写像と平行移動の和が臨界値を越えて有理型に
+延びなければならない．特に，有限な連結成分に二個以上の同型類が
+入り得るかどうかはこの議論では決まらない．
+
+\footnotesize
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}
