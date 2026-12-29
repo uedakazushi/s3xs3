@@ -1,13 +1,13 @@
 # $S^3\times S^3$ 上の正則体積形式と変形
 
-2026-12-29 / v1.32　[研究方針](research/PLAN.md)・[研究ノート](research/NOTES.md)・[作業指示](AGENTS.md)・[文献](papers/references.bib)
+2026-12-30 / v1.33　[研究方針](research/PLAN.md)・[研究ノート](research/NOTES.md)・[作業指示](AGENTS.md)・[文献](papers/references.bib)
 
 正則な標準束が自明な $M_1$ の双正則同型類と変形同値類を分類する。$M_1=S^3\times S^3$、$M_N=\#_N(S^3\times S^3)$ とする。問題 C は $M_1$ 上で標準束自明かつ $\partial\bar\partial$ 補題を満たす複素構造の存在問題である。 代数次元が正の既知の例は問題 C の解にはならない。構成稿の公表、正の代数次元の完全分類、代数次元零での存在問題を独立の課題として進める。
 
 | 課題別の開始指示とノート | 最初の目標 | 主な編集先 |
 | --- | --- | --- |
 | [2　構成と剛性](research/tasks/construction.md) | 成分数を増やした場合の変形と加法型の直線束 | [構成稿](papers/s3xs3.tex) §§1–9・[巡回被覆稿](papers/additive-fibres.tex) |
-| [3　正の代数次元](research/tasks/positive-dimension.md) | 多重の実現条件と不変サイクルのない既約台 | [既約台](papers/sections/irreducible-fibres.tex)・[横断曲線の商](papers/sections/multiple-critical.tex)・[臨界スキーム](papers/sections/critical-algebra.tex)・[剛性](papers/sections/reduced-rigidity.tex) |
+| [3　正の代数次元](research/tasks/positive-dimension.md) | 不変サイクルがなく全台既約の場合の実現と分類 | [既約台](papers/sections/irreducible-fibres.tex)・[横断曲線の商](papers/sections/multiple-critical.tex)・[臨界スキーム](papers/sections/critical-algebra.tex)・[剛性](papers/sections/reduced-rigidity.tex) |
 | [4　代数次元零](research/tasks/zero-dimension.md) | balanced 計量の変分と一次変形の非消滅 | [体積枠束・曲率・一次変形](papers/sections/zero-dimension-fields.tex) |
 
 ## 論文
@@ -42,9 +42,11 @@
 
 **代数次元の最小性と変形の鎖**　[第一 Betti 数零の特殊化稿 定理1.1–1.4](papers/specialization.tex)。任意次元で $b_1=0$ の滑らかな固有族は、底が既約被約なら非常に一般の代数次元が全体の最小値になる。$h^1(\mathcal O)$ は変わってよい。円板上で中心を任意に許すときは、非可算個の点で階数 $k$ 以上の線形系の第一 Chern 類が全空間の解消から来れば、中心の全ての既約成分で代数次元は $k$ 以上。$b_2=0$ の三次元で標準束が自明かつ代数次元が正なら、どんな滑らかな変形の鎖でもこれらの性質が保たれ、問題 C の解には至らない。証明は研究草稿で、対数の無数の枝を同時に延ばす定理2.1は単独でも使える。
 
+**平行移動の成分群と固定楕円曲線**　[非連結な平行移動群の稿 定理1.1–1.2、系1.3、定理1.4](papers/disconnected-translations.tex)。標準束自明かつ $a>0$ の $M_1$ で $c=1$ なら、底を固定する群は $\mathbf C^*$ と位数1、2、3の巡回群の積で、三つとも全自己同型群として実現する。跡 $9r-1$（$r\ge1$）で三成分、跡10で二成分、跡14で二本の節点曲線をもつ二重と $A_2$ の五重を実現した。これで多重の局所型は全て大域例がある。有限位数の非恒等な平行移動の固定集合は空か楕円曲線一本。各素数位数で固定点をもつ部分群は高々二つで、対合で達成する。証明は研究草稿。整数行列と固定部分群、非対称な帯での Fourier 評価を検算した。
+
 **不変な一次サイクルがある全場合**　[円錐面稿 定理1.1–1.5](papers/cone-periods.tex)。標準束自明かつ $a>0$ の $M_1$ で $c=1$ の場合を、多重ファイバーを許して分類した。周期から底に一本の円周が定まり、両側は各々三カスプまたは通常の節点一つと多重一つの円板。円錐角 $4\pi/3$ も含む。周回の跡を固定すると変形同値類は有限で、判定には平方条件と積分、実構造との横断性を使う。各類は円環と複素直線の積の有限商で、倉西環は接触形式をもつ曲線に沿って非被約。跡3と4では面積の評価で横断性が自動的に成立する。最小の跡3でちょうど九類。全被約が四類、滑らかな三重・四重・六重と $D_4,A_3,A_2$ の多重の対が三類、幅 $(2,1,9)$ の三カスプと滑らかな六重または $A_2$ の五重を合わせる非対称な例が二類。証明は研究草稿。平方条件、整数行列、外積、メリディアンと面積評価の定数を検算した。
 
-**不変サイクルをもつ多重ファイバー**　[アーベル被覆稿 定理1.1–1.3・6.1](papers/abelian-fillings.tex)。$K_X$ が自明で $a>0$ の $M_1$ で、一般トーラスの一次ホモロジーに非零の不変元があるとする。多重な値の近傍で最大自由アーベル被覆を複素流で割ると、原点つき楕円曲面が得られる。節点型二重なら特異楕円曲線は二本、商は $I_4$ 型。周期を固定したときの局所の充填を加法群の主束から構成し、メリディアンで分類した。双有理型は双正則同型と一致し、底を固定する自己同型群は $\mathbf C^*$ と、滑らかな三重・四重だけが寄与し得る有限群の積である。証明は研究草稿。節点型二重の大域実現、自己同型群に有限成分が現れるかは未解決。
+**不変サイクルをもつ多重ファイバー**　[アーベル被覆稿 定理1.1–1.3・6.1](papers/abelian-fillings.tex)。$K_X$ が自明で $a>0$ の $M_1$ で、一般トーラスの一次ホモロジーに非零の不変元があるとする。多重な値の近傍で最大自由アーベル被覆を複素流で割ると、原点つき楕円曲面が得られる。節点型二重なら特異楕円曲線は二本、商は $I_4$ 型。周期を固定したときの局所の充填を加法群の主束から構成し、メリディアンで分類した。双有理型は双正則同型と一致し、底を固定する自己同型群は $\mathbf C^*$ と、滑らかな三重・四重だけが寄与し得る有限群の積である。証明は研究草稿。
 
 **不変な一次サイクルと六つのカスプ**　[六点稿 定理1.1–1.4](papers/six-cusps.tex)。$K_X$ が自明で $a>0$ の $M_1$ で、全ファイバーが被約、一般トーラスの一次ホモロジーの不変部分が非零なら、底に実解析的円周がただ一つ現れ、特異値は両側に三つずつ分かれる。二枚の双曲曲面と階数四の格子への持ち上げから変形同値類を分類した。判定には周期積分と円周上の非消滅条件を含む。各類の同型類は円環と複素直線の積の有限商で、双有理型も同じ。円周の階数二の周回の跡を固定すると変形同値類は有限個。最小の跡3ではちょうど四つで、片側の幅は $(1,5,6),(2,3,7),(1,2,9),(1,1,10)$、各類で残る作用は同時符号。研究草稿。最小の場合の候補、行列の積、全標数の外積の条件を検算した。
 
@@ -158,6 +160,7 @@ latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/six-cusps.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/specialization.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/abelian-fillings.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/cone-periods.tex"
+latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/disconnected-translations.tex"
 ```
 
 PDF と SyncTeX は `build/` に出力する。VS Code はこのフォルダを単独で開き、LaTeX Workshop の既定レシピを使う。複数の課題を同時に動かすときは課題ごとに作業コピーを分ける。原稿の参照と引用が解決し、ログに欠字や組版エラーがないことを確認する。
@@ -227,6 +230,8 @@ python3 scripts/zero_dimension.py
 | [affine_e8.py](scripts/affine_e8.py) | 二重・三重稿 §§4,6,10。拡大 $E_8$ の部分図、巡回群での指標、メリディアンと基底、重複度の交換。Python 3.8 以上の標準ライブラリのみ |
 | [elliptic_fields.py](scripts/elliptic_fields.py) | 固定商稿 §6 の35例を島田・張の表2と小平型からの上界に照合。Python 3.8 以上の標準ライブラリのみ |
 | [elliptic_cm.py](scripts/elliptic_cm.py) | 分類稿定理 9.10・系 9.11 の小平型の整数列挙。Python 3.8 以上の標準ライブラリのみ |
+| [disconnected_translations.py](scripts/disconnected_translations.py) | 非連結な平行移動群の稿 §§3–4、6。境界の共役、平行移動項の二つの符号、格子の捩れと消滅、固定部分群。Python 3.8 以上と SymPy |
+| [collar_bounds.py](scripts/collar_bounds.py) | 同稿 §5。跡10、14での面積の不等式、40項ずつの区間評価と尾部。Python と python-flint 0.9.0 |
 | [cone_periods.py](scripts/cone_periods.py) | 円錐面稿 §§9–11。跡3で多重のある場合の平方条件、一次・二次の Smith 標準形、射影、メリディアンとその軌道、横断性の定数。Python 3.8 以上と SymPy |
 | [six_cusps.py](scripts/six_cusps.py) | 六点稿 §§8–9。跡3の簡約、四組の辺、格子の持ち上げ五通りと外積の Smith 標準形。Python 3.8 以上と SymPy |
 | [contact_sphere.py](scripts/contact_sphere.py) | 分類稿 §11 の整数格子、平行移動、外積の不変部分を検査する。Python 3 と SymPy |
