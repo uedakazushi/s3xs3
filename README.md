@@ -1,6 +1,6 @@
 # $S^3\times S^3$ 上の正則体積形式と変形
 
-2026-12-30 / v1.49　[研究方針](research/PLAN.md)・[研究ノート](research/NOTES.md)・[作業指示](AGENTS.md)・[文献](papers/references.bib)
+2026-12-30 / v1.50　[研究方針](research/PLAN.md)・[研究ノート](research/NOTES.md)・[作業指示](AGENTS.md)・[文献](papers/references.bib)
 
 正則な標準束が自明な $M_1$ の双正則同型類と変形同値類を分類する。$M_1=S^3\times S^3$、$M_N=\#_N(S^3\times S^3)$ とする。問題 C は $M_1$ 上で標準束自明かつ $\partial\bar\partial$ 補題を満たす複素構造の存在問題である。 代数次元が正なら問題 C の解にはならない。構成稿の公表、正の代数次元の分類と実現、代数次元零での存在問題を独立の課題として進める。
 
@@ -51,6 +51,8 @@
 **半安定な場合の分類**　[半安定稿 定理1.1–1.2・6.1](papers/semistable.tex)。$K_X$ 自明、整数 $H^2=H^4=0$、$a(X)>0$ で、代数的簡約が全て被約正規交叉で可約な値 $y$ をもつ場合を扱う。対応する極大楕円 K3 の Mordell–Weil 群が $y$ の成分群に単射で、各非零切断が少なくとも三点で非単位成分に会うことが実現の必要十分条件。全て標準積で、双有理型と双正則同型類が一致する。特異値を指定した K3 は800同型類、固定楕円曲線商は386同型類、乗法環の判別式は122種。定理5.1で幅一での相対周期の非消滅を一様に示す。個々の基底での分類は合同式と実相対周期を使う。証明は研究草稿で、有限列挙を二通りで照合した。
 
 **射と標準束の変形**　[射の変形稿 定理1.1–1.3・2.1、系5.1–5.3](papers/deforming-pencils.tex)。第二 Betti 数零のコンパクト複素三次元多様体で $K_X$ が自明、$a(X)>0$ なら、全ての小変形で標準束の自明性と代数次元一が保たれる。非被約な底では、体積形式、代数的簡約、非捩れ直線束の延長条件は一つの二乗零の方程式である。このような点を一つ含む滑らかな固有な族で底が被約既約なら、どの点も $\partial\bar\partial$ 補題を満たさない。研究草稿。
+
+**有限生成でない反標準環**　[反標準環稿 定理1.1–1.2・命題4.2・定理6.1・系6.2](papers/anticanonical-rings.tex)。$S^3\times S^7$ 上で $\operatorname{Pic}=\mathbb C$、有効半群 $\mathbb N+i\mathbb N$、代数次元三の例を構成した。$h^0(-kK)=4k^3+6k^2+3k+1$ で、最小斉次生成元は次数一で14個、二で3個、以後は各次数で2個。射影スペクトルは一点を除き有限型で、その有限型の部分には直線に沿う横断型 $A_2$ の特異点がある。有効指標 $a+ib$ の切断環が有限生成でないのは $0<a\le2b$ のときに限る。全ての安定基点集合も求めた。研究草稿。計算は有限範囲の検算。
 
 **球面の積の有理型写像**　[Calabi–Eckmann 稿 定理1.1–1.5・命題5.1–5.2](papers/calabi-eckmann.tex)。二つの奇数次元球面の積の対角作用に可換な多項式の冪零部分を許す。代数次元の式を求め、Akao の命題2(3) の印刷式に対する反例を示した。同次元の商の間の非定数有理型写像は有限正則で、次数一より大きな自己写像が存在するのは冪零部分が零のときに限る。通常の $S^3\times S^3$ の小変形では全有効因子の延長に必要な最小被覆の次数はちょうど 1、2、4。球面の次元を動かせば二次元の底の芽で任意の有限群を実現できる。標準束は非自明で、構成稿とは別の複素構造を扱う。研究草稿。
 
@@ -213,6 +215,7 @@ latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/compact-periods.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/link-monodromy.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/divisor-lattices.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/calabi-eckmann.tex"
+latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/anticanonical-rings.tex"
 ```
 
 PDF と SyncTeX は `build/` に出力する。VS Code はこのフォルダを単独で開き、LaTeX Workshop の既定レシピを使う。複数の課題を同時に動かすときは課題ごとに作業コピーを分ける。原稿の参照と引用が解決し、ログに欠字や組版エラーがないことを確認する。
@@ -256,6 +259,7 @@ python3 scripts/real_loci.py
 python3 scripts/five_reflections.py
 python3 scripts/five_reflections.py --start 10000 --through 10099
 python3 scripts/cubic_periods.py
+python3 scripts/anticanonical_rings.py --through 6
 python3 scripts/reflection_bounds.py
 python3 scripts/angle_change.py
 python3 scripts/real_period.py
@@ -292,6 +296,7 @@ python3 scripts/zero_dimension.py
 | [affine_e8.py](scripts/affine_e8.py) | 二重・三重稿 §§4,6,10。拡大 $E_8$ の部分図、巡回群での指標、メリディアンと基底、重複度の交換。Python 3.8 以上の標準ライブラリのみ |
 | [elliptic_fields.py](scripts/elliptic_fields.py) | 固定商稿 §6 の35例を島田・張の表2と小平型からの上界に照合。Python 3.8 以上の標準ライブラリのみ |
 | [elliptic_cm.py](scripts/elliptic_cm.py) | 分類稿定理 9.10・系 9.11 の小平型の整数列挙。Python 3.8 以上の標準ライブラリのみ |
+| [anticanonical_rings.py](scripts/anticanonical_rings.py) | 反標準環稿 §§2–5。実次数72まで導分の核の各二重次数を直接計算。反標準束の $l$ 乗の切断環の第 $k$ 次で $lk\le6$ の積の階数と最小生成元の個数を照合。Python 3.8 以上の標準ライブラリのみ |
 | [cubic_periods.py](scripts/cubic_periods.py) | 三次微分稿 §§2–4、7。外積と双対式、座標変換、共鳴条件、次元差、体積積分の遷移と符号を検算。Python 3.8 以上と SymPy |
 | [five_reflections.py](scripts/five_reflections.py) | 五反射稿 §§4–5、7。二方向と小行列式を記号計算し、指定した各整数の二系列で周回の持ち上げ、余不変群、対合の向きを照合。Python 3.8 以上と SymPy |
 | [real_loci.py](scripts/real_loci.py) | 実点集合稿 §§2–6。法二の階数とメリディアン、六部分の整数表示の行列式、有理数上の格子の移送、周期の二係数を照合。Python 3.8 以上と SymPy |

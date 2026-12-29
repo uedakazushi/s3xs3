@@ -1,0 +1,702 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{\par\addvspace{0.5\baselineskip}%
+  \noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\DeclareMathOperator{\Pic}{Pic}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\el}{\mathcal L}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\TT}{\operatorname{Tor}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\hH}{\mathfrak H}
+\newcommand{\Bext}{\mathcal B}
+\newcommand{\Eff}{\mathcal E}
+\newcommand{\N}{\mathbb Z_{\ge0}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ee}{\mathbf e}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\fr}{\mathfrak m}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\ddc}{dd^{\,c}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Vol}{\operatorname{vol}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\cyc}{\mathcal C}
+\newcommand{\Cstar}{\C^*}
+\newcommand{\HHol}{\mathscr H}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\ssym}{\mathfrak S}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Proj}{\operatorname{Proj}}
+\newcommand{\cB}{\mathbf B}
+\newcommand{\vdeg}{\deg_v}
+\newcommand{\lead}{\operatorname{lc}_v}
+\title{球面の積で有限生成でない反標準環\\
+各次数の生成元と安定基点集合}
+\author{}
+\date{2026年12月30日\quad v1.0\quad 研究草稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+$S^3\times S^7$ に，Picard 群が $\C$，有効半群が
+二元で自由に生成される複素構造を入れる．
+反標準環の第 $k$ 次の次元は全ての $k\ge0$ で
+$4k^3+6k^2+3k+1$ であるが，最小斉次生成系には
+次数一で十四個，二で三個，以後全ての次数で二個ずつ必要になる．
+この環の $\Proj$ で有限型でない箇所は無限次元の余接空間をもつ
+一点である．全ての直線束について，切断環の有限生成，
+切断数の漸近式と安定基点集合を決定する．
+\end{abstract}
+
+\section{例と結果}
+二つの座標の組を $(x,s)$ と $(t,u,v,y)$ とし，重みを順に
+\begin{equation}\label{weight}
+                  (1,3+\ii),\qquad
+            (3+2\ii,3+3\ii,2+\ii,\ii)
+\end{equation}
+とする．対応する対角 Euler 場を $S$ と書く．
+次のベクトル場の複素時間の流で商をとる．
+\begin{align}
+       \Delta&=x^3\partial_s+s\partial_t+t\partial_u,\qquad
+       D=\Delta+x^2\partial_v,\qquad W=S+yD,\label{der}\\
+       X&=\big((\C^2\setminus0)\times(\C^4\setminus0)\big)/\C .
+\end{align}
+$\N$ は零を含む．指標 $e^{\lambda z}$（時間 $z\in\C$）の束を
+$L_\lambda$ とし，$a,b\in\N$ について
+\[
+       L_{a,b}=L_{a+\ii b},\quad
+       R_{a,b}=\bigoplus_{k\ge0} H^0(X,L_{a,b}^k),\quad
+       h_{a,b}(k)=h^0(X,L_{a,b}^k)
+\]
+とおく．最小斉次生成系の次数 $k\ge1$ での個数は，連結な次数環 $R$ の
+$R_+/(R_+)^2$ の第 $k$ 次の次元をいう．
+
+\begin{theorem}\label{anti}
+$X$ は $S^3\times S^7$ と微分同相なコンパクト複素五次元多様体で，
+有理型関数体は三変数の純超越拡大である．指標により
+\[
+       \Pic X=\C,\qquad \Eff(X)=\N+\ii\N,\qquad
+       K_X^{-1}=L_{12,8}
+\]
+である．全ての $k\ge0$ で
+\[
+       h_{12,8}(k)=P(k):=4k^3+6k^2+3k+1 .
+\]
+任意の正整数 $l$ に対して，$K_X^{-l}$ の切断環の
+最小斉次生成系の個数は次のとおりである．
+\begin{equation}\label{generators}
+       \begin{array}{c|ccc}
+          \text{次数}&1&2&k\ge3\\ \hline
+          \text{個数}&P(l)&2l+1&2l
+       \end{array}
+\end{equation}
+とくに反標準環は有限生成でない．その $\Proj$ は一点を除いて
+$\C$ 上有限型であり，その一点では局所環の極大イデアルを
+$\fr$ とすると $\dim_\C\fr/\fr^2=\infty$ である．
+\end{theorem}
+
+\begin{theorem}\label{rays}
+$R_{a,b}$ が有限生成でないための必要十分条件は
+\begin{equation}\label{wall}
+                          0<a\le2b
+\end{equation}
+である．$a,b>0$ なら $L_{a,b}$ の飯高次元は三で，
+その冪の線形系から得る関数体は $\cM(X)$ 全体である．
+さらに $h_{a,b}(k)=V(a,b) k^3+O(k^2)$ で
+\begin{equation}\label{volume}
+ V(a,b)=
+ \begin{cases}
+   b^3/36& 3b\le a,\\[2pt]
+   b^3/36-(3b-a)^3/108& 2b\le a\le3b,\\[2pt]
+   a^3/432& a\le 2b .
+ \end{cases}
+\end{equation}
+両軸上では $h_{a,b}(k)=1$ である．
+安定基点集合は定理~\ref{base} の表で与えられる．
+\end{theorem}
+
+$\lambda$ が有効半群にない場合にも，正の倍数で初めて半群に入るもの
+だけを見れば全ての結論が得られる．実際，そのような倍数がなければ
+正次数は零であり，あれば最小の倍数の整数倍でだけ切断がある．
+ここで有限生成とは常に $\C$ 代数としての有限生成をいう．
+安定基点集合は非零切断が現れなければ $X$ 全体とする．
+
+\paragraph{既知の不変式との関係}
+$D$ は Daigle--Freudenburg \cite{acDF} に由来する
+Hilbert 第十四問題の反例の導分である．ここではその形を
+Dufresne--Kohls \cite[第2節，命題3.2]{acDK} と
+Hart \cite[第3節]{acHart} に従って書いた．
+Hart は二つの次数を使い，三系列の不変式の存在，生成と
+有限生成イデアルを証明した
+\cite[命題10，補題11--12，定理13]{acHart}．
+この不変式環の有限生成の失敗自体は既知である．
+
+本稿ではまず，二つの次数を一つの複素指標として実現し，
+$y$ を加えて同次な流でコンパクトな商を作る．
+必要な不変式の形については，四変数の一次作用の随伴を用いて
+独立の証明を与える．これによって全ての傾きの切断環を調べ，
+特に反標準環の各次数で新たに必要な生成元をちょうど数える．
+最高次項で得る個数から，実際の積の間で打ち消しが起こる分を
+引くことが肝要である．
+
+\begin{proof}[定理~\ref{anti} の幾何部分の証明]
+\eqref{weight} の前の組のどの重みも後の組のどの重みよりも
+偏角が小さく，全体が開半平面に入る．$yD$ は局所冪零で
+二組の座標イデアルを保ち，$S$ と可換である．
+従って球面の積の写像稿 \cite[定理1.1]{acCE} が適用できる．
+重みの有理階数は二であり，代数次元は $6-2-1=3$ となる．
+反標準束の重みは全重みの和で，指標で次数付けた全切断環は
+\begin{equation}\label{total}
+    B=A[y],\qquad A=\ker(D:\C[x,s,t,u,v]\to\C[x,s,t,u,v])
+\end{equation}
+である．全ての重みが $\N+\ii\N$ にあり，$x,y$ が非零切断を
+与えることから有効半群も従う．
+\end{proof}
+
+
+\section{二つの次数と持ち上げ}
+複素次数の実部と虚部を $(m,\rho)$ と書き，補助的に
+$w=m-2\rho$ を使う．次の表は $A$ の計算のためのものであり，
+$y$ は除いてある．
+\[
+   \begin{array}{c|rrrrr}
+             &x&s&t&u&v\\\hline
+    m        &1&3&3&3&2\\
+    \rho     &0&1&2&3&1\\
+    w        &1&1&-1&-3&0
+   \end{array}
+\]
+$D$ は $(m,\rho)$ を $(0,-1)$ だけ変える．
+
+\begin{lemma}\label{fourvar}
+$C=\ker(\Delta:\C[x,s,t,u]\to\C[x,s,t,u])$ は
+$x$ と次の三元で生成され，関係は $x^6g=c^3+d^2$ だけである．
+\begin{align*}
+      c&=2x^3t-s^2,\qquad d=3x^6u-3x^3st+s^3,\\
+      g&=9x^6u^2-18x^3stu+6s^3u+8x^3t^3-3s^2t^2 .
+\end{align*}
+$x^i c^j d^e g^h$（$i,j,h\ge0,\ e=0,1$）を基底にとれる．
+$x,c,d,g$ の次数は順に
+$(1,0),(6,2),(9,3),(12,6)$，$w$ は $1,2,3,0$ である．
+\end{lemma}
+\begin{proof}
+関係と不変性は展開すればよい．$x$ を可逆にすると
+$s/x^3$ が $\Delta$ で一に移り，$x,s/x^3,c,d$ は逆変換をもつ
+座標なので，核は $\C[x,x^{-1},c,d]$ になる．
+抽象的に四生成元と表示の関係で定めた環は，$d$ に関して
+モニックな二次式で割っているので $x$ 捩れがなく，
+$x$ を可逆にした後の同型から $C$ に単射となる．
+さらに $x=0$ では $c=-s^2,d=s^3,g=6s^3u-3s^2t^2$ であり，
+最初の二つの関係は尖点の式だけで，最後は $s$ 上超越である．
+従って $x$ で割った環から $\C[s,t,u]$ への写像も単射である．
+分母の $x$ を一つずつ取り除けば全射性が従う．
+\end{proof}
+
+\begin{lemma}\label{lifting}
+二重斉次な非零元 $a\in C$ に対し，
+\[
+                   av^n+\text{$v$ の低次項}\ \in A
+\]
+となる二重斉次な持ち上げがあることと，
+$n=0$ または $w(a)>0$ は同値である．
+この結果，$A$ には
+\begin{equation}\label{basis}
+        x^i c^j d^e g^h v^n,\quad
+        i,j,h,n\in\N,\quad e=0,1,\quad
+        n>0\ \Longrightarrow\ i+2j+3e>0
+\end{equation}
+を $v$ に関する最高次項とする基底がある．特に $A$ では $w\ge0$ で，
+$w=0$ の部分は $\C[g]$ である．
+\end{lemma}
+\begin{proof}
+$X_0=x^3$ と書き，
+\[
+            \C[x,s,t,u]=\bigoplus_{r=0}^2 x^r\C[X_0,s,t,u]
+\]
+と分ける．右の四変数上で
+\[
+            E=\Delta,\quad
+            F=3s\partial_{X_0}+4t\partial_s+3u\partial_t,\quad
+            H=[E,F]
+               =3X_0\partial_{X_0}+s\partial_s-t\partial_t-3u\partial_u
+\]
+を使う．各全次数で $E,F$ は正定値内積に関して互いに随伴に
+とれる．例えば一次の四変数を直交させ，二乗ノルムを順に
+$36,12,3,1$ として対称冪をとればよい．
+よって $H$ の固有値が正の部分は $\im E$ に入る．
+実際，その直交補 $\ker F$ では
+$\langle Hb,b\rangle=-\|Eb\|^2\le0$ であり，$H$ はこの核を保つ．
+また固有値零かつ $\ker E$ に入るものは $\ker F$ にも入る．
+この固有値は第 $r$ 成分では $w-r$ である．
+
+持ち上げを $\sum_{j=0}^n\binom nj P_j v^{n-j}$ と書けば，
+満たすべき式は
+\begin{equation}\label{recur}
+                P_0=a,\qquad
+                \Delta P_j=-x^2 P_{j-1}\quad(1\le j\le n)
+\end{equation}
+である．$w(a)>0$ なら右辺の $H$ の固有値は
+$w(a)+2-r>0$ なので各段で解ける．各 $P_j$ は
+$(m(a)+2j,\rho(a)+j)$ の部分だけを残せばよい．
+$w(a)=0$ なら $a$ は $g$ の冪の定数倍である．
+$x^2a$ は $r=2$ で固有値零かつ $\ker E$ に入るから，
+非零なら $\im E$ に入らない．
+
+任意の $A$ の元の $v$ の最高次係数は $C$ に入る．
+従って補題~\ref{fourvar} で展開してから順次持ち上げて引けば，
+\eqref{basis} が従う．
+\end{proof}
+
+$x,c,d$ からの持ち上げをそれぞれ
+$\beta_n,\gamma_n,\delta_n$ とする．
+\eqref{recur} で第一段を指定でき，次の形とする．
+\begin{align}
+       \beta_n &=xv^n-nsv^{n-1}+\cdots,\label{beta}\\
+       \gamma_n&=cv^n-nx^2(3x^3u-st)v^{n-1}+\cdots.\label{gamma}
+\end{align}
+実際 $\Delta(3x^3u-st)=c$ である．
+特に
+\begin{align}
+  \beta_1&=xv-s,\qquad
+  \beta_2=xv^2-2sv+2x^2t,\nonumber\\
+  \beta_3&=xv^3-3sv^2+6x^2tv-6x^4u\label{three}
+\end{align}
+ととれる．$C$ の正の $w$ をもつ各単項式の一因子に
+$v^n$ をすべて割り当てれば，最高次項を順に引くことで
+\begin{equation}\label{generate}
+              A=\C[g,\beta_n,\gamma_n,\delta_n\mid n\ge0]
+\end{equation}
+となる．また $w\ge4$ なら必ずもう一つ正の $w$ の因子が残る．
+従って
+\begin{equation}\label{radical}
+                 A_{w\ge4}\subset(x,c,d)A,\qquad
+                 \sqrt{(x,c,d)A}=A_{w>0}.
+\end{equation}
+後の等号の逆向きには $A/A_{w>0}=\C[g]$ を使った．
+
+
+\section{切断数}
+$Z,T$ を $m,\rho$ に対応させると，補題~\ref{lifting} から
+二変数の Hilbert 級数は
+\begin{align}
+  H_C&=\frac{1+Z^9 T^3}{(1-Z)(1-Z^6T^2)(1-Z^{12}T^6)},\nonumber\\
+  H_B&=\frac{1}{1-T}
+      \left(H_C+\frac{Z^2T}{1-Z^2T}
+                  \left(H_C-\frac{1}{1-Z^{12}T^6}\right)\right).
+       \label{hilb}
+\end{align}
+実際，$v$ の正冪に付けられないのは $g$ の冪だけである．
+
+\begin{proof}[定理~\ref{rays} の切断数と関数体の主張の証明]
+$x,y$ のみがそれぞれの軸にあるので軸上の式を得る．
+$a,b>0$ なら同じ複素次数の任意の二切断を，
+共通の $x,y$ の単項式を掛けて $L_{a,b}^k$ の二切断にできる．
+有理型関数はどれも極因子の束の二切断の比なので，これで
+関数体の主張と飯高次元が従う．
+
+\eqref{basis} に必要なだけ $y$ を掛ける．$e$ を固定すれば
+$i$ と $y$ の指数は決まり，残る条件は
+\[
+      3j+6h+n\le ak/2-9e/2,\qquad
+      2j+6h+n\le bk-3e,\qquad j,h,n\ge0
+\]
+と $n>0$ での除外だけである．除外は $O(k)$ 個である．
+境界の有界な平行移動の寄与は $O(k^2)$ だから，$e$ の二通りを
+合わせて $k^3$ の係数は
+\[
+     2\int_0^{\min(a/6,b/2)}
+              \frac{\min(a/2-3x,b-2x)^2}{12}\,dx
+\]
+になる．二つの一次式の交点 $x=a/2-b$ が区間内かどうかで
+場合分けすれば \eqref{volume} を得る．
+\end{proof}
+
+\begin{proof}[定理~\ref{anti} の切断数の証明]
+$A$ の第一の次数 $m$ だけを使った次数環の第 $m$ 次を $A_m$ とする．
+$2b\ge a>0$ では $w\ge0$ により，$y=1$ の代入が
+\begin{equation}\label{ver}
+              R_{a,b}\simeq A^{(a)}:=\bigoplus_{k\ge0} A_{ak}
+\end{equation}
+を与える．逆写像は各二重斉次成分に $y^{bk-\rho}$ を掛ける．
+反標準の場合 $a=12$ である．
+\[
+          Q(r)=\#\{(j,h,n)\in\N^3:3j+6h+n\le r\}
+\]
+とすると，\eqref{basis} から
+\[
+         \dim A_{12k}=Q(6k)+Q(6k-5)-k
+\]
+となる．最後の $k$ は $g^h v^{6(k-h)}$，$0\le h<k$ の除外である．
+$h$ を固定して $j$ について足せば，
+\[
+   Q(6k)=\sum_{r=0}^k (2r+1)(3r+1),\qquad
+   Q(6k-5)=\sum_{r=1}^k (2r-1)(3r-1)
+\]
+である．和は $P(k)+k$ に等しい．従って反標準環の Hilbert 級数は
+\[
+                       \frac{1+10z+13z^2}{(1-z)^4}
+\]
+である．
+\end{proof}
+
+
+\section{有限生成の境界と射影スペクトル}
+\begin{proof}[定理~\ref{rays} の有限生成の証明]
+\proofstep{有限生成でない側}
+$2b\ge a>0$ とする．\eqref{ver} で $A^{(a)}$ を使い，
+$s=t=u=0$ に制限する．像の各正次数の単項式 $x^j v^n$ は
+$j\ge1$ である．実際，$w=j$ が零であれば $g$ の正冪しかなく，
+ここで消える．一方，$j=1,2$ について $x^{j-1}\beta_n$ は
+$x^j v^n$ に移る．二つの次数を固定すると $x,v$ だけの項は
+これしかない．$a$ が奇数なら全ての奇数 $k$ で $j=1$ とし，
+$a$ が偶数なら全ての正整数 $k$ で $j=2$ として
+$n=(ak-j)/2$ ととる．後者では像の全ての $j$ が偶数である．
+いずれの場合にも像の正次数の二元の積ではこの最小の $j$ は
+得られないので，有限生成ではない．
+
+\proofstep{有限生成の側}
+$a>2b$ とする．$B$ の $(ak,bk)$ の元を
+$A$ の二重斉次な元と $y$ の冪の積に分ける．
+このとき $A$ 側では $m=ak$，$\rho\le bk$ であり，
+$k>0$ なら $w\ge(a-2b)k>0$ である．
+\eqref{basis} の最高次係数のうち $x,c,d$ の因子数は
+少なくとも $w/3$ であり，$n\le\rho$ である．
+従って指数 $n$ を正の $w$ の各因子に分配して，
+割り当てを各々
+\[
+                       M=\left\lceil\frac{3b}{a-2b}\right\rceil
+\]
+以下にできる．対応する $\beta,\gamma,\delta$ の積を使って
+最高次項を消す．同じ二重次数を保つので $v$ の次数について
+帰納できる．これで $R_{a,b}$ は
+\[
+             \C[y,g,\beta_j,\gamma_j,\delta_j\mid0\le j\le M]
+\]
+の $(ak,bk)$ の部分を集めた環そのものである．
+この有限個の元に関する単項式の指数と $k$ の組は，
+非負直交象限内の整数係数の斉次一次方程式を満たす．
+Gordan の補題によりその半群は有限生成であって，結論を得る．
+$a=0$ は既に計算した軸上の場合である．
+\end{proof}
+
+\begin{proof}[定理~\ref{anti} の $\Proj$ の主張の証明]
+正の Veronese 部分環に移っても $\Proj$ は変わらない．
+この事実は有限生成を仮定せず，斉次元の冪による標準開集合の
+座標環を比較すれば分かる．従って \eqref{ver} から，
+\eqref{wall} を満たす全ての束について $Y=\Proj A$ を計算すればよい．
+
+$x$ または $c$ を可逆にすれば $D$ のスライスとして
+$s/x^3$ または $(3x^3u-st)/c$ をとれる．従って $A_x,A_c$ は
+有限生成である．実際，局所化した多項式環はスライスを一変数とする
+不変式環上の多項式環となり，スライスを零とすればよい．
+各次数零部分も有限生成である（再び Gordan の補題）．
+$Y$ で $x=c=0$ なら関係式から $d=0$ で，
+\eqref{radical} より残るのは $A_{w>0}$ の定める一点 $P$ である．
+そこでは $g\ne0$ である．
+
+標準開集合 $D_+(g)$ の環を
+\[
+                        T=\bigcup_{k\ge0} g^{-k}A_{12k}
+\]
+とおく．これは $w$ により非負偶数次数をもち，零次は $\C$，
+$P$ のイデアルは $T_{w>0}$ である．$w=2$ の部分には
+\[
+        g^{-k}x\beta_{6k-1},\qquad g^{-k}\gamma_{6k-3}
+                       \qquad(k\ge1)
+\]
+が一次独立に入る．共通分母にして $v$ の次数を見ればよい．
+これは極大イデアルの二乗と交わらず，局所化しても余接空間は
+変わらないから主張が従う．
+\end{proof}
+
+\begin{corollary}\label{image}
+反標準環の全ての切断による自然な写像は $y\ne0$ で定まり，
+その像は $Y\setminus\{P\}$ である（複素点で考える）．
+\end{corollary}
+\begin{proof}
+$y\ne0$ では流で $y=1$ としてよい．$x=0$ なら $s\ne0$ で
+$c\ne0$ なので，$x^{12}$ と $c^2$ のどちらかが非零である．
+ここで \eqref{ver} の同定を使った．
+$y=0$ では $8k-\rho\ge2k$ だから全ての正次数が消える．
+逆に二つの標準開集合で次数零部分の複素点は
+$\Spec A_x$ または $\Spec A_c$ に持ち上がる．
+実際，次数零の真のイデアルの生成するイデアルは，
+次数零をとってみれば真である．有限生成性を使い極大イデアルを
+とればよい．スライスによりさらに五変数の点に持ち上がり，
+$y=1$ とすれば求める点を得る．
+\end{proof}
+
+
+\begin{proposition}\label{open}
+$Y\setminus\{P\}$ で $x\ne0$ の開集合は $\mathbb A^3$ である．
+その補集合を被約構造でとると $\mathbb A^2$ であり，
+この平面内の一直線が $Y\setminus\{P\}$ の特異集合である．
+この直線に沿う局所解析型は直線と $A_2$ 型曲面特異点の積である．
+\end{proposition}
+\begin{proof}
+$x\ne0$ では $x=1,s=0$ による座標 $t,u,v$ が使える．
+$c\ne0$ では $r=3x^3u-st$ とし，スライス $r/c$ によって
+$r=0$ に制限する．従って $D_+(c)$ は
+\[
+                        r=0,\qquad c=-1
+\]
+の五変数での解を，第一の次数 $m$ の作用の $\mu_6$ で割ったもので
+ある．実際，$c$ は次数六の単元であり，$c=-1$ として
+$\mu_6$ 不変部分をとれば局所化の次数零部分が得られる．
+$x=0$ では $s=\pm1,t=0$ となり，二つの平面は入れ替わる．
+$s=1$ の平面を保つのは $\mu_3$ で，$u,v$ に重み $0,2$ で
+作用する．従って被約な補集合は座標 $u,v^3$ の平面である．
+また $s=1,t=0,x=0$ で $c,r$ の $s,t$ による Jacobian は可逆なので，
+近傍では $x,u,v$ が局所座標となる．
+$\mu_3$ の重みは $1,0,2$ であり，
+$v=0$ の直線に沿って横断切片の式は
+$x^3v^3=(xv)^3$（三つの不変座標 $x^3,v^3,xv$）になる．
+\end{proof}
+
+\section{反標準環の最小生成系}
+
+\begin{lemma}\label{pack}
+$L,M$ を正の六の倍数とする．$1,3,5$ を重複を許して
+二個以上とり，$5$ は高々一個とする．和が $L+M$ 以下なら，
+二つの空でない組に分けて，各和を $L,M$ 以下にできる．
+\end{lemma}
+\begin{proof}
+和が $M+1$ 以下なら一個を最初の組にとればよい．
+そうでなければ，和が六になる部分をとれる限り最初の組に
+取り分ける．残りが $M$ 以下になれば終わる．
+この操作では取り分ける前の残りが $M$ より大きいので，
+最初の組に六を加える余地があり，残りが空にはならない．
+和が六の部分がとれず和が六を超える場合は，$5$ と $3$ が
+一個ずつの場合だけである．この二個を別々の組に入れればよい．
+\end{proof}
+
+\begin{proof}[定理~\ref{anti} の生成元の主張の証明]
+$R=A^{(12l)}$ とする．$k=1$ は切断数の式から従うので，
+以下 $k\ge2$ とする．$R_k=A_{12lk}$ を
+\[
+                    J_k=\sum_{r=1}^{k-1} R_r R_{k-r}
+\]
+で割る．
+
+\proofstep{積の最高次項}
+\eqref{basis} の一項 $x^i c^j d^e g^h v^n$ を考える．
+$h\ge l$ なら $g^l$ を分離できる．
+$0\le h<l$ のとき $i\equiv e\bmod 2$ なので，
+$g^h$ と $v^n$ を除いた部分は
+\[
+                 (x^2)^{(i-e)/2}\,c^j\,(xd)^e
+\]
+である．三種類の因子は $m/2$ で測って順に $1,3,5$ である．
+二個以上あれば補題~\ref{pack} を
+$L=6(l-h),\,M=6l(k-1)$ に適用する．各組の足りない分だけ
+$v$ の指数を割り振り，最初の組に $g^h$ を戻せばよい．
+両組に正の $w$ の因子があるので，補題~\ref{lifting} により
+二組をそれぞれ持ち上げた積が求める最高次項をもつ．
+正の因子が零個の場合は \eqref{basis} の制約に反する．
+
+従ってこの段階でまだ積の最高次項として得ていないのは，$0\le h<l$ として
+\begin{align}
+     &g^h x^2 v^{6(lk-h)-1},\qquad
+        g^h c v^{6(lk-h)-3},\label{lefttwo}\\
+     &g^h xd v^{6(lk-h)-5}\label{leftone}
+\end{align}
+だけである．最初の二つの $w$ は二，最後は四である．
+全ての計算は $w$ を保って行う．
+
+\proofstep{重み二の下界}
+$R$ では $w$ は非負の偶数で，$w=0$ の部分は $\C[g^l]$ である．
+従って $J_k$ の $w=2$ の部分は $g^l$ で割り切れるものに限る．
+$R_k$ の $w=2$ の部分には \eqref{lefttwo} で
+$0\le h<lk$ に広げた基底がある．よってこの部分の余次元は
+ちょうど $2l$ である．
+
+\proofstep{重み四の打ち消し}
+$r\in\{1,\ldots,k-1\},\ 0\le h_1<lr,\ 0\le h_2<l(k-r)$，
+$h_1+h_2=h$ として
+\[
+          n_1=6(lr-h_1)-1,\qquad
+          n_2=6(l(k-r)-h_2)-3
+\]
+とおく．$g^h x\beta_{n_1}\gamma_{n_2}$ は $J_k$ に入る．
+$g$ を二つの因子に $h_1,h_2$ 個ずつ付けるからである．
+$k\ge3$ なら $r=1,2$，$h_1=0,h_2=h$ として，
+$k=2,\ h>0$ なら $r=1$，$h_1=0,1$ として，
+$n_1+n_2$ を保ちながら $n_1$ を変えられる．
+この二つの積の差では最高次項が消え，その次の係数は
+\eqref{beta}--\eqref{gamma} により
+\[
+            g^h x\big(-sc+x^3(3x^3u-st)\big)=g^h xd
+\]
+の非零定数倍になる．よって \eqref{leftone} も $J_k$ の元の
+最高次項として実現した．
+
+残る $k=2,h=0$ では実際に一つが必要である．
+$R_2$ の $w=4$ の部分を $g^l R_1$ の同じ重みの部分で割ると，
+\eqref{basis} で $x^4,x^2c,c^2,xd$ の四種と $0\le h<l$ により
+次元 $4l$ になる．このうち $h=0$ の $xd$ の項が他の積で
+消えないことを次のように見る．$w=2$ の $R_1$ の基底は
+$g^h x\beta_{6(l-h)-1},g^h\gamma_{6(l-h)-3}$ である．
+この基底同士の積で $h_1+h_2>0$ のものは $g$ で割り切れる．
+従って $R_2$ の $w=4$ の部分を $g$ で割り切れる部分で割った
+四次元空間では，$J_2$ の像は二元の対称二乗から来て
+高々三次元である．以上の最高次項の消去による上界と合わせて，
+余次元はちょうど一である．
+
+$v$ の次数の降順で消去すれば，これらの上界は実際の
+$R_k/J_k$ に対して成り立つ．下界も示したので
+\eqref{generators} を得る．
+\end{proof}
+
+
+\paragraph{有限範囲の独立計算}
+付属の \texttt{scripts/anticanonical\_rings.py} は
+\texttt{--through 6} の指定で，$0\le m\le72$ の各 $(m,\rho)$ について
+五変数の単項式上の $D$ の行列の核を整数を用いた消去で求め，
+\eqref{hilb} の $A$ の部分と照合する．
+さらに $lk\le6$ の範囲で，得た核の基底同士の積の階数から
+\eqref{generators} を検算した．積の計算では $x=1,s=0$ に制限する．
+固定した $m$ では，$x\ne0$ での斉次性と $s/x^3$ のスライスにより
+この制限は単射である．これは前節までの持ち上げを入力しない検算である．
+
+\section{安定基点集合と変形}
+$V(f_1,\ldots,f_r)$ は各斉次不変式の共通零点の $X$ 上の像を
+表す．$a,b$ は非負整数で，安定基点集合を
+$\cB_{a,b}=\bigcap_{k\ge1}\mathrm{Bs}|L_{a,b}^k|$ とおく．
+
+\begin{theorem}\label{base}
+\[
+        Z_0=V(\beta_1,c,d),\qquad Z_1=V(g,\beta_2,\beta_3)
+\]
+とおくと次の表を得る．
+\[
+  \begin{array}{c|l}
+      \text{条件}&\cB_{a,b}\\ \hline
+      a=b=0 & \varnothing\\
+      b=0<a & V(x)\\
+      0<3b<a & V(x)\ \cup\ (V(y)\cap Z_0)\\
+      0<3b=a & V(y)\cap Z_0\\
+      2b<a<3b & V(y)\cap Z_1\\
+      0<a=2b & V(y,g)\\
+      0\le a<2b & V(y)
+  \end{array}
+\]
+$L_{a,b}^k$ の固定部分は十分割り切れる $k$ で
+\begin{equation}\label{fixed}
+         k\max(a-3b,0)V(x)+k\max(b-a/2,0)V(y)
+\end{equation}
+となる．従って $a=2b>0$ は固定因子をもたず，切断環が
+有限生成でない境界である．
+\end{theorem}
+
+\begin{proof}
+軸の上では明らかである．$a,b>0$ とする．
+ある点で消えない斉次不変式のうち，傾き $\rho/m$ が
+$b/a$ の両側にある二つが存在すれば，その積の適当な冪の組合せで
+安定基点から外れる．等号なら一つでよく，$y$ の傾きは無限大とする．
+特に $xy\ne0$ なら基点でない．$x=0$ では $s\ne0$ なので
+$c\ne0$ である．
+
+\proofstep{低い傾き}
+各単項式の $x$ の指数は $m-3\rho$ 以上である．従って
+$b/a<1/3$ では $V(x)$ 全体が入る．
+$y=0$ で $x\ne0$ のとき，$\beta_1,c,d$ の少なくとも一つが
+非零なら，その傾き $1/3$ と $x$ で $0\le b/a\le1/3$ を実現できる．
+全て零なら $s/x^3$ によるスライスで $s=t=u=v=0$ の点に移せる．
+ここでの移動には $D$ の流を用い，$U$ の外に移っても不変式の
+値は変わらない．従って正の傾きの不変式は全て消える．
+$x=0$ でも傾き $1/3$ は $c$ が与える．
+
+\proofstep{中間の傾き}
+$1/3<b/a<1/2$ とする．$y\ne0$ なら $x$ または $c$ と
+$y$ を使える．$y=0$ でも $g\ne0$ なら $g$ の傾きは $1/2$ である．
+残る $g=0$ では $D$ の流で $t=u=0$ に移せることを示す．
+$x\ne0$ なら $c^3+d^2=0$ なので
+$c=-\sigma^2,d=\sigma^3$ と書ける．流で $s=\sigma$ にすれば，
+$c,d$ の式から順に $t=u=0$ となる．$x=0$ なら $s\ne0$ なので
+$t=0$ にでき，$g=0$ から $u=0$ となる．
+
+移動後の座標で $v=0$ なら，$x,s$ だけしか残らないため
+傾き $1/3$ を超える不変式は全て消える．
+$v\ne0$ の場合，$t=u=0$ での \eqref{beta} は正確に
+\[
+                           \beta_n=(xv-ns)v^{n-1}\quad(n\ge1)
+\]
+となる．$w=1$ なので $x,s$ の指数の和が一となるためである．
+従っていくらでも大きな $n$ で消えず，その傾き $n/(2n+1)$ は
+$1/2$ に近づく．また $\beta_2,\beta_3$ が共に消えるなら
+$v=0$ である．以上がちょうど $Z_1$ の条件である．
+
+\proofstep{高い傾きと固定部分}
+$A$ の傾きは $1/2$ 以下で，等号では $g$ の冪だけである．
+これで残る二行が分かる．$V(y)\cap Z_0,V(y)\cap Z_1,V(y,g)$ は
+余次元二以上である．$y$ の指数は $k(b-a/2)$ 以上である．
+$x$ と $y$ の消滅次数の下界は，低い側では
+$x^{k(a-3b)}c^{kb/2}$，高い側では
+$g^{ka/12}y^{k(b-a/2)}$ で達成される．
+中間では $c,g$ の冪の積を使えばよい．全て有限個の分母を払って
+とれる．これらと基点集合の記述から，十分割り切れる $k$ で
+\eqref{fixed} が成立する．
+\end{proof}
+
+\begin{corollary}\label{def}
+滑らかな固有な円板族で，中心だけ反標準環が有限生成となり，
+全てのファイバーで指標による有効半群が一致する例がある．
+\end{corollary}
+\begin{proof}
+$W$ を $S+\eta yD$ として中心を $\eta=0$ とする．
+\cite[第2節]{acCE} の共通切片の証明は係数がコンパクト集合を動く
+この族に一様である．従って小円板上で固有な滑らかな商がある．
+$\eta\ne0$ では全切断環は同じである．
+中心では全切断環は六変数の多項式環となり，
+Gordan の補題により全ての切断環が有限生成である．
+代数次元は中心で四に上がるが，$x,y$ は常に不変で，
+有効半群は変わらない．
+\end{proof}
+
+\footnotesize
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}
