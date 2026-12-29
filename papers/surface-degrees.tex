@@ -1,0 +1,772 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{\par\addvspace{0.5\baselineskip}%
+  \noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\DeclareMathOperator{\Pic}{Pic}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\el}{\mathcal L}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\TT}{\operatorname{Tor}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\hH}{\mathfrak H}
+\newcommand{\Bext}{\mathcal B}
+\newcommand{\Eff}{\mathcal E}
+\newcommand{\N}{\mathbb Z_{\ge0}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ee}{\mathbf e}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\fr}{\mathfrak m}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\ddc}{dd^{\,c}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Vol}{\operatorname{vol}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\cyc}{\mathcal C}
+\newcommand{\Cstar}{\C^*}
+\newcommand{\HHol}{\mathscr H}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\ssym}{\mathfrak S}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Proj}{\operatorname{Proj}}
+\newcommand{\cB}{\mathbf B}
+\newcommand{\vdeg}{\deg_v}
+\newcommand{\lead}{\operatorname{lc}_v}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\kk}{\mathbb k}
+\newcommand{\aff}{\mathbb A}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\Norm}{\operatorname{Norm}}
+\title{アフィン曲面の非負の半次数と同時有限生成\\
+三角導分と球面の積への応用}
+\author{}
+\date{2026年12月30日\quad v1.0\quad 研究草稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+正規アフィン曲面上で，非負の整数値半次数の各々に対する環が
+有限生成なら，有限個の条件を独立に課した多重次数環も有限生成である．
+非定数の零次関数を許し，その場合は曲線への射を使う．
+さらに二変数多項式環の多項式代入からくる任意の非負の重み付き次数が
+この定理の仮定を満たすことを，任意標数で示す．三変数では次数二の有限平坦射でもこの性質が破れる．
+応用として，多重斉次な三角導分で動く変数が三つのときの核を扱う．
+多項式の冪零部分をもつ Calabi--Eckmann 型の球面の積で，
+全切断環が有限生成でない最小の複素次元は五である．
+\end{abstract}
+
+\section{結果}
+$\kk$ を体，$A$ を $\kk$ 上の有限生成整域とする．
+本稿での非負の半次数は
+$\delta:A\setminus0\to\N=\Z_{\ge0}$ であり，
+$\delta(0)=-\infty$ と補って
+\[
+       \delta(\kk^*)=0,\quad
+       \delta(f+g)\le\max(\delta(f),\delta(g)),\quad
+       \delta(fg)=\delta(f)+\delta(g)
+\]
+を満たすものとする．有限個の半次数に対して
+\begin{equation}\label{multi}
+  \RR(A;\delta_1,\ldots,\delta_r)
+       =\bigoplus_{\mathbf m\in\N^r}
+          \{f\in A:\delta_i(f)\le m_i\ (\forall i)\}\,\mathbf T^{\mathbf m}
+       \ \subset A[T_1,\ldots,T_r]
+\end{equation}
+とおく．一つの場合を $\RR(A;\delta)$ と書く．
+有限生成性は体上の代数についていう．
+
+\begin{theorem}\label{surface}
+$\kk$ は任意標数の代数閉体とし，$X=\Spec A$ は正規な
+アフィン曲面とする．次は同値である．
+\begin{enumerate}
+\item $\RR(A;\delta_1,\ldots,\delta_r)$ は有限生成である．
+\item 各 $\RR(A;\delta_i)$ は有限生成である．
+\end{enumerate}
+このとき $\delta_i$ の最大値に対する次数環も有限生成である．
+さらに次のどちらかの場合，第二条件では全ての非定数に正の値を
+とる半次数だけを調べればよい．
+\begin{enumerate}
+\item[(a)] $A$ 上に，非定数に正の値をとり，その次数環が有限生成の
+半次数が一つでも存在する．
+\item[(b)] 与えた半次数に零でなく互いに比例しないものが二つある．
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}\label{subst}
+$\kk$ は任意の体とする．$A=\kk[U,V]$ とし，各 $i$ ごとに，
+互いに異なってよい多項式環への単射と非負整数の重みをとる．
+\[
+             \iota_i:A\hookrightarrow\kk[z_1,\ldots,z_{n_i}],
+              \qquad \delta_i(f)=\deg_{\mathbf w_i}\iota_i(f).
+\]
+ここで $\deg_{\mathbf w}$ は現れる単項式の重みの最大値である．
+このとき \eqref{multi} は有限生成である．
+\end{theorem}
+
+応用を二つ挙げる．以下の三角導分の主張では標数零とする．
+
+\begin{theorem}\label{tri}
+$R=\kk[x_1,\ldots,x_r,z_1,z_2,z_3]$ において
+$x_i$ の次数を $\N^r$ の標準基底 $\ee_i$，
+$z_j$ の次数を任意の $\alpha_j\in\N^r$ とする．
+$D$ を次数零の非零な三角導分
+\[
+            D x_i=0,\qquad D z_j\in
+                \kk[x_1,\ldots,x_r,z_1,\ldots,z_{j-1}]
+\]
+とする．このとき $\ker D$ は有限生成である．
+\end{theorem}
+
+変数を動かすとはその変数の微分が零でないことをいう．
+三つ以下の変数を動かす三角導分で各変数の微分が単項式か零なら，
+次数は順に割り当てられる．定理~\ref{tri} は各微分に和も許す．
+一方，動かす変数を四つに増やした同じ設定では有限生成が破れる．
+
+\begin{corollary}\label{min}
+$p,q\ge2$ とし，球面の積 $S^{2p-1}\times S^{2q-1}$ に対して
+写像稿 \cite[定理1.1]{acCE} の複素構造を考える．
+複素次元 $p+q-1\le4$ では指標で次数付けた全切断環と，
+各直線束の切断環は有限生成である．複素次元五以上では全ての $(p,q)$ に，反標準環も全切断環も
+有限生成でない例がある．
+\end{corollary}
+
+\paragraph{従来の結果との関係}
+Mondal \cite[問1.10，例1.11，補題6.6，系6.9]{fgMon} は，
+各半次数の次数環の有限生成から最大値について同じことが
+従うかを問い，アフィン曲面の非定数で全ての半次数が正ならば
+肯定的に解いた．各半次数が負の値もとる場合には複素平面で
+反例がある \cite[定理4.1，例4.2]{fgInter}．
+定理~\ref{surface} は曲面での正の結果を，零次部分が体でない
+場合と，最大値だけでなく独立な全ての次数をとる場合へ広げる．
+正の半次数には同じ対角写像の正規化を使う．
+新たに現れる曲線への射では，その一般ファイバーの無限遠が
+一点であることが重要になる．
+
+また複素平面の完備化で，無限遠の各曲線に付随する key form が
+全て多項式となる場合には，Mondal \cite[定義3.5，定理4.5]{fgMori}
+が Cox 環の明示的な生成元を記述している．
+本稿では代入による次数に対し，特殊化した一つの多項式曲線を
+使って有限な部分環を作り，付値の延長の一意性を示す．
+この方法は key form の計算を必要とせず，非分離の場合も扱う．命題~\ref{finitecounter} では三変数への
+一般化が破れる理由を調べる．
+
+三角導分については Kuroda \cite[定理1.1--1.2，系3.5]{fgKuroda}
+が導分の台から定義される集合 $\supp^\circ(D)$ のアフィン次元が
+二以下なら有限普遍 SAGBI 基底を与え，また二変数を動かす場合も
+扱った．単項式三項の場合は既にその次元条件に入る．
+定理~\ref{tri} で用いるのは動く三変数に付ける多重次数で，
+台のアフィン次元二という仮定は置かない．
+ここで求める結論は有限生成である．
+
+
+\section{曲面の無限遠}
+この節と次節では $\kk$ は代数閉体とする．
+半次数 $\delta$ が非定数の全てで正のとき，以下「正」と呼ぶ．
+零でない半次数の値の最大公約数を $e$ とすれば，
+$v=-\delta/e$ は $\Frac A$ 上の正規化された離散付値を定める．
+
+\begin{lemma}\label{compact}
+$\delta$ が正で $\RR(A;\delta)$ が有限生成なら，
+$X$ の正規射影完備化 $Y_\delta$ で，境界が既約曲線 $C$ となり
+$v=\ord_C$ であるものがある．$C$ のある正整数倍は
+大域切断で生成される豊富な Cartier 因子である．
+\end{lemma}
+\begin{proof}
+$Y_\delta=\Proj\RR(A;\delta)$ とする．この次数環は
+$A[T]$ と，
+\[
+              \sum f_i T^i\longmapsto\min_i(i-\delta(f_i))
+\]
+で定まる Gauss 付値の付値環の交わりなので正規である．
+$T$ を可逆にした開部分は $X$ であり，$T$ で割った環は
+$\delta$ の随伴次数環で整域である．よって境界は既約である．
+十分割り切れる次数 $l$ について $T^l$ は非常に豊富な
+$\OO(l)$ の切断で，その零因子は境界に台をもつ．
+また非零な $f$ に対して $f T^{\delta(f)}$ の $T$ を法とする像は
+非零である．十分大きい冪をとって可逆層の切断にすれば，
+境界での $f$ の極の位数は $\delta(f)$ に比例することが分かる．
+付値を正規化すれば比例係数が決まる．
+\end{proof}
+
+\begin{lemma}\label{horizontal}
+$\delta\ne0$ が非定数の $h\in A$ で零となるとする．
+$K=\kk(h)$ 上のアフィン曲線 $X_\eta=\Spec(A\otimes_{\kk[h]} K)$ の
+正規射影完備化で，境界はただ一つの閉点であり，その付値は
+$v$ である．また別の非負半次数 $\delta'\ne0$ が $h$ で零なら，
+$\delta'$ は $\delta$ に比例する．
+\end{lemma}
+\begin{proof}
+$h$ の非零多項式は全て半次数零であり，$v$ は $K$ 上自明である．
+よってこの付値は正規射影曲線上の閉点に対応する．
+$X_\eta$ は局所化により正規であり，$\delta$ はその座標環上で
+非負かつ恒等的には零でないから，この点 $P$ は無限遠にある．
+もし別の無限遠点 $Q$ があれば，Riemann--Roch により
+十分大きい $n$ で $nQ-P$ の非零切断がある．
+これは $X_\eta$ で正則で $P$ で消え，非負性に反する．
+同じ議論で一意性も従う．幾何学的な点が一つという主張は
+必要ない．
+\end{proof}
+
+\begin{proposition}\label{model}
+零でなく互いに比例しない $\delta_1,\ldots,\delta_r$ について，
+正のものの次数環が有限生成とする．正のものが一つ以上あるか，
+$r\ge2$ とする．このとき正規射影完備化 $Y$ で，
+境界がちょうど $E_1,\ldots,E_r$ からなり，
+\begin{equation}\label{bound}
+   \delta_i=-e_i\ord_{E_i},\qquad
+   H_i\cdot E_j=
+      \begin{cases}
+        >0&i=j,\\
+        0&i\ne j
+      \end{cases}
+\end{equation}
+となるものがある．ここで $e_i$ は値の最大公約数で，
+$H_i$ は境界に台をもつ大域切断で生成される有効 Cartier 因子である．
+\end{proposition}
+\begin{proof}
+正のものには補題~\ref{compact} の $Y_i=Y_{\delta_i}$ を，
+正でないものには補題~\ref{horizontal} の $h_i$ を一つ選び
+$Y_i=\PP^1$ として $h_i:X\to Y_i$ を使う．
+後者では $j\ne i$ なら $\delta_j(h_i)>0$ である．
+特に $Y_i$ が全て曲線の場合にも，二つの $h_i,h_j$ は
+代数独立である．実際，一方の付値は $\kk(h_i)$ で自明であり，
+その代数拡大上も自明であるが $h_j$ では自明でない．
+
+$\prod_i Y_i$ における像の閉包を $\Frac A$ で正規化して $Y$ とする．
+関数体の拡大は有限なのでこれは有限な射である．
+$X$ は正規だから射 $X\to Y$ が定まり，双有理である．
+$Y\to Y_i$ を $\pi_i$ と書く．
+
+\proofstep{各付値の中心}
+$Y_i$ が曲面なら $\pi_i$ は固有双有理射で，その境界曲線の
+狭義変換が $E_i$ となる．$Y_i$ が曲線なら $\pi_i$ の
+生成点上のファイバーは $\Frac A$ を関数体とする
+$\kk(h_i)$ 上の正規射影曲線である．従って補題~\ref{horizontal}
+の点の閉包が $E_i$ となる．いずれも $v_i=-\delta_i/e_i$ の
+中心である．$j\ne i$ なら $E_i$ は $\pi_j$ で一点に収縮される．
+実際，$Y_j$ が曲線なら $h_j$ が $E_i$ に極をもつ．
+曲面なら何らかの $A$ の元が極をもつことから像は境界内にあり，
+その境界を支配すれば $v_i=v_j$ となってしまう．
+
+\proofstep{開部分の確認}
+$X\to Y$ の像は全ての $E_i$ を避ける．$Y_i$ が曲面なら明らかで，
+曲線の場合には，別の因子が曲面ならその境界に，曲線ならその
+無限遠に $E_i$ が写ることを使う．
+逆に，$Y$ の素因子 $F$ がどの $E_i$ でもなければ，
+$A$ のどの元も $F$ に極をもたない．
+実際，有限性からある $\pi_i$ で $F$ の像は曲線である．
+$Y_i$ が曲面ならばその曲線の一般点は $X$ の中にある．
+$Y_i$ が曲線ならば，生成点上で $F$ に対応する点は
+補題~\ref{horizontal} により $X_\eta$ に属する．
+よって正規性から $A$ の元は $Y\setminus\bigcup_i E_i$ 上正則であり，
+この開部分から $X$ への射を得る．両合成は稠密開集合で恒等だから
+射として恒等である．
+
+\proofstep{交点}
+曲面の因子からは境界の十分割り切れる正整数倍を，
+曲線の因子からは無限遠点を引き戻して $H_i$ とする．
+$X$ 上では台がなく，大域切断で生成される．
+$\pi_i$ で $E_i$ だけが曲線に写ることから \eqref{bound} を得る．
+\end{proof}
+
+
+\section{独立な次数条件}
+\begin{lemma}\label{sections}
+射影多様体 $Y$ 上で $H_1,\ldots,H_r$ を大域切断で生成される
+Cartier 因子，$\cF$ を連接層とする．このとき
+\[
+        \bigoplus_{\mathbf n\in\N^r}
+          H^0\left(Y,\cF\otimes\OO\left(\sum n_i H_i\right)\right)
+\]
+は各 $H_i$ の切断の作用で有限生成な加群になる．
+\end{lemma}
+\begin{proof}
+各線形系の射の積をとり，射影公式で射影空間の積上の
+連接層に帰着する．その多重斉次座標環上で，表示の $H^0$ を
+$H^p$ に変えた加群が全ての連接層で有限生成であることを
+$p$ の降順で示す．次元を超える次数は零である．
+直線束 $\OO(a_1,\ldots,a_r)$ なら K\"unneth 公式で各因子の
+対応する加群のテンソル積の有限直和になり，これらは有限生成である．
+実際，一つの因子で零次は次数をずらした多項式の切断であり，
+正のコホモロジーは有限個の捻りにしか残らない．
+一般の連接層にはこのような直線束の有限直和からの全射をとり，
+核についての $p+1$ 次の有限生成性と完全列を使う．
+\end{proof}
+
+\begin{proof}[定理~\ref{surface} の証明]
+多重次数環から一つ以外全ての変数に一を代入すれば，単独の
+次数環への全射を得る．逆向きを示す．
+
+\proofstep{比例する半次数の処理}
+零の半次数は変数を自由に一つ付け加えるだけである．
+同じ正規化をもつ半次数はまとめて原始的な一つにしてよい．
+実際，原始的な値の条件で得られる環から
+$m_i\ge e_i d_j$（第 $i$ 半次数が第 $j$ 原始半次数の $e_i$ 倍）
+を満たす次数 $(\mathbf d,\mathbf m)$ を，追加変数とともにとる．
+この部分環は元の環が有限生成なら Gordan の補題により
+有限生成である．$\mathbf d$ の変数を一にすれば目的の環に全射する．
+逆に倍数の側から原始的な環は $e_i$ ごとの Veronese 部分環で得られる．
+正の半次数を一つ追加できる場合は必要に応じて追加し，
+最後に追加変数を一とする．
+比例を除き一つだけで，その環が最初から有限生成と仮定されている
+場合を除けば，命題~\ref{model} を適用できる．
+
+\proofstep{境界上の錐}
+$e_i=1$ として命題~\ref{model} の完備化をとる．
+$H_i$ は $E_j$ の有理係数の線形結合の空間で基底をなす．
+実際，\eqref{bound} で一次独立であり，個数も一致する．
+従って全ての $E_i$ は $\Q$-Cartier である．
+非零の $f\in A$ に対し
+\[
+              D(f)=\sum_i\delta_i(f) E_i
+\]
+とおく．$D(f)+\operatorname{div}_Y(f)$ は $X$ 上の零因子の閉包で，
+どの $E_i$ も成分に含まない．その十分割り切れる正整数倍を
+各 $E_i$ に制限して
+\[
+               D(f)\cdot E_i\ge0
+\]
+を得る．従って $D(f)$ は $H_i$ の非負有理結合である．
+ここでは因子そのものの等式を得ている．
+
+\proofstep{多重次数環}
+\eqref{multi} の第 $\mathbf m$ 成分は
+$H^0(Y,\OO(\sum m_iE_i))$ である．
+$H_i$ の生成する閉凸錐の中にある整数係数の境界因子 $D$ は，
+係数の整数部分をとって
+\[
+                      D=D_0+\sum_i n_i H_i,\qquad n_i\in\N
+\]
+と書ける．$D_0$ には有界な領域の有限個の有効 Weil 因子しか
+現れない．各 $\OO(D_0)$ に補題~\ref{sections} を適用すれば，
+錐の中の全成分を有限個の斉次元から生成できる．
+最後に，$f\mathbf T^{\mathbf m}$ は $D(f)$ の成分の元に
+$T_i$ を掛ければ得られる．よって全環が有限生成である．
+最大値の次数環は対角部分環なので，もう一度 Gordan の補題を使う．
+\end{proof}
+
+\begin{corollary}\label{free}
+定理~\ref{surface} の仮定で，非零で比例し合わない半次数をとり，
+命題~\ref{model} の完備化があるとする．
+各 $f\in A\setminus0$ に対し $D(f)$ のある正整数倍は
+大域切断で生成される．$A$ が一意分解整域なら，
+この完備化の因子類群は各 $E_i$ を基底とする自由群であり，
+その Cox 環は有限生成である．
+\end{corollary}
+\begin{proof}
+前半は $D(f)$ が $H_i$ の非負有理結合であることによる．
+一意分解性により境界が因子類群を生成する．
+\eqref{bound} と $H_i$ の基底性により境界には数値的な関係すらない．
+負の成分を含む多重次数には，半次数の非負性から非零切断がない．
+従って全ての整数係数の境界因子について作った環は正規化した
+半次数の \eqref{multi} に等しい．
+\end{proof}
+
+
+\section{代入による半次数}
+この節では二変数の環の一つの半次数が有限生成であることを示す．
+まず付値の延長について準備する．付値の符号を変えて
+$\deg$ と書き，$\deg 0=-\infty$ とする．
+
+\begin{lemma}\label{unique}
+$\kk$ を代数閉体とし，$p,q\in\kk[t]$，$n=\deg_t p>0$ とする．
+$U,V$ は独立変数で，
+\begin{equation}\label{norm}
+           G(U,V)=\prod_{p(t_i)=U}\big(V-q(t_i)\big)\in\kk[U,V]
+\end{equation}
+とおく．根は重複度を込めてとる．$\kk(U,G)$ 上の
+$\deg U=n,\ \deg G=d$ を重みとする重み付き次数は，
+任意の $d\in\N$ に対して $\kk(U,V)$ への延長が一意である．
+\end{lemma}
+\begin{proof}
+$U$ と $G$ は代数独立である．$F=\kk((1/U))$ として，
+ある延長を考え，その完備化の代数閉包内に $\overline F$ をとる．
+$F$ の代数拡大への付値の延長は一意であり，
+$\overline F$ の剰余体は $\kk$ である．
+
+$p(t)-U$ は $F$ 上既約である．実際，どの根も次数一であるが，
+$F^*$ の次数群は $n\Z$ なので拡大次数は少なくとも $n$ である．
+従って $c_i=q(t_i)$ は全て共役である．
+非分離のときにも相異なる根の間の共役性だけを使う．
+\[
+           r=\min_i\deg(V-c_i)
+\]
+とし，最小を達成する添字を $i$ とする．このとき
+\begin{equation}\label{dist}
+          d=\deg G=\sum_{j=1}^n\max\{r,\deg(c_i-c_j)\}.
+\end{equation}
+実際，二つの次数が異なるときは非アルキメデス性で等式となり，
+同じときは $r$ の最小性で右辺より小さくならない．
+右辺は共役性により $i$ によらず，$j=i$ の項があるので
+$r$ について狭義増加である．従って $r$ は一意で有理数である．
+
+$\deg \pi=r$ となる $\pi\in\overline F$ をとる．
+$Z=(V-c_i)/\pi$ の剰余は $\kk$ 上超越的である．
+実際，$G^n/U^d$ の剰余は重み付き次数の定義から超越的である．
+一方これは $Z$ の多項式で，各係数の次数は零以下である．
+これは \eqref{norm} の各因子を
+$c_i-c_j+\pi Z$ と書き \eqref{dist} を使えば分かる．
+従って $Z$ の剰余も超越的である．
+任意の $H\in\kk(U)[V]$ に対し
+\[
+          H(U,c_i+B)=\sum_j b_j B^j
+                 \quad\Longrightarrow\quad
+          \deg H(U,V)=\max_j(\deg b_j+jr).
+\]
+最高次数の項が剰余で消えないからである．
+この値は共役性によってやはり $i$ によらない．
+これで延長が一意に決まる．
+\end{proof}
+
+\begin{proposition}\label{one}
+$\iota:\kk[U,V]\hookrightarrow\kk[z_1,\ldots,z_N]$ を
+多項式代入とし，非負の重み $\mathbf w$ で
+$\delta(f)=\deg_{\mathbf w}\iota(f)$ とする．
+$\kk$ が代数閉体で，$\delta(U)=n>0$ なら，
+\eqref{norm} の形の $G$ があり，$d=\delta(G)$ とおくと
+$\RR(\kk[U,V];\delta)$ は
+\begin{equation}\label{finite}
+                    \kk[T,UT^n,GT^d]
+\end{equation}
+の $\kk(U,V,T)$ における整閉包である．
+\end{proposition}
+\begin{proof}
+独立なパラメータ $\lambda_i$ を用いて $z_i=\lambda_i t^{w_i}$ とし，
+$U,V$ の代入像を $P(t,\lambda),Q(t,\lambda)$ と書く．
+任意の $f$ に対し $f(P,Q)$ の $t$ の次数が $\delta(f)$ である．
+$P$ の $t^n$ の係数を $a(\lambda)$ とし，
+$a(\lambda^0)\ne0$ となる一つの $\lambda^0\in\kk^N$ をとる．
+\[
+                  p=P(t,\lambda^0),\qquad q=Q(t,\lambda^0)
+\]
+で \eqref{norm} を作る．この積は $V$ に関してモニックであり，
+$p(t)-U$ の根の対称式により $\kk[U,V]$ に入る．
+
+$G(P,Q)$ は代入の単射性により非零である．
+その $t$ の最高次係数 $b(\lambda)$ は $\lambda^0$ で消える．
+実際，$G(p,q)=0$ である．従って
+$b(\lambda)^n/a(\lambda)^d$ は非定数である．
+よって $a(\lambda)t^n,b(\lambda)t^d$ は代数独立であり，
+$\delta$ は $\kk[U,G]$ 上で重み $(n,d)$ の次数に一致する．
+
+$0\ne f\in\kk[U,V]$ とする．
+$\kk[U,V]$ は $\kk[U,G]$ 上有限自由であり，$f$ の乗法の
+特性多項式の第 $j$ 係数 $a_j$ は $\kk[U,G]$ に入る．
+補題~\ref{unique} から，全ての共役元の次数は $\delta(f)$ である．
+従って
+\[
+                         \delta(a_j)\le j\delta(f).
+\]
+分離性を仮定する必要はなく，特性多項式の根を重複して数えればよい．
+$m\ge\delta(f)$ なら $a_jT^{jm}$ は \eqref{finite} に入り，
+$fT^m$ はこの環上整である．
+逆に左の次数環は補題~\ref{compact} で使った付値環との交わりで
+正規であり，商体は $\kk(U,V,T)$ である．よって主張を得る．
+\end{proof}
+
+\begin{proof}[定理~\ref{subst} の証明]
+まず代数閉体上で示す．零半次数でなければ $U,V$ を必要に応じて
+交換して命題~\ref{one} を適用する．体上の有限生成整域の
+有限拡大での整閉包は有限加群なので，各次数環は有限生成である．
+定理~\ref{surface} を使えばよい．
+
+一般の体から代数閉包への拡大は平坦である．
+各多重次数での条件は，代入後に上界を超える単項式の係数を
+全て零とする線形条件である．言い換えれば代入の後で
+各重みの上界までの部分空間を法として写した有限個の線形写像の
+共通核であり，体の拡大と可換である．
+従って多重次数環も体の拡大と可換である．
+拡大後の有限個の生成元を書くために使った元の体上の元をとり，
+忠実平坦性により有限生成性を降ろす．
+\end{proof}
+
+
+\section{多重斉次な三角導分}
+\begin{proof}[定理~\ref{tri} の証明]
+全ての $x_i$ を可逆にし，
+\[
+                     u_j=x^{-\alpha_j}z_j
+\]
+とおく．$D$ が次数を保つので
+\[
+                 D u_j\in\kk[u_1,\ldots,u_{j-1}]
+\]
+となる．非零の微分をもつ最初の $u_j$ より前に
+$D$ が消す変数がある場合に注意する．
+この場合，最初の非零微分が定数とは限らない．
+
+\proofstep{二変数以下の場合}
+この場合は次数条件すら必要ない．動かない変数全体の多項式環を
+$B$ として，二変数なら $D s=f\in B\setminus0$，
+$D t=g(s)\in B[s]$ と書ける．
+$\Frac(B)$ に移れば $s/f$ をスライスにとれて，核は
+\[
+                     f t-\int_0^s g(\sigma)\,d\sigma
+\]
+の多項式環である．表示の元を係数の最大公約数で割り $h$ とする．
+$B$ のどの素元で還元しても $h$ は非定数である．
+よって $B[s,t]\cap\Frac(B)[h]=B[h]$ である．
+実際，分母に素元が残るならば，分母を払ってその素元で還元すると
+非定数多項式が係数体上代数的になる．
+一変数だけを動かす場合は明らかである．
+
+\proofstep{三変数の場合}
+三つとも動くとき $D u_1$ は非零定数である．
+$s=u_1/(D u_1)$ とおくと $Ds=1$ となる．
+$D$ は三角なので局所冪零であり，
+\[
+             U=\sum_{j\ge0}\frac{(-s)^j}{j!}D^j u_2,\qquad
+             V=\sum_{j\ge0}\frac{(-s)^j}{j!}D^j u_3
+\]
+は $D$ で消え，$s,U,V$ は三角な座標系である．局所化後の核は $\kk[x_1^{\pm1},\ldots,x_r^{\pm1},U,V]$
+である．
+
+もとの環の次数 $\mathbf m$ の不変式は
+$x^{\mathbf m} f(U,V)$ の形をしている．$f(U,V)$ を
+$\kk[u_1,u_2,u_3]$ で展開し，単項式 $u^{\mathbf a}$ に対して
+$u_j=x^{-\alpha_j}z_j$ を代入すると $x$ の指数は
+$\mathbf m-\sum a_j\alpha_j$ になる．よってもとの環に入る条件は
+\[
+         \deg_{(\alpha_{1i},\alpha_{2i},\alpha_{3i})}
+                      f(U(u),V(u))\le m_i\qquad(1\le i\le r)
+\]
+である．これはまさに定理~\ref{subst} の多重次数環である．
+\end{proof}
+
+\paragraph{次数条件の範囲}
+例えば
+\[
+          Dz_1=x,\qquad Dz_2=yz_1+xy,\qquad
+          Dz_3=yz_1z_2+x^2y^2,\qquad Dx=Dy=0
+\]
+では $z_1,z_2,z_3$ の次数を $(1,0),(1,1),(2,2)$ とする．
+$z_j^{-1}Dz_j$ に現れる単項式の指数を $z$ の三座標だけに
+射影すると
+\[
+           (-1,0,0),(1,-1,0),(0,-1,0),(1,1,-1),(0,0,-1)
+\]
+であり，アフィン次元は三である．
+\cite[(1.6)--(1.9)]{fgKuroda} の $\supp^\circ$ をとってもこれらは残る．
+実際，各項の出力変数の指数は $-1$，別の出力の項では
+その指数が非負なので，どの項も反復による除去の対象にならない．
+一方，動く変数が四つの
+\[
+                 D=x^3\partial_s+s\partial_t+t\partial_u+x^2\partial_v
+\]
+には $x,s,t,u,v$ の次数を順に $1,3,3,3,2$ とできるが，
+核は有限生成でない
+\cite[第3節]{acHart}，\cite[第2--4節]{fgAnti}．
+
+\begin{corollary}\label{ga}
+任意標数でも，多重次数を保つ三角な加法群作用が全ての $x_i$ を
+固定し，$u_1$ を $u_1+t$ に移す場合には，その不変式環は
+有限生成である．ここで $t$ は加法群のパラメータである．
+\end{corollary}
+\begin{proof}
+局所化してから三つの $u$ の多項式環への作用をとり，
+各点に時間 $-u_1$ の作用を施す．像の第二，第三座標は不変で，
+$u_1$ と合わせて多項式座標になる．逆は第一座標が零の点から
+時間 $u_1$ だけ動かせばよい．あとは定理~\ref{subst} をそのまま使う．
+\end{proof}
+
+\section{三変数への代入での反例}
+定理~\ref{subst} の二変数という仮定は，代入自体が有限射の場合でも
+外せない．
+
+\begin{proposition}\label{finitecounter}
+$\C[P,Q,R]$ への半次数を
+\[
+       \delta(f)=\deg_{(3,3,2)}
+                  f(v-s,-s^2,3u+s^3)\qquad
+                 \text{（変数の順は $s,u,v$）}
+\]
+とする．この代入は次数二の有限平坦射を与え，
+$\delta$ は非定数で正であるが，その次数環は有限生成でない．
+\end{proposition}
+\begin{proof}
+$s^2=-Q$ を解けば $u=(R-s^3)/3,\ v=P+s$ となるので，
+代入先の環は $1,s$ を基底とする自由加群である．
+正の重みによる単射であるから正性も従う．
+
+まず四変数 $s,t,u,v$ で
+\[
+           P=v-s,\qquad Q=2t-s^2,\qquad R=3u-3st+s^3
+\]
+とおき，重みを $3,3,3,2$ とする．これらは
+$\partial_s+s\partial_t+t\partial_u+\partial_v$ の不変式環を
+多項式環として生成する．実際 $s$ と合わせて座標になり，
+導分はこの座標で $s$ の偏微分である．
+この代入での $f(P,Q,R)$ の最高重み部分は
+$s\partial_t+t\partial_u$ で消える．残りの二項は重みを下げるからである．
+ところがこの核の元の $t=0$ への制限は単射である．
+$s\ne0$ の任意の点はこの流で $t=0$ に移せることによる．
+従って $t=0$ としても最高重みは下がらず，得られる半次数は
+正確に $\delta$ である．
+
+一方，前節の局所化の議論を一変数 $x$ と四つの動く変数に使うと，
+\[
+     \ker(x^3\partial_s+s\partial_t+t\partial_u+x^2\partial_v)
+          \simeq\RR(\C[P,Q,R];\delta).
+\]
+実際 $x$ を可逆にして $s,t,u,v$ を $x^3,x^3,x^3,x^2$ で
+それぞれ割ると上の四変数の導分になり，$x$ の分母が残らない
+条件が重みの上界である．
+この核の非有限生成は \cite[第4節]{fgAnti} の
+$s=t=u=0$ での制限からも直ちに従う．
+\end{proof}
+
+この例では，代入後の三変数多項式環の重み付き次数環は
+もちろん有限生成である．問題は有限射の下での制限にある．
+例えば非自明な共役は $s\mapsto-s$ とともに
+$u\mapsto u+2s^3/3,\ v\mapsto v-2s$ と動かすので，
+重みを保たない．補題~\ref{unique} のように共役全体の次数を
+同時に抑えることはできない．
+
+\section{球面の積での最小次元}
+\begin{proof}[系~\ref{min} の証明]
+写像稿 \cite[定理1.1，第2--3節]{acCE} の設定を確認する．
+二つの座標の組の重みを $a_i,b_j$ とし，
+$\Ima(\bar a_i b_j)>0$ が常に成り立つ．
+全重みが開半平面に入る．対応する対角 Euler 場 $S$ に可換な
+局所冪零多項式導分 $N$ が二つの組の座標イデアルを保つとき，
+$(\C^p\setminus0)\times(\C^q\setminus0)$ を $S+N$ の流で割る．
+この商の全切断環が，複素重みで次数付けした $\ker N$ である．
+
+全重みに正の実線形形式で変数を順に並べ，各重み内の線形部を
+狭義三角にする．同じ重みは二つの組にまたがらない．
+二次以上の項にはこれより小さい変数しか現れないから，
+$N$ は三角となる．各組の最初の変数は $N$ で消える．
+実際，微分の各項には同じ組の先立つ変数が必要だからである．
+従って $p+q\le5$ ならば動く変数は三つ以下である．
+
+二つ以下は既に扱った．三つならば，動かない二変数を
+$x,y$ とし，その複素重みを $a,b$ とする．
+残る各変数は，その非零な微分の単項式を見ることにより，
+帰納的に $\N a+\N b$ の重みをもつ．
+$a,b$ は実一次独立なので，この表示の二つの係数は一意であり，
+それらを次数とすれば定理~\ref{tri} の条件が満たされる．
+従って全切断環は有限生成である．
+
+最後に，有限個の斉次生成元をとって，重みの和が与えた
+指標の $k$ 倍になるという条件を指数と $k$ に課す．
+有限個の複素数の張る $\Q$ ベクトル空間の基底をとれば
+有理係数の斉次方程式である．Gordan の補題により，
+任意の直線束の切断環も有限生成である．
+反例の部分は次の命題で示す．
+\end{proof}
+
+\begin{proposition}\label{same}
+任意の $d\ge6$ に対し，$2\le p\le d-2$ の全てについて
+$S^{2p-1}\times S^{2(d-p)-1}$ 上の例 $X_p$ で，次を満たすものがある．
+\begin{enumerate}
+\item 指標 $\Pic X_p=\C$ による全切断環は次数付きで共通であり，
+標準束の指標も同じである．全ての例で反標準環は有限生成でない．
+\item 異なる二例の間に非定数有理型写像はない．
+\item 指標を固定した直線束の高次コホモロジーの次元は
+これらの例を区別する．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+反標準環稿 \cite[定理1.1--1.2]{fgAnti} の六変数を偏角順に
+\[
+  \begin{array}{c|cccccc}
+          &x&s&v&t&u&y\\\hline
+       w  &1&3+\ii&2+\ii&3+2\ii&3+3\ii&\ii
+  \end{array}
+\]
+と並べる．$v$ と $t$ の間にさらに $d-6$ 個の変数を挿入する．
+重みは $a+\ii b$，$a,b$ は正整数で $1/2<b/a<2/3$，
+比は全て異なるようにとり，偏角順とする．
+$N=y(x^3\partial_s+s\partial_t+t\partial_u+x^2\partial_v)$ は
+追加変数を消す．先頭 $p$ 個と残りのどこで分けても，後の組は
+$y$ を含み，先の組に対する微分は先立つ変数を含むので，
+二組のイデアルが保たれる．
+従って写像稿 \cite[定理1.1--1.2]{acCE} が適用でき，切断環と
+標準束は共通であり，$p$ が異なれば非定数写像がない．
+反標準の指標 $A+\ii B$ は $0<A\le2B$ を満たす．
+その切断環から追加変数を零とすると，六変数の例での
+この指標の切断環への全射になる．後者は
+\cite[定理1.2]{fgAnti} により有限生成ではない．
+
+最後の主張を確かめる．$q=d-p$，$m=\min(p,q)$ とし，
+$U_p$ を商をとる前の開部分，$\pi:U_p\to X_p$ を商写像とする．
+$\Rea(e w)>0$ が全重みで成立する $e\in\C$ を一つ固定し，
+$\Rea(e\lambda)<0$ の指標だけを使う．
+主束上の完全列
+\[
+        0\longrightarrow L_\lambda\longrightarrow\pi_*\OO_{U_p}
+          \xrightarrow{S+N-\lambda}\pi_*\OO_{U_p}\longrightarrow0
+\]
+で，最後の作用素は大域関数上で可逆である．実際，流を
+$\Phi$ として逆は
+\[
+           h\longmapsto e\int_0^\infty
+                   \exp(se\lambda)h(\Phi_{-se}z)\,ds
+\]
+である．Hartogs 延長と流の指数減衰で収束し，単射性は同じ流に沿って
+分かる．$\pi$ の高次順像は零である．
+写像稿 \cite[第2節]{acCE} の Laurent 展開により
+$H^j(U_p,\OO)=0$ は $0<j<m-1$ で成立する．
+従って $H^j(X_p,L_\lambda)$ は $0\le j<m-1$ で零であり，
+$m-1$ 次では $H^{m-1}(U_p,\OO)$ 上の上記作用素の核に等しい．
+
+長さ $m$ の組を一つとり，その組の全重みの負の和を $\lambda$ とする．
+その組の全座標の積の逆数は $m-1$ 次の非零な Laurent 類で，
+$S$ の固有値は $\lambda$ である．$N$ による微分ではその組の
+別の座標の指数が非負になるので類は零になる．
+よって最初に非零となり得る次数が $m$ を決める．
+$p<q$ なら先頭 $p$ 個からとったこの $\lambda$ では，
+組の長さを交換した $X_q$ の $p-1$ 次は零である．
+実際，その Laurent 類の重みは最後の $p$ 個の負の整数結合と
+残りの非負整数結合の和なので，二組を厳密に分ける実線形形式で
+$\lambda$ とは符号が逆になる．各重み空間はこの分離で有限次元で，
+$N$ はそこで冪零である．従って核がない．
+これで全ての $p$ を区別できる．
+\end{proof}
+
+\footnotesize
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}
