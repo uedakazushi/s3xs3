@@ -1,0 +1,897 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{\par\addvspace{0.5\baselineskip}%
+  \noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\DeclareMathOperator{\Pic}{Pic}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\el}{\mathcal L}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\TT}{\operatorname{Tor}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\hH}{\mathfrak H}
+\newcommand{\Bext}{\mathcal B}
+\newcommand{\Eff}{\mathcal E}
+\newcommand{\N}{\mathbb Z_{\ge0}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ee}{\mathbf e}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\fr}{\mathfrak m}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\AutC}{\operatorname{Aut}_C}
+\newcommand{\AutZ}{\operatorname{Aut}_{\Z}}
+\newcommand{\AutH}{\operatorname{Aut}_{\#}}
+\newcommand{\db}{\bar\partial}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Def}{\operatorname{Def}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\sg}{\varepsilon}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\vphi}{\varphi}
+\newcommand{\disk}{\mathcal D}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\Kc}{K_C}
+\newcommand{\vol}{\varpi}
+\newcommand{\Del}[1]{\cE_{#1}}
+\newcommand{\impart}{\operatorname{Im}}
+\newcommand{\repart}{\operatorname{Re}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Df}{\mathscr D}
+\newcommand{\nc}{\mathrm{NC}}
+\newcommand{\ordz}{\operatorname{ord}}
+\title{三次微分と階数三の周回表現の実条件\\
+球面の積の正則場に対する障害}
+\author{}
+\date{2026年12月30日\quad v1.0\quad 研究草稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+球面上の三成分の周期 $p$ と微分 $p'$ が張る平面から，
+三階の Fuchs 型方程式を取り出す．$S^3\times S^3$ 上で
+標準束が自明，代数次元が正，一般トーラスの不変一次サイクルが零で
+大域正則場がある場合，この方程式の一つの係数は
+三次微分に次数高々二の有理関数を掛けたものである．
+局所型を指定して周回写像の階数を求め，超曲面になる場合に
+実表現の空間との横断性を示す．余法線を与える放物型コホモロジーの類は
+その共役と非零の交点数をもつ．さらに，全特異値を固定する実構造が
+あれば正則場はないことを示す．階数三では見えない特異値がある場合は，
+体積積分をその一点の値で表す．
+\end{abstract}
+
+\section{設定と結果}
+$C=\PP^1$ とする．連結コンパクト複素三次元多様体 $X$ で
+\begin{equation}\label{M}
+ X\simeq_{\mathrm{diff}} S^3\times S^3,\qquad K_X\simeq\OO_X,\qquad a(X)>0
+\end{equation}
+を考える．代数的簡約 $f:X\to C$ は正則であり，正則値の上では
+二次元トーラスの族である
+\cite[定理9.1，9.22]{eqClassification}．
+以下，ファイバーの台は全て既約で，正則値での一次ホモロジーの
+格子 $B$ に大域不変元がないと仮定する．
+この条件の下で
+\[
+                   u=\dim H^0(X,T_X)=0,1
+\]
+であり，$u=1$ なら変形同値類は有界凸平面領域と複素直線の積の
+有限商をなす \cite[定理1.1--1.3]{fiPeriods}．
+本稿は特にこの後者の存在を調べる．
+
+$B^\vee$ の原始不変元 $v$ をとり $K=\ker v,\ L=K^\vee$ とする．
+この二つは階数三である．特異値はちょうど
+$B$ の周回が恒等でない点であり，そのうち $K$ でも恒等でない点の
+集合を $S$ とする．残りの個数を $h$ と書くと $h=0,1$ である．
+$S$ の点で周回と恒等の差の階数は一または二であり，
+その和は $7-h$ である．
+$u=1$ の場合，$L_\C$ に値をとる多価正則な相対接触周期 $p$ が
+定数倍を除いて決まり，$p,p'$ は独立である．
+微分は平坦な枠でとる．$K,L$ の双対な体積形式を使って
+外積を $\times$ と書く．
+
+\begin{theorem}\label{ode}
+$u=1$ とする．局所座標 $t$ において
+\[
+  J=j(dt)^3,\quad j=\det(p,p',p''),\quad
+          \lambda=p\times p',\qquad q=\frac{p'\times p''}{j}
+\]
+とおく．$J$ は零でない有理三次微分で，$\lambda\,dt$ は一形式，
+$q$ は $K_\C$ に値をとる多価有理型切断である．
+球面上の非零有理関数 $G$ に対して
+\begin{equation}\label{dual}
+      q'=G\lambda,\qquad p'=-q\times\lambda,\qquad
+      p'''=\frac{j'}j p''+Qp'-Gj p
+\end{equation}
+が成り立つ．$Q$ の座標変換則と局所条件は第\ref{equations}節に記す．
+極の大きさは次の三通りに限る．
+\begin{enumerate}
+\item $h=0$ で $J$ の極の総次数が七なら，$J$ は $S$ の外の
+一点に単純零点をもち，$G$ の極はこの点だけで二位である．
+\item $h=0$ で極の総次数が六なら，$J$ の極の位数が周回の階数より
+一つ小さい点が一つあり，そこでだけ $G$ は単純極をもつ．
+\item $h=1$ なら $J$ の極の総次数は六で $G$ は定数である．
+$p$ の倍率を定めて $G=1$ とできる．このとき $q$ は
+\eqref{dual} の第三式で最後の項の符号を替えた方程式を満たす．
+\end{enumerate}
+逆にこれらの方程式を使い，整数格子と実条件を加えて
+$u=1$ の存在の必要十分条件が得られる（定理~\ref{reverse}）．
+\end{theorem}
+
+次の結果は整数表現に限らない．$S$ の周回の共役類を固定し，
+$L_\C$ の既約な $\SL_3(\C)$ 表現を共役で割った空間を考える．
+点配置を動かすときは局所的に同相で標識する．
+方程式のパラメータには $S$ の配置を含め，射影変換で割る．
+$h=1$ で $S$ の外に付ける特異値とその直線は含めない．
+以下，周回写像を扱う際にも，階数二の点は高々二点とする．
+
+\begin{theorem}\label{image}
+第\ref{equations}節の三階方程式のパラメータから
+表現の空間への周回写像は，既約なところで正則はめ込みである．
+第1，第3の場合，および第2の場合で例外の極が滑らかな二重に
+対応するとき，像は局所的に超曲面である．第2のそれ以外では
+複素余次元二である．
+
+このはめ込みの一点で表現が実，すなわち共役により実行列にとれるとする．
+どの場合にも，余法線に
+\begin{equation}\label{conormal}
+         [\eta]=[p\otimes\lambda\,dt]\in
+                  P(\End_0 L_\C)
+\end{equation}
+が入り，この類と共役の交点数は非零である．
+ここで $P$ は放物型一次コホモロジー，$\End_0$ は跡零の自己準同型である．
+従って超曲面の場合，実表現の空間と横断的に交わり，
+交わりは実余次元二のシンプレクティック部分多様体となる．
+\end{theorem}
+
+\begin{theorem}\label{real}
+上の三次元多様体について，底の反正則対合が $S$ を各点ごとに固定し，
+$L$ の平坦な実同型に持ち上がって対合となるなら，$u=0$ である．
+特に，全ての特異値を固定する実構造の下では局所剛である．
+また $u=1$ のとき次が成り立つ．
+\begin{enumerate}
+\item $h=1$ または階数二の点があるなら，自己同型は全て底を固定する．
+\item $h=1$ とし，$G=1$ とする．$p,q$ の与える一価関数
+$g=p(\bar q)$ は $S$ で絶対値一であるが，残る特異値 $x_*$ では
+\[
+                               |g(x_*)|<1
+\]
+である．
+\end{enumerate}
+\end{theorem}
+
+\paragraph{関連する構成と残る問題}
+\cite[定理1.1--1.5]{rtThree} と \cite[定理1.1--1.3]{fiPeriods} は
+分裂型と原始切断を使って構成を判定する．本稿は
+$u=1$ のときの正則条件を一つのスカラー方程式で記述し，
+その周回の空間を調べる．定理~\ref{real} は
+\cite[定理1.1]{efSeven} や \cite[定理1.1]{cuFive} のように全特異値で反射を使う方法では，
+不変一次サイクルが零のまま大域正則場を作れないことを示す．
+実表現の空間での横断性だけから，必要な整数表現の存在や非存在は
+決まらない．$u=1$ の大域的実現は本稿でも未決である．
+
+
+\section{三次微分と双対な切断}\label{poles}
+\subsection{周期の入力}
+\cite[第2--5，7節]{fiPeriods} から使うことを明記する．
+$C\setminus S$ で $K,L$ の周回は行列式一で複素既約である．
+$L$ の作用は $K$ の逆転置である．
+$u=1$ なら $p$ は穿孔の全てで有界な原始切断である．
+正則値および $h=1$ での $x_*$ では $p,p'$ は平坦な枠で独立である．
+$S$ の点での表示は次の通りである．
+
+\proofstep{階数一}
+$K$ の周回を $1+k l$ とし，$\ell(t)=\log t/(2\pi\ii)$ とする．
+$k\in K$，$l\in L$ は零でなく $l(k)=0$ である．
+\begin{equation}\label{one}
+          p=r-\ell\,r(k)l,\qquad
+          r(0)(k)=0,\quad r'(0)(k)\ne0,\quad r(0)\notin\C l .
+\end{equation}
+$r$ は正則である．最後の条件は $r(0)$ の持ち上げが
+固定格子を消滅円で割った上で実階数二をもつことから従う．
+これにより $r(0),r'(0),l$ は独立である．
+三つの平坦成分は定数係数で組み替えて
+\[
+                       1+O(t),\quad t+O(t^2),\quad
+                  (t+O(t^2))\log t+O(t)
+\]
+の形にできる．対数を掛ける関数は第二成分と同じにとれる．
+
+\proofstep{階数二}
+$L_\C$ の固定直線と動く平面に分ける．
+$p$ の固定成分は正則な単元である．動く側の二つの成分の
+先頭冪を $\rho,\sigma$ とすれば表~\ref{tbl} となる．
+階数一の行も併記した．$d$ は $J$ の位数を表し，極では負とする．
+\begin{table}[ht]
+\centering
+\begin{tabular}{lccc}
+\toprule
+局所型 & $\rho$ & $\sigma$ & $d$\\
+\midrule
+階数一の非恒等 & 1 & 1（対数） & $-1$\\
+節点型二重 & $1/2$ & $1/2$（対数） & $-2$\\
+滑らかな三重，第二項あり & $1/3$ & $2/3$ & $-2$\\
+滑らかな三重，第二項なし & $1/3$ & $5/3$ & $-1$\\
+被約 $A_2,A_3,D_4$ & $1-b$ & $1+b$ & $-1$\\
+滑らかな二重 & $1/2$ & $3/2$ & $-1$\\
+\bottomrule
+\end{tabular}
+\caption{先頭冪と三次微分の位数．被約三型の $b$ は順に $1/6,1/4,1/3$．}
+\label{tbl}
+\end{table}
+
+ここで，表にある高い方の先頭係数が非零であることは，
+位数の総和を使って確かめる．実際，\cite[第4，7節]{fiPeriods} により，
+$p'$ の動く側は指定された枠 $Z_-,Z_+$ に入り，$Z_-$ の係数は単元である．
+これを積分すると被約三型では動く二成分は
+$t^{1-b}a(t),t^{1+b}a_1(t)$，$a(0)\ne0$ となる．
+滑らかな二重では $b=1/2$ として同じ形にとれる．
+その際，先頭係数の方向を第一方向とする．
+滑らかな三重は $t^{1/3}a(t),t^{2/3}a_1(t)$ で，
+$a_1(0)$ が零なら後者は $t^{5/3}$ で割り切れる．
+節点型二重は $t^{1/2}(a(t),\ell(t)a(t)+a_1(t))$，$a(0)\ne0$
+となるよう平坦枠を選べる．
+
+$p$ の成分は複素既約性により定数係数で独立だから，
+$j$ は恒等的に零ではない．座標変換で低階の項を除けるので
+$J$ は一価な三次微分である．
+先頭冪 $0,\rho,\sigma$ に対して $d=\rho+\sigma-3$ となる．
+これは異なる冪では Vandermonde 行列式，同じ冪と対数の場合は
+その二列の差商の極限である．正則係数や対数のない同次項を
+足しても変わらない．
+従って各点で $d$ は周回と恒等の差の階数に負号を付けた値以上であり，
+この下界の和は $-7+h$ である．$\deg\Kc^3=-6$ だから，
+表で $d=-1$ とした階数二の点があればその時点で全ての余裕を使う．
+これで $\sigma$ が表の値より大きくなる可能性もなくなった．
+特に被約三型，滑らかな二重，第二項のない滑らかな三重は
+合わせて高々一点で，$h=1$ なら存在しない．
+
+\subsection{有理関数の次数}
+\begin{proof}[定理~\ref{ode} の必要性の証明]
+$q$ は $p(q)=1,\ p'(q)=p''(q)=0$ を満たすので，
+座標によらず，微分は $\lambda$ に平行である．
+従って $q'=G\lambda$ と書ける．外積の公式から
+$q\times\lambda=-p'$ である．$p'''$ の $p,p',p''$ による表示で
+$p''$ の係数は $j'/j$，$p$ の係数は
+$p'''(q)=-p''(q')=-Gj$ である．
+これで \eqref{dual} を得る．$G$ は一価であり，
+恒等的に零なら $q$ が平坦となって既約性に反する．
+
+$S$ の外で $J$ が零でない点では $G$ は正則である．
+$J$ が単純零点なら $q$ は高々単純な極しかもたず，
+$\lambda$ は消えないから $G$ の極は高々二位である．
+
+
+階数一の点では \eqref{one} により $p'\times p''$ は
+対数枠で高々単純な極をもつ．$j$ が単純極なので $q$ は
+対数枠で正則である．定数項は $r(0)$ に一，
+$r'(0)$ と $l$ に零を与える．実際 $q$ は
+$p'$ と $p''$ を消し，対数枠で $tp''$ の中心値は $l$ の非零倍である．
+従って $q'$ に留数がなく，$\lambda$ は対数枠で消えないので
+$G$ は正則である．
+
+階数二では表の平坦成分を順に $f,a_2,a_3$ とする．
+異なる冪の場合，$p'\times p''$ の第二，第三成分は
+$O(t^{\sigma-2}),O(t^{\rho-2})$ である．従って
+\begin{equation}\label{orders}
+    q_2=O(t^{1-\rho}),\qquad q_3=O(t^{1-\sigma}),\qquad
+                \lambda_3\sim\mathrm{const}\ t^{\rho-1}
+\end{equation}
+であり，最後の定数は零でない．
+節点型二重でも対数を許して同じ評価ができる．
+微分すると $G=O(t^{1-\rho-\sigma})$ を得る．
+対数が付くときも一価性から極の上界は変わらない．
+従って $d=-2$ なら正則，$d=-1$ なら高々単純な極である．
+
+最後に $h=0$ では $[\lambda\,dt]\in P(K_\C)$ が零でない
+\cite[第5節]{fiPeriods}．従って $G$ は定数になれない．
+$J$ に単純零点があるとき，$q$ がそこで正則なら $G$ は正則で，
+極をもてば微分に二位の極が生じる．
+これで三通りの極が決まった．$p$ を $c p$ にすると
+$q,G$ は $c^{-1}q,c^{-3}G$ となる．$G=1$ とすれば
+\[
+        q'=\lambda,\qquad
+        q'''=p'\times p''+p\times p'''=j q+\frac{j'}j q''+Qq'
+\]
+となる．
+\end{proof}
+
+
+\section{スカラー方程式と局所解}\label{equations}
+\subsection{パラメータの指定}
+$h$ と局所型を上の通りにとる．$m=|S|$ とし，
+点は標識しておく．$J$ の因子を次のように指定する．
+表~\ref{tbl} の $d$ を使い，極の総次数が七なら
+$S$ の外の一点 $a$ に単純零点を付ける．この点を見かけの特異点と呼ぶ．
+総次数が六なら零点を付けず，他の場合はとらない．
+以下，定理~\ref{ode} の三つの場合を I，II，III と呼ぶ．
+三次微分 $J$ はこの指定で定数倍を除き唯一である．
+$G$ の極を定理~\ref{ode} の通りに指定し，三次微分 $-GJ$
+をパラメータとする．すなわち $J$ の定数倍は数えない．
+$F=j'/j,\ R=-Gj$ とおく．
+スカラー方程式は
+\begin{equation}\label{scalar}
+                      y'''=F y''+Q y'+R y
+\end{equation}
+である．$t=t(w)$ として
+\[
+      F_w=t'F_t+3t''/t',\qquad
+      Q_w=(t')^2Q_t+t'''/t'-(t''/t')F_w,\qquad
+      R_w=(t')^3R_t
+\]
+を使う．ここで添字は座標を区別し，右辺の $t$ は $w$ で微分する．
+直接代入により $Q-(F'/3-2F^2/9)$ は二次微分の係数である．
+\eqref{scalar} のパラメータは $S$，場合 I での $a$，
+および $-GJ,Q$ で尽くされる．
+
+$Q$ は $S$ と $a$ 以外で正則で，各点で局所条件
+\begin{equation}\label{indicial}
+             Q=\frac{2+d-\rho\sigma}{t^2}+O(1/t)
+\end{equation}
+を課す．$a$ では $(d,\rho,\sigma)=(1,1,3)$ を使う．
+さらに Laurent 係数を下付き添字で表し，次の二種類の条件を課す．
+\begin{align}
+  R_0&=(F_0+Q_{-1})R_{-1},\qquad
+       Q_0+R_{-1}=(F_0+Q_{-1})Q_{-1}
+                      &&(a\text{ において}),\label{app}\\
+  0&=\rho(\rho-1)F_0+\rho Q_{-1}+R_{-2}
+                      &&(\text{滑らかな二重において}).\label{double}
+\end{align}
+
+\begin{lemma}\label{frobenius}
+定理~\ref{ode} の方程式は上の指定を満たす．逆にこの指定の方程式は，
+表の形の三つの局所解をもち，見かけの特異点では正則な三つの解をもつ．
+それぞれの点で三解は定数係数で独立である．
+\end{lemma}
+\begin{proof}
+\eqref{dual} から来る場合，$R$ の極は高々二位であり，
+$a$ と階数一では高々一位である．
+$S$ の点の解で先頭冪 $\rho>0$ のものを $y$ とすれば
+$Q=(y'''-Fy''-Ry)/y'$ は高々二位の極をもつ．
+対数を伴う場合も，対数のない方を使える．
+$a$ では $p,p'$ の独立性から先頭次数零と一の解があり，
+$j$ の単純零点から残る先頭次数は三である．
+これで同様の極の上界が出る．$S$ と $a$ の外での正則性は
+$p,p',p''$ が枠であることによる．
+
+べき解 $t^\alpha$ の代入による指標多項式は
+\[
+     I(\alpha)=\alpha((\alpha-1)(\alpha-2)-d(\alpha-1)-Q_{-2}) .
+\]
+従って指定した三根をもつことが \eqref{indicial} である．
+$a$ で $y=\sum y_i t^i$ を代入すると
+\[
+    2y_2=-Q_{-1}y_1-R_{-1}y_0,\qquad
+    0=2(F_0+Q_{-1})y_2+(Q_0+R_{-1})y_1+R_0 y_0
+\]
+となり，$y_0,y_1,y_3$ を自由に選べる条件が \eqref{app} となる．
+滑らかな二重では指数 $\rho=1/2$ の解の次の係数で
+\eqref{double} が必要十分である．
+これらの条件が座標によらないことも分かる．
+
+残る非共鳴の計算と対数項について記す．
+$t^\alpha\sum_{n\ge0} y_n t^n$ で $y_0=1$ とすると，
+$n>0$ の係数は既に決まった係数を使って
+\[
+ I(\alpha+n)y_n
+ =\sum_{k=1}^n
+   \left(F_{k-1}(\alpha+n-k)(\alpha+n-k-1)
+            +Q_{k-2}(\alpha+n-k)+R_{k-3}\right)y_{n-k}
+\]
+で求まる．階数一の $\alpha=0,n=1$ では
+$R_{-2}=0$ で右辺は零となる．重根 $\rho=\sigma$ では，
+$\alpha$ をその近くで動かして全ての $n>0$ を解き，
+$\alpha$ で微分して重根に戻せば対数解を得る．
+実際，方程式に残る項は $I(\alpha)t^{\alpha-3}$ だけである．
+これらの級数は収束する．係数を小円での幾何級数で抑えると，
+漸化式の右辺の係数は $C(n+1)^2 r^{-k}$ 以下，一方
+$|I(\alpha+n)|\ge c n^3$ が大きい $n$ で一様に成り立つ．
+$0<r'<r$ として $|y_n|\le C'(r')^{-n}$ を帰納法で得る．
+これで全ての指定点での主張が従う．
+\end{proof}
+
+\subsection{周期への逆構成}
+方程式の三つの解を成分とする列を $p$ とする．
+Wronskian の対数微分は $F$ だから，その行列式は
+$j$ の非零定数倍である．特に周回は $\SL_3(\C)$ に入り，
+$J$ と $G$ の定数倍を調整すれば定理~\ref{ode} の式は全て成立する．
+局所周回の共役類は補題~\ref{frobenius} の形で決まっている．
+格子を使うときはこの解の列の周回を $L$，その逆転置を $K$ にとる．
+
+\begin{theorem}\label{reverse}
+\eqref{M} で，全台既約，不変一次サイクルなし，$u=1$ の例の存在は，
+上の I，II，III のいずれかの方程式に対し，次を実行できることと同値である．
+\begin{enumerate}
+\item 周回に整数格子を与え，
+\cite[第2，3節]{fiPeriods} の局所型，生成条件と外積条件を満たす．
+III では $x_*\notin S$ と原始直線 $\Z k_*\subset K_{x_*}$ を付け，
+$p(x_*)(k_*)=0,\ p'(x_*)(k_*)\ne0$ を課す．
+\item 各階数二の点の動く側の延長を $p'$ と有界切断から作る．
+対数枠を使う他の点と合わせ，$p$ を $\Del V$ に持ち上げた切断 $b$
+に対し，ある $z\in\C$ で
+\[
+                \omega=(b+zv)\wedge\nabla b
+\]
+が \cite[第4節，式(4.1)]{fiPeriods} の実条件を満たす．
+\end{enumerate}
+第一項を満たせば $V=B^\vee$ は同稿の命題2.1で定まり，
+第二項で指定した延長と持ち上げは常にとれる．
+\end{theorem}
+\begin{proof}
+必要性は第\ref{poles}節と \cite[第5節]{fiPeriods} による．
+逆を示す．格子条件により周回は既約で，$p$ の列の張る平坦束は
+$L_\C$ である．階数一では対数枠で $p,p'$ が正則で独立なのは
+\eqref{one} と補題~\ref{frobenius} の三解による．
+見かけの特異点でも先頭冪零と一の解が使える．
+
+階数二の動く成分で，有界切断の作る層に $p'$ を加える．
+表~\ref{tbl} の各行で得る枠は \cite[第4節]{fiPeriods} の
+$Z_-,Z_+$ となる．実際，低い冪の微分は
+$t^{\rho-1}$ の単元倍で，高い冪の微分は滑らかな三重での
+$t^{-1/3}$ の係数または節点型二重での対数と定数の項を除き
+有界である．滑らかな二重の先頭方向には非実性が必要であるが，
+これは第二項の実条件の一部とする．
+固定方向で $p$ は単元，$p'$ の動く成分は新しい枠の第一元なので，
+やはり独立である．従って
+\[
+    \OO\oplus\OO(2)\ \xrightarrow{\,p,\,\nabla p\,}\
+                  \Del L
+\]
+は部分束で，商は $\OO(-2)$ である．この列は分裂する．
+$\Del V\to\Del L$ の核は $\OO v$ だから $b$ は存在し，
+階数一での消滅円への評価が零なので $\nabla b$ も指定の枠で正則である．
+このことは $x_*$ での条件も使う．
+
+I，II で $\lambda\,dt$ が $K_\C$ 値の原始切断 $A$ をもつと仮定する．
+$p(A)$ は球面上の定数である．実際，端で $\lambda$ は
+指数が一未満の極と対数まで，従って $A$ は有界である．
+微分して $p'(A)=0$，さらに $p''(A)=0$ を得る．
+ゆえに $A=p(A)q$ であり，微分により $G$ が定数となって矛盾する．
+従って \cite[第5節]{fiPeriods} の積分条件も満たす．
+III では同条件は不要である．同稿の定理1.1--1.2 により主張を得る．
+\end{proof}
+
+
+\section{周回写像の階数}\label{rank}
+\subsection{パラメータと標的の次元}
+ここからは整数格子を仮定しない．$m=|S|$，階数二の点の数を $n$ とし，
+$n\le2$ とする．これは \cite[定理1.3]{fiPeriods} で必要な範囲である．
+従って $m=7-h-n\ge4$ である．
+滑らかな二重があれば $s=1$，なければ $s=0$ とする．
+その点があれば II である．
+
+\begin{lemma}\label{dimensions}
+局所型を固定した方程式のパラメータは滑らかで，次元は
+\[
+           \mathrm{I}:\ 2m-3,\qquad
+           \mathrm{II}:\ 2m-4-s,\qquad
+           \mathrm{III}:\ 2m-5
+\]
+である．周回の共役類を各点で固定した既約表現の空間は滑らかで，
+その次元は $4m+2n-2s-16$ である．
+\end{lemma}
+\begin{proof}
+$S$ から三点を固定する．残りの配置と見かけの点の変数は，
+I で $m-2$，他で $m-3$ ある．$-GJ$ の変数は I，II，III の順に
+三，二，一個である．$Q$ は一つ選べば，その差は
+\eqref{indicial} により指定点で高々単純な極をもつ二次微分となる．
+一つは常に選べる．実際，$F'/3-2F^2/9$ に対し
+二位の主要部を補う問題であり，高々単純な極を許した二次微分の
+束の次数は非負である．従って $Q$ の自由度は
+I で $m-2$，他で $m-3$ である．
+
+I では $R_{-1}\ne0$ なので \eqref{app} は
+$Q_{-1},Q_0$ を順に決める．この二係数への射影は全射である．
+実際，$a$ を含む $m+1$ 点で単純極を許す二次微分の
+束の次数は $m-3\ge1$ である．
+II で $s=1$ なら \eqref{double} で一係数が決まる．
+これらの計算は配置が動いても正則にできる．
+
+一方，$\SL_3$ の共役類の次元は，階数一と滑らかな二重で四，
+他の階数二では六である．これは Jordan 形の中心化群から分かる．
+これらの共役類の積から群への積写像は，既約で積が一の点で沈め込みである．
+実際，右平行移動で微分を Lie 代数にとる．跡双線形形式で
+その像に直交する元は，各因子をそれまでの積で共役したもの全てと
+可換となる．これらはもとの因子と同じ群を生成し，既約なので
+跡零の可換元はない．残る同時共役も中心を除けば自由であり，
+切断をとってさらに八を引けばよい．局所切断で余分な同一視は生じない．
+実際，極限で既約な二列の表現の間の共役写像を射影化して極限をとると，
+非零準同型として可逆となる．これで次元と滑らかさの主張を得る．
+\end{proof}
+
+\subsection{同じ周回をもつ一次変形}
+\begin{proposition}\label{inject}
+パラメータの一次変形が周回の共役類を保つなら自明である．
+ここでは各点の局所共役類だけでなく，表現全体を同時共役で割った点を保つ．
+\end{proposition}
+\begin{proof}
+方程式の普通点で初期条件を固定すれば，周回は係数に正則に依存する．
+従って標的への一次変形が零なら，定数の枠の一次の変更で
+周回そのものの微分を零にできる．固定した平坦な枠で
+解の列の変化を $\dot p$ とする．これは $C\setminus S$ 上で
+同じ $L_\C$ に値をとる．見かけの点を含め，局所解は
+補題~\ref{frobenius} の漸化式でパラメータに正則にとれる．
+それらと初期値解との比較行列も普通点で求められる．
+
+$S$ の各点で，座標 $t$ での位置の変化を $v_i$ とすれば，
+\begin{equation}\label{variation}
+                            \dot p+v_i p'
+\end{equation}
+は有界であり，階数一では中心で $k$ を消す．
+これは局所解を動く中心からの変数で微分したものである．
+階数一では $k$ の直線が一次まで固定されることも使う．
+$\lambda\cdot p'=0$ なので $\lambda\cdot\dot p\,dt$ は
+端で一価かつ高々一未満の極と対数の冪の増大で，従って正則である．
+ゆえに球面上で零となる．
+
+これで $\dot p=c p+W p'$ と書ける．$c$ は関数，
+$W\partial_t$ はベクトル場であり，$S$ の外で正則である．
+階数一では \eqref{one} の対数枠で二列が独立だから，
+\eqref{variation} により $c,W+v_i$ は正則で $W(0)=-v_i$ となる．
+階数二では固定成分で $p$ を割り，$p=(1,P)$ の形にして
+\eqref{variation} を調べる．固定成分の式から
+$c+(W+v_i)f'/f$ は正則である．ここで $f$ は割る前の固定成分である．
+残る二成分では $(W+v_i)P'$ が有界である．
+先頭冪 $\rho<1$ により $W+v_i$ は中心で消える．
+従って $W$ は大域正則ベクトル場であり，三点を固定しているから零である．
+$v_i=0$，$c$ は定数となる．
+
+よって $j$ の変化は定数倍だけであり，
+I ではその単純零点の位置も不変である．
+三階方程式の係数は三解から普通点で一意に復元できるので
+全ての変数の微分が零である．
+\end{proof}
+
+補題~\ref{dimensions} と命題~\ref{inject} から，定理~\ref{image} の
+複素次元の主張を得る．この議論は
+\cite[補題8.1]{fiPeriods} での孤立性の計算を，
+格子と実条件を外して使ったものである．
+
+
+\section{余法線と実表現}\label{transverse}
+\subsection{接空間と交点形式}
+$U=C\setminus S$，
+$\ad L=\End_0 L_\C$ と書く．局所系 $H$ に対して
+\[
+              P(H)=\im(H_c^1(U,H)\longrightarrow H^1(U,H))
+\]
+とする．周回の共役類を各点で固定した表現の空間の接空間は
+$P(\ad L)$ である．実際，周回行列 $T_\delta$ に対する
+$\dot T_\delta T_\delta^{-1}$ は一次コサイクルで，
+同時共役は余境界である．周辺の共役類の条件は各小円で
+余境界となることであり，相対コホモロジーの完全列が上の像を与える．
+
+この空間では一方の代表をコンパクト台にとり，
+\begin{equation}\label{pair}
+         \Omega([\alpha],[\beta])=\int_U\tr(\alpha\wedge\beta)
+\end{equation}
+で非退化な交代形式を得る．実際，跡形式は非退化であり，
+コンパクト台と通常のコホモロジーの Poincaré 双対性で，
+像への写像の核は他方での像の直交である．
+この形式は表現を動かしても閉である．確認のため，
+近くの表現を同じ滑らかな束の平坦接続として表す．
+各小円上で局所表現を固定する共役を滑らかに選び，端の円環で
+この同定を使って接続を固定する．残るコンパクトな部分では，
+パラメータの小球の中心から半径方向に滑らかな接続で同一視できる．
+接続は円環側の既指定のものと分割で合わせる．
+すると平坦接続の微分はコンパクト台付き閉一形式であり，
+周回の微分を表す．これは平行移動の微分方程式を
+パラメータで微分すれば分かる．この表示で \eqref{pair} は
+接続のアフィン空間の定数形式の引き戻しだから閉である．
+同じ議論は実表現の空間にも使える．
+
+\subsection{周回像に直交する類}
+$\eta=p\otimes\lambda\,dt$ は跡零であり，平坦接続で閉である．
+端では，扇形である $b<1$ により
+$O(|t|^{-b}(1+|\log|t||)^N)$ となる．
+端を始点として積分すると，局所原始切断が
+$O(|t|^{1-b}(1+|\log|t||)^N)$ で得られる．
+これは切断として適合する．実際，小円上の積分が零に向かい，
+解析接続した原始切断の定数の差も零である．
+従って $[\eta]\in P(\ad L)$ である．
+
+\begin{lemma}\label{normal}
+方程式から来る任意の一次変形 $\xi$ について
+$\Omega([\eta],\xi)=0$ である．
+\end{lemma}
+\begin{proof}
+$\xi$ の周回コサイクルを閉路 $\delta$ で評価したものを
+$C_\delta$ とする．普遍被覆で
+\[
+       Z(\delta z)=T_\delta Z(z)T_\delta^{-1}+C_\delta
+\]
+となる滑らかな跡零の行列 $Z$ をとる．各端で周回を固定するように
+一次の枠を変えられるので，そこでの $Z$ は平坦に選べる．
+全体ではアフィン束の局所切断を分割で合わせる．
+$\nabla Z$ は従ってコンパクト台付きでこの一次変形を表す．
+
+底の動かない座標で $\dot p$ をとる．
+$\dot p-Zp$ は一価な束の切断である．端では
+$\dot p-Zp+v_i p'$ が有界である．これは周回を
+一次まで固定した \eqref{variation} に帰着するからである．
+$\lambda$ は正則で，$\lambda\cdot p'=0$ だから，
+\[
+ \tr(\eta\wedge\nabla Z)
+                 =d\bigl(\lambda\cdot(\dot p-Zp)\,dt\bigr)
+\]
+の右辺の原始形式の小円積分は零に向かう．
+Stokes の公式から従う．
+\end{proof}
+
+\begin{proof}[定理~\ref{image} の証明の完了]
+表現が実であるとき，共役は平坦な枠を使って定まる．
+両方の代表をそのまま使って
+\[
+   \frac{\ii}{2}\Omega([\eta],\overline{[\eta]})
+       =\int_U |\det(p,p',\bar p)|^2\,\frac{\ii}{2}dt\wedge d\bar t>0
+\]
+となる．実際，原始切断の切り落としによる補正は
+小円積分で $O(|t|^{2-2b}(1+|\log |t||)^{2N})$ である．
+被積分関数の式は階数一の二行列の積の跡から出る．
+この行列式が恒等的に零なら，$\lambda\cdot\bar p=0$
+を $\bar t$ で二回まで微分することにより
+$\bar p,\bar p',\bar p''$ がともに $\lambda$ を消す．
+$j$ が零でない点で矛盾である．ここに多様体の実条件は必要ない．
+
+従って $[\eta]$ の実部，虚部は実接空間において
+非退化な二平面を張る．余次元一の場合，
+補題~\ref{normal} の直交条件一つが複素接空間を決める．
+実接空間での制限は独立な実二条件であり，
+その共通核は上の二平面のシンプレクティック直交である．
+実表現の空間は補題~\ref{dimensions} の実係数での議論により
+滑らかな実形であるから，横断性と交わりの主張が従う．
+\end{proof}
+
+
+\section{実構造と底の対称性}\label{sym}
+\subsection{全特異値を固定する反射}
+\begin{proof}[定理~\ref{real} の実構造の主張の証明]
+$u=1$ と仮定する．$S$ の各点を固定する反正則対合の固定円を
+実射影直線とする．$L$ 上の周回と適合する実線形対合と
+複素共役によって $p$ から作られる切断を $p_1$ とする．
+これはやはり有界で，各階数一の点で $k$ を消す．
+
+この二条件だけで $p_1$ は $p$ の定数倍である．
+実際，$\lambda\cdot p_1\,dt$ は端で可除となり，球面上で零である．
+命題~\ref{inject} の最後の議論で $p_1=c p+W p'$ とすれば，
+$W$ は $S$ の全点で消える大域ベクトル場である．
+従って $W=0$ となる．この議論に $x_*$ は必要ない．
+反正則対合の平方は一だから，定数倍を選び直して
+$p_1=p$ としてよい．
+
+上半球には特異点がないので，そこで一つの平坦な実枠をとり，
+開いた境界区間まで延ばす．各区間で
+\[
+                       p=D_i\bar p,\qquad D_i^2=1
+\]
+となる．$D_i$ は実定数行列で，隣接する $D_i,D_{i+1}$ の積が
+周回またはその逆である．これは上半球と下半球の枠を対合で対応させ，
+二つの区間で貼ったときの差をとればよい．
+行列式は全区間で一定である．$p$ の射影が実であるのは
+\cite[定理1.3]{fiPeriods} から全部で二点だけなので
+$D_i=\pm1$ はない．全体を必要なら符号反転し $p$ を $\ii$ 倍すれば，
+各 $D_i$ の正固有空間は実直線 $E_i$ となる．
+このとき実部は $E_i$ に乗る．
+$p$ は上半球から端まで連続だから，隣接する直線が異なれば
+その間の端で実部が零となる．端での値は非零なので射影は実である．
+
+従って円周上で直線が替わる箇所は高々二つであり，
+直線の全体は次元高々二の部分空間を張る．
+しかし $D_i+1$ の像は $E_i$ なので，この部分空間は全ての
+$D_i$ で保たれる．隣接積が周回を生成することから既約性に反する．
+
+$X$ の実構造が特異値を各点で保てば，
+代数的簡約と $B$ に作用し，$v$ の直線を保つので仮定が成り立つ．
+局所剛性は \cite[定理9.31]{eqClassification} による．
+\end{proof}
+
+\subsection{正則な自己同型}
+\begin{proof}[定理~\ref{real} の第一項の証明]
+\cite[第9節]{fiPeriods} より，自己同型の底での像は位数二以下で，
+$K$ に向きを保って作用し，$p$ を定数倍 $c p$ に移す．
+
+III の場合，$x_*$ は固定される．
+$M_*-1=\pm k_* v$ と $v$ の保存より $k_*$ は固定される．
+$p(k_*)$ は $x_*$ で単純零点をもつから，底の作用が非自明なら
+その微分により $c=-1$ となる．しかし
+$q'=G\lambda$ で $G$ は定数，$q$ の倍率は $c^{-1}$，
+$\lambda\,dt$ の倍率は $c^2$ なので $c^3=1$ である．
+これで III の主張を得る．
+
+$h=0$ とし，階数二の点があるとする．
+重複度が互いに素であることと表~\ref{tbl} より，
+階数二の二点が交換されることはない．
+底の非自明な対合を仮定する．階数一の点の数は奇数なので，
+固定点は階数二の点一つと階数一の点一つとなる．
+$C\setminus S$ から商の穿孔球面への二重被覆は不分岐であり，
+$K$ は下に降りる．
+商の局所系も既約である．商で階数二の端の周回を $P$ とすると，
+$P^2$ がもとの周回であり，$P$ は階数三で行列式一，
+$P^2$ の不変次元は一である．$P$ がこの不変直線で
+負号なら残る平面の行列式は負である．しかし $P^2$ の動く側に
+非実固有値があるか負の固有値しかないのでこれは不可能である．
+よって $\rank(P-1)\le2$ となる．
+階数一の固定点でも周回の平方根は行列式一で固有値は $\pm1$ なので
+差の階数は高々二である．
+残りの点の寄与は二点ずつまとめて $(7-2-1)/2=2$ となる．
+従って商での階数の和は高々六であり，
+$P(K_\C)$ に対応する商の放物型一次は零である．
+ここでは既約な階数三の球面上の局所系での次元が
+階数の和から六を引いたものになることを使った
+\cite[第2節]{fiPeriods}．
+ところが $[\lambda\,dt]\ne0$ は対合で不変であり，
+商の放物型一次の引き戻しである．実際，$\lambda\,dt$ は
+$v(a)=1$ の原始切断の規格化で不変であり，
+コンパクト台の代表も平均して降ろせる．矛盾である．
+\end{proof}
+
+
+\section{一点に集中する体積積分}\label{sign}
+III とし，$G=1$ とする．相対接触周期の持ち上げに依存しない
+積分を，$K$ の周回が恒等の一点 $x_*$ の値だけで計算する．
+\begin{proposition}\label{mass}
+$x_*$ での正の解析接続を
+\[
+       M_*=1+k v,\qquad k=\pm k_*
+\]
+とする．$p(x_*)$ の値が $1,\ii$ となる二本の実ベクトルを
+$f_1,f_2\in K_\R$ とし，$D=\vol_K(f_1,f_2,k)$ とおく．
+$\vol_K$ は $\times$ に使う $K$ の体積形式である．
+$e$ を $v(e)=1$ にとり，$\vol_B(e,-,-,-)=\vol_K$
+とする．定理~\ref{reverse} での $\omega=\omega_t\,dt$ に対し
+\begin{equation}\label{area}
+ \frac{\ii}{2}\int_C\frac{\omega_t\wedge\bar\omega_t}{\vol_B}\,dt\wedge d\bar t
+               =\frac{D}4\left(1-|p(\bar q)(x_*)|^2\right)
+\end{equation}
+が成り立つ．
+\end{proposition}
+\begin{proof}
+局所平坦分解 $B_\R=\R e\oplus K_\R$ をとり，$b+zv=(w,p)$ と書く．
+$K$ と $L$ の外積を同一視に使って
+\[
+       \omega_t=v\wedge R_1+\iota_\lambda\vol_K,\qquad
+       R_1=w p'-w'p,\qquad
+       H_t=\omega_t\wedge\bar\omega_t/\vol_B
+            =R_1(\bar\lambda)+\bar R_1(\lambda)
+\]
+である．$dq=\lambda\,dt$ より局所で
+\[
+    H_t\,dt\wedge d\bar t=d\alpha,\qquad
+    \alpha=\bar R_1(q)d\bar t-R_1(\bar q)dt
+\]
+を得る．
+平坦な遷移を $(a,x)\mapsto(a,Tx+a u)$ と書けば
+$q\mapsto Tq,\ \lambda\mapsto T\lambda$ であり，
+$R_1\mapsto T^{-t}R_1+u\times T\lambda$ となる．
+実際，$w$ の変化は $-(T^{-t}p)(u)$ である．
+これで $\alpha$ の変化は
+$-d\vol_K(u,Tq,T\bar q)$ である．
+
+$v=1$ の滑らかな実切断を $(1,Z)$ とし，
+\[
+                   \alpha_0=\alpha+d\vol_K(Z,q,\bar q)
+\]
+とすれば，これは一価で $d\alpha_0=d\alpha$ である．
+$S$ の各点では，局所的に $v=1$ となる実平坦切断がある．
+実際，$K$ と $B$ で周回と恒等の差の階数が同じだからである．
+そこで $e$ をその切断に選び $Z=0$ とする．
+$x_*$ の近くでは $Z=(\arg t) k/(2\pi)$ とする．
+これらを分割で貼り合わせられる．
+
+各小円で $\alpha$ の積分は零に向かう．
+実際，$q$ は有界であり，$R_1$ は一未満の極と対数の冪程度である．
+前者には $dq=\lambda\,dt$，後者には端の周期の表示を使う．
+従って Stokes の公式により左辺は
+\[
+                  -\frac{\ii}{2}\vol_K(k,q(x_*),\overline{q(x_*)})
+\]
+に等しい．ここで負号は小円の向きから来る．
+$x_*$ で $p\times\bar p=-2\ii k/D$ であり，
+\[
+       (q\times\bar q)(p\times\bar p)
+               =p(q)\bar p(\bar q)-p(\bar q)\bar p(q)=1-|g|^2
+\]
+だから \eqref{area} が従う．
+\end{proof}
+
+\begin{proof}[定理~\ref{real} の第二項の証明]
+$S$ の点で $p,q$ には固定側の極限がある．
+これは両微分を積分し，小円に沿って変化が零に向かうことからも分かる．
+このとき $p(q)=1$ による対は実一次元の空間と双対の間の対に落ちる．
+実際，階数二ではともに不変直線，階数一では
+$\ker l/\R k$ とその双対の間の対となる．
+よって $|p(\bar q)|=1$ である．
+
+$x_*$ では $p$ は実階数二である
+\cite[第7節]{fiPeriods}．従って命題~\ref{mass} の枠がとれる．
+$a=p'(x_*)(k)\ne0$ とおく．
+$\ell=\log t/(2\pi\ii)$ とすると，
+$w=-\ell p(k)+\text{正則}$ であり，$p(k)$ は単純零点をもつ．
+従って
+\[
+                   R_1=\ell\,a p(x_*)+O(1),\qquad
+              H_t=\frac4D |a|^2\impart\ell+O(1)
+\]
+である．最後の式は枠 $f_1,f_2,k$ で
+$\lambda(x_*)=D^{-1}(\ii a,-a,*)$ を使った．
+$\impart\ell\to+\infty$ であり，実条件から $H_t$ の符号は
+全体で $D$ の符号と一致する．\eqref{area} から
+$|p(\bar q)(x_*)|<1$ である．
+\end{proof}
+
+\paragraph{補足}
+$g$ は $S$ の外で
+\begin{equation}\label{PDE}
+                   g g_{t\bar t}+\overline{g_{t\bar t}}
+                                 =g_t g_{\bar t}
+\end{equation}
+を満たす．実際，左に移した行列式
+$g g_{t\bar t}-g_t g_{\bar t}$ は
+$\lambda$ と $\bar q\times\bar q'=-\bar p'$ の対である．
+さらに $g_{\bar t}=p(\bar\lambda)$ だから，$S$ の外で
+$\bar\partial g$ が消えるのは $p$ の射影が実となる点に限り，
+そこで $|g|=1$ である．
+従って $|g|<1$ の開集合にはそのような零点がない．
+この開集合の中で $p$ の実核が有理直線である点が
+$x_*$ の候補となる．ただし \eqref{area} の符号は，
+全ての点での実条件を代替するものではない．
+
+\paragraph{記号計算}
+\texttt{scripts/cubic\_periods.py} は \eqref{dual} の外積，
+座標変換則，\eqref{app} と \eqref{double}，
+次元差，\eqref{area} の遷移と一点での符号を検算する．
+
+\small
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}
