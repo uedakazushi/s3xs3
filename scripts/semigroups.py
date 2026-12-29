@@ -25,7 +25,7 @@ from semistable_symbols import (
 from semistable_torsion import characters
 
 DATA = Path(__file__).parent / "data" / "semistable_angles.tsv"
-D = 2**96
+D = 2**192
 
 
 def redbasis(gram, x, y):
@@ -435,8 +435,8 @@ def summary(tabs, data, limit, detail):
     assert max(maxes[f] for f in tabs if f != (1, 0, 1)) == 50
 
 
-HEIGHT = 10**5
-ORDER = 10**9
+HEIGHT = 10**16
+ORDER = 10**26
 
 
 if __name__ == "__main__":

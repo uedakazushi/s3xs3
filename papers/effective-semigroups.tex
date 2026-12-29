@@ -37,12 +37,12 @@
 \newcommand{\hH}{\mathfrak H}
 \newcommand{\Bext}{\mathcal B}
 \newcommand{\Eff}{\mathcal E}
-\newcommand{\height}{10^5}
-\newcommand{\ordbound}{10^9}
-\newcommand{\errdensity}{3\cdot 10^{-6}}
+\newcommand{\height}{10^{16}}
+\newcommand{\ordbound}{10^{26}}
+\newcommand{\errdensity}{3\cdot 10^{-23}}
 \title{有効半群を固定したときの双有理型の個数と\\極大楕円 K3 曲面の相対周期}
 \author{}
-\date{2026年12月29日\quad v1.0\quad 研究草稿}
+\date{2026年12月29日\quad v1.1\quad 研究草稿}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -389,39 +389,45 @@ $T$ の軌道ごとに符号をそろえて
 \]
 とする．係数の添字にカスプを省略した．最初のカスプの $b_1$ を一に規格化する．
 $M=\sup_{d,t}(\Ima t)^{3/2}|F_d(t)|$ は有限で，
-$\Ima t=1/8$ で係数をとれば
+$\Ima t=1/72$ で係数をとれば
 \begin{equation}\label{decay}
-                    |a_m|\le23M e^{\pi m/(4w)}
+                    |a_m|\le611M e^{\pi m/(36w)}
 \end{equation}
-である．$K=18$，$J=54$ として $m\le Kw$ を残し，その $|b_m|$ の最大を
+である．$K=28$ または $34$，$J=2K+2$ として
+$m\le Kw$ を残し，その $|b_m|$ の最大を
 $B_0$ とすれば
 \begin{equation}\label{sup}
-                         M<5000B_0
+                         M<8000B_0
 \end{equation}
 となる．実際，標準基本領域で $Y=\Ima t\ge\sqrt3/2$ であり，
 $Y^{3/2} e^{-2\pi m(Y-1/2)/w}\le12$ である．極大を与える $Y$ が高々
 $3w/(4\pi m)$ または端点で，$w\le19$ だからである．
-残す項は高々 $342$ 個，残りは \eqref{decay} により
-$23MY^{3/2}w\, e^{-2\pi K(Y-1/8)}/(2\pi(Y-1/8))<10^{-25}M$
-である．
+残す項は高々 $646$ 個，残りは $\beta_Y=2\pi(Y-1/72)$ として
+\eqref{decay} により
+$611MY^{3/2}w\, e^{-\beta_Y K}/\beta_Y<10^{-55}M$ である．
+ここで $1/(e^{\beta_Y/w}-1)\le w/\beta_Y$ を用いた．
 
 $x_l=(2l+1-J)/(2J)$，$t_l=x_l+\ii/2$，$0\le l<J$ とする．
 $F_d(t_l)=-\eps_d t_l^{-3}F_{dS_0}(-1/t_l)$ に
 $e^{-2\pi\ii m(x_l+j)/w}$ を掛けて $j,l$ で平均する．左辺は $b_m$ と，
 指数が $m$ より $Jw$ の正の整数倍だけ大きい項からなる．
 後者の絶対値の和は高々
-$23M e^{-3\pi J/4}/(1-e^{-3\pi J/4})$ である．
+$611M e^{-\beta_{1/2}J}/(1-e^{-\beta_{1/2}J})$ である．
 右辺では $\Ima(-1/t_l)\ge1$ であり，打ち切り誤差は高々
-$8\cdot23 M \cdot19 e^{-7\pi K/4}/(7\pi/4)$ である．
-合わせて $10^{-39}M$ 未満となる．
+$8\cdot611 M \cdot19 e^{-\beta_1 K}/\beta_1$ である．
+合わせて $K=28$ で $10^{-70}M$，$K=34$ で $10^{-86}M$ 未満となる．
+以下で $M$ の係数のこの上界を $\delta_K$ とする．
+グラフ番号 $3,8,15,38,53,62,97,120$ の八個には $K=34$ を用い，
+他は $K=28$ を用いる．この選択は第\ref{integer}節の高さと分母について
+同じ下界を得るためのものである．
 
 残す全ての係数についてこの式を並べ，最初の行を規格化で置き換えた
 $24K$ 次正方行列を $A_0$ とする．\texttt{scripts/modular\_angles.py} は
-Arb の複素区間を用い，精度 $176$ ビットで
+Arb の複素区間を用い，精度を $K=28,34$ に対し順に $312,384$ ビットとして
 \[
              A_0 X=e_1,\qquad A_0 Y=[0,\square,\ldots,\square]^{\mathrm t}
 \]
-を解く．$\square$ は実部と虚部がともに絶対値 $10^{-39}$ 以下の箱である．
+を解く．$\square$ は実部と虚部がともに絶対値 $\delta_K$ 以下の箱である．
 \texttt{acb\_mat.solve} の保証つきの \texttt{precond} を使い，
 $\|X\|_\infty<100,\ \|Y\|_\infty<10^{-8}$ を検査する．
 真の解は $X+M Y$ に含まれ，\eqref{sup} から $M<10^6$ である．
@@ -432,7 +438,7 @@ $\|X\|_\infty<100,\ \|Y\|_\infty<10^{-8}$ を検査する．
 $I_d$ を $\binom t1 F_d(t)dt$ の $\ii\infty$ から $\ii$ までの積分とする．
 指数 $a=2\pi\ii m/w$ の項の原始関数には
 $\binom{t-1/a}1 e^{at}/a$ を使う．
-\eqref{decay} と $M<10^6$ により両成分で残差は $10^{-33}$ 未満である．
+\eqref{decay} と $M<10^6$ により両成分で残差は $10^6\delta_K$ 未満である．
 実際，$m>Kw$ では $|1/a|\le1/(2\pi K)$ であり，$\Ima t=1$ の
 級数の尾の評価に $|1/a|(1+|1/a|)$ を掛ければよい．
 同じ微分の $\ii\infty$ から零までの積分は
@@ -449,7 +455,7 @@ $\Ima(X_2/X_1)$ に零が入らないことも確認する．
 
 \texttt{scripts/data/semistable\_angles.tsv} の各行はグラフ番号，カスプ番号，
 $s_1,s_2$ の各々について下端と上端をこの順に並べた整数六個からなる．
-番号は零から始まり，端点は $D_0=2^{96}$ で割って使う．
+番号は零から始まり，端点は $D_0=2^{192}$ で割って使う．
 $\Lambda$ の基底は \cite[第7.2節]{esSemistable} のカップ積の計算で
 根基を除いた二元に対して，$-a<b\le a$ となる整数平行移動，
 $c<a$ のときの $(x_1,x_2)\mapsto(x_2,-x_1)$ を繰り返して得る．

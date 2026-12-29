@@ -10,7 +10,7 @@ from itertools import combinations
 
 from cusp_graphs import cusps, maps, signs
 from flint import acb, acb_mat, arb, ctx
-from semigroups import load, redbasis
+from semigroups import ORDER, load, redbasis
 from semistable_symbols import (
     add,
     det,
@@ -23,11 +23,9 @@ from semistable_symbols import (
 )
 from semistable_torsion import characters
 
-ctx.prec = 176
-K = 18
-J = 3 * K
+# A wider range is used only when required by the target arithmetic bounds.
+REFINE = {3, 8, 15, 38, 53, 62, 97, 120}
 I = acb(0, 1)
-TWO_PI_I = 2 * arb.pi() * I
 
 
 def ball(radius):
@@ -35,7 +33,7 @@ def ball(radius):
     return acb(x, x)
 
 
-def mode_data(s):
+def mode_data(s, K):
     data = {}
     lo = 0
     for c in cusps(s):
@@ -47,8 +45,9 @@ def mode_data(s):
 
 
 @lru_cache(None)
-def grids(w, j):
+def grids(w, j, K):
     """DFT and modular transformation matrices for one dart."""
+    J = 2 * K + 2
     x = [arb(2 * i + 1 - J) / (2 * J) for i in range(J)]
     z = [v + I / 2 for v in x]
     left = acb_mat(K * w, J)
@@ -66,16 +65,16 @@ def grids(w, j):
     return left, right
 
 
-def solve(s):
+def solve(s, K):
     eps = signs(s)
-    data = mode_data(s)
+    data = mode_data(s, K)
     A = acb_mat(24 * K, 24 * K)
     for m in range(24 * K):
         A[m, m] = 1
     for d, e in enumerate(s):
         l, w, j = data[d]
         l1, w1, j1 = data[e]
-        v = grids(w, j)[0] * grids(w1, j1)[1]
+        v = grids(w, j, K)[0] * grids(w1, j1, K)[1]
         for a in range(K * w):
             for b in range(K * w1):
                 A[l + a, l1 + b] = A[l + a, l1 + b] + eps[d] * v[a, b]
@@ -85,20 +84,21 @@ def solve(s):
     RHS[0, 0] = 1
     for i in range(1, 24 * K):
         A[0, i] = 0
-        RHS[i, 1] = ball(arb("1e-39"))
+        RHS[i, 1] = ball(arb("1e-70" if K == 28 else "1e-86"))
     A[0, 0] = 1
     X = A.solve(RHS, algorithm="precond")
     x = max(X[i, 0].abs_upper() for i in range(24 * K))
     y = max(X[i, 1].abs_upper() for i in range(24 * K))
     assert x < 100 and y < arb("1e-8"), (x, y)
-    # M < 5000*max |b_m| <= 5000*(x+y*M). Hence M < 10^6.
+    # M < 8000*max |b_m| <= 8000*(x+y*M). Hence M < 10^6.
     return [X[i, 0] + 10**6 * X[i, 1] for i in range(24 * K)]
 
 
-def integrals(s, B):
+def integrals(s, B, K):
     """Integral of (z,1)^t F_d(z) dz from i infinity to 0."""
     eps = signs(s)
-    data = mode_data(s)
+    data = mode_data(s, K)
+    two_pi_i = 2 * arb.pi() * I
     fi = []
     for d in range(24):
         l, w, j = data[d]
@@ -107,11 +107,11 @@ def integrals(s, B):
         t0 = t1 = acb(0)
         for m in range(1, K * w + 1):
             g *= u
-            a = w / (TWO_PI_I * m)
+            a = w / (two_pi_i * m)
             v = B[l + m - 1] * g * a
             t0 += v * (I - a)
             t1 += v
-        error = ball(arb("1e-33"))
+        error = ball(arb("1e-64" if K == 28 else "1e-80"))
         fi.append((t0 + error, t1 + error))
     return [
         (fi[d][0] + eps[d] * fi[e][1], fi[d][1] - eps[d] * fi[e][0])
@@ -202,7 +202,8 @@ def certify(no, s):
     use = list(quotients(s))
     if not use:
         return []
-    P = integrals(s, solve(s))
+    ctx.prec, K = (384, 34) if no in REFINE else (312, 28)
+    P = integrals(s, solve(s, K), K)
     D = vertices(s, P)
     out = []
     for _, h, _, m, (f, _), d, num in use:
@@ -218,10 +219,10 @@ def certify(no, s):
         if (
             d == 1
             and h != 7
-            and not any(rational_exclusion(t, 10**9) for t in (t1, t2))
+            and not any(rational_exclusion(t, ORDER) for t in (t1, t2))
         ):
             raise AssertionError((no, num, t1, t2))
-        out.append([no, num, box(t1, 96), box(t2, 96)])
+        out.append([no, num, box(t1, 192), box(t2, 192)])
     return out
 
 
