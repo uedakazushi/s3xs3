@@ -1,0 +1,882 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{\par\addvspace{0.5\baselineskip}%
+  \noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\DeclareMathOperator{\Pic}{Pic}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\el}{\mathcal L}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\TT}{\operatorname{Tor}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\hH}{\mathfrak H}
+\newcommand{\Bext}{\mathcal B}
+\newcommand{\Eff}{\mathcal E}
+\newcommand{\N}{\mathbb Z_{\ge0}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ee}{\mathbf e}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\fr}{\mathfrak m}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\ddc}{dd^{\,c}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Vol}{\operatorname{vol}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\cyc}{\mathcal C}
+\newcommand{\Cstar}{\C^*}
+\newcommand{\HHol}{\mathscr H}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\ssym}{\mathfrak S}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Proj}{\operatorname{Proj}}
+\newcommand{\cB}{\mathbf B}
+\newcommand{\vdeg}{\deg_v}
+\newcommand{\lead}{\operatorname{lc}_v}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\kk}{\mathbb k}
+\newcommand{\aff}{\mathbb A}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\Norm}{\operatorname{Norm}}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\ordr}{\operatorname{ord}}
+\newcommand{\Gg}{\mathcal G}
+\newcommand{\Kc}{\mathcal K}
+\newcommand{\js}{\mathcal J}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\hv}{h_{\mathrm{top}}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\eu}{\omega_{\mathrm e}}
+\newcommand{\evv}{\boldsymbol\varepsilon}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\cll}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\Rpos}{\R_{>0}}
+\newcommand{\Qpos}{\Q_{>0}}
+\newcommand{\MQ}{\mathsf M}
+\newcommand{\TQ}{\mathsf T}
+\newcommand{\ZP}{\Z_{>0}}
+\newcommand{\Cox}{\operatorname{Cox}}
+\newcommand{\ddlog}{\mathrm d\log}
+\newcommand{\rkf}{\operatorname{rk}}
+\newcommand{\cH}{\mathcal H}
+
+\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\bOmega}{\boldsymbol\Omega}
+\newcommand{\cha}{\mathcal A}
+\newcommand{\bh}{\mathfrak h}
+\newcommand{\pt}{\mathsf P}
+\newcommand{\PPG}{\operatorname{PGL}}
+\title{球面の積の複素構造を支配的自己写像から復元する}
+\author{}
+\date{2026年12月30日\quad v1.0\quad 研究草稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+射影空間の積上の複素トーラス主束となる Calabi--Eckmann 型の
+多様体を扱う．支配的自己写像からなる位相モノイドと，
+単元群上の複素構造から，元の複素多様体を復元できる．
+写像空間の一次ホモロジーによりトーラスの格子の基底を符号まで決め，
+二次写像の合成関係により符号を決める．
+単元群の複素構造を忘れた場合と，単元群だけを残した場合の同型条件も
+与える．任意のファイバートーラスと球面の次元を固定して，
+この二種の情報がそれぞれ同じでありながら，互いに非定数有理型写像が
+ない多様体を無限に構成する．復元に必要な次数に一様な上限はなく，
+任意の固定した二例の区別には有限個の次数が十分である．
+\end{abstract}
+
+\section{結果}
+$r=2m>0$，$p=(p_1,\ldots,p_r),\ p_i\ge2$ とし，
+$J$ を $\R^r$ 上の線形複素構造とする．
+\[
+ \begin{split}
+ U_p&=\prod_i(\C^{p_i}\setminus\{0\}),\qquad
+ H_J=\{\exp(x+\ii Jx):x\in\R^r\}\subset(\C^*)^r,\\
+ X(p,J)&=U_p/H_J,\qquad
+ T_J=(\C^*)^r/H_J=(\R^r,J)/\Z^r .
+ \end{split}
+\]
+各スカラーは対応する一組の座標全体に作用する．
+$H_J$ は複素ベクトル群である．最後の同定は
+$\exp(x+\ii y)\mapsto[(y-Jx)/(2\pi)]$ で与える．
+各軌道には全ての組の長さが一となる点がただ一つあるので，
+$X=X(p,J)$ は球面の積 $\prod_i S^{2p_i-1}$ に微分同相である．
+各組を射影化して得られる
+\[
+        X\longrightarrow B_p=\prod_i\PP^{p_i-1}
+\]
+は $T_J$ を構造群とする正則主束である．
+
+支配的有理型自己写像のなすモノイドを $\Dom X$ と書く．
+その元は全て有限正則である．位相はコンパクト開位相，
+単元群 $\Aut X$ は通常の複素 Lie 群とする．正整数 $k$ に対し
+各組の全ての座標を $k$ 乗する写像が必ず降りるので，
+このモノイドには常に単元でない元がある．
+
+\begin{theorem}\label{reconstruct}
+$X=X(p,J),\ X'=X(p',J')$ について，次は同値である．
+\begin{enumerate}
+\item $X$ と $X'$ は双正則同型である．
+\item $p_i=p'_{\rho(i)}$ と $J'\rho=\rho J$ を満たす置換行列 $\rho$ がある．
+\item $\Dom X$ と $\Dom X'$ の位相モノイドとしての同型で，
+単元群の単位連結成分上では正則なものがある．
+\end{enumerate}
+(3) の同型が単元群の単位連結成分の中心に誘導する同型は，
+上の表示で必ず (2) の $\rho$ で与えられる．
+\end{theorem}
+
+特に非可逆な写像のなす空間には複素構造の保存を課さない．
+次の二つの定理で，それぞれ情報を減らした場合を扱う．
+$\mathcal A(p,J)$ を行列のモノイド
+\[
+  \{A=\diag(k_j)\sigma:
+     k_j\in\ZP,\quad p_{\sigma(i)}=p_i,\quad AJ=JA\}
+\]
+とする．$\sigma$ は置換行列で，$\sigma\ee_i=\ee_{\sigma(i)}$ とする．
+
+\begin{theorem}\label{top}
+$\Dom X$ と $\Dom X'$ が位相モノイドとして同型である条件は，
+$p_i=p'_{\rho(i)}$ となる置換 $\rho$ で
+\[
+                \rho\mathcal A(p,J)\rho^{-1}
+                        =\mathcal A(p',J')
+\]
+となるものがあることである．
+\end{theorem}
+
+\begin{theorem}\label{many}
+$p$ と任意の $m$ 次元複素トーラス $T$ を固定する．
+$T_{J_n}\simeq T$ である無限列 $X_n=X(p,J_n)$ を，
+次の全てを満たすように選べる．
+\begin{enumerate}
+\item $\Aut X_n$ は複素 Lie 群として全て同型で，連結である．
+\item $\Dom X_n$ は位相モノイドとして全て同型であり，
+$\mathcal A(p,J_n)=\ZP\Id$ である．
+\item $n\ne l$ なら $X_n\dashrightarrow X_l$ は全て定数である．
+\end{enumerate}
+\end{theorem}
+このとき二種類の同型を単元上で一致させられないことが
+定理~\ref{reconstruct} の内容である．
+一般に複素 Lie 群としての $\Aut X$ の同型条件は
+定理~\ref{aut} に与える．
+定理~\ref{pairwise} で，固定した二つの多様体を区別するには，
+次数の上限をこの二つに応じて定められることを示す．
+その際，異なる上限での同型の整合性を仮定しない．
+一方，第\ref{truncate}節では，単元群で正則な同型を用いても，
+見るべき次数をあらかじめ有限個に制限できないことを示す．
+例えば二つの $S^3$ の積では，次数の範囲を広げるとき
+最小公倍数が現れる（定理~\ref{sharp}）．
+
+\paragraph{自己写像からの復元}
+Andrist \cite[定理3.3]{emAnd} は複素直線の固有埋め込みをもつ
+有限次元 Stein 空間を扱い，Andrist--Zwonek
+\cite[定理1.4，1.5]{emAZ} は二次元の擬凸 Reinhardt 領域や
+$\C^*$ の固有埋め込みと位相的なレトラクションをもつ Stein 多様体を
+扱っている．全正則自己写像の半群を用いると，定数写像が合成に
+関する左零元として点を復元する \cite[補題1.1]{emAZ}．
+本稿では定数写像を一つも含まないモノイドを用いる．
+比較のため，第\ref{all}節では定数写像を含めた場合の
+位相モノイドも決定する．
+
+石田 \cite[定理8.5]{dmIshida} および
+\cite[定理1.1，系6.3]{slDominant} は多様体の同型を扇と
+複素部分空間から決定する．\cite[命題9.1]{slDominant} は
+$\Aut X$ が同型で非定数写像のない $S^3\times S^3$ の例を与えた．
+本稿では複素トーラスの格子上の標識をどこまで写像の合成から
+取り出せるかを調べる．鍵は，次数ごとの終結式の零集合を回る数と，
+射影直線の四次写像の二通りの分解である．
+
+\section{多重次数と自己同型群}
+各組の変数に同じ重みを与えた複素モーメントアングル多様体の
+記述を使う．実際，$\bh_J=\{x+\ii Jx\}$ の実部は
+各組で定数の実ベクトル全体を与える．その商の扇は各射影空間の
+標準扇の直積で，座標の許される零集合はどの組も含まない集合である．
+各組で $p_i\ge2$ なので全ての一元集合が面である．
+第 $i$ 組の重み $w_i:\bh_J\to\C$ は第 $i$ 座標への射影であり，
+これらは $\bh_J^\vee$ の実基底である．
+
+\begin{proposition}\label{maps}
+$X\dashrightarrow X'$ は全て正則であり，可能な多重次数の集合は
+次の行列の集合 $\mathcal D(X,X')$ である．
+\begin{equation}\label{feasible}
+ \begin{gathered}
+    A=(a_{ji})\in\N^{r'\times r},\qquad AJ=J'A,\\
+       \sum_{i:a_{ji}>0}(p_i-1)\le p'_j-1\qquad(1\le j\le r').
+ \end{gathered}
+\end{equation}
+各 $j$ で第 $j$ 行の多重次数の斉次式 $p'_j$ 本を，
+$U_p$ に共通零点がないように選んで商に降ろすと全ての写像を得る．
+同じ写像を与える違いは $H_{J'}$ の後からの作用だけである．
+中心のトーラスの軌道上では，平行移動を除き $A:T_J\to T_{J'}$ を誘導する．
+\end{proposition}
+\begin{proof}
+\cite[命題2.2]{slDominant}，\cite[第2節，補題2.1]{emSemi} から，
+写像は正則で，座標切断は所定の重みの多項式で表される．
+一つの組の少なくとも一成分が恒等的には零でない．
+実基底性から各出力組で単項式の多重次数は一意である．
+これらの行を並べた $A$ が $\bh_J$ を $\bh_{J'}$ に送ることが
+重みの整合性であり，これは $AJ=J'A$ である．逆にこの条件で
+多項式の組は同変となる．持ち上げの差は $X$ 上の正則なベクトル群値
+関数であり，定数となる．トーラス作用に関する主張も多重斉次性から従う．
+
+第 $j$ 行の正の次数をもつ因子だけを集めた射影空間の積上で，
+その次数は豊富で大域生成される束を与える．基点がなければ
+この積から $\PP^{p'_j-1}$ への写像が有限となるので，
+\eqref{feasible} の次元条件が必要である．逆に次元条件があれば，
+固定した一点での同時消滅は独立な $p'_j$ 条件なので，
+一般の組は基点をもたない．零行は非零の定数ベクトルを用いればよい．
+\end{proof}
+
+合成では多重次数が行列積になる．自己写像が支配的であることは
+$A\in\mathcal A(p,J)$ と同値である．実際，支配的なら各列が使われ，
+\eqref{feasible} を足し合わせると各列が一度ずつ使われ全て等号となる．
+零行はないので所望の形である．逆に底の各写像は有限全射，
+ファイバー上は同種写像と平行移動なので全体でも有限全射になる．
+この議論または逆行列の非負整数性から，双正則同型に対する
+$A$ は定理~\ref{reconstruct} (2) の置換であり，逆も明らかである．
+
+$\Pi=\{\sigma\in\ssym_r:p_{\sigma(i)}=p_i,\ \sigma J=J\sigma\}$ とおく．
+$\Aut X$ の単位連結成分 $G$ は
+\begin{equation}\label{group}
+ G=\left(\prod_i\GL_{p_i}(\C)\right)/H_J
+   =\left(\prod_i\SL_{p_i}(\C)\times T_J\right)/\Lambda,\qquad
+ \Aut X=G\rtimes\Pi
+\end{equation}
+となる．ここで $\Lambda$ は各 $i$ について第 $i$ 特殊線形群の
+$\exp(2\pi\ii/p_i)\Id$ と $T_J$ の $[-\ee_i/p_i]$ の組で生成される．
+実際，次数一の組の表示により従い，$\Pi$ は座標組の置換で作用する．
+特に $[G,G]=\prod_i\SL_{p_i}(\C)$ は埋め込まれ，
+$Z(G)=T_J$ である．
+
+\begin{theorem}\label{aut}
+$\Aut X\simeq\Aut X'$ が複素 Lie 群として成立する条件は，
+$p_i=p'_{\rho(i)}$ の置換 $\rho$ と，格子同型 $L:\Z^r\to\Z^{r'}$ が
+存在し，次を満たすことである．
+\begin{equation}\label{cong}
+ \begin{gathered}
+     LJ=J'L,\qquad L\ee_i\equiv\pm\ee_{\rho(i)}\pmod{p_i},\\
+     \rho\Pi\rho^{-1}=\Pi',\qquad
+     L\sigma=(\rho\sigma\rho^{-1})L\quad(\sigma\in\Pi).
+ \end{gathered}
+\end{equation}
+\end{theorem}
+\begin{proof}
+同型は単位連結成分の導来群の単純 Lie 環の因子を置換し，中心に
+$L$ を誘導する．$\SL_p(\C)$ の複素 Lie 群自己同型は内部自己同型と
+逆転置で生成される．実際，Cartan 部分環と正根系を内部自己同型で
+そろえれば，$A_{p-1}$ の図の反転は逆転置と最長元で実現できる．
+残る単純根空間での定数倍は対角共役で実現でき，対の負根空間での
+倍率はその逆数となる．$p=2$ では内部自己同型だけでよい．
+従って特殊線形群の中心の像を比較すると合同条件を得る．
+成分群が単純因子に忠実に作用することと，中心上の作用を比較して
+第二行も得る．
+
+逆に $p_i>2$ の符号は第二行から $\Pi$ の軌道ごとに一定であり，
+$p_i=2$ では正に選べる．各軌道で正なら恒等，負なら逆転置を用い，
+$\rho$ に従って特殊線形群を対応させる．中心には $L$ を用いると
+$\Lambda$ が対応し，しかも成分群の作用と整合する．従って
+半直積全体の同型になる．
+\end{proof}
+
+\section{終結式と写像空間}
+$p\ge2,\ k\ge1$ をこの節では整数とする．
+$\Omega_{p,k}$ を，$p$ 変数の $k$ 次斉次式 $p$ 本で
+原点以外に共通零点をもたないものの空間とする．
+$\pt_k=(z_1^k,\ldots,z_p^k)$ と書く．
+
+\begin{lemma}\label{res}
+補集合は既約超曲面であり，その既約方程式 $R_{p,k}$ を
+$R_{p,k}(\pt_k)=1$ で規格化すると，各出力の係数について
+$k^{p-1}$ 次斉次である．この関数の巻き数は
+\[
+                 H_1(\Omega_{p,k},\Z)\simeq\Z
+\]
+を与える．また $F\in\Omega_{p,k},\ G\in\Omega_{p,l}$ に対し
+\begin{equation}\label{composition}
+ R_{p,kl}(F\circ G)=R_{p,k}(F)^{l^{p-1}}R_{p,l}(G)^{k^p}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+$\PP^{p-1}$ 上で共通零点を指定すると独立な $p$ 条件を与える．
+この対応集合はベクトル束で既約，射影の像は閉である．
+後の $p-1$ 本を一般に固定すれば，その交わりは $k^{p-1}$ 個の
+異なる横断的な点になる．例えば $z_j^k-z_1^k,\ 2\le j\le p$ でよい．
+従って第一式にはこれらの点のどれかで零となる条件を課す．
+異なる点は一次式ですでに分離される．一つの点だけで零となる
+一般点では，陰関数定理によりその点が後の $p-1$ 本に沿って
+正則に動き，第一式のそこでの値が局所方程式となる．
+これで余次元一と，既約方程式の制限が各超平面を一重にもつことが
+わかる．各出力の定数倍で集合が保たれるため多重斉次であり，
+各次数は上の個数に等しい．
+
+任意の閉路が全係数空間で張る円板を，特異集合を避け滑らかな部分に
+横断的にとる．滑らかな部分が連結なので，一次ホモロジーは
+一つの正のメリディアンで生成される．その巻き数は一である．
+最後に合成の終結式の零集合は二つの終結式の零集合の和集合である．
+実際，$G$ が基点をもたなければ射影空間上で全射である．
+よって一意分解と両組での全次数の比較，$\pt_k,\pt_l$ での評価から
+\eqref{composition} が従う．
+\end{proof}
+
+以後 $p$ は再び列を表す．$A=\diag(k_j)\sigma\in\mathcal A(p,J)$ の
+成分を $\Dom_A X$ と書く．これは
+\begin{equation}\label{coeff}
+                    \left(\prod_j\Omega_{p_j,k_j}\right)/H_J
+\end{equation}
+に同相である．第 $j$ 組には第 $\sigma^{-1}(j)$ 組を入力する．
+実際，命題~\ref{maps} の表示から連続全単射を得る．逆の連続性も
+説明しておく．底の射影空間間の写像は連続に回収でき，その斉次式は
+定数倍を除き連続に定まる．後者は，係数の射影空間で収束部分列を
+とれば，極限の式が極限写像と共通零点の外で一致し，次数が同じで
+極限写像の表示に共通因子がないことから従う．従って局所的に
+係数を連続に選べ，残る $T_J$ の違いは一点での評価で連続に決まる．
+$A$ は中心上に
+\begin{equation}\label{conjugate}
+          f t=A(t) f\qquad (t\in T_J)
+\end{equation}
+で誘導する準同型の格子上の行列なので局所定数である．実際，
+一点の軌道で見た $t\mapsto A(t)$ は $f$ とともに一様に動く．
+従って \eqref{coeff} の連結な各部分は開かつ閉である．
+
+\begin{lemma}\label{forget}
+$p$ が一致し，$\mathcal A(p,J)=\mathcal A(p,J')$ ならば，
+$\Dom X$ と $\Dom X'$ は位相モノイドとして同型である．
+\end{lemma}
+\begin{proof}
+\eqref{coeff} の各軌道には
+\[
+                      |R_{p_j,k_j}(F_j)|=1\qquad(\forall j)
+\]
+を満たす代表がただ一つある．実際，$H_J$ の各成分の絶対値の
+対数は自由に指定でき，各式は一つの対数を一意に決める．
+この代表は連続に選ばれる．\eqref{composition} から規格化した
+代表の合成はすでに規格化されている．従ってこの部分空間と
+合成則はともに $J$ によらない．
+\end{proof}
+
+\section{格子の基底を符号まで決める}
+位相モノイドの同型 $\Psi:\Dom X\to\Dom X'$ を固定する．
+単元群の単位連結成分，その導来群と中心の同型を得る．
+実 Lie 群としても各 $\SL_{p_i}(\C)$ は単純 Lie 環をもち，
+次元で $p_i$ がわかるので，因子の置換 $\rho$ を得る．
+以下，これで並べ直して $p'_i=p_i$ とする．
+中心の格子での同型を $L$ と書く．
+各特殊線形群の対角部分群は，内部自己同型を合成すれば対応させられる．
+実際，連続な Lie 群同型は実解析的で，単純複素 Lie 環上の
+実 Lie 環同型は複素線形または反線形である．後者は複素化して
+共役な二つの単純イデアルが保存または交換されることから従う．
+よって複素共役も許して定理~\ref{aut} の証明を使える．
+
+\begin{proposition}\label{sign}
+上の番号付けで $L\ee_i=\pm\ee_i$ である．
+\end{proposition}
+\begin{proof}
+正整数 $k$ に対し
+\[
+   \cE_k=\{f\in\Dom X:ft=t^k f\text{ for all }t\in T_J\}
+             =\Dom_{k\Id} X
+\]
+とおく．これは $\Psi$ で対応する．$H_J$ は可縮で
+\eqref{coeff} は主束の商なので，補題~\ref{res} から
+$H_1(\cE_k,\Z)=\Z^r$ が各出力組の巻き数で与えられる．
+任意の $f\in\cE_k$ で，$T_J\to\cE_k,\ t\mapsto t f$ は
+一次ホモロジー上で
+\[
+             D_k=\diag(p_i k^{p_i-1})
+\]
+を与える．従って $\Psi$ の $H_1(\cE_k,\Z)$ 上の行列を $B_k$ とすると
+\begin{equation}\label{homology}
+                       B_kD_k=D_k L .
+\end{equation}
+
+第 $j$ 特殊線形群の対角部分群を $D^{(j)}$ として
+\[
+        \cE_k^{(j)}=\{f\in\cE_k:fd=d^k f\text{ for all }d\in D^{(j)}\}
+\]
+を考える．この部分集合も対応する．その条件は第 $j$ 組だけが
+$(c_1z_1^k,\ldots,c_{p_j}z_{p_j}^k),\ c_a\in\C^*$ となることである．
+実際，持ち上げた等式の両辺の差は $D^{(j)}\to H_J$ という
+正則群準同型である．これは複素乗法群からベクトル群への
+正則準同型が零であるため自明である．よって各出力で
+対角群の指標を比較すればよい．全次数は $k$ なので，行列式指標の
+冪の違いも生じない．
+
+従って $H_1(\cE_k^{(j)},\Z)$ の像は
+\[
+          \sum_{i\ne j}\Z\ee_i+\Z k^{p_j-1}\ee_j
+\]
+である．ここでも持ち上げた部分空間からの商のファイバーが可縮で，
+第 $j$ 組の終結式は $(\prod_a c_a)^{k^{p_j-1}}$ である．
+よって $i\ne j$ なら $(B_k)_{ji}$ は $k^{p_j-1}$ の倍数である．
+\eqref{homology} から
+\[
+              \frac{p_j}{p_i k^{p_i-1}}L_{ji}\in\Z
+                         \qquad(k=1,2,\ldots).
+\]
+$p_i\ge2$ なので $L_{ji}=0$．格子同型性から対角成分は $\pm1$ となる．
+\end{proof}
+
+\begin{proof}[定理~\ref{top} の証明]
+\eqref{conjugate} により $\Psi$ は行列 $A$ を $LAL^{-1}$ に送る．
+命題~\ref{sign} と非負性から，並べ直した後では $LAL^{-1}=A$
+である．逆向きには補題~\ref{forget} を用いる．
+\end{proof}
+
+\section{二次写像の合成による符号の決定}
+ここから $\Psi$ が単元群の単位連結成分で正則と仮定する．
+並べ直しと内部自己同型の後，各 $\SL_{p_i}(\C)$ 上では恒等または
+逆転置とし，$p_i=2$ なら恒等をとる．
+$P\in\cE_2$ を全座標の二乗とする．
+
+\begin{lemma}\label{square}
+$\Psi(P)$ の誘導する $B_p$ 上の写像は各因子の座標の二乗であり，
+$\Psi$ は各 $\SL_{p_i}(\C)$ 上で恒等である．
+\end{lemma}
+\begin{proof}
+$P\in\bigcap_j\cE_2^{(j)}$ なので，$\Psi(P)$ の各射影空間上での
+表示は $[c_1z_1^2:\cdots:c_a z_a^2]$ である．ここで $a=p_i$ とした．
+$P$ は各組の座標の任意の置換と可換である．置換行列を
+スカラー倍して特殊線形群に入れれば，その逆転置も同じ射影変換を
+与える．中心の像は底で自明なので，$\Psi(P)$ の誘導する射影写像も
+全ての置換と可換である．$a\ge3$ なら互換で動かない添字で
+比例定数が一になるので，全ての $c_j$ は等しい．
+$a=2$ では比が $1$ か $-1$ である．
+
+\proofstep{二通りの分解}
+次の行列を一つの組の最初の二変数に作用させ，他の座標では
+恒等とする．$s=1,\ii$ として
+\[
+ A_s=\begin{pmatrix}1&s\\1&-s\end{pmatrix},\qquad
+ B_s=\begin{pmatrix}1/2&1/2\\1/(4s)&-1/(4s)\end{pmatrix},\qquad
+ C=\begin{pmatrix}1&4\\0&1\end{pmatrix}.
+\]
+$B_s P A_s$ はこの二変数で $(x^2+s^2 y^2,xy)$ を与えるので，
+多項式写像として
+\begin{equation}\label{identity}
+                P B_1 P A_1=C P B_{\ii} P A_{\ii}
+\end{equation}
+である．ここで 式中の $B_s$ は第一，第二座標に作用する行列である．
+
+$a=2$ で比が $-1$ なら，$\Psi$ の後のこの因子の射影表示では，
+線形写像は変わらず，$P$ が $Q=(x^2,-y^2)$ に変わる．
+$B_s Q A_s=(2sxy,(x^2+s^2 y^2)/(2s))$ だから，
+\eqref{identity} の像の両辺は $[1:0]$ でそれぞれ
+$[0:1]$ と $[4:1]$ になり矛盾する．
+
+$a\ge3$ で逆転置の場合には $P$ の射影表示はすでに二乗であり，
+線形写像の表示は全て逆転置になる．実際，任意の可逆行列を
+スカラーと特殊線形行列の積に書けばよい．
+最初の二座標の直線に制限すると
+\[
+          B_s^{-{\mathsf t}} P A_s^{-{\mathsf t}}
+                   =((x^2+y^2/s^2)/2,\,2xy)
+\]
+であり，\eqref{identity} の両辺は $[1:0]$ で
+$[1:0]$ と $[1:-4]$ になり，再び矛盾する．
+\end{proof}
+
+\begin{proof}[定理~\ref{reconstruct} の証明]
+$(1)\Rightarrow(3)$ は共役により，$(1)\Leftrightarrow(2)$ は第2節による．
+$(3)$ のとき，命題~\ref{sign} の符号が正であることを示す．
+$p_i>2$ なら補題~\ref{square} により特殊線形群の中心が点ごとに
+固定されるから，$L\ee_i\equiv\ee_i\bmod p_i$ であり，従う．
+
+$p_i=2$ では第 $i$ 因子だけで
+\[
+       g=\begin{pmatrix}0&1\\-1&0\end{pmatrix},
+       \qquad h=\ii\begin{pmatrix}0&1\\1&0\end{pmatrix}
+                       \quad\in\SL_2(\C)
+\]
+を用いる．$t_i=[\ee_i/4]\in T_J$ とおくと $h P g=t_i P$ である．
+補題~\ref{square} より $\Psi(P)$ は標的の二乗写像と
+$T_{J'}$ の後からの作用の合成である．従って
+$h\Psi(P)g=[\ee_i/4]\Psi(P)$ である．これと元の等式の像を比較し，
+全射性から $L\ee_i\equiv\ee_i\bmod4$ を得る．
+こうして全ての符号が正になる．中心での正則性から
+$LJ=J'L$ であり，番号付けを戻すと $(2)$ を得る．
+\end{proof}
+
+\section{全ての自己写像を用いた場合}\label{all}
+$\End X$ を定数写像も含む全正則自己写像の位相モノイドとする．
+
+\begin{theorem}\label{constant}
+$\End X$ と $\End X'$ が位相モノイドとして同型である条件は，
+同じ大きさ $p_i=p'_{\rho(i)}$ の組を対応させて並べ直した後，
+符号対角行列 $D$ があり
+\begin{equation}\label{signed}
+             J'=DJ,\qquad DA=AD\quad(A\in\mathcal D(X,X)\cup\mathcal D(X',X'))
+\end{equation}
+となることである．全ての同型は，この置換と，負号の組の複素共役と，
+双正則自己同型の合成による共役から得られる．
+\end{theorem}
+\begin{proof}
+同型を $\Psi$ とする．定数写像の部分空間での制限は
+同相写像 $\phi:X\to X'$ であり，$f$ と定数写像との合成を考えると
+$\Psi(f)=\phi f\phi^{-1}$ である．導来群の因子を並べ直し，
+内部自己同型を合成して，$\Psi$ の各特殊線形群への制限を
+恒等，逆転置，またはこれらと複素共役の合成とする．二次では
+逆転置を使わない．
+
+中心の軌道を割った底の同相写像を考える．各組の
+第一標準ベクトルの組で表される点 $o$ を選ぶ．
+底で各特殊線形群におけるその安定部分群は第一座標直線の安定部分群である．
+$a=p_i\ge3$ で逆転置が入ると，これは超平面の安定部分群に写り，
+不変直線をもたないので矛盾する．従って各因子で恒等または複素共役で，
+底の $\phi(o)$ は同じ第一座標直線の組である．
+中心の平行移動の後，$\phi(o)=o'$ とする．
+
+第 $i$ 組で $\diag(c,c^{-1},1,\ldots,1)$ を $o$ に作用させれば，
+第一ベクトルの $c$ 倍を得る．よって各 $\SL_{p_i}$ 上で恒等か
+複素共役かに応じて $D_{ii}=1$ または $-1$ とすると，
+$\phi$ は $o$ の上のスカラーに組ごとの恒等または複素共役を
+施す写像である．従って
+\[
+             \exp(x+\ii y)\longmapsto\exp(x+\ii D y)
+\]
+が $H_J$ を $H_{J'}$ に移す．単位元で接空間を比較して $J'=DJ$ を得る．
+しかも特殊線形群の積は $X$ 上推移的なので，$\phi$ 自体が
+この組ごとの複素共役である．中心の格子に誘導する写像は $D$．
+命題~\ref{maps} により任意の $A\in\mathcal D(X,X)$ に対し
+$DAD$ は非負でなければならず，逆向きにも同じなので \eqref{signed} を得る．
+
+逆に $J'=DJ$ なら $J'^2=-\Id$ より $DJ=JD$．
+従って組ごとの複素共役は商への同相写像を与え，
+$A$ の第 $j$ 行に現れる正の項の添字は $j$ と符号が同じである．
+共役後の写像も多重斉次の正則多項式で表される．逆向きも同じ条件で成り立つため，これが求める同型である．
+\end{proof}
+
+特に $J$ が座標の分割で直和にならないときは，
+定数写像を含む位相モノイドからの復元に残る違いは
+全体の複素共役だけである．
+
+\section{同じ二種類の不変量をもつ無限列}
+\begin{proof}[定理~\ref{many} の証明]
+$T=T_J$ と格子の基底を選ぶ．$u=(1,\ldots,1)^{\mathsf t}$，
+$N=\operatorname{lcm}(p_1,\ldots,p_r)$ とし，整数列ベクトル $v$ を
+\[
+   v^{\mathsf t}u=0,\qquad v^{\mathsf t}Ju\ne0,\qquad
+   v_i\ne0,\qquad v_i\ne v_j\quad(i\ne j)
+\]
+となるようにとる．$Ju$ は $u$ の実数倍ではないので，
+第一条件の有理超平面上で有限個の真の実部分空間を避けて
+有理点を選び分母を払えばよい．
+\[
+       M_n=\Id+nNuv^{\mathsf t},\qquad
+       J_n=M_n^{-1}JM_n
+\]
+とおく．$M_n$ は逆行列 $M_{-n}$ をもつ整数行列で，
+$T_{J_n}$ を $T_J$ に同型に写す．$J_n$ の二次の係数は
+\[
+                     -N^2(v^{\mathsf t}Ju)\,u v^{\mathsf t}
+\]
+である．従って十分大きい全ての $n$ で各列の全成分は同じ狭義の
+符号をもち，対角成分は相異なり，対角成分の絶対値の最大値は
+$n$ とともに狭義増加する．最後の性質は各対角成分の絶対値自体が
+十分先で狭義増加することから従う．以下この範囲に限る．
+
+$X_n\dashrightarrow X_l$ が非定数なら，対応する
+$A\in\mathcal D(X_n,X_l)$ は非零である．使われない列 $i$ があると
+\[
+                  A J_n\ee_i=J_l A\ee_i=0
+\]
+だが，$A$ の非零な行と $J_n$ の第 $i$ 列の積は零にならない．
+よって全ての列が使われる．\eqref{feasible} の和から各列は一度ずつ
+使われ，各行で等号である．従って零行もなく，$A$ は
+置換行列と正の対角行列の積である．$A J_n A^{-1}=J_l$ から
+対角成分の多重集合が等しく，$n=l$ である．さらに対角成分の
+相異性より置換は恒等，$J_n$ の各成分が非零なので $A$ はスカラーとなる．
+
+以上から $\mathcal A(p,J_n)=\ZP\Id$ であり，定理~\ref{top} が使える．
+特に $\Pi$ は自明で，$M_l^{-1}M_n\equiv\Id\bmod N$ だから
+定理~\ref{aut} も適用できる．
+\end{proof}
+
+定理~\ref{constant} により，この列では定数写像まで含めれば
+位相モノイドは互いに同型でない．実際，各 $J_n$ の成分が非零なので
+符号は全て同じとなり，置換と全体の符号の変更は対角成分の
+絶対値の最大値を変えない．一方，定数写像を除いた全ての
+自己写像の位相モノイドはこの列では $\Dom X_n$ そのものである．
+
+
+\section{有限個の次数ではどこまでわかるか}\label{truncate}
+$\cE_k$ は第4節の空間である．その元の位相次数は $k^{\sum_i p_i}$
+である．実際，底の次数は $k^{\sum_i(p_i-1)}$，トーラス上の次数は
+$k^r$ である．$K\ge1$ に対し $\cE_1,\ldots,\cE_K$ と，
+$kl\le K$ のときの合成
+\[
+             \cE_k\times\cE_l\longrightarrow\cE_{kl}
+\]
+を考える．このデータを $\cE_{\le K}$ と書く．$\cE_1=G$ である．
+同型には各空間の同相性，合成の保存と $G$ 上の正則性を課す．
+\eqref{coeff} による複素多様体構造も使える．
+\[
+        d_{i,k}=p_i k^{p_i-1},\qquad
+        b_i(K)=p_i\operatorname{lcm}(1,\ldots,K)^{p_i-1}
+\]
+とおく．
+
+\begin{proposition}\label{finite}
+単純因子を対応させて並べ直す．$\cE_{\le K}$ の同型が
+中心に格子同型 $L$ を誘導すれば
+\begin{equation}\label{off}
+          LJ=J'L,\qquad b_i(K)\mid L_{ji}\quad (j\ne i).
+\end{equation}
+逆に $LJ=J'L$ かつ
+$L\ee_i\equiv\ee_i\bmod b_i(K)$ となる格子同型があれば，
+全ての $\cE_k$ 上で双正則な $\cE_{\le K}$ の同型が存在する．
+\end{proposition}
+\begin{proof}
+\proofstep{必要性}
+第4節の証明で，$\cE_k^{(j)}$ にさらに第 $j$ 組の全ての
+置換行列との可換性を課す．この条件を満たす部分のうち
+第 $j$ 組が $\pt_k$ の定数倍であるところをとる．
+その一次ホモロジーの像は $i\ne j$ の全ての $\ee_i$ を含む．
+同型の像では，第 $j$ 組は対角係数付きの $k$ 乗で，射影化すると
+全ての置換行列と可換である．実際，置換行列は中心を除いて
+対応する置換行列に写る．従って係数比は $p_j\ge3$ では一，
+$p_j=2$ では $\pm1$ であり，連結な部分上で一定である．
+主束のファイバーが連結なので，各閉路を閉路に持ち上げられる．
+その上で第 $j$ 組は
+一つの固定した組のスカラー倍だけを動く．この巻き数は
+$d_{j,k}$ の倍数である．\eqref{homology} は各 $k\le K$ に成立するので
+\[
+             d_{j,k}\mid (B_k)_{ji}
+                   =d_{j,k}L_{ji}/d_{i,k}
+          \quad\Longrightarrow\quad d_{i,k}\mid L_{ji}.
+\]
+これを全ての $k\le K$ に用いる．
+
+\proofstep{十分性}
+$F=(F_j)$ の各成分を
+\begin{equation}\label{change}
+        F_j\ \longmapsto\
+         F_j\prod_i R_{p_i,k}(F_i)^{(L_{ji}-\delta_{ji})/d_{i,k}}
+\end{equation}
+で変える．仮定から指数は整数である．規格化因子は零でなく，
+スカラー作用に関して行列 $L$ で同変である．従って
+$H_J$ を $H_{J'}$ に対応させて商に降りる．各点での射影化は変わらず，
+スカラーのトーラス上には同型を誘導するから双正則である．
+実際，局所的な係数の枠でトーラス束を自明化すれば，ファイバー上では
+$L$ と正則な平行移動の合成になる．\eqref{composition} で
+$l^{p_i-1}/d_{i,kl}=1/d_{i,k}$ および
+$k^{p_i}/d_{i,kl}=k/d_{i,l}$ であるから，
+\eqref{change} は指定した全ての合成を保つ．
+\end{proof}
+
+\begin{corollary}\label{bound}
+任意に $p,T,K$ を固定して，定理~\ref{many} に加えて
+$\cE_{\le K}$ が全て同型である無限列をとれる．同型は各空間上
+双正則にできる．この列では $\cE_{\le K}$ が位相次数
+$K^{\sum p_i}$ 以下の支配的自己写像の全体である．
+\end{corollary}
+\begin{proof}
+第7節の $N$ を全ての $b_i(K)$ の公倍数に置き換え，
+$L=M_l^{-1}M_n$ に命題~\ref{finite} を適用する．
+\end{proof}
+
+\begin{theorem}\label{sharp}
+$r=2$ で $T_J$ の原点を固定する自己同型が $\pm1$ だけとする．
+$n$ を整数，$M_n=\Id+n\ee_1\ee_2^{\mathsf t}$，
+$J_n=M_n^{-1}JM_n,\ X_n=X(p,J_n)$ とおく．
+十分大きな相異なる $n,l$ について，
+$X_n\dashrightarrow X_l$ は定数写像しかなく，$\Dom X_n$ は
+$\cE_k$ の和集合である．このとき
+\[
+       \cE_{\le K}(X_n)\simeq\cE_{\le K}(X_l)
+          \quad\Longleftrightarrow\quad
+        p_2\operatorname{lcm}(1,\ldots,K)^{p_2-1}\mid n-l .
+\]
+\end{theorem}
+\begin{proof}
+$J$ の左下の成分は非零である．ここでは第7節の列の符号の代わりに
+二行二列であることを使う．
+非定数写像の多重次数行列 $A$ は，複素直線間の非零複素線形写像を
+与えるので可逆である．従って第2節より置換と正対角行列の積である．
+$J_n$ の二つの対角成分は互いに逆符号で，その絶対値は十分先で
+狭義増加する．よって $n=l$，置換は恒等となり，$A$ はスカラーとなる．
+また $G$ の同型が誘導できる格子同型は
+$L=\pm M_l^{-1}M_n$ に限られる．第一列が $\pm\ee_1$ なので
+\eqref{cong} により，単純因子の交換はあり得ない．
+従って命題~\ref{finite} の必要条件が右辺の整除条件となり，
+十分条件には正号の $L$ を用いればよい．
+\end{proof}
+
+例えば $J=\left(\begin{smallmatrix}0&-\sqrt2\\1/\sqrt2&0\end{smallmatrix}\right)$
+では，$J$ と可換な整数行列の行列式は $a^2+2b^2$ であり，
+格子自己同型は $\pm\Id$ に限られる．$p_1=p_2=2$ の場合，
+$K=1$ で必要な差の倍数は二，$K=2$ で四，$K=3$ で十二となる．
+
+
+\section{固定した二例を区別する有限個の次数}
+\begin{theorem}\label{pairwise}
+$X,X'$ を固定し，任意の $K$ で $\cE_{\le K}$ が同型であるとする．
+各 $K$ の同型が互いに整合するとは仮定しない．このとき $X\simeq X'$ である．
+さらに，両行列 $J,J'$ の全成分の生成する加法群の一つの整数基底で，
+各成分の全座標の絶対値が $H\ge1$ 以下なら，
+\[
+                  K\ge4H
+\]
+となる一つの $K$ での同型で十分である．
+\end{theorem}
+
+証明では非対角成分についての命題~\ref{finite} に加え，対角成分での
+法四の条件が重要になる．$p_i$ が奇数でも同じ法を使うため，
+二次写像の中の特別な一径数族を調べる．
+
+\begin{lemma}\label{four}
+$K\ge4$ とする．命題~\ref{finite} の番号付けで
+$L_{ii}\equiv1\bmod4$ である．
+\end{lemma}
+\begin{proof}
+第5節の補題~\ref{square} の証明では $\cE_{\le4}$ しか使わない．
+従って，内部自己同型との合成の後，特殊線形群では恒等で，
+$P$ は中心の作用を除き保たれる．$p_i=2$ の場合は第5節末尾の
+$hPg$ の等式から直ちに従う．
+
+$a=p_i\ge3$ とする．$\cE_2$ を後からの $T_J$ の作用で割ると，
+$\Omega_{p_j,2}$ を個別のスカラー倍で割った射影開集合の積になる．
+この積で誘導される同相写像は $P$ の類を固定し，各組の
+$\PGL_{p_j}$ による前後からの作用と可換である．
+
+\proofstep{三つの変数}
+第 $i$ 組の最初の三変数を $x,y,z$ とし，
+\[
+     Q_t=(x^2+t yz,\ y^2+t zx,\ z^2+t xy),\qquad
+     t\in W=\C\setminus\{t:t^3=-1\}
+\]
+とおく．$Q_t$ に非自明な共通零点がある条件は $t^3=-1$ である．
+実際，そのとき三座標は非零で式を掛け合わせれば必要性を得る．
+逆に $x=y=1,\ z=-1/t$ が解となる．
+第 $i$ 組に $Q_t$ と残りの座標の二乗の任意の非零定数倍，
+他の組には $\pt_2$ を置いた部分空間を上の射影開集合の積の中で考える．
+この部分空間は同相写像で保存される．
+
+これを確かめるため，次の関係式を課し，$P$ の類を含む連結成分をとる．
+各式で $F$ は一組の射影化された写像とする．
+\begin{itemize}
+\item 他の組では対角行列 $d$ と置換行列 $\sigma$ について
+$Fd=d^2 F,\ F\sigma=\sigma F$ を課す．
+\item 第 $i$ 組では，最初の三つの対角要素が等しい全対角行列と
+$d=\diag(1,\omega,\omega^2,1,\ldots,1)$ について $Fd=d^2F$，
+最初の三座標の全ての置換について $F\sigma=\sigma F$ を課す．
+ここで $\omega=\exp(2\pi\ii/3)$ である．
+\end{itemize}
+この成分上では，各関係は代表となる多項式についてもそのまま成立する．
+実際，射影化による比例係数は，固定した行列ごとに係数空間上の
+線形変換の固有値だから有限個で，$P$ の類で一である．
+対角行列との関係から最初の三出力には三変数だけが現れ，
+第一出力には $x^2,yz$ だけが許される．残りは置換対称性と
+他の対角条件から上記の形になる．$x^2$ の係数は基点がないため
+非零で，それを一に直せる．得られた空間は連結なのでこれが所望の成分である．
+
+\proofstep{向き}
+残りの座標の係数を出力の対角変換で割ると $W$ を得る．
+従って同相写像は $W$ の同相写像を誘導し，零を固定する．
+$x$ を $\omega$ 倍してから第一出力を $\omega^{-2}$ 倍すると
+$t\mapsto\omega t$ になるので，誘導写像はこの回転と可換である．
+よって向きを保つ．実際，原点を正に一周する小円の像の
+最初の三分の一での偏角の増分は $2\pi/3$ に $2\pi$ の整数倍を
+加えたもので，残りも同じである．像の一周の巻き数は $\pm1$ で
+三を法として一なので $+1$ となる．また四つの端のうち無限遠だけが
+回転で固定されるから，有限の三つの端は置換される．ここでは
+有限個の点を除いた球面の同相写像は端を加えて球面の同相写像に
+延びることを用いた．これは各点の縮小する穿孔近傍の像の極限集合が
+連結かつ除いた有限集合に含まれることからもわかる．
+
+\proofstep{巻き数}
+$R_{3,2}(Q_t)=(1+t^3)^3$ である．実際，斉次パラメータを用いた
+全次数は十二であり，無限遠での消滅次数は三である．
+後者は $u=1/t$ で $(ux^2+yz,uy^2+zx,uz^2+xy)$ を考えれば，
+$u=0$ で三つの座標点が共通零点となり，各々で二式が横断的，
+残る式が $u$ に関して単純に消えることから従う．各点による
+局所分枝は異なり，既約終結式は各分枝で被約である．
+有限の三点の次数は回転により等しく，従ってそれぞれ三である．
+
+$a$ 変数に戻し，残りの座標の係数を $c_4,\ldots,c_a$ とすると，
+第 $i$ 組の終結式は
+\[
+                   (1+t^3)^{3\cdot 2^{a-3}}
+                       \prod_{j=4}^a c_j^{2^{a-1}}
+\]
+となる．実際，最初の三出力を任意の三変数の二次式に変えて
+零集合と多重次数を比較すればよい．$t$ が一つの有限の端を
+正に回り，他の係数を固定する閉路の巻き数ベクトルは
+$3\cdot2^{a-3}\ee_i$ である．同型の後，$t$ の閉路は別の
+有限の端または同じ端を正に回る類であり，残りの係数の変化と
+全体のスカラー倍の巻き数への寄与は $2^{a-1}$ の倍数である．
+ここで閉路を係数空間に持ち上げ，第一出力の $x^2$ の係数で割れば
+上記の表示が使える．\eqref{homology} により $(B_2)_{ii}=L_{ii}$
+だから
+\[
+       3\cdot 2^{a-3}L_{ii}\equiv3\cdot2^{a-3}\pmod{2^{a-1}} .
+\]
+これで主張を得る．
+\end{proof}
+
+\begin{proof}[定理~\ref{pairwise} の証明]
+単純因子の対応で並べ直し，$M=\operatorname{lcm}(1,\ldots,K)$ とする．
+\eqref{off} より $L$ は $M$ を法として対角行列で，各対角成分は単元である．
+$J_{ij},J'_{ij}$ の整数座標ベクトルを $v,w$ と書くと
+\[
+                  L_{ii}v\equiv L_{jj}w\pmod M
+\]
+である．よって $v,w$ の二行小行列式は全て $M$ の倍数であり，
+絶対値は $2H^2<K(K-1)\le M$ なので零である．一方が零なら他方も零となる．
+非零の場合，それぞれの座標の最大公約数は $H$ 以下であり $M$ を割る．
+単元倍の合同性からこの最大公約数は同じである．
+従って一つの原始ベクトル $v_0$ と正整数 $b\le H$ で
+$v=bv_0,\ w=\pm b v_0$ と書ける．$4b$ は $M$ を割るので
+$L_{ii}\equiv\pm L_{jj}\bmod4$ を得る．補題~\ref{four} により
+正号しか許されない．全ての成分で $v=w$ となり，$J=J'$ を得る．
+\end{proof}
+
+\footnotesize
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}
