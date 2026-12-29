@@ -4,9 +4,11 @@ Act on V in the basis e, u1, u2, v. Rows representing cycles transform
 by the inverse. The analytic reflection and gluing are proved in the paper.
 """
 
+from fractions import Fraction as F
 from itertools import product
+from math import factorial, isqrt
 
-from six_cusps import factors, square_action
+from six_cusps import directions, factors, roots, square_action
 from sympy import Matrix, eye
 
 TRACES = {2: -2, 3: -1, 4: 0, 6: 1}
@@ -82,8 +84,90 @@ def verify(n):
     print(f"n={n}, w={w}, d={h}, J={j}, meridians={len(pairs)}, exterior={smith}")
 
 
+def check_integrals():
+    # Lower bounds for exp(2*pi) and exp(2*pi +/- 2), using pi > 3.14.
+    for j, lower in [(-2, 72), (0, 530), (2, 3900)]:
+        z = F(628, 100) + j
+        assert sum(z**i / factorial(i) for i in range(25)) > lower
+    assert 9 * 2 * F(530, 529**2) < F(1, 25)
+    assert 9 * (F(72, 71**2) + F(3900, 3899**2)) < F(4, 25)
+    assert 2 * F(21, 100) * F(424, 100) < F(18, 10)
+    assert F(18, 10) * F(11, 7) < 3
+    assert 2 * (F(59, 100) * F(375, 100) - F(141, 100) * F(44, 100)) > 3
+
+
+def check_sides():
+    products = {}
+    for n, t in TRACES.items():
+        widths = []
+        for c in range(1, 4 - t):
+            if (3 - t) % c:
+                continue
+            if n == 2 and isqrt(c) ** 2 != c:
+                continue
+            for x in range(c):
+                if (x * x - t * x + 1) % c == 0:
+                    widths.append((x, c, (3 - t) // c))
+        assert widths == [(0, 1, 3 - t)]
+        products[n] = (3 - t) * (2 - t)
+    for root in roots():
+        [(w, _, _)] = list(directions(*root))
+        products[w] = w[0] * w[1] * w[2]
+    matches = [
+        (i, j)
+        for i, x in products.items()
+        if isinstance(i, int)
+        for j, y in products.items()
+        if i != j and isqrt(x * y) ** 2 == x * y
+    ]
+    assert matches == [(6, (2, 1, 9))]
+    print("Different sides with equal square class", matches)
+
+
+def check_asymmetric():
+    J = Matrix([[0, 1], [-1, 0]])
+    U = Matrix([[1, 1], [1, 2]])
+    assert U.det() == 1
+    mats = lifted(6, 2, 1)
+    g = mats[0] * mats[1]
+    G = Matrix.diag(1, U, 1)
+    form = 2 * (v * e.T - e * v.T) + (u1 * u2.T - u2 * u1.T)
+    for sign in [1, -1]:
+        triple = []
+        for direction, w, m in [((1, 0), 2, 1), ((-1, 2), 1, -1), ((0, -1), 9, 2)]:
+            u = Matrix(direction)
+            A = eye(2) + w * u * u.T * J
+            D = Matrix.diag(1, A, 1)
+            D[1:3, 0] = sign * 6 * m * u
+            D[3, 1:3] = sign * 3 * m * u.T * J
+            assert (18 * m * m) % w == 0
+            D[3, 0] = 18 * m * m // w
+            assert D.T * form * D == form
+            assert factors(D - eye(4)) == (1,)
+            triple.append(D)
+        assert triple[0] * triple[1] * triple[2] * G == G * g
+        all_mats = [*mats, *(G.inv() * D * G for D in triple)]
+        assert factors(Matrix.hstack(*(D - eye(4) for D in all_mats))) == (1,) * 3
+        assert factors(Matrix.hstack(*(D.T - eye(4) for D in all_mats))) == (1,) * 3
+        ext = Matrix.vstack(*(square_action(D) - eye(6) for D in all_mats))
+        assert factors(ext) == (1,) * 5
+        print("Asymmetric gluing: sign", sign, "exterior", factors(ext))
+
+
+def check_exclusion():
+    mats = [*lifted(3, 2, 6), *lifted(3, -2, -6)]
+    test = Matrix.vstack(*(square_action(A) - eye(6) for A in mats))
+    f = factors(test)
+    assert sum(x % 2 for x in f) == 4 and len(f) == 5
+    print("Excluded lift", f)
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run without -O")
+    check_integrals()
+    check_sides()
+    check_asymmetric()
+    check_exclusion()
     for n in [3, 4, 6]:
         verify(n)
