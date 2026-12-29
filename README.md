@@ -1,14 +1,26 @@
 # $S^3\times S^3$ 上の正則体積形式と変形
 
-2026-12-30 / v1.41　[研究方針](research/PLAN.md)・[研究ノート](research/NOTES.md)・[作業指示](AGENTS.md)・[文献](papers/references.bib)
+2026-12-30 / v1.42　[研究方針](research/PLAN.md)・[研究ノート](research/NOTES.md)・[作業指示](AGENTS.md)・[文献](papers/references.bib)
 
-正則な標準束が自明な $M_1$ の双正則同型類と変形同値類を分類する。$M_1=S^3\times S^3$、$M_N=\#_N(S^3\times S^3)$ とする。問題 C は $M_1$ 上で標準束自明かつ $\partial\bar\partial$ 補題を満たす複素構造の存在問題である。 代数次元が正の既知の例は問題 C の解にはならない。構成稿の公表、正の代数次元の完全分類、代数次元零での存在問題を独立の課題として進める。
+正則な標準束が自明な $M_1$ の双正則同型類と変形同値類を分類する。$M_1=S^3\times S^3$、$M_N=\#_N(S^3\times S^3)$ とする。問題 C は $M_1$ 上で標準束自明かつ $\partial\bar\partial$ 補題を満たす複素構造の存在問題である。 代数次元が正なら問題 C の解にはならない。構成稿の公表、正の代数次元の分類と実現、代数次元零での存在問題を独立の課題として進める。
 
 | 課題別の開始指示とノート | 最初の目標 | 主な編集先 |
 | --- | --- | --- |
 | [2　構成と剛性](research/tasks/construction.md) | 成分数を増やした場合の変形と加法型の直線束 | [構成稿](papers/s3xs3.tex) §§1–9・[巡回被覆稿](papers/additive-fibres.tex) |
-| [3　正の代数次元](research/tasks/positive-dimension.md) | 不変サイクルがなく全台既約の場合の実現と分類 | [既約台](papers/sections/irreducible-fibres.tex)・[横断曲線の商](papers/sections/multiple-critical.tex)・[臨界スキーム](papers/sections/critical-algebra.tex)・[剛性](papers/sections/reduced-rigidity.tex) |
+| [3　正の代数次元](research/tasks/positive-dimension.md) | 全台既約での階数二の退化と大域場の実現 | [既約周期稿](papers/irreducible-periods.tex)・[既約台](papers/sections/irreducible-fibres.tex)・[横断曲線の商](papers/sections/multiple-critical.tex)・[臨界スキーム](papers/sections/critical-algebra.tex)・[剛性](papers/sections/reduced-rigidity.tex) |
 | [4　代数次元零](research/tasks/zero-dimension.md) | balanced 計量の変分と一次変形の非消滅 | [体積枠束・曲率・一次変形](papers/sections/zero-dimension-fields.tex) |
+
+## 正の代数次元の分類
+
+[既約周期稿 定理1.1–1.3・系1.4](papers/irreducible-periods.tex)。$K_X\simeq\mathcal O_X$、$a(X)>0$ の $M_1$ の変形同値類は可算無限個。任意の固有滑らかな正則族の有限鎖での同値を使う。各類は一点か、平面領域と複素直線の積の有限商。双有理型写像は全て同型となる。$c$ は一般トーラスの整数一次ホモロジーの大域不変階数、$u$ は大域正則場の次元である。
+
+| 代数的簡約 | 変形同値類を指定するデータ | 一つの類の中の双正則同型類 |
+| --- | --- | --- |
+| 可約な値がある | [巡回被覆稿 §17](papers/additive-fibres.tex) の八場合 | 一点 |
+| $c=1$ | [六点稿](papers/six-cusps.tex)・[円錐面稿](papers/cone-periods.tex) の双曲曲面と整数格子 | 円環と複素直線の積の有限商 |
+| 全台既約、$c=0$ | [既約周期稿 §§2–5](papers/irreducible-periods.tex) の階数三の整数表現、四点から七点の配置と多重値での延長 | $u=0$ なら一点、$u=1$ なら有界凸領域と複素直線の積の位数二以下の群による商 |
+
+最後の行では階数四への持ち上げは一意で、整数表現を固定した配置と延長の解は孤立する。$u=1$ ならモノドロミーと恒等との差が階数二の点は高々二つ。証明は研究草稿で、全体の独立再検証・査読は未了。必要十分条件を与える分類であり、全ての整数表現に対する周期条件の可解性を決定したわけではない。全台既約、$c=0$ での階数二の各型と $u=1$ の大域実現を次に調べる。
 
 ## 論文
 
@@ -32,7 +44,7 @@
 
 **被約正規交叉の可約な値と他の多重**　[節点・多重稿 定理1.1–1.2・5.2・9.1、命題4.1・7.1・8.1](papers/mixed-fibres.tex)。$M_1$、$K_X$ 自明、$a>0$ で、可約な値が被約正規交叉なら、他の値の重複度を問わずそこでの一次の局所系は整数分裂する。非被約な値がある場合、節点型二重のみ、滑らかな台の三重のみ、両方に分かれ、許容される値つきの核の K3 は順に108、117、8組。固定商は重複を除き128同型類。三場合で同じ有効半群をもつ双有理型の最大個数は順に14、24、8。各固定商と第二列の合同類で上限が達せられ、高さ $10^{16}$ 以下の例外方向は順に8、19、0通り。半安定型と合わせて459同型類、重複度 $(2,2)$ の正規交叉も加えて479同型類。いずれも乗法環の判別式は133種、虚二次体は35種。後者の範囲で同じ有効半群に最大63例。研究草稿であり、整数外積は2,606通り検算した。
 
-**可約な値をもつ場合の分類**　[巡回被覆稿 定理1.4・16.1、系17.1](papers/additive-fibres.tex)。$K_X\simeq\mathcal O_X$、$a(X)>0$ の $M_1$ で代数的簡約に可約ファイバーがあれば、第17節の八場合で双正則同型類と双有理型が決まる。全例が局所剛。連結核をもつ固定楕円曲線商は503同型類、乗法環の判別式は133種、虚二次体は35種。各固定商で無限個の双有理型がある。Picard 群の複素線形同型まで有効半群を固定すると最大293個で、$\mathbf Z_{\ge0}(-i)+\mathbf Z_{\ge0}(1+3i)$ で達する。全自己同型群の位数は一か二で、底を動かす対合は半安定な三つの標識に限る。証明は研究草稿。可約な値がない場合や変形同値の全分類は残る。
+**可約な値をもつ場合の分類**　[巡回被覆稿 定理1.4・16.1、系17.1](papers/additive-fibres.tex)。$K_X\simeq\mathcal O_X$、$a(X)>0$ の $M_1$ で代数的簡約に可約ファイバーがあれば、第17節の八場合で双正則同型類と双有理型が決まる。全例が局所剛。連結核をもつ固定楕円曲線商は503同型類、乗法環の判別式は133種、虚二次体は35種。各固定商で無限個の双有理型がある。Picard 群の複素線形同型まで有効半群を固定すると最大293個で、$\mathbf Z_{\ge0}(-i)+\mathbf Z_{\ge0}(1+3i)$ で達する。全自己同型群の位数は一か二で、底を動かす対合は半安定な三つの標識に限る。変形同値の分類への適用は既約周期稿の系1.4。
 
 **可約な加法型と巡回被覆**　[巡回被覆稿 定理1.1–1.3・4.1・7.1・12.1、命題3.1](papers/additive-fibres.tex)。$M_1$、$K_X$ 自明、$a>0$ で、加法型の可約な端を局所無限巡回被覆上の楕円曲面と整数指数で調べる。核の $II^*$ 型で $j$ が非定数なら、楕円 K3 は22同型類、固定商は17同型類。拡大 $E_8$ 図の16組に加え、二枚被覆で $(6,4),(6,2)$、三枚被覆で $(6,3)$ が実現する。同じ有効半群の双有理型はこの型で最大152個、正規交叉の上記範囲を合わせると最大215個。さらに $IV^*,III^*$ 型の束の根、成分の巡回置換を決定。固定商は51、52同型類。$I_N^*$ 型で重複度が互いに素の場合は固定商136同型類。第二ホモロジーの消滅には被覆の二次と境界での中心拡大を用いる。島田–張の表と19、28、30、111組を照合し、境界の交代形式309通り、法四の基底条件を満たす28856通りを検算した。
 
@@ -128,7 +140,7 @@
 
 **局所作用と剛性**　[分類稿 9.27–9.28](papers/sections/invariant-periods.tex) の局所トーラス作用から、[定理 9.29](papers/sections/irreducible-fibres.tex) は $M_1$ で一次ホモロジーの大域不変次元 $c=0$ なら、既約台の多重ファイバーを滑らかな二重・三重と節点型二重に限り、その格子を制限する。節点型二重の特異曲線は一本で枝は交換される。[補題 9.30](papers/sections/critical-algebra.tex) で $df$ の因子部分 $R$ を除くと、非被約な値 $\ell$ 個に対し残る臨界スキーム $Z$ 上で $h^0(Z,f^*T_C(-R)|_Z)=7-2\ell$（$c=0$）。[横断面の商](papers/sections/multiple-critical.tex) の計算は二成分の重複度が異なる場合も含む。
 
-[定理 9.31](papers/sections/reduced-rigidity.tex) により $K_X$ が自明で $a(X)>0$ の $M_1$ では、ファイバーの被約性を仮定せず局所剛性と大域場の消滅が同値となり、剛なら倉西局所環は双対数環になる。非剛なら体積形式と射を保つ二次元の滑らかな部分芽がある。[自己同型群](papers/sections/vertical-automorphisms.tex) の有限性も局所剛性と同値である。剛なら底を固定する群の位数は高々二。滑らかな台の二重ファイバーがあれば必ず位数二で、これがなくて位数二なら重複度二の二成分が横断的に交わる特別な可約ファイバーが必要である。可約な値がある場合のこの二候補を[二重・三重稿](papers/double-fibres.tex)と[可約二重稿](papers/star-doubles.tex)で実現し、同型類まで決めた。全ての台が既約な場合の大域実現と変形同値類の全分類は未解決。七特異値で非剛なら [命題 10.20](papers/sections/seven-periods.tex) によって接次元が跳び得る周期変数は高々一つ。この型の実現は未解決。
+[定理 9.31](papers/sections/reduced-rigidity.tex) により $K_X$ が自明で $a(X)>0$ の $M_1$ では、ファイバーの被約性を仮定せず局所剛性と大域場の消滅が同値となり、剛なら倉西局所環は双対数環になる。非剛なら体積形式と射を保つ二次元の滑らかな部分芽がある。[自己同型群](papers/sections/vertical-automorphisms.tex) の有限性も局所剛性と同値である。剛なら底を固定する群の位数は高々二。滑らかな台の二重ファイバーがあれば必ず位数二で、これがなくて位数二なら重複度二の二成分が横断的に交わる特別な可約ファイバーが必要である。可約な値がある場合のこの二候補を[二重・三重稿](papers/double-fibres.tex)と[可約二重稿](papers/star-doubles.tex)で実現し、同型類まで決めた。全台既約の場合は既約周期稿の系1.4で変形同値類を記述した。七特異値で非剛なら [命題 10.20](papers/sections/seven-periods.tex) によって接次元が跳び得る周期変数は高々一つ。この型の実現は未解決。
 
 **代数次元零**　[命題 9.32](papers/sections/zero-dimension-fields.tex) で、標準束自明な $M_1$ に独立な大域場が二つあればその Lie 環はアフィン変換の Lie 環で $h^{0,1}\ge1$ と示した。Picard 群零なら $h^0(T_X)=h^{1,0}\le1$。存在と全分類は未解決。
 
@@ -182,6 +194,7 @@ latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/fixed-elliptics.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/cusp-widths.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/real-loci.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/affine-fillings.tex"
+latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/irreducible-periods.tex"
 ```
 
 PDF と SyncTeX は `build/` に出力する。VS Code はこのフォルダを単独で開き、LaTeX Workshop の既定レシピを使う。複数の課題を同時に動かすときは課題ごとに作業コピーを分ける。原稿の参照と引用が解決し、ログに欠字や組版エラーがないことを確認する。

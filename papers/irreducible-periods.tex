@@ -1,0 +1,1144 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{\par\addvspace{0.5\baselineskip}%
+  \noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\DeclareMathOperator{\Pic}{Pic}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\el}{\mathcal L}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\TT}{\operatorname{Tor}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\hH}{\mathfrak H}
+\newcommand{\Bext}{\mathcal B}
+\newcommand{\Eff}{\mathcal E}
+\newcommand{\N}{\mathbb Z_{\ge0}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ee}{\mathbf e}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\fr}{\mathfrak m}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\AutC}{\operatorname{Aut}_C}
+\newcommand{\AutZ}{\operatorname{Aut}_{\Z}}
+\newcommand{\AutH}{\operatorname{Aut}_{\#}}
+\newcommand{\db}{\bar\partial}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Def}{\operatorname{Def}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\sg}{\varepsilon}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\vphi}{\varphi}
+\newcommand{\disk}{\mathcal D}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\Sing}{\operatorname{Sing}}
+\newcommand{\Kc}{K_C}
+\newcommand{\vol}{\varpi}
+\newcommand{\Del}[1]{\cE_{#1}}
+\newcommand{\Mw}{\mathcal W}
+\newcommand{\Eo}{\mathcal E^0}
+\newcommand{\Gr}{\mathrm{Gr}}
+\title{既約なトーラス退化と球面の積の複素構造\\
+階数三の表現と孤立した周期条件}
+\author{}
+\date{2026年12月30日\quad v1.0\quad 研究草稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+標準束自明，代数次元正の $S^3\times S^3$ について，
+代数的簡約の全てのファイバーの台が既約で，一般トーラスの
+一次ホモロジーに大域不変元がない場合を扱う．
+四点から七点の配置，階数三の整数表現と多重値における
+延長のデータに対し，複素構造の存在を判定する必要十分条件を与える．
+弱い増大条件をもつ平坦束の切断と実行列式を使う．
+一組のデータは一つの変形同値類を与え，その中の同型類は
+一点，または有界凸領域と複素直線の積の位数二以下の群による商である．
+データの連続変数に関する解は孤立する．
+これを可約な場合と不変サイクルをもつ場合の分類と合わせ，
+正の代数次元の全体について変形同値と双有理同値を記述する．
+\end{abstract}
+
+\section{問題と結果}
+本稿の共通の仮定は，連結コンパクト複素三次元多様体 $X$ について
+\begin{equation}\label{mainhyp}
+       X\simeq_{\mathrm{diff}} S^3\times S^3,\qquad
+              K_X\simeq\OO_X,\qquad a(X)>0
+\end{equation}
+である．代数的簡約は $C=\PP^1$ への正則全射 $f:X\to C$ で，
+正則値の集合 $j:U\hookrightarrow C$ の上では二次元トーラスの族である
+\cite[定理9.1，9.22]{eqClassification}．
+$B$ を $U$ 上の整数一次ホモロジーの局所系，$V=B^\vee$ とし，
+\[
+                c=\rank B^{\pi_1(U)},\qquad u=h^0(X,T_X)
+\]
+とおく．本稿では主に
+\begin{equation}\label{hyp}
+             \text{全てのファイバーの台が既約},\qquad c=0
+\end{equation}
+とする．この場合には $V$ の大域不変部分は階数一である．
+
+\begin{theorem}\label{main}
+\eqref{mainhyp}，\eqref{hyp} の変形同値類は，次のデータで
+第\ref{test}節の試験を通るものの同型類に一対一に対応する．
+変形同値は連結複素空間上の固有滑らかな正則族の有限鎖で生成し，
+途中に条件を課さない．
+\begin{enumerate}
+\item 四つから七つの相異なる点 $S\subset C$ をとる．
+各点に整数 $r_i=1,2$ をつけ，$\sum r_i=7$ とする．
+$r_i=1$ は既約被約節点型，$r_i=2$ は第\ref{lattice}節の六型である．
+\item $C\setminus S$ 上に階数三の整数局所系 $K$ をとる．
+第\ref{lattice}節の生成条件と外積条件を課し，
+局所周回が恒等の点があれば原始直線を付ける．
+この段階で階数四の $B$ への持ち上げが一意に定まる．
+\item 多重度が一より大きい各点で，一つずつ
+第\ref{extension}節の延長を指定する．
+\end{enumerate}
+同型には底の射影同型と整数局所系の同型を使い，型，直線，延長も保つ．
+局所系と型を位相的に固定すると，配置と延長の解は射影同型を除き孤立する．
+\end{theorem}
+
+\begin{theorem}\label{moduli}
+一組のデータで $u$ は一定で零または一である．
+$u=0$ なら一つの双正則同型類であり，$u=1$ なら，ある
+有界凸開集合 $D\subset\C$ によって同型類は
+\[
+                              (D\times\C)/G
+\]
+で記述される．$G$ はデータの自己同型の底への像で，位数は高々二である．
+第二座標の零点がちょうど接触形式の存在する点となる．
+底を固定する自己同型群は
+\[
+       \C^u\times F_{\mathrm{fin}},\qquad
+       F_{\mathrm{fin}}=\begin{cases}\Z/2&\text{滑らかな台の二重がある場合},\\
+                        0&\text{その他}
+          \end{cases}
+\]
+であり，底への像は各パラメータの $G$ での固定群である．
+$r_i=2$ の点があれば $G$ のパラメータへの作用は自明である．
+\end{theorem}
+
+\begin{theorem}\label{two}
+$u=1$ なら階数二の点は高々二つである．
+より正確には，$K$ の双対 $L$ における相対接触形式の周期を $p$ とする．
+$p$ の射影が実となる点は端を含めてちょうど二つで，
+その中に階数二の点が全て含まれる．
+$h$ を $K$ の局所周回が恒等の点の数とし，$e$ を
+被約非正規交叉と滑らかな二重の点の総数とすると $h+e\le1$ である．
+\end{theorem}
+
+
+\begin{corollary}\label{total}
+\eqref{mainhyp} の変形同値類は可算無限個である．一つの類は
+次の三つのうち一つだけに属する．
+\begin{enumerate}
+\item 可約なファイバーをもつ場合は \cite[定理1.4，第17節]{srAdditive}
+の分類の各点が一つの変形同値類となる．
+\item $c=1$ なら \cite[定理1.1--1.4]{abSix} と
+\cite[定理1.1--1.3]{dtCone} の二つの双曲曲面による分類を使う．
+\item 残りは定理~\ref{main}，\ref{moduli} による．
+\end{enumerate}
+全ての場合で双有理型写像は同型である．
+$u=0$ なら変形同値類は一点で，非被約構造を含む倉西環は
+$\C\{t\}/(t^2)$ である．$u=1$ なら各類に非可算個の双有理型がある．
+\end{corollary}
+
+\paragraph{分類の意味と先行結果}
+整数表現を列挙し尽くしたという意味ではない．
+本稿の試験では，三次元多様体を構成する前に，球面上でベクトル束の
+分裂と積分を調べ，実関数の符号を調べる．
+一般の整数表現で解が存在するかを有限時間で決定する手続きは得ていない．
+特に大域場をもつ $c=0$ の例の存在を仮定しない．
+
+\cite[定理9.24，9.26，9.28--9.31]{eqClassification} は
+$u$ による局所剛性の判定と退化の必要条件を与える．
+\cite[定理1.1--1.5，系1.6]{rtThree} は全ての $r_i$ が一の場合を
+階数三の周期に帰着し，七点の配置の障害も計算した．
+この場合には既に剛な無限系列がある
+\cite[定理1.1]{efSeven}．本稿は第二種積分による局所分類
+\cite[定理1.1，命題5.3，6.1]{irAffine} を使って残る場合を扱う．
+多重な端では標準延長を一箇所ずつ変更する必要がある．
+その変更が動くので，七点の場合の配置に対する一次・二次の障害の
+計算をそのまま使うことはできない．ここでは大域場のあるときは
+有界な相対周期の一意性を用い，剛なときは局所模型の同時構成を用いる．
+以下，七点の場合も含めて記述する．
+
+\section{整数データ}\label{lattice}
+$\pi=\pi_1(U)$ と書く．格子は自由アーベル群とする．
+$K$ に値をとるベクトルを列で表し，周回 $A$ は被覆変換の規約で使う．
+すなわち周期の行は右から $A^{-1}$ を掛けたものに移る．
+正の小周回を積が一となるように選び，対応する
+$A_i\in\SL(K)$ をとる．
+
+\subsection{動く格子}
+各点で $(A_i-1)K$ を含む階数 $r_i$ の格子 $D_i\subset K$ を
+次のように定める．添字を適宜省く．
+\begin{itemize}
+\item $r=1$ なら $A=1+k l$，$k\in K$ は原始的，
+$l\in L=K^\vee$，$l(k)=0$ とする．
+$D_i=\Z k$ とし，$l=0$ ならこれが付加直線である．
+\item $r=2$ なら $\rank(A-1)=2$ とし，
+$N=K\cap(A-1)K_\Q$ とする．$A|_N$ は表の $n$ を半単純部分の
+位数とし，最後の行以外では $A^n=1$ である．
+最後の行では $N$ のある基底 $u_0,u_1$ で
+$Au_0=-u_0,\ Au_1=-u_1+u_0$ とする．
+\end{itemize}
+\begin{center}
+\begin{tabular}{ccccccc}
+\toprule
+横断型&重複度 $m$&$n$&$D_i$&$[N:(A-1)K]$&$b$&$j_i$\\
+\midrule
+$A_2$ &1&6&$N$&1&$1/6$&1\\
+$A_3$ &1&4&$N$&1, 2&$1/4$&2\\
+$D_4$ &1&3&$N$&1, 3&$1/3$&3\\
+滑らか &2&2&$(A-1)K$&2&$1/2$&2\\
+滑らか &3&3&$N$&1&$2/3$&3\\
+$A_1$ &2&2&$N$&1&$1/2$&4\\
+\bottomrule
+\end{tabular}
+\end{center}
+$b$ は第\ref{extension}節の極の指数である．
+$j_i$ は後の $\Pi/I$ の位数である．$r=1$ では $m=1$ とする．
+多重度 $m_i$ は対ごとに互いに素とする．
+各点の幅を
+\[
+            w_i=|D_i/(A_i-1)K|
+\]
+とし，商が無限なら $w_i=0$ とする．商は全て巡回群である．
+
+
+\subsection{生成条件と拡大}
+\[
+  E=\bigoplus_i D_i,\quad
+     d:K\longrightarrow E,\quad d a=((A_i-1)a)_i,\qquad
+     T:E\longrightarrow K,\quad T(z)=\sum_i A_1\cdots A_{i-1} z_i .
+\]
+$E$ の階数は七である．整数条件の前半を次で与える．
+\begin{equation}\label{gen}
+ \begin{gathered}
+ T\text{ は全射},\qquad d\text{ は原始埋め込み},\qquad
+                  \ker T\longrightarrow D_i\text{ は各 }i\text{ で全射},\\
+ K_\pi=K/\textstyle\sum_i(A_i-1)K=0\quad
+ \text{または，滑らかな二重があり }K_\pi\simeq\Z/2 .
+ \end{gathered}
+\end{equation}
+ここで $\ker T\to D_i$ は射影である．滑らかな二重がなければ，
+$K_\pi=0$ と $d$ の原始性だけで他も従う．実際，$T$ は
+$\bigoplus_i(A_i-1)K$ から既に全射である．さらに
+$Td=0$ より各 $(A_i-1)K$ の像は他の像の和に入り，
+一つを除いても全射性は変わらない．
+\begin{proposition}\label{lift}
+\eqref{gen} の下で $K_\C$ は既約である．
+$K_\pi=0$ なら幅は対ごとに互いに素である．
+$K_\pi\simeq\Z/2$ なら奇素数を共有する二つの幅はなく，
+偶数の幅はちょうど二つである．
+$\ker T/\im d\simeq\Z$ の生成元の代表 $z$ を選び，
+\begin{equation}\label{matrix}
+ B=K+\Z e_0,\qquad v|_K=0,\quad v(e_0)=1,\qquad
+ M_i=\begin{pmatrix} A_i&z_i\\0&1\end{pmatrix}
+\end{equation}
+とおく．これは，積が一で，次の二条件を満たす拡大を，
+$K$ の同時符号変更と $e_0$ の変更を除き一意に与える．
+\begin{equation}\label{Vcondition}
+   (M_i-1)B=D_i,\qquad
+          \bigoplus_i\Tor V_{M_i}\xrightarrow{\sim}V_\pi .
+\end{equation}
+右辺は滑らかな二重がある場合の $\Z/2$ を除き零である．
+$B_\pi=\Z$ で，$v$ を保つ底上の自己同型は恒等である．
+\end{proposition}
+\begin{proof}
+不変な複素直線が実なら，局所固有値は $\pm1$ で，
+負号は多重度二の一点でしか起こり得ない．積から正号のみとなるが
+$d$ は単射である．非実の直線ならその共役との和は実平面の複素化であり，
+各局所固有値の絶対値は一なので，行列式一から商は自明となって $K_\pi$ の有限性に反する．
+双対の表現にも同じ議論が使えるので既約である．
+
+$Td=0$ であり，中央のコホモロジーは階数一で捩れがない．
+法 $p$ で $\bigoplus_i(A_i-1)K$ の $E/pE$ での像を $W_p$ とする．
+これは $d$ の三次元の像を含み，$T$ による像は
+$3-\dim(K_\pi/p)$ 次元である．実際，
+$A_1\cdots A_{i-1}z_i$ と $z_i$ の差は先行する像の和に入る．
+従って
+\[
+            \#\{i:p\mid w_i\}=7-\dim W_p\le1+\dim(K_\pi/p).
+\]
+$K_\pi/p\ne0$ なら，$T$ は $E$ から全射なので左辺は正であり，一のときも $T(\ker T)=0$ と
+$\ker T\to D_i$ の全射性から矛盾する．実際，$T$ の誘導する
+$E/(pE+\bigoplus_i(A_i-1)K)\to K_\pi/p$ は全射なのに，
+唯一の非零成分を $\ker T$ が尽くしてしまう．
+これで幅の主張を得る．
+
+$\im d+\Z z=\ker T$ は各 $D_i$ に全射するから
+$(M_i-1)B=D_i$ を得る．
+$M_i$ の積が一である条件は $Tz=0$ であり，
+$T$ の全射性から $\sum_i D_i=K$，すなわち $B_\pi=\Z$ となる．
+実際，各 $A_i-1$ の像が $D_i$ に含まれるので，
+$\sum_i A_1\cdots A_{i-1}D_i=\sum_iD_i$ である．
+一般に $Tz=0,\ (M_i-1)B=D_i$ とし，
+$d_B=(M_i-1)_i:B\to E$ と書く．
+$H_i=\im(V\to D_i^\vee)$ とおく．$B\to D_i$ が全射だから
+\[
+          \Tor V_{M_i}=D_i^\vee/H_i,\qquad
+            V_\pi=V/d_B^\vee(\textstyle\bigoplus H_i).
+\]
+ここで双対周回の差の像には $(M_i-1)^{\mathsf t}$ の像を使える．
+\eqref{Vcondition} が成り立てば $d_B^\vee$ は全射だから
+$d_B$ は原始埋め込みであり，$z$ の類が生成元となる．
+逆に生成元をとれば $d_B$ は $B$ を $\ker T$ に同型に写す．
+このとき $\ker d_B^\vee=\im T^\vee\subset\bigoplus H_i$ だから
+\eqref{Vcondition} が成り立つ．
+$K$ の自己同型は既約性から $\pm1$ だけで，
+拡大類の保存から正号となる．$K^\pi=0$ と合わせて最後の主張を得る．
+\end{proof}
+
+$r=2$ で $I=B^M$，$\Pi$ を $N_\Q$ に沿う射影による $B$ の像とする．
+$[N:(M-1)B]=|\det(1-M|_N)|/[\Pi:I]$ なので $[\Pi:I]=j_i$ である．
+多重な場合は $(A-1)K=D_i$ だから $v(I)=\Z$ で，
+\cite[系1.2]{irAffine} の
+\begin{equation}\label{lambda}
+  \lambda_i\in I_i,\qquad (L_0/m_i)v(\lambda_i)\equiv-1\pmod {m_i},
+                 \qquad L_0=\prod_i m_i
+\end{equation}
+により $\lambda_i\bmod m_i\Pi_i$ が決まる．
+最後の整数条件は
+\begin{equation}\label{wedge}
+       (\textstyle\bigwedge^2 B)_\pi/K_0=0,\qquad
+       K_0=\sum_{\text{滑らかな二重}}\im(\lambda_i\wedge N_i)
+\end{equation}
+である．代表の違いは $m_i\Pi_i=(1+M_i)B$ であり，
+$N_i$ に $1+M_i$ を移せば消えるので影響しない．
+滑らかな二重がなければ \eqref{wedge} は自動的である．実際，
+$L$ は $V$ の商，また $\bigwedge^2 B$ は $K$ の
+$\bigwedge^2 K\simeq L$ による拡大である．
+
+
+\section{整数条件と全空間の位相}\label{top}
+\subsection{余不変群}
+\eqref{mainhyp}，\eqref{hyp} なら
+\[
+    \dim V_\Q^\pi=1,\quad
+    P(V_\Q)=0,\quad \sum_i r_i=7,\qquad
+        P(H)=H^1(C,j_*H),\quad r_i=\rank(M_i-1).
+\]
+これは \cite[定理9.1の証明，系9.5，定理9.28--9.29]{eqClassification}
+による．一般に体上では
+\begin{equation}\label{par}
+ \dim P(H)=\dim H^\pi+\dim H_\pi-2\rank H+
+                 \sum_i\rank(M_i(H)-1)
+\end{equation}
+である．$H^2(C,j_*H)=H_\pi$ と Euler 数を使えばよい．
+$S$ の点では $r_i=1,2$ で，$r_i=1$ は既約被約節点型である．
+このとき $M_i=1+k_i n_i$ の $k_i\in B,n_i\in V$ はともに原始的である
+\cite[定理1.1，命題1.2]{mfCycles}．
+$r_i=2$ では \cite[系1.2]{irAffine} が使える．
+
+$P^*=f^{-1}U$ とおく．正メリディアン $\mu_i$ は
+$H_1(P^*,\Z)$ の基底であり，$m_i$ は対ごとに互いに素で，
+\begin{equation}\label{genv}
+  B_\pi=\Z k_0,\qquad k_0=\sum_i(L_0/m_i)\mu_i,\qquad v(k_0)=1
+\end{equation}
+で $v$ を決める \cite[系1.2の証明]{irAffine}．
+$K=\ker v$ に $A_i$ を得る．
+多重な場合 $v(I)=\Z$ だから $(A_i-1)K=(M_i-1)B$ となる．
+被約な階数二では後者は $N$ で，前者の指数は
+$|\det(1-M|_N)|$ を割る．従って表の通りである．
+
+$V_\pi$ は $c=0$ から有限で，
+\begin{equation}\label{tor}
+                    \bigoplus_i\Tor V_{M_i}\simeq V_\pi
+\end{equation}
+が自然写像で成り立つ．実際，\cite[補題2.1]{coFilling}
+の捩れの議論を適用できる．詳しくは，各点で
+$H_1(f^{-1}\Delta_i)$ の捩れは $B_{M_i}$ の捩れに等しい．
+メリディアンが自由商で原始的なためである．よって
+$\cB=R^2f_*\Z$ の捩れは各点で $\Tor V_{M_i}$ と同じ基本因子をもつ．
+Leray の
+\[
+                  d_2:H^0(C,\cB)\longrightarrow V_\pi
+\]
+は同型である．核は $H^2(X,\Z)=0$ から零，余核は
+$H^3(X,\Z)$ の有限部分群だから零である．
+これで \eqref{tor} の両辺は同じ位数をもつ．
+左辺の元が右辺で消えれば $H^1(U,V)$ から来る．
+その元は有理係数で $P(V_\Q)=0$ に属し，
+$B_\pi=\Z$ により $H^1(U,V)$ は捩れをもたないので零である．
+
+\subsection{第二ホモロジー}
+次の計算は逆向きにも使える．まだ \eqref{gen} を仮定せず，
+$B_\pi=\Z$，$c=0$，\eqref{tor} と表の局所模型があり，
+$m_i$ の対ごとの互いに素性と \eqref{genv} を仮定する．
+$r=1$ では幅一の既約被約節点型を使い，階数の和は七とする．
+
+\begin{proposition}\label{homology}
+全空間は単連結で，$H_2(X,\Z)\simeq(\bigwedge^2 B)_\pi/K_0$ である．
+\end{proposition}
+\begin{proof}
+$\mu_i$ の底への像は $H_1(U)$ を生成し，
+唯一の原始関係が $k_0$ を与えるから $\mu_i$ は $H_1(P^*,\Z)$ の
+基底である．基本群でトーラスの格子を除くと，底の各正周回の
+$m_i$ 乗が中心を入れて消える．多重値は高々二つで重複度は
+互いに素なのでこの商は自明となる．よって基本群は可換であり，
+一次の計算より自明である．
+
+\eqref{par} より $P(B_\Q)=0$ である．
+$H^1(U,B)$ の捩れから局所の捩れの直和への写像は，
+普遍係数定理により \eqref{tor} の双対だから単射である．
+ゆえに $H^1(C,j_*B)=0$ である．
+$c=0$ なので $j_!B\to j_*B$ の余核の列から
+$H_1(U,B)=H^1_c(U,B)=\bigoplus_i I_i$ となる．
+グラフ上の束のホモロジーの列は従って
+\begin{equation}\label{exactH}
+     0\to(\textstyle\bigwedge^2 B)_\pi\to H_2(P^*,\Z)\to
+                                  \bigoplus_i I_i\to0
+\end{equation}
+である．特に各局所境界の右辺への像は対応する直和因子に入る．
+
+$\mu_i$ が一次の基底なので，台を入れると \eqref{exactH} の中央を
+各局所境界で埋まる元の像で割ればよい．これは対の完全列で
+台の特異曲線を除き Thom 同型をとることによる．
+$r_i=2$ なら \cite[命題6.1]{irAffine} でこの部分群は $I_i$ に
+全射し，外積に残る像は $K_0$ だけである．
+$r_i=1$ ではメリディアンを底の正周回に選んで
+$I_i$ をその実作用で動かす積トーラスをとれば右辺を尽くす．
+積は局所境界でのメリディアンの中心化群をメリディアンで割った群を
+経由し，これは $I_i$ だから核がない
+\cite[命題5.1の証明]{dtCone}．右辺が直和なので他に関係はない．
+\end{proof}
+
+これで整数条件の必要性が全て従う．実際 \eqref{wedge} は命題から従い，
+$v$ による縮約は $\bigwedge^2 B\to K$ の全射である．
+従って $K_\pi$ は $K_0$ の像で尽くされる．
+滑らかな二重では $\lambda\wedge N$ の縮約が $v(\lambda)N$ となり，
+$(A-1)K$ は $N$ に指数二で入る．よって $K_\pi$ は
+\eqref{gen} の範囲に入る．また $B_\pi=\Z$ だから
+$\sum D_i=K$ であり，$T$ は全射である．
+\eqref{tor} から命題~\ref{lift} の証明通り $d_B$ は
+$B$ を $\ker T$ に同型に写す．よって $d$ は原始埋め込みで，
+各射影も全射となる．
+
+
+\section{周期の束の延長}\label{extension}
+$\Kc$ を底の標準束とする．$\Del V$ は平坦束 $V_\C$ の正則延長で，
+ここでは次の局所枠によるものとする．
+\begin{enumerate}
+\item $r=1$ では対数枠を使う．すなわち $T_0$ を周期の解析接続の
+作用，$R=\log T_0/(2\pi\ii)$ として，正則切断は
+$\exp(R\log t)a(t)$，$a$ は正則である．$t$ は中心で消える座標である．
+\item $r=2$ では $I_\Q\oplus N_\Q$ の固定側に通常の枠を使う．
+動く側には，以下の二行の枠 $Z_-,Z_+$ を使う．
+\end{enumerate}
+節点型二重以外は，$N_\C^\vee$ で $t^{-b}\alpha,t^b\beta$
+が周回則に従う定数基底 $\alpha,\beta$ をとる．
+滑らかな二重で $\C\alpha$ は実でない任意の直線，$\beta$ は補基底とする．
+\[
+\begin{array}{c|cc}
+      & Z_-&Z_+\\ \hline
+ A_2,A_3,D_4,\ \text{滑らかな二重}&t^{-b}\alpha&t^b\beta\\
+ \text{滑らかな三重}
+   &t^{-2/3}\alpha+\tau_i t^{-1/3}\beta &t^{2/3}\beta\\
+ \text{節点型二重}
+   &t^{-1/2}(1,\ \log t/(2\pi\ii)+\tau_i)&t^{1/2}(0,1)
+\end{array}
+\]
+最後の行は $u_0,u_1$ で書いた．拡大のデータに加えるのは，
+滑らかな二重では $\C\alpha$，最後の二行では $\tau_i\in\C$ である．
+内在的にはこれらの作る正則切断の層を採用する．座標変更をしても
+この表示で書ける．実際，滑らかな三重では二つの単元の比の
+定数項だけが効き，節点型では対数に加える正則関数の定数項だけが効く．
+
+$\Del L=\Del V/\OO v$，$\Del K=(\Del L)^\vee$，
+$\Del B=(\Del V)^\vee$ とおく．行列式はいずれも自明である．
+実際，二行の枠の行列式は定数である．
+$K$ の双対と $\bigwedge^2K$ の間，および
+$\bigwedge^2B$ と $\bigwedge^2V$ の間の同一視には，
+一つの整数生成元 $\vol\in\det V$ とその $e_0$ での縮約を用いる．
+$\Del K$ の動く部分の表示は，$N$ の面積形式で対応させれば
+$\Del L$ と同じである．
+
+\begin{lemma}\label{integration}
+$H=B,V,K,L$ の各々について，$\Kc\otimes\Del H$ の切断は
+端の近傍で $\Del H$ に値をとる局所原始切断をもつ．
+これらの一形式の大域切断は $P(H_\C)$ に類をもち，類が零なら
+大域的な原始切断がある．さらに $P(K_\C)$ と $P(L_\C)$ の間，
+および $P(\bigwedge^2 B_\C)$ 同士の双対性を，このような枠での
+正則一形式とその複素共役に対して積分で計算できる．
+外積には $\bigwedge^2\Del B$ の枠を使う．
+\end{lemma}
+\begin{proof}
+対数枠では接続の $dt/t$ の係数は冪零なので，Taylor 係数を
+一つずつ積分でき，定数項が零の原始切断をとれる．
+階数二の端では，各冪と対数の積をそのまま積分すればよい．
+原始切断の動く成分は，対数の冪を許して $O(|t|^{1-b})$ である．
+実際には二行の枠で正則になる．例えば滑らかな三重で
+$Z_-$ を積分すると，第一成分は $O(t^{1/3})$，
+第二成分は $O(t^{2/3})$ で，第一成分を $Z_-$ の正則倍で
+引いても第二成分の評価は変わらない．節点型でも
+対数項を引くと $t^{1/2}$ 倍の正則関数となる．
+外積も固定部分と同じ二行の組からなる．
+平坦な局所不変切断は延びるので，大域の原始切断の主張を得る．
+
+$P(H_\C)$ はコンパクト台付き一次からの像である．
+原始切断に切り落とし関数を掛けて微分を引けば，通常の
+Poincaré 双対を使える．もとの積は $O(|t|^{-2b})$ に
+対数の冪を許した程度で可積分である．小円での境界項も
+$O(|t|^{2-2b})$ に対数の冪を許した程度で零に向かう．
+ここで階数一では $b=0$ と読んだ．
+\end{proof}
+
+\subsection{実行列式}
+$\omega$ を $\Kc\otimes\bigwedge^2\Del V$ の分解可能な切断とし，
+$\omega=\omega_t\,dt$ と書く．
+\begin{equation}\label{positivity}
+   H_t=\omega_t\wedge\bar\omega_t/\vol\ne0\quad(t\in U),\qquad
+                \lim_{t\to0} H_t/R_i(t)\ne0
+\end{equation}
+を各端で課す．ここで
+\[
+ R_i(t)=\begin{cases}
+       -\log|t|&r_i=1,\\
+       |t|^{-2b}&r_i=2,\ \text{節点型二重以外},\\
+       -|t|^{-1}\log|t|&\text{節点型二重}
+     \end{cases}
+\]
+である．極限は枠の表示から常に有限である．
+
+
+\begin{lemma}\label{end}
+$\omega$ について \eqref{positivity} は，
+$U$ 上のトーラスと各端の指定の型の模型をもち，
+$\Omega=dt\wedge\omega_t$ が消えない体積形式を与える条件である．
+必要性の向きでは，付加する延長は周期平面から一意に決まる．
+このとき $\omega_t$ の二因子は $\Del V$ の部分束
+$F$ を張り，$\Del L$ への射影も部分束となる．
+$f_*T_{X/C}=F^\vee$ である．
+\end{lemma}
+\begin{proof}
+$U$ 上は周期格子が実線形同型を与えることを表し，
+階数一の端は \cite[補題3.2とその証明，第6節]{rtThree}
+の実条件と局所構成である．すなわち
+$\Gamma=\ker n_i$ の周期は極限で実階数三をもち，
+$k_i$ の周期はその実像に含まれる複素直線に入らない．
+$k_i$ を消す $F$ の非零元は，従って $\Gamma/\Z k_i$ で
+実階数二をもち，$v$ の倍数になれない．
+
+階数二では，$\omega_t$ のうち $Z_-$ を含む混合部分を
+$X_0\wedge Z_-$，$X_0$ は $I$ 上の行，と書く．
+極限の非零条件は $X_0(0):I_\R\to\C$ が実同型という条件である．
+実際，動く側の行列式は表の $Z_-$ とその共役の積で比較でき，
+節点型では対数の実部のせん断を取り除く．
+他の混合部分と固定側，動く側だけの成分は極限に寄与しない．
+$Z=\iota_\ell\omega_t$，$\ell\in I$ は原始的，とすれば
+$Z|_N$ は $Z_-$ の単元倍と $Z_+$ の正則倍の和である．
+よって $\omega_t=X\wedge Z$ と書くとき，$X$ は正則な枠の係数で
+$Z_-$ の項をもたないように選べ，$X|_N$ は有界である．
+これは \cite[第2節]{irAffine} の条件だから，同稿の定理1.1を適用できる．
+さらに $X(0)|_I$ は実同型なので，$F$ と $\C v$ は交わらない．
+
+逆に局所分類の周期条件から $\Del V$ を復元する．$Z|_N$ と，
+$N$ 上で有界な全ての正則な周期を含む最小の枠を使えば，
+表のちょうど一つの延長となる．有界な周期は正の指数の項
+（節点型では対数も許す）しかもたないからである．
+$Z$ の選択を変えても，$I$ の任意の原始元で縮約した新しい
+$Z$ は旧 $Z$ の単元倍と有界な項の和である．
+$\Omega$ を単元倍しても変わらない．
+$F^\vee$ の二場が相対場の枠であることも同稿第4節の通りである．
+\end{proof}
+
+
+\section{階数三での試験}\label{test}
+\subsection{入力から調べる条件}
+以下の三段階で判定する．
+\begin{enumerate}
+\item 正則な分裂
+\begin{equation}\label{split}
+      \Del L=F_0\oplus\OO(-2),\qquad
+      F_0\simeq\begin{cases}
+           \OO(1)^{\oplus2} & (u=0),\\
+           \OO\oplus\OO(2) & (u=1)
+          \end{cases}
+\end{equation}
+を要求する．$F_0$ は大域切断で生成される部分束である．
+$\Kc\otimes\Del K$ の大域切断は一次元で，非零元 $\lambda$ をとる．
+これは $F_0$ を消す．
+\item $h=0$ なら $[\lambda]\ne0$ を $P(K_\C)$ で要求する．
+このとき倍率を決めて，一意な
+\begin{equation}\label{primitive}
+           a\in H^0(C,\Del B),\qquad
+              \nabla a=\lambda,\qquad v(a)=1
+\end{equation}
+をとる．$u=0$ なら $h=0$ を要求し，
+\[
+                      \omega=\iota_{a\wedge\lambda}\vol
+\]
+を使う．
+
+$u=1$ なら $\Kc\otimes\Del L$ の切断の非零元 $\psi$ を選び，
+$\nabla p=\psi$ となる $p\in H^0(C,\Del L)$ をとる．
+$h=1$ では $A_i=1$ の点 $x_*$ において
+\begin{equation}\label{eval}
+                         p(x_*)(k_*)=0
+\end{equation}
+を要求する．$p$ の持ち上げ $b_0\in H^0(C,\Del V)$ をとる．
+$h=0$ のときは $b_0(a)=0$ とする．
+$\sigma\in\C$ に対して
+\begin{equation}\label{pencil}
+       b_\sigma=b_0+\sigma v,\qquad
+               \omega=\omega_\sigma=b_\sigma\wedge\nabla b_0
+\end{equation}
+を使う．
+\item 得られた $\omega$ に \eqref{positivity} を要求する．
+$u=1$ ではこれを満たす $\sigma$ の集合 $D$ が空でないことを要求する．
+\end{enumerate}
+ここで $\nabla$ は穿孔上の平坦接続である．
+
+\begin{lemma}\label{valid}
+前二段階における原始切断の指定は実行でき，$p$ は一意である．
+$\omega$ は $\Kc\otimes\bigwedge^2\Del V$ の切断で，
+各点で消えず分解可能である．二因子の張る $F$ は $F_0$ に同型に写る．
+\end{lemma}
+\begin{proof}
+\eqref{par} と整数条件から
+\[
+ P(B_\C)=P(V_\C)=0,\qquad
+        \dim P(K_\C)=\dim P(L_\C)=1-h .
+\]
+実際，$K$ での局所階数は恒等の点でのみ一つ落ちる．
+補題~\ref{integration} により $\lambda$ は $B$ 値で原始切断をもち，
+$c=0$ より一意である．$v$ への値は定数であり，
+$[\lambda]\ne0$ なら零でないので規格化できる．
+$u=1$ なら $\psi$ は定数倍を除き一意で，$\lambda$ との対が零である．
+従って $P(L_\C)$ の類も零で，$p$ が得られる．
+$p$ は $F_0$ の切断で，その次数二の部分に入れば，
+その微分が同じ直線に入るためこの直線が平坦になり，既約性に反する．
+ゆえに $p,\psi_t$ は $F_0$ の各点の枠となる．
+ここで $\psi=\psi_t\,dt$ と書いた．
+
+$\Del V\to\Del L$ の核は $\OO v$ だから $p$ は持ち上がる．
+$h=0$ なら対 $b_0(a)$ は定数で，零に直せる．
+$\nabla b_0$ の係数は $\Del V$ に入る．実際，階数二の端では
+動く部分は $p$ のそれと同じ，固定側は正則である．
+階数一では $l_i\ne0$ のとき $\nabla p$ の留数条件より
+$p(x_i)(k_i)=0$ であり，残りは \eqref{eval} による．
+よって $\nabla b_0$ にも対数枠で極がない．
+これで $u=1$ の主張を得る．$u=0$ なら $v(a)=1$ であり
+$\lambda$ は消えないから従う．
+\end{proof}
+
+\subsection{必要性}
+\begin{proposition}\label{necessary}
+\eqref{mainhyp}，\eqref{hyp} の多様体は試験を通り，その体積周期は
+上記の $\omega$ の定数倍である．
+\end{proposition}
+\begin{proof}
+補題~\ref{end} と \cite[定理9.24，9.28]{eqClassification} から
+$F$ は \eqref{split} の $F_0$ と同型である．
+実際，$\det F$ は次数二で，$F$ の $\Del L$ への射影は部分束，
+商は $\OO(-2)$ であり，完全列は分裂する．
+$\Kc\otimes\det F$ の生成元を $\omega'$ とする．
+$\bigwedge^2 B$ に移した後 $v$ で縮約すると，
+$\bigwedge^2 L$ への射影に対応するので，$\lambda$ の非零定数倍を得る．
+
+$h=0$ なら $[\lambda]\ne0$ を示す．
+$\bigwedge^2 B_\C$ は不変部分も余不変部分も零で，
+各点での周回と恒等との差の階数は $2r_i$ である．
+従って $P(\bigwedge^2 B_\C)$ は二次元であり，
+$\omega',\bar\omega'$ の類が張る．実際，自分自身との外積は零，
+互いの積の積分は非零であり，補題~\ref{integration} による．
+さらに
+\[
+    0\to j_*L_\C\to j_*\textstyle\bigwedge^2 B_\C\to j_*K_\C\to0
+\]
+は完全である．各点で $B_\C\to\C$ が平坦に分裂するからである．
+$H^2(C,j_*L_\C)=0$ より一次でも全射で，右の一次の次元は一である．
+よって $[\lambda]$ は零になれない．
+$h=1$ では $\lambda$ は $K$ 値で既に原始切断をもつ．
+$u=0$ ならそれが $\Del K$ の次数二の部分に入り，微分も同じ部分に
+入るので既約性に反する．
+
+$u=0$ の場合，$\omega'$ の $\bigwedge^2 L$ への射影で倍率を
+決めれば差は $H^0(\Kc\otimes\Del L)=0$ に入る．
+$u=1$ の場合，\cite[定理9.24の証明]{eqClassification} から，
+相対周期 $b'$ で，$b'$ と微分の係数が $F$ の枠になるものがある．
+その微分は $\Kc\otimes F$ の切断で，射影は $\psi$ の非零定数倍となる．
+倍率を合わせれば $b'$ は $p$ に写る．階数一の各点で微分に
+余分な極がないことから \eqref{eval} も従う．従って \eqref{pencil}
+が必要であり，実条件は補題~\ref{end} より従う．
+\end{proof}
+
+
+\section{貼り合わせと同型}\label{make}
+\subsection{正則な実現}
+試験を通ったとする．$\calP=F^\vee$ とおく．$U$ 上で $\calP$ を
+格子 $B$ で割り，補題~\ref{end} で局所模型を作る．
+小円板との重なりの環では原点を選べる．実際，環は Stein で，
+格子の二次と Lie 代数の層の一次がともに消える．
+従って平行移動で貼れる．各端での同型類は一つである．
+階数一の端では既約な幅一であること，
+多重な端では \eqref{lambda} を使った．
+局所の体積形式は周期が等しいので貼り合う．
+
+まず \eqref{genv} となるようにする．
+$H_1(P^*)\to H_1(U)$ の核 $B_\pi$ に $k_0$ が定まる．
+$U$ 上で一つの原点をとれば，底の各正周回をその切断で持ち上げた和は
+零である．よって \eqref{lambda} により
+$v(k_0)\equiv1\bmod L_0$ である．一つの正則値で
+巻き数 $a\in B$ の切断で貼り替えると $v(k_0)$ は
+符号の約束を合わせて $L_0 v(a)$ だけ動く．実際，余分な正周回の
+寄与が $L_0$ 倍されるからである．穿孔円板の指数列で全ての巻き数を
+実現できるから，$v(k_0)=1$ とできる．
+
+このとき命題~\ref{homology} と \eqref{wedge} により
+$\pi_1(X)=0,\ H_2(X,\Z)=0$ である．全ての特異ファイバーの
+Euler 数は零である．実際，各局所模型に共通固定点のない
+実トーラス作用があり，また正規化と特異集合からも計算できる．
+従って $b_3=2$ であり，標準束が自明なのでスピンである．
+Wall \cite[Theorems~1--2]{Wall} により
+$X$ は $S^3\times S^3$ に微分同相である．トーラスは Kähler で
+$H^2(X,\R)=0$ だから，有効因子は垂直であり，$f$ は代数的簡約である．
+$\calP$ の大域切断の次元が $u$ に等しい．
+実際，正則場は底上の場を誘導し，その場は全ての特異値で消える．
+
+\subsection{平行移動の層}
+$\cL$ を格子の標識を保つ局所自己同型の層，$\cJ$ を
+局所対数をもつものの層とする．
+\cite[第6節]{rtThree} と \cite[定理1.1]{irAffine} より
+\[
+      0\to j_*B\to\calP\to\cJ\to0,\qquad
+      0\to\cJ\to\cL\to\bigoplus_i(\Tor B_{M_i})_{x_i}\to0
+\]
+である．命題~\ref{homology} の証明より $H^1(C,j_*B)=0$，
+また $H^0(C,j_*B)=0$ であり，
+\begin{equation}\label{class}
+     0\to H^1(C,\calP)\to H^1(C,\cJ)
+                \longrightarrow B_\pi=\Z\to0
+\end{equation}
+が完全である．中央は捩れをもたないので
+$H^1(C,\cJ)=H^1(C,\cL)$ である．また
+$H^0(C,\cL)=\C^u\times F_{\mathrm{fin}}$ で，$F_{\mathrm{fin}}$ は
+定理~\ref{moduli} の有限因子である．実際，全て穿孔上での平行移動で
+可換であり，ベクトル空間は可除群だから分裂する．
+命題~\ref{lift} により底を保つ自己同型は格子の標識を保つので，
+これが底上の全群である．
+
+一つ実現した後，標識を保つ全ての貼り合わせの差は
+$H^1(C,\cL)$ で測れる．\eqref{class} の右へ一つ動くことは
+巻き数一の貼り替えに対応する．実際，正則値での円周の巻き数から
+コンパクト台付き二次を経て余不変群へ送る境界写像である．
+従って \eqref{genv} を保つ範囲は $H^1(C,\calP)$ 上の主等質空間である．
+$u=0$ なら一点，$u=1$ なら $\nabla b_0$ との対で
+$H^1(C,\Kc)=\C$ と同一視できる．この直線の原点は
+\cite[定理9.24]{eqClassification} に従い，
+正則接触形式をもつ唯一の点にとる．その第二座標を $y$ と書く．
+$\sigma$ の違う二点の周期平面は異なる．実際，
+$\C v$ は $F$ に入らない．
+
+\subsection{小円板上の同時構成}\label{family}
+試験を通る正則なデータを補助円板で変化させる．配置を動かしても，
+局所系を位相的に固定し，各端で表の枠を動く座標にとればよい．
+実条件は開条件である．実際，$R_i(t)$ で規格化した
+\eqref{positivity} の左辺は，枠の表示から端を含めた連続関数で，
+補助変数についても連続である．
+階数一では \cite[第6節]{rtThree} と同じ正規交叉模型，
+階数二では \cite[命題5.3]{irAffine} により同時に構成できる．
+環と小円板との積でも指数列の消滅を使え，
+巻き数の調整も同時にできる．
+従って各補助点の近くで滑らかな固有族ができる．
+$u=1$ なら $H^1(C,\calP)$ による平行移動も連結な正則族である．
+特に $\sigma$ が連結な領域を動く限り，一つの変形同値類を与える．
+
+
+\section{実射影の二点と周期領域}\label{real}
+\begin{proof}[定理~\ref{two} の証明]
+$u=1$ とし，一形式
+\[
+              \gamma=\det(p,p',\bar p)\,dt,\qquad p'=\nabla_t p
+\]
+を使う．$p$ は全ての端で固定側に非零の極限をもつ．
+階数一では $p(x_i)(k_i)=0$ から対数が消え，また
+$p'(k_i)$ の中心値は非零である．後者は $\omega_t$ の枠の二元が
+ともに $k_i$ を消せないことによる．
+階数二では，$p$ は微分の原始切断であるため動く側は零に向かう．
+しかも $Z_-$ の係数は中心で零であり，$F$ の中で
+$Z_-$ 成分のない行は $I$ 上で実階数二をもつので，$v$ で割っても
+中心の固定成分は零でない．よって階数二の全てで射影は実である．
+
+正則値と階数一の端では \cite[定理1.5の証明]{rtThree} と同じく，
+$\gamma$ は連続で，零点はちょうど $p$ の射影が実となる点であり，
+その指数は $-1$ である．要点を記す．正則値で
+$\langle p,p'\rangle$ は実平面の複素化ではない．さもなければ
+$K_\R$ に周期零の非零元がある．従って零点の判定を得て，
+その点で $\det(p,p',\bar p)$ の正則微分は零，反正則微分は非零となる．
+階数一で $l_i\ne0$ なら $p=r+\ell(t)r(k_i)l_i$ と書ける．
+$r$ は正則，$\ell(t)=\pm\log t/(2\pi\ii)$ であり，
+$r(k_i)$ の零点は単純である．共通のせん断を除けば第三列に
+$(\bar\ell-\ell)\overline{r(k_i)}l_i$ が加わる．
+$r(0)$ と $\bar r(0)$ は $k_i$ を消し，第二列は消さないので，
+零点の判定は同じであり，そこでは非零定数倍の
+$\bar t\log|t|$ が先頭項となる．実際 $r(0)$ が $l_i$ に比例すれば，
+$V$ への持ち上げは $\Gamma/\Z k_i$ 上で $v$ の倍数となり，
+実階数二に反する．恒等の点では $\Gamma=K$ なので，
+$p$ の射影は実でない．
+
+階数二では固定側の一次元の成分で割り $p=(1,P)$ と書く．
+これは $\gamma$ の指数を変えない．節点型二重以外で
+\begin{equation}\label{move}
+               P=t^{1-b}(a+o(1)),\qquad
+               P'=t^{-b}((1-b)a+o(1))
+\end{equation}
+であり，$a,\bar a$ は独立である．実際，$p'$ の $Z_-$ の
+係数は非零で，滑らかな三重でも次の項はこれより低い増大である．
+従って $\gamma/dt$ の先頭項は非零定数倍の
+$t^{-b}\bar t^{1-b}$ である．
+節点型二重では $\ell_0=\log t/(2\pi\ii)$ として
+\[
+                P=t^{1/2}(a(t),\ell_0 a(t)+a_1(t)),\qquad a(0)\ne0
+\]
+で，$a,a_1$ は正則である．よって $\gamma/dt$ の先頭項は
+$t^{-1/2}\bar t^{1/2}\log|t|$ の非零定数倍となる．
+いずれも小円上の指数は $-1$ である．
+$\deg\Kc=-2$ より，全て合わせて二点である．
+
+さらに $J=\det(p,p',p'')(dt)^3$ は既約性より恒等的には零でない．
+各端で極は高々 $r_i$ 位である．
+恒等の点では正則，被約な階数二と滑らかな二重では
+高々一位である \cite[定理9.26の証明]{eqClassification}．
+$\deg\Kc^3=-6,\ \sum r_i=7$ により $h+e\le1$ となる．
+\end{proof}
+
+\begin{lemma}\label{bounded}
+$u=1$ のとき，空でない $D$ は有界凸開集合である．
+\end{lemma}
+\begin{proof}
+$H_t$ は $\sigma$ に関し実アフィンであり，
+$(\ii/2)H_t\,dt\wedge d\bar t$ の積分は一定である．実際，
+変動項は定数を除き $\lambda_t\cdot\bar\psi_t$ とその共役であり，
+$\psi=\nabla p$ と補題~\ref{integration} による．
+従って \eqref{positivity} を通るとき符号は共通である．
+端での極限も同じ向きの狭義不等式となり，凸性と開性が従う．
+
+発散列があればその極限方向の変動項は一定の弱い符号で，
+積分零だから恒等的に零である．このとき
+\cite[命題3.3の証明]{rtThree} の変数分離を使う．すなわち
+$\lambda_t,\psi_t$ はどの単連結な小円板でもそれぞれ三次元を張り，
+非零定数を吸収すれば
+\[
+        \lambda_t(z_1)\cdot\overline{\psi_t(z_2)}
+           =\psi_t(z_1)\cdot\overline{\lambda_t(z_2)}
+\]
+となる．従って $\lambda_t$ から $\psi_t$ への固定した線形同型があり，
+解析接続により $K_\C$ は自己双対となる．
+既約かつ奇数階数だから非退化な対称形式を保つことになる．
+しかし定理~\ref{two} より階数一の点は三つ以上で，
+少なくとも二つの $A_i$ は非自明な階数一の冪単変換である．
+その全ての冪が形式を保つことは，一次の項を比べれば不可能である．
+\end{proof}
+
+
+\section{配置と延長の孤立性}\label{isolated}
+三点を固定して配置を動かす．位相的な標識の下で各端の周回と
+外部の平坦束を固定し，端の小円板の枠は中心とともに動かす．
+従って $\Del L$ などは配置と延長の補助変数の正則族にできる．
+
+\subsection{剛な場合}
+$u=0$ の解をとる．これが
+\begin{equation}\label{locus}
+                   H^0(C,\Kc\otimes\Del K)\ne0
+\end{equation}
+の解析集合の孤立点であることを示す．
+実際，近くではその次元は高々一で，同時に
+$H^0(C,\Kc\otimes\Del L)=0$ である．
+従って \eqref{locus} の上では \eqref{split} の $u=0$ の型に限る．
+これは $\Del L$ の三つの次数の和が零で，各々が一以下，
+一つが $-2$ であることによる．
+正次元の枝があれば，解を通る非定数な正則円板をとり，
+$\lambda$ を正則に選べる．積分条件は開であり，$a$ も正則に選べる．
+実際，有限個の閉路に沿う積分と初期値の線形方程式を解けばよく，
+$B_\C$ の不変部分は零である．原始切断の端での表示も
+補題~\ref{integration} により正則に変わる．
+
+実条件の開性と第\ref{make}節の同時構成により，固有滑らかな族ができる．
+しかし \cite[定理9.31]{eqClassification} により局所剛で，
+多様体は全て同型でなければならない．配置は三点を固定しており，
+多様体からの復元において標識の変更は可算個に過ぎない．
+延長も補題~\ref{end} によって復元されるから，非定数な正則円板に
+なり得ない．従って孤立する．
+
+\subsection{大域場がある場合}
+ここでは動かす延長を先に忘れる．
+$\Eo_L$ を階数一では対数枠，階数二では固定部分に通常の枠，
+動く部分に有界な全周期を使った延長とする．
+動く部分の切断は全て零に向かう．
+$\Eo_L\subset\Del L$ であり，この部分束の層は延長の付加変数によらない．
+\eqref{pencil} で使う $p$ はこの層の大域切断で，
+\begin{equation}\label{p0}
+              p(x_i)(k_i)=0\qquad(r_i=1)
+\end{equation}
+を満たす．
+
+\begin{lemma}\label{unique}
+$u=1$ の解の配置を固定すると，
+\eqref{p0} を満たす $\Eo_L$ の大域切断は $p$ の定数倍のみである．
+その非消滅条件を課した三点固定の配置の解析空間は，この配置で
+被約な孤立点である．
+\end{lemma}
+\begin{proof}
+$b$ を極の指数として使う．まず上記の別の切断 $q$ について
+$\langle q,\lambda\rangle$ は底の正則一形式である．
+実際，端では高々 $|t|^{-b}$ と対数の冪程度の増大であり，
+$b<1$ で一価だから可除である．従って零で，
+\[
+                          q=c_0p+W p'
+\]
+と書ける．ここで $c_0$ は関数，$W\partial_t$ はベクトル場で，
+$p,p'$ が $F_0$ の枠だから両者とも端でも正則である．
+階数一では \eqref{p0} と $p'(k_i)\ne0$ から，
+階数二では $p'$ の $Z_-$ 成分が単元で $p,q$ は有界だから，
+$W$ は全ての端で消える．よって $W=0$ で，$c_0$ は定数である．
+
+配置を一次変形し，切断 $p$ が条件を保って持ち上がるとする．
+動かない平坦枠での微分を $\dot p$ とし，
+中心の速度を $v_i$ とすると，小円板で
+\[
+                         \dot p+v_i p'
+\]
+は $\Eo_L$ の切断で，階数一なら \eqref{p0} を満たす．
+動かした座標での枠が同じ表示をもつためである．
+$\langle p',\lambda_t\rangle=0$ だから先と同様に
+$\langle\dot p,\lambda\rangle$ が正則となり，零である．
+従って $\dot p=c_0p+W p'$ と書け，端では $c_0,W+v_i$ が正則で
+$W+v_i$ が消える．よって全ての速度は一つの大域ベクトル場から来る．
+三点固定により全て零である．
+
+この一次計算には，例えば $\Eo_L$ の切断から各点での
+\eqref{p0} の評価をとった核層のコホモロジーを使う．
+評価は各点で全射であり，この核も正則な束の族である．
+十分高い次数の有効因子で極を許した切断を主要部に送る二項複体で
+零次の非消滅を課す．いま解の核が一次元なので，単元小行列を
+取り除けば始域が一次元となり，残る列の全成分の消滅が条件となる．
+従って接ベクトルは切断の持ち上がる方向であり，主張を得る．
+\end{proof}
+
+延長も $p$ から決まる．実際，階数二では $p'$ の動く部分と
+有界な全周期で動く側の二行の枠が生成される．
+これで $u=1$ 同士の孤立性が従う．
+$u=0$ の点が $u=1$ の解に集積することもない．
+前者は全て \eqref{locus} の解析集合そのものの孤立点であり，
+解析集合の局所既約成分は局所有限だからである．
+以上で定理~\ref{main} の孤立性が分かった．
+
+
+\section{自己同型と変形同値}\label{equivalence}
+\subsection{自己同型}
+データの同型には命題~\ref{lift} により $v$ を保つ $B$ の同型が
+一意に付随する．$K$ の同型は必要なら全体の符号を変えて使う．
+従って底の自己同型群 $G$ には $B$ 上の作用がある．
+有限集合 $S$ を保つので $G$ は有限である．
+$u=1$ なら，$g\in G$ の引き戻しに対し
+\[
+           g^*p=c_g p,\qquad g^*b_0=c_g b_0+d_g v
+\]
+と書ける．これは補題~\ref{unique} と持ち上げの一意性による．
+\cite[第6節]{rtThree} と同様に，パラメータへの作用は
+\begin{equation}\label{group}
+                    (\sigma,y)\longmapsto
+                       (c_g\sigma-d_g,\ c_g y)
+\end{equation}
+である．実際，$g^*b_{c_g\sigma-d_g}=c_g b_\sigma$ で，
+第二座標の接触原点は保たれる．平行移動の差を測る
+$\nabla b_0$ との対には $c_g$ 倍が入り，
+$H^1(\Kc)$ 上の底の作用は恒等である．
+逆に多様体の同型は代数的簡約と $v$ を保つから，
+この記述で尽くされる．$u=0$ なら同型を除いて一点である．
+なおいずれの場合も $G$ の作用は $B$ 従って $K$ の向きを保つ．
+$u=1$ では \eqref{positivity} の定める向きが $D$ で共通であることを使う．
+
+\begin{proposition}\label{sym}
+$G$ は位数二以下である．階数二の点があればパラメータへの作用は自明である．
+\end{proposition}
+\begin{proof}
+全て階数一のときは \cite[定理1.2]{rtThree} である．
+階数二の点を少なくとも一つとする．
+
+\proofstep{$h=0$ のときの群の位数}
+\eqref{primitive} の規格化から $g^*\lambda=\lambda$ となる．
+位数 $d>2$ の元があれば，その二固定点に階数一の点はない．
+実際，そのような点では
+\[
+                         l_i(\lambda_t(0))\ne0
+\]
+である．さもなければ $l_i\in F_0(x_i)$ であり，
+$V$ に持ち上げると $n_i$ と $v$ の線形結合となって，
+$\Gamma/\Z k_i$ 上で実階数二をとれない．
+局所周回を保つ線形部分は原始直線の双対側で $l_i$ を符号まで保つ．
+対数枠への移行も $l_i$ を保つので，底の微分の位数は高々二となる．
+
+二固定点のうち階数二の点の数を $f_2$ とすれば，
+残る軌道の長さは $d$ なので $d\mid 7-2f_2$ である．
+正則な固定点があれば $d=5,7$ のいずれかとなり，
+$\lambda$ の不変性より三次の整数行列に原始 $d$ 乗根の固有値が
+必要となって不可能である．
+従って $d=3$ で二固定点とも階数二，残りは三つの階数一の点である．
+このとき $U$ で巡回群は自由に作用するので $K$ は
+三点を除いた商球面の局所系に降りる．商での各階数二の点の
+周回 $P$ は $P^3=A_i$ を満たし，$A_i$ の実不変直線を保つ．
+そこでは $P$ が恒等だから商でも差の階数は高々二である．
+残り一点では一であり，和が高々五となる．しかし降りた局所系も
+既約であり，\eqref{par} に反する．
+ゆえに非自明元は全て対合である．このとき $G$ は可換な二群であり，
+階数一の点の数が奇数なので共通固定点をもつ．
+その点での微分より巡回群となる．
+
+\proofstep{パラメータへの作用と $h=1$}
+$u=1$ とする．$h=1$ なら $G$ は恒等の点を固定するから巡回群で，
+そこでの微分が $c_g$ に等しい．実際，$M_*-1=\pm k_* v$ と
+$v$ の保存から $k_*$ は符号も含めて固定され，
+$p(k_*)$ は単純零点をもつ．
+
+$h$ によらず，階数二が二点のときは互いに同型ではない．
+これは $h+e\le1$ と多重度の互いに素性から従う．
+従って非自明な $g$ は必ず階数二の固定点をもつ．
+この点での $p$ の極限から $c_g=1$ であることを示す．
+局所での整数線形部分は周回と可換で，固定直線と動く平面を保つ．
+動く平面で周回が非実固有値をもつ場合と \eqref{move} の代わりに
+対数がある場合には，その可換群の元は行列式が正である．
+後者は長さ二の Jordan ブロックとの可換性による．
+滑らかな二重では $h=0$ で $g$ は対合であるから，
+小円上で半周に対応する整数線形部分は平方が $-1$ で，
+やはり動く平面で行列式は正である．
+従って $K$ の向きから固定直線では恒等であり，$p$ の極限は
+固定側で非零なので $c_g=1$ となる．
+$h=1$ ではこれは非自明元に矛盾する．$h=0$ では
+有限位数から $d_g=0$ も従う．
+\end{proof}
+
+
+\subsection{円板上での特殊化}
+\begin{proof}[定理~\ref{main}，\ref{moduli} の証明の完結]
+実現と同型，および一つのデータが一つの変形同値類に含まれることは
+第\ref{make}節，補題~\ref{bounded} と本節で示した．
+逆向きのため，\cite[定理1.4]{abSpec} を用いる．
+すなわち \eqref{mainhyp} は全ての固有滑らかな族の鎖で保たれ，
+被約な底の上で射も射影直線束への正則写像としてとれる．
+底の局所既約枝を解消し，小座標球内の円板の鎖に引き戻せばよい．
+
+円板族のある点で \eqref{hyp} が成り立つとする．
+$\dim V_\Q^\pi=1,\ c=0$ は開条件である．
+実際，その点の正則値部分の周回の生成系は近くでも正則値部分にとれ，
+共通不変次元は増えない．逆に $\dim V_\Q^\pi\ge1$ であり，
+\cite[系9.5の証明]{eqClassification} によりこの次元から一を引くと
+各ファイバーの成分数から一を引いたものの和となる．
+従って近くでも \eqref{hyp} が成立する．
+
+臨界値は射影直線束の中の解析集合で，各射影直線上有限である．
+円板の離散閉集合を除くと，臨界値は局所正則に番号をつけられ，
+整数局所系も同定される．よってこの連結な開集合の全域で
+\eqref{hyp} が成り立つ．
+この上で配置は射影同値を除き一定である．実際，固定した整数データで
+試験を通る配置と延長は，第二可算な空間の孤立点だから可算個であり，
+三点を固定した配置の座標は連続である．
+ここでは族での延長の付加変数の連続性を仮定する必要はない．
+
+除いた点では，有限基底変換により動く臨界値を中心まで延ばす．
+中心でモノドロミーの非自明な値は必ずこれらの極限である．
+周囲の円周でのモノドロミーが局所一定だからである．
+そのような値は少なくとも三つある \cite[系9.5]{eqClassification}．
+相異なる三極限を与える三点で規格化すれば，配置が一定なので
+全ての極限が相異なる．従って同じ周回群が得られ，
+$\dim V_\Q^\pi=1,\ c=0$ も保たれる．
+ゆえに全台既約である．このとき全ての臨界値の局所周回が非自明だから
+余分な点は存在しない．
+各点の重複度も不変である．実際，各小閉円板の逆像と境界が
+族で微分可能に局所自明であり，境界の一次から内部への写像の核を
+底の円の一次に写した像が $m_i\Z$ である．表の型はこれで決まる．
+\eqref{genv} の向きも決まる．
+
+最後に延長と $u$ が変わらないことを示す．配置を固定した座標で，
+正則値上の各トーラスの周期平面は族で正則に動く．
+一般の $u$ が零なら，離散集合の外で標識つき周期平面は
+可算個の候補しかなく，連続性により一定となる．
+極限でも同じで，補題~\ref{end} で延長は復元される．
+一般の $u$ が一なら全域で一であり，補題~\ref{unique} で
+同じ $p$ が倍率を除き定まる．その微分から延長も復元できる．
+従って全ての点で同じデータである．
+\end{proof}
+
+\begin{proof}[系~\ref{total} の証明]
+\cite[系9.5，9.6，定理9.24，9.28]{eqClassification} により
+三つの場合は尽くされる．第二の場合は
+\cite[定理1.1--1.2，命題7.2]{abSix}，
+\cite[定理1.1--1.3，第8節]{dtCone} により全ての族の鎖で保たれ，
+第三の場合も本稿で同じことを示した．従って第一の場合も保たれる．
+この場合 $u=0$ で，全点で局所剛だから連結な族で全て同型である．
+倉西環の主張は三つの場合とも \cite[定理9.31]{eqClassification} による．
+
+全ての曲線は垂直であり，実際，底の一点の引き戻しが
+位相的に自明である．各ファイバーの近傍で共通固定点のない
+実トーラス作用があるから，\cite[補題5.2]{dpQuotients} により
+双有理型写像は同型となる．
+第一の場合は有限個の標識と整数データで記述され，
+第二の場合は境界周回の跡を固定すれば有限個，
+第三の場合は定理~\ref{main} の孤立性から可算個である．
+無限性は \cite[定理1.4]{srAdditive}，また第三の場合だけでも
+\cite[定理1.1]{efSeven} から従う．
+第二の場合の同型類は円環と複素直線の積の有限商であり，
+第三の場合の $u=1$ でも定理~\ref{moduli} により非可算となる．
+\end{proof}
+
+残る問題は，整数表現から先の周期条件の実現範囲である．
+局所に六型の充填があっても，それぞれが \eqref{hyp} の
+コンパクトな全空間に現れるとはこの分類からは言えない．
+大域場をもつ場合には，補題~\ref{unique} の条件が配置だけの条件なので，
+多重値での補助変数を決める前に調べることができる．
+
+\small
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}
