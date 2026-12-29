@@ -1,0 +1,684 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{\par\addvspace{0.5\baselineskip}%
+  \noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\DeclareMathOperator{\Pic}{Pic}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\el}{\mathcal L}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\TT}{\operatorname{Tor}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\hH}{\mathfrak H}
+\newcommand{\Bext}{\mathcal B}
+\newcommand{\Eff}{\mathcal E}
+\newcommand{\N}{\mathbb Z_{\ge0}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ee}{\mathbf e}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\fr}{\mathfrak m}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\ddc}{dd^{\,c}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Vol}{\operatorname{vol}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\cyc}{\mathcal C}
+\newcommand{\Cstar}{\C^*}
+\newcommand{\HHol}{\mathscr H}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\ssym}{\mathfrak S}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Proj}{\operatorname{Proj}}
+\newcommand{\cB}{\mathbf B}
+\newcommand{\vdeg}{\deg_v}
+\newcommand{\lead}{\operatorname{lc}_v}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\kk}{\mathbb k}
+\newcommand{\aff}{\mathbb A}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\Norm}{\operatorname{Norm}}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\ordr}{\operatorname{ord}}
+\newcommand{\Gg}{\mathcal G}
+\newcommand{\Kc}{\mathcal K}
+\newcommand{\js}{\mathcal J}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\hv}{h_{\mathrm{top}}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\eu}{\omega_{\mathrm e}}
+\newcommand{\evv}{\boldsymbol\varepsilon}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\cll}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\Rpos}{\R_{>0}}
+\newcommand{\Qpos}{\Q_{>0}}
+\newcommand{\MQ}{\mathsf M}
+\newcommand{\TQ}{\mathsf T}
+\newcommand{\ZP}{\Z_{>0}}
+\newcommand{\Cox}{\operatorname{Cox}}
+\newcommand{\ddlog}{\mathrm d\log}
+\newcommand{\rkf}{\operatorname{rk}}
+\newcommand{\cH}{\mathcal H}
+\title{切断環が有限生成な多様体からの写像\\
+\large トーリック多様体と複素モーメントアングル多様体への写像の半線形性}
+\author{}
+\date{2026年12月30日\quad v1.0\quad 研究草稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+有限生成の切断環から，正則写像の引き戻し作用を次数の上限を
+置かずに決定する．標的が滑らかな完備トーリック多様体なら，
+像の次元を指定しても，可能な作用は有限生成加法モノイドの
+平行移動の有限和集合になる．複素モーメントアングル多様体を
+標的とすると，全作用については同じ結論を得るが，
+次元を指定すると破れる．球面の積の間で，固定した一次条件と
+像の次元の上限のもと，一つの整数を指定して写像の存在を問う
+問題が判定不能になる例を与える．一方，次元の下限については
+単項式の有限な階数判定がある．
+さらに正則体積形式をもつ代数次元正の $S^3\times S^3$ と
+複素モーメントアングル多様体の間の有理型写像を調べる．
+\end{abstract}
+
+\section{問題と結果}
+加法群の部分集合で
+\begin{equation}\label{semi}
+       \text{有限個の }\quad u+\N v_1+\cdots+\N v_k
+       \quad\text{の和集合}
+\end{equation}
+となるものを半線形という．$\N=\{0,1,\ldots\}$ とする．
+$X$ は連結コンパクト複素多様体である．
+直線束の類の部分群 $\Gamma\subset\Pic X$ が有限階数の自由可換群なら，
+基底の代表とそのテンソル積で $L_\gamma$ を選び
+\[
+                  R_\Gamma(X)=
+           \bigoplus_{\gamma\in\Gamma}H^0(X,L_\gamma)
+\]
+とおく．使うのは次の二通りである．
+\begin{itemize}
+\item $(\TQ)$ 標的 $Y$ は滑らかな完備トーリック多様体．
+$\Gamma$ は $X$ の全ての有効直線束で生成した群とする．
+\item $(\MQ)$ 標的 $Y$ は全ての一元集合が面である
+複素モーメントアングル多様体（第\ref{targets}節）．
+$H^1(X,\Z)=0$ を仮定し，
+$\Gamma$ は $X$ の $\Pic^0 X$ に入る有効直線束で生成した群とする．
+$\Pic^0 X$ は指数列での $H^1(X,\OO_X)$ の像の意味である．
+\end{itemize}
+各場合で $\Gamma$ は自由可換，$R_\Gamma(X)$ は有限生成と仮定する．
+従って $\Gamma$ の階数は有限である．
+例えば $(\TQ)$ は Picard 群が自由可換で Cox 環が有限生成な
+滑らかな射影多様体に適用でき，$(\MQ)$ は始域も同種の
+複素モーメントアングル多様体なら常に適用できる．
+
+\begin{theorem}\label{main}
+$(\TQ)$ では，正則写像 $f:X\to Y$ に対し $f^*\Pic Y\subset\Gamma$ であり，
+各整数 $r$ について
+\[
+     \{ f^*:\dim f(X)=r\}\subset\Hom_\Z(\Pic Y,\Gamma)
+\]
+は半線形である．$(\MQ)$ では引き戻しは
+$B:\Pic Y\to H^1(X,\OO_X)$ という複素線形写像であり，
+可能な $B$ 全体は半線形である．
+どちらの場合も同じ引き戻しをもつ写像は，ファイバーの
+連結成分を共有する．特に像の次元も同じである．
+\end{theorem}
+
+後半の連結成分の主張は，実際には有限生成を必要としない．
+なお $(\TQ)$ でも $X$ が非代数的であってよい．
+ここで扱うのは正則写像で，$(\MQ)$ では任意の有理型写像が正則になる．
+
+\begin{theorem}\label{decision}
+$(\MQ)$ で $X$ も同種の複素モーメントアングル多様体とする．
+重みを代数的数で与えるとき，像の複素次元が $r$ 以上の
+有理型写像の存在は判定できる．$B$ の成分に代数的数係数の
+有限個の一次等式を課してもよい．
+$(\TQ)$ で $X$ が滑らかな完備トーリック多様体なら，
+扇の整数データから定理~\ref{main} の各集合の半線形表示を計算できる．
+\end{theorem}
+
+次元に上限を課したときの違いを述べる．
+$C_p=(\C^p\setminus0)^2/\C$ は二組の重みを $1,\ii$ とする
+通常の Calabi--Eckmann 多様体である．$\Pic(C_p^b)=\C^b$ で
+指標による座標を用いる．
+
+\begin{theorem}\label{negative}
+\begin{enumerate}
+\item $X=C_2^2,\ Y=C_3^2$ に対し，
+$\dim f(X)=5$ となる引き戻し行列の集合は半線形でない．
+\item ある固定した $b,r$ と，$X=C_2^b,\ Y=C_3^b$ の
+引き戻し行列に関する固定した整数係数の一次等式系がある．
+この条件の下で，行列の指定した一成分が入力された正整数 $n$ に等しく，
+$\dim f(X)\le r$ となる写像があるかという問題は判定不能である．
+$\dim f(X)=r$ としても同じである．
+\end{enumerate}
+\end{theorem}
+
+最後に始域と終域の性質の違いを示す．
+
+\begin{theorem}\label{bridge}
+$M$ を $S^3\times S^3$ に微分同相で
+$K_M\simeq\OO_M,\ a(M)>0$ なる複素三次元多様体とし，
+$Y$ は $(\MQ)$ の標的とする．
+\begin{enumerate}
+\item $M\dashrightarrow Y$ は全て定数である．
+\item 非定数の $Y\dashrightarrow M$ は全て，
+$Y\dashrightarrow\PP^1$ と $\PP^1\to M$ の合成である．
+後の写像には代数的簡約の一つのファイバー内の有理曲線の
+正規化写像をとれる．
+\end{enumerate}
+\end{theorem}
+
+\paragraph{先行研究と方法}
+Cox \cite[定理1.1，2.2]{slCox} は滑らかなトーリック多様体への
+射を直線束と切断で，トーリック多様体間の射を斉次多項式で記述した．
+\cite[定理1.1--1.2，命題6.2]{slDominant} は複素モーメントアングル
+多様体間で同次元の支配的な写像を分類した．
+本稿では次元や支配性を仮定しない．固定した次数での共通零点の
+問題には Kaveh--Khovanskii \cite[定理2.14，2.19]{slKK} の
+線形系の独立性の判定を使う．Monin \cite[定理2.2，2.4]{slMonin} は
+解のある係数集合の閉包の余次元も扱っている．
+
+ここでの課題は，全ての次数を同時に扱うことにある．
+同じ次数をもつ単項式の対のモノイドを使うと，必要な微分の空間は
+有限個になり，どれを使うかが整数の一次条件で決まる．
+切断環に関係式がある場合と，始域が代数多様体でない場合の
+両方を扱うため，座標が非零の場所ごとに単項式の比の像を使う．
+整数条件に関する半線形性は Presburger 算術の基本性質である
+（例えば \cite[第1，3節]{slNP}）．必要な範囲の証明も記す．
+
+定理~\ref{bridge} については，\cite[系1.8]{cpConstruction} が
+$I_{19}$ の構成例どうしの非支配的写像を決定した．
+本稿の命題~\ref{small} は，第一 Betti 数零の任意の始域を許し，
+\cite[定理9.28]{eqClassification} の局所作用により
+全ての代数次元正の標的 $M$ を扱う．
+
+\section{座標切断と引き戻し}\label{targets}
+標的に $D$ 個の座標と $[D]$ 上の単体複体 $\Kc'$ を対応させる．
+\[
+   U'=\{z\in\C^D:\{j:z_j=0\}\in\Kc'\},\qquad P=\Pic Y
+\]
+とおく．どちらの場合も $Y=U'/H$ と書く．
+
+$(\TQ)$ では扇の一次元錐を座標とし，錐をなす部分集合を面とする．
+$P$ は自由可換群，$w'_j$ は対応する不変素因子の類，
+$H=\Hom(P,\C^*)$ は各座標に指標 $w'_j$ で作用する．
+極大面 $I$ の外の $w'_j$ は $P$ の基底である．これは扇の
+原始ベクトルの行列の転置による表示と滑らかさから従う．
+従って $I$ 外が非零な場所でそれらを一に直すと標準アフィン
+チャートとなり，$U'\to Y$ は主束になる \cite{slCox}．
+
+$(\MQ)$ では $H=\C^{m'}$，$m'>0$ で，
+$w':H\to\C^D$ は複素線形，$\Rea w'$ は単射とする．
+標準基底の $\R^D/(\Rea w')(H)$ への像が $\Kc'$ に沿って
+完備単体的扇をなすことを課す．すなわち各面でこれらは独立，
+面に対応する非負錐の和集合は全空間，二錐の交わりは
+共通面に対応する錐である．全ての一元集合が面である．
+作用は $t:z_j\mapsto e^{w'_j(t)}z_j$ で，$U'\to Y$ は主束である
+\cite[構成3.1，定理3.3]{cePUV}．
+$P=H^\vee$ とし，$w'_j$ を直線束の類ともみなす
+\cite[命題2.2]{slDominant}．極大面 $I$ の外の $w'_j$ は
+$P$ の実基底をなす．実際，$\Rea w'$ の像から $I$ 外の実座標への
+射影は同型である．有理曲線は存在しない．
+$\PP^1$ 上では主束が自明になり，写像が $U'$ に持ち上がるからである．
+従って滑らかな始域からの有理型写像は正則である．不定性を
+滑らかな中心の爆発で解消し，射影空間上で定数であることと
+正規性により一段ずつ降ろせばよい．
+
+\begin{lemma}\label{tuple}
+引き戻し $B$ を，$(\TQ)$ では $P\to\Pic X$ という準同型，
+$(\MQ)$ では $P\to H^1(X,\OO_X)$ という複素線形写像として指定する．
+$B$ をもつ写像が存在する必要十分条件は，各 $j$ に対して
+\[
+              \sigma_j\in H^0(X,L_{Bw'_j})
+\]
+を選べて，各極小非面 $J$ について $(\sigma_j)_{j\in J}$ が
+共通零点をもたないことである．ここでは $\Gamma$ 外の類でも
+その直線束を $L$ で表した．
+\end{lemma}
+\begin{proof}
+正則主 $H$ 束は，前者では基底に関する直線束の組で，
+後者では $H^1(X,\OO_X)\otimes H$ の元で分類される．後者の
+各指標が与える直線束の類は対応する一次コホモロジー類の指数像で，
+$H^1(X,\Z)=0$ によりこの類から元の加法的な類を回収できる．
+従って $B$ は主束の引き戻しを指定する．この束上の $U'$ への
+同変写像がちょうど所望の切断の組であり，商に降りた写像の
+主束の引き戻しは選んだ束に同型である．
+\end{proof}
+
+同じ $B$ をもつ $f,g$ があれば，$f$ のファイバーの一つの
+連結成分上で $g$ の主束は自明である．よって $g$ はそこから
+$U'$ へ持ち上がり，コンパクト性から定数である．役割を交換すると
+連結成分の一致を得る．特に Stein 分解の連結ファイバーをもつ部分は
+同型を除き同じである．この議論に有限生成は用いていない．
+
+以下 $S=\{j:\sigma_j\not\equiv0\}$ を一つ固定する．補集合は面なので，
+$S$ 上の $w'_j$ は $(\TQ)$ で $P$ を生成し，$(\MQ)$ で $P$ を実線形に
+張る．ゆえに $\gamma_j=Bw'_j\ (j\in S)$ は $\Gamma$ に入り，
+$B$ を決定する．特に $(\TQ)$ では $B(P)\subset\Gamma$ である．
+$\Gamma^S$ で $B$ との整合性がある組は部分群であり，
+その上で $B$ は加法的に定まる．$S$ の外には切断零を置く．
+
+\section{整数条件と単項式の対}
+\begin{lemma}\label{Pres}
+自由可換群 $\Z^a$ で，一次の整数等式，不等式，合同式から
+有限回の論理演算と整数変数に関する量化で記述される集合は
+半線形である．表示を有効に求められる．逆に半線形集合は
+このように記述される．
+\end{lemma}
+\begin{proof}
+否定を原子式まで下げ，選言標準形にし，存在量化を一変数ずつ消す．
+消す変数 $t$ の非零係数の絶対値の公倍数 $M$ をとり，
+$y=Mt$ とし $y\equiv0\bmod M$ を課す．各条件を正整数倍し
+合同式では法も同時に拡大すれば，$y$ の係数は $\pm1$ にできる．
+$y$ の全ての合同式の法の公倍数で剰余を固定する．
+整数の下限があれば，そのうちの最大のものを場合分けで選び，
+これに零以上公倍数未満の整数を加えた候補を試せばよい．
+下限がなければ合同条件だけを残せばよい．
+
+量化後の各連言は，補助変数を導入すると有理多面体内の整数点の
+射影になる．定数項を新変数 $h\ge0$ で斉次化してできる有理多面錐の
+整数点モノイドは有限生成である．実際，有限個の整数生成ベクトルの
+非負実結合から係数の整数部分を除いた残りは有界領域に入る．
+$h=1$ の切り口は $h=1$ の生成元と $h=0$ のモノイドから
+\eqref{semi} の形になり，射影後も同じである．逆は直接従う．
+\end{proof}
+
+$R_\Gamma(X)$ の非定数斉次生成元 $x_1,\ldots,x_l$ をとる．
+非零な切断のみを選ぶ．定数以外に次数零はなく，
+非空の積の次数は零にならない．実際，そうならその積が
+非零定数で，全因子が至る所非零となる．
+$W:\Z^l\to\Gamma$ を次数写像とし，$I\subset[l]$ について
+\[
+   P_I(\gamma)=\{\alpha\in\N^I:W\alpha=\gamma\},\qquad
+   K_I=\ker(W|_{\Z^I}),\qquad
+   D_I(\gamma)=\Span_\C(P_I(\gamma)-P_I(\gamma))
+\]
+とおく．各 $P_I$ は有限である．非負直交象限と実核の交わりは
+有理多面錐なので，零以外の点があれば非零の非負整数関係を得る．
+
+\begin{lemma}\label{pairs}
+$D_I(\gamma)\subset K_I\otimes\C$ がとる値は有限個である．
+これらの値を指定する条件と $P_I(\gamma)$ の非空性はいずれも
+補題~\ref{Pres} の整数条件で与えられる．
+\end{lemma}
+\begin{proof}
+$\alpha,\beta\in\N^I,\ W\alpha=W\beta$ なる対のモノイドは
+有理多面錐の整数点なので，有限個の対 $(a_\nu,b_\nu)$ で生成される．
+このとき
+\begin{equation}\label{diff}
+ D_I(\gamma)=\Span_\C\{a_\nu-b_\nu:
+         \gamma-Wa_\nu\in W(\N^I)\}.
+\end{equation}
+左辺の差に対応する対を分解すると使った各生成元は右辺の
+条件を満たす．逆に右辺の各対の両方に同じ指数を加えて
+次数を $\gamma$ に直せる．
+\end{proof}
+
+\section{零点のない組を全次数で調べる}
+$X_I=\{x\in X:x_i(x)\ne0\iff i\in I\}$ とする．空の層は捨てる．
+単項式の比は正則写像
+\[
+     q_I:X_I\longrightarrow T_I=\Hom(K_I,\C^*),\qquad
+                q_I(x)(a)=x^a
+\]
+を与える．右辺では $x_i$ の値を使い，負の指数を許した．
+選んだテンソル積により，次数零の比の値は枠によらない．
+
+\begin{lemma}\label{image}
+$q_I(X_I)$ の $T_I$ 内の通常の位相での閉包は代数的閉集合である．
+\end{lemma}
+\begin{proof}
+$I$ の外の切断の共通零点集合から $X_I$ に交わる各既約成分をとる．
+これはコンパクトで，$K_I$ の基底の比はその上の有理型関数である．
+これらのグラフの閉包の $\PP^1$ の積への射影は真であるから，
+Remmert の定理と Chow の定理で像は代数的である．
+グラフの元の開部分は稠密であるので，この像をトーラスに制限して
+有限和をとればよい．
+\end{proof}
+
+各 $I$ ごとにこの閉包の既約成分 $Z$ をとる．$D\subset K_I\otimes\C$
+に対し $\ddlog_Z D$ を，指標の対数微分を $Z$ の関数体上で
+制限して得られる空間とする．指標からの写像をまず複素線形に
+延長して $D$ に適用し，次に $\C(Z)$ 上で張る空間をとる．
+
+\begin{proposition}\label{test}
+$S$ と整合する $(\gamma_j)_{j\in S}$ を固定し，全ての $j\in S$ で
+$P_{[l]}(\gamma_j)\ne\varnothing$ とする．
+引き戻し $B$ と非零切断の添字集合 $S$ を実現する写像が
+存在するための必要十分条件は以下である．各 $I,Z$ と各極小非面 $J$
+について，
+\[
+    A=\{j\in J\cap S:P_I(\gamma_j)\ne\varnothing\}
+\]
+のある空でない部分集合 $H_0$ が
+\begin{equation}\label{rank}
+       \dim_{\C(Z)}\sum_{j\in H_0}\ddlog_Z D_I(\gamma_j)<|H_0|
+\end{equation}
+を満たす．実現できる場合，よい切断の組は係数空間で
+空でない Zariski 開集合をなす．
+\end{proposition}
+\begin{proof}
+各 $j$ で全ての次数 $\gamma_j$ の単項式に独立な係数を与える．
+これは関係式を許して切断空間への全射をとることになる．
+$X_I$ で残る式は $A$ のものだけであり，一つずつその単項式で
+割ると，$T_I$ 上の Laurent 多項式の引き戻しになる．
+各式には独立に係数を動かせる定数項がある．
+
+\proofstep{閉包の扱い}
+一つの $J$ について，実際に $X$ に共通零点をもつ係数の集合は
+コンパクト性から通常の位相で閉じている．この集合は各 $I,Z$ 上で
+Laurent 多項式が共通零点をもつ係数集合の閉包の和集合である．
+実際，$Z$ 上の解に $q_I(X_I)$ の点列を近づけ，各式の
+定数項を零に収束する量だけ動かせば，その点列を解にできる．
+逆の包含は自明である．代数的な対応集合の射影は構成可能なので，
+ここで各閉包は Zariski 閉包に一致する．$A$ が空なら
+全係数が悪い集合に入る．
+
+\proofstep{各閉包が真となる条件}
+$Z$ と係数空間の積での対応集合は，定数項を解いて
+$Z$ とアフィン空間の積になる．従って係数空間への射影が
+支配的であるための条件は，一般の滑らかな $z\in Z$ で，
+各式の値を零にしつつ式の微分を独立に選べることである．
+実際，特性零で射影の微分が全射となることを調べればよく，
+定数項の変化を $z$ の変化で打ち消せることが条件となる．
+各微分を選べる空間は，非零な指標の値を吸収して
+$\ddlog_Z D_I(\gamma_j)$ と一致する．
+
+有限個の部分空間から各一本ずつ独立なベクトルを選べる条件は，
+任意の部分族の和の次元がその本数以上であることに尽きる．
+実際，空でない真部分族で等号があれば，その和の中と商で
+それぞれ帰納法を使う．なければ一つから非零ベクトルを
+選んでその張る直線で割り，残りに帰納法を使う．
+従って射影が支配的でないことがちょうど \eqref{rank} となる．
+これは \cite{slKK,slMonin} の独立性判定の本稿で必要な場合でもある．
+最後に有限個の閉集合と各切断が恒等的に零となる真部分空間を
+一斉に避ければよい．
+\end{proof}
+
+補題~\ref{pairs} によって，命題~\ref{test} に出る部分空間の組は
+有限個である．各組ごとに \eqref{rank} の真偽を固定すると，
+実現できる次数の組は補題~\ref{Pres} により半線形である．
+整合性の部分群も有限生成で，同じ整数条件で表せる．
+$B$ を回収する加法写像を適用して有限個の $S$ について和をとる．
+これで定理~\ref{main} のうち像の次元を指定しない部分を得た．
+$\Gamma$ の $\Pic^0 X$ での離散性を仮定していない点に注意する．
+
+\section{トーリック標的での像の次元}
+$(\TQ)$ において，$\gamma=\sum_{j\in S}\gamma_j$ とおく．
+$\kappa(\gamma)$ を，全ての $k\ge1$ にわたる
+$L_{k\gamma}$ の切断の比の生成する体の超越次数とする．
+
+\begin{proposition}\label{kappa}
+$\dim f(X)=\kappa(\gamma)$ である．また $I(\gamma)$ を
+$\gamma$ の $W$ の列による非負有理結合表示の少なくとも一つで
+正係数をもつ添字全体とすると，
+\[
+            \kappa(\gamma)=
+           \dim_{\C(Z)}\ddlog_Z(K_{I(\gamma)}\otimes\C).
+\]
+ここで $Z$ は $I=[l]$ の稠密開層に対する一つの既約な閉包であり，
+$K_{I(\gamma)}\subset K_{[l]}$ とした．
+\end{proposition}
+\begin{proof}
+$\prod_{j\in S}\sigma_j$ は一般ファイバー上で $L_\gamma$ を自明にし，
+任意の $L_{k\gamma}$ の切断をこの積の $k$ 乗で割った関数は
+その各連結成分上で定数になる．よって有限個の比の同時像の
+次元は $\dim f(X)$ 以下である．ここで比のグラフの射影像は
+補題~\ref{image} と同様に代数的である．逆に $S$ 上だけで非零の
+座標をもつ $Y$ の軌道は $(\C^*)^S/H$ であり，重みの和が零の
+Laurent 単項式がその点を分離する．引き戻した各単項式は上の積の
+冪で分母を払える．これで逆向きも従う．
+
+切断環の生成から全ての切断の比の体は単項式の比で生成される．
+$k\gamma$ の二つの単項式の指数差を全ての $k$ について集めると
+ちょうど $K_{I(\gamma)}$ となる．実際，各添字を使う有理表示を
+平均して分母を払い，全ての該当添字で正の整数表示を得る．
+任意の核の元を，その十分大きな倍数に加えればよい．
+$\gamma=0$ では核もこの差の集合も零である．
+従って求める次元は $Z$ 上でのこれらの指標の一般階数である．
+\end{proof}
+
+$I(\gamma)$ が与えられた添字を含むかは，非負有理結合の一次条件で
+決まる．有理数上で補助変数を上下限の比較により消去して
+分母を払えば，整数変数 $\gamma$ についての一次条件となる．
+これで定理~\ref{main} の証明が完結した．
+
+始域 $X$ が滑らかな完備トーリック多様体なら Cox 座標を
+生成元に使える．主束上の切断は補集合の余次元が二以上なので
+整関数に延び，重みを固定すると単項式は有限個しかない．
+各層は非零座標を自由に選べるので $Z=T_I$ である．実際，
+$(\C^*)^I\to T_I$ は全射である．よって扇から全ての整数行列と
+階数を計算できる．これが定理~\ref{decision} の後半を与える．
+
+\section{複素モーメントアングル多様体間の階数の下限}
+始域のデータは標的の記号からプライムを除き，座標数を $d$ とする．
+$\Gamma$ は $w_1,\ldots,w_d$ の張る加法部分群で，
+$R_\Gamma(X)=\C[z_1,\ldots,z_d]$ である．上と同じく $Z=T_I$．
+全ての重みが代数的数なら，生成する有限次拡大で有理数の基底に
+展開して $\Gamma$ の基底と $W$ を求められる．
+$B$ の指定は，$S$ 内の重みの複素基底で値を指定し，
+残りとの一致を課せばよい．追加の一次等式も同じ体で
+有理係数の条件にできる．従って各 $S$ で実現可能な
+$(\gamma_j)$ の半線形表示を計算できる．
+
+\begin{proposition}\label{matrix}
+実現可能な $S,(\gamma_j)$ のもとで $\dim f(X)\ge r$ である条件は，
+\[
+   \alpha_j\in P_{[d]}(\gamma_j)\quad(j\in S),\qquad
+   \rk_\C\bigl[(\alpha_j,w'_j)\bigr]_{j\in S}\ \ge r+m'
+\]
+となる選び方があることである．各組を一行とする．
+\end{proposition}
+\begin{proof}
+$U\to U'$ を与える多項式の組を $F$ とする．
+$U$ の全座標が非零の点 $z$ で，写像の微分の階数は行列
+\[
+       \left[\left(
+           (z_i\partial_i F_j(z))_{i=1}^d,\ F_j(z)w'_j
+             \right)\right]_{j\in S}
+\]
+の階数から $m'$ を引いたものである．後半の列が標的の主束の
+鉛直接空間を与え，始域の主束の鉛直方向は既にそこに写る．
+各行は候補の行の線形結合であり，小行列式の多重線形性から
+必要性が従う．逆に $z=(1,\ldots,1)$ で，選んだ単項式だけを
+用いて階数条件を実現できる．これは係数の空でない開条件であり，
+命題~\ref{test} のよい組の集合とも交わる．一般階数が像の次元で
+あることと，同じ $B$ の写像は像の次元が一致することから従う．
+\end{proof}
+
+\begin{proof}[定理~\ref{decision} の残りの証明]
+実現可能な次数の組に各 $\alpha_j$ を選ぶ条件を加えた集合も半線形である．
+各 \eqref{semi} に沿い，所定の大きさの小行列式を
+非負整数パラメータの多項式とみなす．その一つが恒等的に零で
+なければ，ある非負整数の組で零でない．これを係数の比較で判定できる．
+\end{proof}
+
+\section{像の次元による乗法の表示}
+$C_p$ は $\PP^{p-1}\times\PP^{p-1}$ の上の楕円曲線主束である．
+実際，各組のスカラーのなす $(\C^*)^2$ を重み $(1,\ii)$ の
+$\C$ で割ると楕円曲線 $E=\C/(\Z+\ii\Z)$ になる．
+
+\begin{lemma}\label{block}
+$C_2^b\to C_3^b$ の引き戻し行列を $A^{\mathsf t}$ と書く．
+$A$ は非負整数行列である．
+特に $b=2$ で，$A$ が少なくとも一つの行で二成分とも正なら
+常に実現でき，像の次元は
+\begin{equation}\label{dim}
+                         4+\rk A
+\end{equation}
+である．このような行列のブロック対角和も実現でき，
+像の次元は対応する \eqref{dim} の和になる．
+\end{lemma}
+\begin{proof}
+標的の第 $j$ 因子で $x$ 座標だけからなる三つと $y$ 座標だけからなる
+三つにはそれぞれ恒等的には零でない切断がある．従って $A$ の第 $j$ 行と
+その $\ii$ 倍はともに $(\N+\ii\N)^b$ に入る．これから主張の整数性を得る．
+従って各組は同じ側の座標だけに依存し，行の多重次数の斉次式になる．
+
+$b=2$ では各組が $\PP^1\times\PP^1$ 上の大域生成される束の
+三切断である．一般に選べば共通零点はない．これは固定点での
+三条件が独立で，底の次元が二だからである．
+両成分が正の行についてはこの束が豊富なので，
+$\PP^2$ への写像は有限となる．従って $x,y$ を合わせて底の階数は四である．
+一方，各楕円曲線束のファイバーでの写像は $E^2$ 上で
+行列 $A$ の準同型と平行移動の合成である．底の微分が一般点で
+単射であるから \eqref{dim} が従う．直和では各写像を直積にとれる．
+同じ引き戻しをもつ任意の写像に次元の公式が成り立つ．
+\end{proof}
+
+\begin{proof}[定理~\ref{negative} の証明]
+行列を
+\[
+                 A=\begin{pmatrix}1&t\\ t&u\end{pmatrix},
+                    \qquad t,u\ge1
+\]
+に限ると，次元五は $u=t^2$ と同値である．非負整数行列内の
+半線形集合なら，この一次条件を課して $u$ へ射影しても半線形となる．
+しかし平方数の集合は無限で，正の公差をもつ無限等差数列を含まない．
+
+次に，正整数の計算枚挙可能で判定不能な集合 $D_0$ を一つ固定する．
+例えば停止問題を正整数で符号化する．
+Davis--Putnam--Robinson--Matiyasevich の定理
+\cite[定理8.3]{slLF} により，ある固定した整数係数多項式 $P_0$ があり，
+\[
+     n\in D_0\quad\Longleftrightarrow\quad
+        \exists(x_1,\ldots,x_h)\in\N^h,\quad P_0(n,x_1,\ldots,x_h)=0 .
+\]
+$x_i=y_i-1$ と置き，展開して正負を両辺に分け，双方に一を足す．
+すると，正整数変数の一次等式と有限個の乗法 $xy=z$ によって
+同じ関係を書ける．ここで $n$ も正整数変数として最後に値を指定する．
+
+一つの乗法ごとにブロック
+\[
+                 \begin{pmatrix}1&x\\ y&z\end{pmatrix}
+\]
+を用い，全ての正整数変数 $w$ ごとにさらに
+\[
+                 \begin{pmatrix}1&1\\ u_w&u_w\end{pmatrix},
+                       \qquad w=1+u_w
+\]
+を用いる．変数は前者のブロックへの出現の一つで表す．
+出現しない変数には $1\cdot w=w$ を加えておく．
+共通の文字の一致，定数の指定，ブロック外の零条件を含め
+乗法以外は全て行列成分の整数係数一次等式となる．
+補題~\ref{block} により $u_w\ge0$ が自動的に従う．
+後者のブロックは $u_w=0$ でも像の次元が五である．
+前者のブロックの次元は少なくとも五で，五になる条件がちょうど
+指定した乗法である．従って総ブロック数を $k$ として
+$b=2k,\ r=5k$ をとると，次元が $r$ 以下であることと
+$r$ に一致することはいずれも全ての乗法を課すことになる．
+この系を固定し $n$ を指定することで $D_0$ への所属を表せた．
+\end{proof}
+
+この判定不能性は，一次条件を伴う一様な問題に関するものである．
+一つの引き戻し行列を全て指定したときには，命題~\ref{matrix}
+により像の次元を決定できる．
+
+\section{正則体積形式をもつ球面の積との間の写像}
+$M$ に定理~\ref{bridge} の仮定を置く．
+\cite[定理9.1，9.22]{eqClassification} と
+\cite[定理1.1，第2節]{jcRings} から次を用いる．
+$\Pic M=H^1(M,\OO_M)\simeq\C$ で，代数的簡約は
+$h:M\to\PP^1$ という連結ファイバーをもつ正則全射である．
+全ての素因子が鉛直で，可約なファイバーの台はあっても一つ，
+その場合の成分は二つである．
+
+\begin{proposition}\label{small}
+$V$ を連結コンパクト複素多様体，$b_1(V)=0$ とする．
+非定数で支配的でない $V\dashrightarrow M$ は全て，
+$V\dashrightarrow\PP^1$ と一つのファイバー内の
+有理曲線の正規化写像の合成である．
+\end{proposition}
+\begin{proof}
+不定性の解消で $b_1$ は変わらない．像が曲線なら鉛直である．
+実際，$h^*\OO(1)$ の Chern 類は零なので，曲線上の次数が零になる．
+像が曲面なら素因子でやはり鉛直である．
+どちらの場合も像の正規化へ全射が得られる．この正規化が滑らかなら
+その第一 Betti 数は零である．実際，真の全射による基本群の像は
+有限指数である．正則値の開集合上のファイバー束で連結成分に
+作用させ，その安定部分群をとればよい．正則値集合から全体へは
+基本群が全射である．曲線の場合にはこれで正規化が $\PP^1$ とわかる．
+
+曲面の場合，\cite[定理9.28]{eqClassification} によれば，
+各値の付近でファイバーは局所的に平面曲線と円板の積であり，
+その近傍に射を保つ共通固定点のない実トーラスの作用がある．
+従って各成分の正規化は滑らかなコンパクト曲面である．
+このトーラス内の稠密な一径数部分群の生成する場は至る所非零で，
+各成分を保ち，正規化にも非零の場を与える．実際，局所流を
+正規化に持ち上げればよく，零点があれば元の場もそこで消える．
+よって Euler 数が零になるが，$b_1=0$ の曲面なら $2+b_2>0$
+であり矛盾する．
+\end{proof}
+
+\begin{proof}[定理~\ref{bridge} の証明]
+$M\dashrightarrow Y$ は正則である．可約なファイバーがあれば
+二成分の交わりの一点 $p$ を選び，なければ任意の一点を選ぶ．
+$p$ で零でない切断をもつ直線束の類は，$F=h^*\OO(1)$ として
+全て $\Q F$ に入る．その切断の零因子は台が既約なファイバーの
+成分の和だからである．$p$ で零でない標的座標の重みは $P$ を
+実線形に張るので，$B(P)\subset\R F$．複素線形性から $B=0$ である．
+従って主束への持ち上げがあり，写像は定数となる．
+
+逆向きには $Y$ には正次数の正則形式がない．実際，
+$U'$ に引き戻して Hartogs により $\C^D$ 上に延長する．
+完備性から $\Rea w'(H)$ には全座標が正の元がある．
+標準基底の像の和の負を一つの錐で表示すればよい．
+この方向の負の流れは全空間を原点に収縮するので，不変な
+正次数形式は零である．従って支配的な有理型写像が存在すれば，
+$M$ の体積形式を引き戻し不定性集合を越えて延ばして矛盾する．
+$H^1(Y,\Z)=0$ なので命題~\ref{small} が適用できる．
+\end{proof}
+
+一方，$M$ から $(\TQ)$ の標的への正則写像は全て $h$ を通る．
+実際，一般点が入る軌道上の指標を引き戻すと有理型関数なので
+$h$ を通り，それらは軌道の点を分離する．従って $\PP^1$ から
+その軌道の閉包への有理写像が得られ，完備性から正則に延びる．
+
+\footnotesize
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}
