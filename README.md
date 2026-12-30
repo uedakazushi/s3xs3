@@ -1,6 +1,6 @@
 # $S^3\times S^3$ 上の正則体積形式と変形
 
-2026-12-30 / v1.62　[研究方針](research/PLAN.md)・[研究ノート](research/NOTES.md)・[作業指示](AGENTS.md)・[文献](papers/references.bib)
+2026-12-30 / v1.63　[研究方針](research/PLAN.md)・[研究ノート](research/NOTES.md)・[作業指示](AGENTS.md)・[文献](papers/references.bib)
 
 正則な標準束が自明な $M_1$ の双正則同型類と変形同値類を分類する。$M_1=S^3\times S^3$、$M_N=\#_N(S^3\times S^3)$ とする。問題 C は $M_1$ 上で標準束自明かつ $\partial\bar\partial$ 補題を満たす複素構造の存在問題である。 代数次元が正なら問題 C の解にはならない。構成稿の公表、正の代数次元の分類と実現、代数次元零での存在問題を独立の課題として進める。
 
@@ -21,6 +21,8 @@
 | 全台既約、$c=0$ | [既約周期稿 §§2–5](papers/irreducible-periods.tex) の階数三の整数表現、四点から七点の配置と多重値での延長 | $u=0$ なら一点、$u=1$ なら有界凸領域と複素直線の積の位数二以下の群による商 |
 
 最後の行では階数四への持ち上げは一意で、整数表現を固定した配置と延長の解は孤立する。$u=1$ ならモノドロミーと恒等との差が階数二の点は高々二つ。証明は研究草稿で、全体の独立再検証・査読は未了。必要十分条件を与える分類であり、全ての整数表現に対する周期条件の可解性を決定したわけではない。全台既約、$c=0$ での階数二のうち被約加法型三種と、$u=1$ の大域実現を次に調べる。
+
+**周期の分岐と実接線**　[周期条件稿 定理1.1–1.2・7.1・8.1・9.1](papers/period-loci.tex)。全台既約、$c=0$ で被約加法型の点の数を $a$、大域正則場の次元を $u$ とする。局所共役類を固定し複素表現を動かすと、$u$ を指定した周期条件の周回像は複素余次元 $a+u$ で、実表現の空間と横断的に交わる。表現を固定した配置と延長の局所環は体か双対数環。被約加法型は高々二点で、四点配置の射影周期曲線には正則値で実接線がない。実の枠の偶奇を調べれば、重複度二がない場合には周回行列だけから一部の候補を除外できる。
 
 **有理型写像の剛性**　[有理型写像稿 定理1.1・1.3、系1.2](papers/meromorphic-rigidity.tex)。上の分類全体で有理型自己写像は正則で、支配的なら自己同型。支配的写像を順逆にたどって到達できる同型類は有限個である。さらに正規で標準因子が捩れの任意の連結コンパクト複素三次元空間からの支配的有理型写像は、標的を固定して始域の双有理型変更を除き有限個。次数は奇数で、標的の整数モノドロミーから計算できる数を割る。可約な値があるか、全ての台が滑らかまたは正規交叉なら全て同型。
 
@@ -233,6 +235,7 @@ latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/affine-fillings.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/irreducible-periods.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/five-reflections.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/cubic-periods.tex"
+latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/period-loci.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/compact-periods.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/link-monodromy.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/divisor-lattices.tex"
@@ -295,6 +298,7 @@ python3 scripts/real_loci.py
 python3 scripts/five_reflections.py
 python3 scripts/five_reflections.py --start 10000 --through 10099
 python3 scripts/cubic_periods.py
+python3 scripts/period_loci.py
 python3 scripts/anticanonical_rings.py --through 6
 python3 scripts/ratio_matrices.py
 python3 scripts/moment_dynamics.py
@@ -340,6 +344,7 @@ python3 scripts/zero_dimension.py
 | [nonfinite_intersections.py](scripts/nonfinite_intersections.py) | 交わり稿 §§2–3、6–7。有理数体と八つの素体で局所条件の280行列と積の階数を検算。11の素体で三次曲線束の基点の条件、整数で1000本の切断の交点を照合。Python 3.8 以上の標準ライブラリのみ |
 | [anticanonical_rings.py](scripts/anticanonical_rings.py) | 反標準環稿 §§2–5。実次数72まで導分の核の各二重次数を直接計算。反標準束の $l$ 乗の切断環の第 $k$ 次で $lk\le6$ の積の階数と最小生成元の個数を照合。Python 3.8 以上の標準ライブラリのみ |
 | [cubic_periods.py](scripts/cubic_periods.py) | 三次微分稿 §§2–4、7。外積と双対式、座標変換、共鳴条件、次元差、体積積分の遷移と符号を検算。Python 3.8 以上と SymPy |
+| [period_loci.py](scripts/period_loci.py) | 周期条件稿 §§4・7。配置と延長の二次の障害、六つの退化型での接続の留数の共役を検算。Python 3.8 以上と SymPy |
 | [five_reflections.py](scripts/five_reflections.py) | 五反射稿 §§4–5、7。二方向と小行列式を記号計算し、指定した各整数の二系列で周回の持ち上げ、余不変群、対合の向きを照合。Python 3.8 以上と SymPy |
 | [real_loci.py](scripts/real_loci.py) | 実点集合稿 §§2–6。法二の階数とメリディアン、六部分の整数表示の行列式、有理数上の格子の移送、周期の二係数を照合。Python 3.8 以上と SymPy |
 | [cusp_widths.py](scripts/cusp_widths.py) | 七点の幅稿 §§3–6。七つの周回の積、隣接積の跡、合同式。64 以下の互いに素な順序対 2,519 組を検算。Python 3.8 以上と SymPy。任意に二つの幅を引数にできる。出力は整数データのみで解析的な下界の保証はない |
