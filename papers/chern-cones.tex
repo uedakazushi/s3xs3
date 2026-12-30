@@ -1,0 +1,1129 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{\par\addvspace{0.5\baselineskip}%
+  \noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Hom}{\operatorname{Hom}}
+
+\newcommand{\OO}{\mathcal O}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\MC}{\mathcal C}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\oo}{\mathfrak o}
+\newcommand{\dd}{\mathbf d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sd}{\operatorname{sd}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\frg}{\mathfrak g}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\prm}{\operatorname{prim}}
+\newcommand{\Herm}{\operatorname{Herm}}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\symb}{\sigma}
+\newcommand{\Diff}{\operatorname{Diff}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\CC}{\frac{\ii}{2\pi}}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cTt}{\mathcal T}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\Int}{\operatorname{int}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\lin}{\operatorname{lin}}
+\newcommand{\ddc}{\partial\bar\partial}
+\newcommand{\Alt}{\operatorname{Alt}}
+\title{\texorpdfstring{一つの Hermitian 計量で実現できる Chern 指標と二次形式\\
+\large 正のカレントによる像の決定と自明束上の逆元}
+{一つの Hermitian 計量で実現できる Chern 指標と二次形式}}
+\author{}
+\date{2026年12月30日\quad v1.0\quad 研究草稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+コンパクト複素多様体上の正則自明束に対し，行列式一の
+一つの計量で実現できる Chern 指標形式の組の内部と閉包を決定する．
+実現の障害は次数四に集中する．内部に入る必要十分条件は
+第二 Chern 形式が正定値なポテンシャルをもつことであり，
+そのとき高次の成分はすべて独立に指定できる．階数には底の次元だけで
+定まる上界があり，対角計量で足りる．
+特に全ての完全な組を実現できることと，
+底に pluriclosed 計量があることは同値である．
+Bott--Chern 二次形式では最高次数の成分まで含めて同様の判定を与え，
+コンパクトな底で直和による逆元が一般には存在しないことを示す．
+さらに，行列式自明な任意の正則束に自明な直和因子を加えたときの
+二つの像を，正のカレントごとの変分問題で記述する．
+像が内部をもつ最小階数の次元に関する指数増大率は，
+対角計量で四，一般の計量で二である．
+\end{abstract}
+
+\section{結果とその背景}
+\subsection{一つの計量での指定}
+$X$ を複素次元 $n\ge2$ の連結コンパクト複素多様体とする．
+実 $(p,p)$ 形式の滑らかなものの空間を $\cA_p$ と書き，
+\[
+ D=\CC\partial\bar\partial,\qquad
+ \cQ_p=\cA_p/(\im\partial+\im\bar\partial)_\R,\qquad
+ \cZ_{p+1}=D\cA_p
+\]
+とする．全て滑らかな位相を用いる．
+この商は $D$ 閉性を課していない．実部での分母は
+$\partial u+\bar\partial\bar u$，$u$ が $(p-1,p)$ 形式として得られる．
+$D$ は商から $\cZ_{p+1}$ への連続な開全射である
+（第\ref{elliptic}節）．$h$ の Chern 曲率を $\Theta_h$ とし，
+\[
+                 K_h=\CC\Theta_h,\qquad
+           \ch_k(h)=\tr(K_h^k)/k!
+\]
+とする．自明束 $\OO^r$ 上で $\det h=1$ とすると
+$\ch_1(h)=0$，$-\ch_2(h)=c_2(h)$ である．
+そこで，符号を合わせた組
+\begin{equation}\label{primary}
+ \cI_r=\big\{(-\ch_{p+1}(h))_{p=1}^{n-1}:\det h=1\big\}
+                   \ \subset\ \prod_{p=1}^{n-1}\cZ_{p+1}
+\end{equation}
+を考える．対角計量だけを許す場合を $\cI_r^{\rm diag}$ とする．
+内部，閉包は右辺の空間に関してとる．
+
+\begin{theorem}\label{primarytheorem}
+$n$ だけで決まる $R(n)$ があり，$r\ge R(n)$ なら
+$\cI_r,\cI_r^{\rm diag}$ の内部はともに
+\begin{equation}\label{primarycone}
+       \{(V_1,\ldots,V_{n-1}):\ V_1=D\gamma,\quad
+                    \gamma\in\cA_1,\quad \gamma>0\}
+\end{equation}
+である．従って次数六以上の全ての成分は，それぞれ $D$ 完全である
+という条件の下で同時に自由に指定できる．
+$V_1=D\alpha$ と書いたとき，\eqref{primarycone} の条件は
+非零の正の $D$ 完全な $(n-1,n-1)$ カレント $T$ 全てについて
+\[
+                        \langle\alpha,T\rangle>0
+\]
+であることと同値である．両方の像の閉包は，ここで $>0$ を
+$\ge0$ に替えた条件で与えられる．
+\end{theorem}
+
+ここで $D$ 完全なカレントとは，ある $(n-2,n-2)$ カレントの $D$ である．
+$T$ の値は $\alpha$ の選択によらない．正定値な $(1,1)$ 形式 $\omega$ が
+$D\omega=0$ を満たすとき，これを pluriclosed 計量と呼ぶ．
+
+\begin{corollary}\label{skt}
+次の四条件は同値である．
+\begin{enumerate}
+\item $X$ 上に pluriclosed 計量がある．
+\item $\cI_{R(n)}^{\rm diag}=\prod_{p=1}^{n-1}\cZ_{p+1}$ である．
+\item 任意の階数の正則自明束の任意の計量 $h$ に，
+正則自明束の計量 $k$ を直和して $\ch(h\oplus k)$ の
+正次数の全ての成分を零にできる．
+\item 非零の正の $D$ 完全な $(n-1,n-1)$ カレントがない．
+\end{enumerate}
+第三条件で $k$ は階数 $R(n)+1$ の対角計量とできる．
+\end{corollary}
+
+\subsection{Bott--Chern 二次形式}
+正則ベクトル束 $E$ 上の二つの計量 $h_0,h_1$ に対し，
+$h_t$ をそれらを結ぶ滑らかな道とし，
+次の規約で Chern 指標の二次形式をとる．
+\begin{equation}\label{BC}
+ W_p(h_0,h_1)=
+      \left[\int_0^1\tr(h_t^{-1}\dot h_t K_{h_t}^{\,p})\,\frac{dt}{p!}\right]
+                     \in\cQ_p,\qquad 0\le p\le n .
+\end{equation}
+$DW_p=\ch_{p+1}(h_0)-\ch_{p+1}(h_1)$ であり，
+\cite[(3.2)]{pcPT} の二次形式と符号を反対にとる．
+$W_0=\log(\det h_1/\det h_0)$ である．
+基準計量 $I$ から測った自明束の像を
+\[
+       \cJ_r=\big\{(W_p(I,h))_{p=1}^n:\det h=1\big\}
+               \ \subset\ \prod_{p=1}^n\cQ_p
+\]
+とし，同様に $\cJ_r^{\rm diag}$ を定める．
+
+\begin{theorem}\label{secondary}
+$r\ge R(n)$ とする．$\cJ_r$ と $\cJ_r^{\rm diag}$ の内部はともに
+\begin{equation}\label{secondarycone}
+       \{(B_1,\ldots,B_n):\ B_1=[\gamma],\quad
+                       \gamma\in\cA_1,\quad \gamma>0\}
+\end{equation}
+である．これは，全ての非零の正の \emph{$d$ 閉}な
+$(n-1,n-1)$ カレント $T$ に対して
+$\langle B_1,T\rangle>0$ となる条件に等しい．
+閉包は全てのこのような対が非負になる条件で与えられる．
+\end{theorem}
+
+特に定理~\ref{primarytheorem} の $D$ 完全性と，
+ここでの $d$ 閉性を区別する必要がある．
+$\cQ_n$ まで含めたことにより，$D$ によって見えない
+最高次数の積分も指定している．
+
+\begin{corollary}\label{noinverse}
+どの $X$ に対しても，自明束の行列式一の対角計量 $h$ で，
+任意の階数の自明束の任意の計量 $k$ に対し
+$W_1(I,h\oplus k)\ne0$ となるものが存在する．
+さらに $X$ が balanced 計量をもてば，
+$W_1(I,h\oplus k)=0$ となるための必要十分条件は
+$h,k$ がともに定数行列であることである．
+ここで後半の $h,k$ は行列式を指定しない任意の計量でよい．
+\end{corollary}
+
+\subsection{任意の束への適用}
+$\det E\simeq\OO$ として自明化を選び，$\det h_0=1$ とする．
+$E\oplus\OO^r$ の基準を $h_0\oplus I$ にとり，
+行列式一の全計量 $h$ に対する
+\[
+ \big(W_p(h_0\oplus I,h)\big)_{p=1}^n,\qquad
+ \big(\ch_{p+1}(h_0)-\ch_{p+1}(h)\big)_{p=1}^{n-1}
+\]
+の像をそれぞれ $\cJ_r(E),\cI_r(E)$ と書く．
+正の $d$ 閉な $(n-1,n-1)$ カレント $T$ ごとに，
+\begin{equation}\label{infimum}
+          m_E(T)=\inf_{\det g=1}\langle W_1(h_0,g),T\rangle
+                                  \in[-\infty,0]
+\end{equation}
+とおく．下限はもとの $E$ 上の計量だけを動かしてとる．
+
+\begin{theorem}\label{stabilized}
+$r\ge R(n)$ なら次が成り立つ．
+\begin{enumerate}
+\item $\cJ_r(E)$ の内部は，全ての非零の正の $d$ 閉な $T$ について
+$\langle B_1,T\rangle>m_E(T)$ となる組 $(B_p)$ の全体である．
+\item $\cI_r(E)$ の内部は，$V_1=D\alpha$ と書いて，
+全ての非零の正の $D$ 完全な $T$ について
+$\langle\alpha,T\rangle>m_E(T)$ となる組 $(V_p)$ の全体である．
+\item いずれについても，内部の全ての点は $E$ との直和分解を保ち
+自明な因子で対角的な計量で実現できる．
+閉包は前二項の不等号を広義にした条件で与えられる．
+\end{enumerate}
+\end{theorem}
+
+従って二次形式の $(1,1)$ 部分の線形汎関数ごとの下限が，
+高次の成分をも含む像の内部を決める．
+$T$ が滑らかで正定値なら，\eqref{infimum} の停留方程式は
+$\Theta_g\wedge T=0$ である．一般の $T$ での達成は仮定しない．
+
+\subsection{先行研究と方法}
+Pingali--Takhtajan \cite[Theorem~3, Corollary~5]{pcPT} は，
+正則自明束の二つの計量の Chern 指標の差として
+$D$ 完全な形式を表し，さらに指定した二次形式を
+次数 $2n-2$ まで実現した．同稿 Remark~13 には
+コンパクトな場合に直線束を使う別証明もある．
+本稿では一方の計量を定数に固定する．
+このとき像には一方向の不等式が生じる．その不等式を
+狭義に満たす全ての組を一つの対角計量で実現するのが主結果である．
+両方を動かせば，最高次数を含む二次形式についても
+次元だけによる階数で全射となる（系~\ref{difference}）．
+
+\cite[Remark~15]{pcPT} は直和による逆元の問題を
+微分 $K$ 理論の具体的な表示との関連で述べている．
+系~\ref{noinverse} は，正則自明束の上でも，直和により
+二次形式を定数計量のものに戻すという意味の逆元は
+一般には存在しないことを与える．次数二の成分を使うので，
+次数 $2n-2$ で切っても同じである．
+これは完全列に付随する関係を課した群についての否定ではない．
+これに対し Chern 指標形式だけでの相殺は底の計量に依存し，
+系~\ref{skt} が全ての束計量に対して可能となる条件を与える．
+
+\cite[定理1.1--1.3]{ccPrescription} は
+射影的 Hermite--Einstein 計量という条件の下で
+第二 Chern 形式の和を局所指定した．
+本稿の計量にはこの曲率条件を課さない．
+証明の要点は，$p$ 個の局所的な実線形関数を位相に用い，
+有限個の位相のずらしを加えて全ての振動を打ち消すことである．
+二次形式の $(p,p)$ 成分のうち，所定の一成分だけが極限に残り，
+$p\ge2$ ならその符号を選べる．これを楕円方程式による
+小さい誤差の除去と組み合わせる．
+また，像に内部が現れる階数の指数増大率は
+ジェットの次元と外積代数上の行列で決める（定理~\ref{growthrate}）．
+第\ref{units}節では Calabi--Eckmann 多様体で両方の像の単元群を求める．
+境界の全ての点についての実現判定は与えない．
+
+\section{二次形式と正値性}\label{positivity}
+\subsection{経路と変分}
+$c=\ii/(2\pi)$ とおく．$\partial_h$ は Chern 接続の $(1,0)$ 部分とする．
+$u=h^{-1}h_t'$ と書けば
+\[
+           \partial_t K_h=c\bar\partial\partial_h u,\qquad
+          \partial_t\ch_{p+1}(h)=-D\tr(u K_h^p)/p! .
+\]
+最初の式は正則枠で $h^{-1}\partial h$ を微分すれば得られ，
+二番目は Bianchi 恒等式による．
+
+\begin{lemma}\label{path}
+\eqref{BC} は道によらず，三計量について加法的で，直和とも両立する．
+$h_t=h\exp(ta)$，$a$ は $h$ 自己共役とすると
+\begin{equation}\label{convex}
+ \frac{d^2}{dt^2} W_1(h_0,h_t)=
+       [c\tr(\partial_{h_t}a\wedge\bar\partial a)]
+\end{equation}
+である．右辺の代表は半正値である．
+\end{lemma}
+\begin{proof}
+二変数の計量について $u=h^{-1}\partial_t h,\ v=h^{-1}\partial_s h$
+とすると $\partial_s u-\partial_t v=[u,v]$ となる．
+$K=K_h$ と略し，$j+l=p-1$ に対し
+\[
+\begin{split}
+ c\tr(u K^j\bar\partial\partial_h v K^l)
+   &\equiv -c\tr(\partial_h\bar\partial u K^j v K^l)\\
+   &= c\tr(v K^l\bar\partial\partial_h u K^j)
+                   -\tr([K,u] K^j v K^l)
+\end{split}
+\]
+を得る．合同は $\cQ_p$ であり，二度の部分積分と
+$c(\partial_h\bar\partial+\bar\partial\partial_h)u=[K,u]$ を用いた．
+最後の跡を足すと $\tr(v[K^p,u])=\tr([u,v]K^p)$ なので，
+$\partial_s\tr(uK^p)\equiv\partial_t\tr(vK^p)$ となる．
+$p=0$ のときは交換子の跡が零である．
+計量の空間は凸なので道を端点固定で変形でき，加法性も従う．
+直和は定義から分かる．
+
+指数の道では $u=a$ で一定なので，
+一度の部分積分から \eqref{convex} を得る．
+$a$ は $h_t$ に関しても自己共役であり，
+$\partial_{h_t}a=(\bar\partial a)^{*h_t}$ だから半正値である．
+\end{proof}
+
+この規約で $-W_p$ は $D$ を作用させて通常の差を与え，
+正則引き戻しと両立し，両端が等しければ零となる．
+これらの条件は二次形式を決める．
+実際，二つの定義の差は $D$ 閉である．
+$X\times\PP^1$ に束を引き戻し，第二の計量を
+$0$ では第一の計量，$\infty$ ではもとの第二の計量となるように選ぶ．
+差の各切片での値を $X$ 上の閉な相補次数の形式と積分すれば
+$\PP^1$ 上の調和関数となり，零である．
+第\ref{elliptic}節の分解により，このような対は $D$ 閉な元の
+$\cQ_p$ での値を決定する．従って
+\cite[(3.2), (3.3), Lemma~4]{pcPT} との比較には
+$D$ の式の向きだけを合わせればよい．
+
+\subsection{直和因子の分離}
+自明束では基準の曲率が零なので，\eqref{convex} を二度積分すると，
+任意の $h$ に対し $W_1(I,h)$ は半正値な代表をもつ．
+具体的に $a=\log h$ として
+\begin{equation}\label{psd}
+             \int_0^1(1-t)c\tr(\partial_{\exp(ta)}a
+                                      \wedge\bar\partial a)\,dt
+\end{equation}
+をとればよい．この形式が恒等的に零なら $\bar\partial a=0$，
+従ってコンパクト性から $a$ は定数である．
+対角計量の場合はさらに
+\begin{equation}\label{diagonal}
+ \begin{split}
+ W_p(I,\diag(e^{u_i}))&=
+       \left[\sum_i\frac{u_i(-Du_i)^p}{(p+1)!}\right],\\
+ W_1(I,\diag(e^{u_i}))&=
+       \left[\frac c2\sum_i\partial u_i\wedge\bar\partial u_i\right].
+ \end{split}
+\end{equation}
+
+\begin{lemma}\label{orthogonal}
+$\det h_0=1$ として $E\oplus\OO^r$ 上の任意の計量 $h$ に対し，
+$E$ 上の行列式一の計量 $g$ と半正値な $\eta\in\cA_1$ が存在し，
+\[
+             W_1(h_0\oplus I,h)=W_1(h_0,g)+[\eta]
+\]
+となる．
+\end{lemma}
+\begin{proof}
+$h$ を $E$ に制限した計量を $g'$，商計量を $k$ とする．
+滑らかな写像 $a:\OO^r\to E$ を使って
+\[
+  h_t=S_t^*(g'\oplus k) S_t,\qquad
+  S_t=\begin{pmatrix}1&t a\\0&1\end{pmatrix},\qquad h_1=h
+\]
+とできる．ここだけ $h_t$ の始点は $g'\oplus k$ とする．
+$B=\bar\partial a$，随伴には $g',k$ を使う．
+$S_t$ により計量を $g'\oplus k$ に移すと，
+接続は直和接続に
+\[
+                \begin{pmatrix}0&-t B\\ t B^*&0\end{pmatrix}
+\]
+を加えたものになる．実際，右上は $S_t\bar\partial S_t^{-1}$ から，
+左下はユニタリ性から決まる．
+$h_t^{-1}\dot h_t$ の表示は非対角成分が $a,a^*$，対角成分は零である．
+従って移した曲率の非対角成分だけを使って
+\[
+ \tr(h_t^{-1}\dot h_t K_{h_t})
+    =ct\tr\big(a\bar\partial B^*-a^*\partial_{g'\oplus k} B\big)
+      \equiv 2ct\tr(B^*\wedge B) .
+\]
+二つの跡は対応する因子でとる．最後に
+$\partial_{g'\oplus k}a^*=B^*$ と外積の符号を用いた．
+積分して $W_1(g'\oplus k,h)$ に半正値代表を得る．
+
+$e=\rk E,\ f=\log\det g'$ として $g'=e^{f/e}g$ と書く．
+$K_g$ の跡は零なので
+\[
+             W_1(g,g')=\left[-\frac{f Df}{2e}\right]
+                         =\left[\frac{c}{2e}\partial f\wedge\bar\partial f\right].
+\]
+商計量には \eqref{psd} を使い，加法性で結論を得る．
+\end{proof}
+
+\section{位相をずらした有限和}\label{waves}
+次に局所的な構成を与える．この節だけは \eqref{diagonal} の
+第一式の代表そのものを使い，
+\[
+                    b_q(u)=\frac{u(-Du)^q}{(q+1)!}
+                    \qquad(0\le q\le n)
+\]
+と書く．特に $b_0(u)=u$ である．
+
+\begin{lemma}\label{wave}
+$1\le p\le n$ とし，座標球内で $p$ 個の実線形関数
+$x_1,\ldots,x_p$ をとる．その $(1,0)$ 微分は複素線形独立とする．
+\[
+             e(x)=\bigwedge_{j=1}^p
+                          (c\partial x_j\wedge\bar\partial x_j)
+\]
+とする．球内にコンパクトな台をもつ滑らかな実関数 $a$ に対し，
+$m=n+2$，$M=m^p$ とすると，各正整数 $N$ に対して
+$M$ 個の同じ球内に台をもつ実関数 $u_{N,\theta}$ があり，
+$\sum_\theta u_{N,\theta}=0$，かつ滑らかな位相で
+\[
+ \lim_{N\to\infty}\sum_\theta b_q(u_{N,\theta})=
+ \begin{cases}
+    \epsilon\,a^{p+1}e(x)&q=p,\\
+       0&q\ne p
+ \end{cases}
+\]
+となる．$p=1$ では $\epsilon=1$，$p\ge2$ では
+$\epsilon=\pm1$ をいずれにも選べる．
+\end{lemma}
+\begin{proof}
+$t=(t_1,\ldots,t_p)$ に対し
+\[
+ f(t)=
+ \begin{cases}
+    \cos t_1 & p=1,\\
+    \sum_{j=1}^p\cos t_j+\epsilon\cos(t_1+\cdots+t_p)&p\ge2 .
+ \end{cases}
+\]
+$\theta$ は $(2\pi/m)\{0,\ldots,m-1\}^p$ の全てを動く．
+正定数 $\lambda$ は後で定め，
+\begin{equation}\label{phases}
+      u_{N,\theta}=\lambda N^{-2p/(p+1)}\,a\, f(Nx+\theta)
+\end{equation}
+とする．$f$ とその偏微分の高々 $n+1$ 個の積では，各変数の
+Fourier 周波数の絶対値は $n+1<m$ である．従って位相 $\theta$ に
+ついての和は定数項の $M$ 倍である．これで和をとった後には
+$N$ に依存する振動は一切残らない．特に $u_{N,\theta}$ の和は零である．
+
+$D(a f(Nx+\theta))$ で $N$ が掛かるのは $f$ を微分したときだけで，
+一つの $N$ につき $\partial x_j$ または $\bar\partial x_j$ の
+一つが掛かる．従ってその $q$ 乗では外積のため $N$ の指数は
+$2\min(p,q)$ 以下である．\eqref{phases} の全ての係数を含めると，
+$b_q$ の和の最大指数は高々
+\[
+                 2\min(p,q)-2p(q+1)/(p+1) .
+\]
+これは $q=p$ 以外では負である．和をとった後は
+固定した滑らかな形式に $N$ の冪を掛けた有限和なので，
+この評価は任意の微分次数での収束を与える．
+
+$q=p$ では，$p$ 個の因子の微分が全て $f$ に掛かる項だけが残る．
+その値は，トーラス上の規格化した平均を $\langle\,\cdot\,\rangle_0$ として
+\[
+       \frac{M\lambda^{p+1}}{p+1}\,
+            \langle f\det(-f'')\rangle_0\,a^{p+1}e(x)
+\]
+である．実際，Hessian 行列に対応する $(1,1)$ 形式の
+$p$ 乗に行列式の $p!$ 倍が現れる．
+$p=1$ の平均は $1/2$ である．$p\ge2$ のとき，
+$c_j=\cos t_j,\ C=\cos(\sum t_j)$ とおくと
+\[
+             \det(-f'')=\prod_i c_i+
+                             \epsilon C\sum_j\prod_{i\ne j}c_i .
+\]
+これは対角行列に階数一の行列を加えた式である．
+$f$ を掛けて平均が残るのは
+$\epsilon C\prod_i c_i$ が $p+1$ 回だけである．
+実際，$C^2$ の項は抜けた変数に関して平均をとると
+$1/2$ と残る余弦の積になり，その平均は零である．
+従って $\langle f\det(-f'')\rangle_0=\epsilon(p+1)/2^p$ である．
+所定の絶対値になるように $\lambda$ を選べばよい．
+\end{proof}
+
+\section{次元だけに依存する階数}\label{bound}
+\subsection{被覆と生成元}
+有限開被覆を細分して，$2n+1$ 色の開集合の有限被覆で
+同じ色のものは互いに交わらないようにできる．
+実際，元の被覆に従属する滑らかな非負の分割をとり，各関数に
+正定数を掛けて $g_i$ とする．任意の $2n+2$ 個が同じ正の値をとる点が
+ないようにできる．選んだ関数が全て正の開集合上で
+元の関数の一つに対する他の関数の比をとると，
+$2n$ 次元から $2n+1$ 次元への滑らかな写像となり，
+その像は測度零だからである．有限組の比を同時に避ければよい．
+空でない添字集合 $J$ で $\#J\le2n+1$ のものに対し
+\[
+                 U_J=\{\min_{i\in J}g_i>
+                                  \max(\{g_i:i\notin J\}\cup\{0\})\}
+\]
+とおくと，最大値をとる添字集合を使うことで被覆となる．
+$\#J$ を色にすれば条件を満たす．
+
+各点の実 $(p,p)$ 形式は補題~\ref{wave} の $e(x)$ で張られる．
+実際，複素化した双対の元がこれらを全て消すとすれば，
+任意の $p$ 本の $(1,0)$ 余接ベクトルとそれらの共役に関する
+多項式が恒等的に消える．共役を独立変数にしてよいので，
+正則側と反正則側に別々に座標余枠の部分集合を入れて
+全成分の消滅を得る．従って
+\[
+                         d_p=\binom np^2
+\]
+個の $e(x)$ で実基底を作れる．
+特に $p=1$ で与えられた $\gamma>0$ に対しては，局所的に
+\begin{equation}\label{positivebasis}
+                  d_+=n+4\binom n2
+\end{equation}
+個の $e(x)$ の狭義正係数の和に書ける．
+一点で $\gamma$ が単位行列になるように枠を選び，
+$e_i,\ e_i\pm e_j,\ e_i\pm\ii e_j$ $(i<j)$ の階数一の行列を使う．
+全体は Hermitian 行列の空間を張り，その和は単位行列の正の倍数である．
+係数への線形右逆で補正すれば，近くでも正係数を保てる．
+各余枠は実線形関数の $(1,0)$ 微分として実現できる．
+
+\begin{proposition}\label{approx}
+次の階数をとる．
+\[
+          A(n)=(2n+1)\left(d_+(n+2)
+                     +2\sum_{p=2}^n d_p(n+2)^p\right) .
+\]
+$\alpha_p\in\cA_p$ $(1\le p\le n)$，$\alpha_1>0$ とする．
+$A(n)$ 個の滑らかな実関数で各組の和が零となるような列
+$(u_{N,i})_{i=1}^{A(n)}$ により，全ての $p$ で同時に
+\[
+                      \sum_i b_p(u_{N,i})\longrightarrow\alpha_p
+\]
+を滑らかな位相で実現できる．
+\end{proposition}
+\begin{proof}
+局所的に $\alpha_1$ は \eqref{positivebasis} を使い，
+他の $\alpha_p$ は局所基底によって分解する．後者の実係数は
+狭義正係数の差に書ける．例えば係数 $b$ を
+$(\sqrt{1+b^2}+b)-\sqrt{1+b^2}$ とする．
+有限被覆に前述の色分けを使い，得られた開集合に従属する
+非負の分割 $\rho_j$ をとる．次数 $p$ では各項に
+\[
+                      \rho_j^{\,p+1}/\sum_l\rho_l^{\,p+1}
+\]
+を掛けて足す．これにより各正係数は開集合にコンパクトな台をもつ
+滑らかな関数の $p+1$ 乗となる．
+各項に補題~\ref{wave} を使い，同じ色では台が交わらないため
+同じ添字の関数を足して一つにまとめる．不足する箇所は零を加えればよい．
+\end{proof}
+
+\subsection{階数の増大を抑える別の取り方}
+上記の $(n+2)^p$ は単純な格子による平均である．
+以下では $n$ に関して指数関数的な上界でも抑えられることを記しておく．
+周波数は $\Z^p$ で一ノルムを測る代わりに，
+$p+1$ 個の生成元 $e_i$ と $e_1+\cdots+e_p$ からの表示で数える．
+積に現れ得る非零周波数は，各生成元とその負を合わせた
+$2(p+1)$ 個から重複を許して高々 $n+1$ 個を足したものだから，
+その数は
+\[
+                    B_p=\binom{2p+n+3}{n+1}
+\]
+以下である．各周波数の座標の絶対値は $n+1$ 以下である．
+$L=(n+1)B_p+1$ として $z\in(\Z/L)^p$ を一様にとったとき，
+各非零周波数 $\nu$ に対して $\nu\cdot z=0$ となる確率は
+$(n+1)/L$ 以下である．一つの非零成分以外を固定し，
+合同式の解の個数をその成分の絶対値で抑えればよい．
+従って全てを避ける $z$ があり，
+位相として $2\pi jz/L$ $(0\le j<L)$ だけをとれば
+同じ平均を実現できる．
+ゆえに $A(n)$ における各 $(n+2)^p$ を
+$\min((n+2)^p,(n+1)B_p+1)$ で置き換えてもよい．
+$B_p\le 2^{3n+3}$ だからこの上界は高々定数の $n$ 乗である．
+
+\section{小さい誤差を除く楕円方程式}\label{elliptic}
+\subsection{商の扱い}
+各次数で $\delta u=\partial u+\bar\partial\bar u$ と書き，
+固定した滑らかな Hermitian 計量に関する実随伴を用いる．
+\[
+    \cH_p=\ker D\cap\ker\delta^*,\qquad
+    P_p:\cA_p\longrightarrow\cH_p
+\]
+を直交射影とする．実 $(p,p)$ 形式上
+\begin{equation}\label{fourth}
+                D^*D+(\delta\delta^*)^2
+\end{equation}
+は四階の非負自己共役楕円作用素である．
+実余接ベクトルの $(1,0)$ 部分を第一余枠にとると，
+$D$ の記号の核は第一余枠またはその共役を含む項であり，
+$\delta$ の記号の像に等しい．これで楕円性が分かる．
+$p=n$ なら $D=0$ であり，同じ結論になる．
+楕円分解により $\cH_p$ は有限次元で，
+\[
+                    \cA_p=\cH_p\oplus\im D^*\oplus\im\delta
+\]
+が直交直和となる．実際，\eqref{fourth} の一般逆を使えばよい．
+従って $\cQ_p$ での類は $D$ と $P_p$ の値で決まる．
+$\cH_p$ の Hodge 星印は閉形式であり，$D$ 閉な元の類は
+これらとの積分で検出できる．
+星印で共役した分解によって $\im D$ も閉じている．
+特に $D$ には像の上で二階分の正則性を得る連続な線形右逆がある．
+具体的には \eqref{fourth} の一般逆を $D^*$ の後に用いればよい．
+
+整数 $s>n+1$ を一つ固定する．係数の Sobolev 空間を $H^s$ と略記する．
+各 $p$ で
+\begin{equation}\label{split}
+              y\longmapsto(Dy,\ P_p y,\ \delta\delta^*y)
+\end{equation}
+は $H^{s+2}$ から $H^s\oplus\cH_p\oplus H^s$ の閉部分空間への
+有界同型である．その像は
+$\overline{\im D}^{H^s}\oplus\cH_p\oplus\overline{\im\delta}^{H^s}$
+に等しい．実際，左逆は第一成分の $D^*$ と第三成分の
+$\delta\delta^*$ の和に \eqref{fourth} の一般逆を施し，
+第二成分を加えて得られる．各成分は他の二成分を零として
+滑らかな像の上で独立に指定できる．第三成分については
+$\zeta\in\im\delta$ に対し
+$\zeta=\delta\delta^*(\delta\delta^*G\zeta)$ とすればよい．
+ここで $G$ は \eqref{fourth} の一般逆である．
+閉性と稠密性から結論が従う．
+
+\subsection{基準の対角計量}
+\[
+       d=\sum_{p=1}^n d_p=\binom{2n}{n}-1,\qquad
+       B(n)=(2n+1)d+2
+\]
+とおく．
+\begin{lemma}\label{free}
+$B(n)$ 個の滑らかな実関数 $u_i$ をその和が零で，
+任意に小さく，かつ各点で次の写像が全射となるように選べる．
+\begin{equation}\label{point}
+ \{(v_i)\in\R^{B(n)}:\sum_i v_i=0\}
+       \longrightarrow \bigoplus_{p=1}^n \bigwedge^{p,p}_\R T^*X,
+                    \quad (v_i)\longmapsto
+          \left(\sum_i v_i\frac{(-Du_i)^p}{p!}\right)_p .
+\end{equation}
+\end{lemma}
+\begin{proof}
+一点で $A$ を任意の実 $(1,1)$ 形式として $(A^p/p!)_p$ は
+右辺を張る．実際，$A$ のスカラー倍を動かすと全ての次数を
+独立に取り出せる．各次数で冪を偏極すれば第\ref{bound}節の
+$e(x)$ はその線形結合となる．
+座標球上では $d$ 個の定数係数の $A$ を選び，
+それらを実二次式の $-D$ として実現する．
+
+第\ref{bound}節の色分けを使い，各開集合を少し縮めても
+被覆が保たれるようにし，縮めた集合の近くで一のカットオフを掛ける．
+同色の二次式をまとめれば $(2n+1)d$ 個の関数が得られる．
+これに和の負と零関数を加える．零関数に対応する成分で
+$\sum_i v_i=0$ に調整できるから \eqref{point} は全射である．
+得られた関数を同時に小さい正数倍しても全射性が保たれる．
+\end{proof}
+
+\begin{proposition}\label{near}
+補題~\ref{free} の関数に対応する計量の二次形式の組の
+近傍は $\cJ_{B(n)}^{\rm diag}$ に含まれる．
+\end{proposition}
+\begin{proof}
+\eqref{point} の滑らかな線形右逆 $R$ を一つ選ぶ．
+核の直交補を使えばよい．未知数を $y=(y_1,\ldots,y_n)$，
+$y_p$ は実 $(p,p)$ 形式とし，
+\[
+         \Delta_p(y)=
+      \sum_i\big(b_p(u_i+(Ry)_i)-b_p(u_i)\big)
+\]
+とする．一階微分は
+\begin{equation}\label{moddelta}
+                         [d\Delta_p(0)y]=[y_p]
+                             \quad\text{in }\cQ_p
+\end{equation}
+である．実際，\eqref{BC} の端点を動かしたときの微分は
+端での被積分関数になり，\eqref{point} の式になる．
+$\Delta_p$ 自身の微分には $y$ の二階微分が入るので，
+そのままの代表を使って逆関数定理を適用しない．
+
+次の写像を使う．
+\begin{equation}\label{nonlin}
+     y\longmapsto\big(D\Delta_p(y),\ P_p\Delta_p(y),\
+                                     \delta\delta^*y_p\big)_{p=1}^n .
+\end{equation}
+$D b_p(u)=-(-Du)^{p+1}/(p+1)!$ だから，
+これは $H^{s+2}$ から \eqref{split} の像の直和への
+実解析的写像となる．実際，第一成分には二階までしか現れず，
+$H^s$ は積に関して閉じ，像の条件は滑らかな関数による近似で従う．
+\eqref{moddelta} より微分は \eqref{split} そのものである．
+よって原点で逆関数定理が使える．右辺を
+$(D\beta_p,P_p\beta_p,0)_p$ とすれば，滑らかな位相で十分小さい
+$([\beta_p])_p$ に対して所要の解が $H^{s+2}$ で得られる．
+この条件は $D$ と $P_p$ の値に対する有限階の評価だけでよい．
+
+
+\proofstep{正則性}
+滑らかな右辺の解は滑らかであることを確認する．
+\eqref{nonlin} を成分ごとの全 $H^s$ 空間と有限次元空間への写像
+とみて，\eqref{split} の固定した左逆を施す．
+得られる写像の微分は原点で恒等で，十分小さな解でも同型である．
+局所座標で $z\mapsto z+\rho(z)t$ というカットオフつきの平行移動を
+考え，$\rho$ は小球で一，座標球の外で零とする．
+実形式の束の局所自明化で成分ごとに移し，
+\eqref{nonlin} の作用素を定義域と値域の両方で移す．
+ここで有限次元成分の値域には恒等写像を使う．
+移した各微分作用素の係数は $t$ に滑らかに依存する．
+射影成分についても，積分の変数を替えればその係数は滑らかである．
+従って移した式に同じ固定した左逆を後から施した方程式には，
+右辺が滑らかなとき $t$ をパラメータとして陰関数定理が使える．
+もとの解の移動は $H^{s+2}$ に連続に依存し，この式を満たすので，
+局所一意性から $t$ に滑らかに依存する．
+小球で分布微分をとれば任意の階数の微分が $H^{s+2}$ に入る．
+従って解は滑らかであり，\eqref{nonlin} の最初の二成分から
+$[\Delta_p(y)]=[\beta_p]$ を得る．
+\end{proof}
+
+\begin{corollary}\label{strict}
+\eqref{secondarycone} の全ての組は
+\[
+                         R(n)=A(n)+B(n)
+\]
+個の対角成分で実現できる．第\ref{bound}節の末尾の小さい方の
+$A(n)$ も使える．
+\end{corollary}
+\begin{proof}
+指定した組の代表を第一成分が正定値となるようにとる．
+補題~\ref{free} の計量を十分小さい関数で作り，
+その二次形式を \eqref{diagonal} の第二式の代表と，
+高い次数では第一式の代表で引いても第一成分が正定値に残るようにする．
+この差を命題~\ref{approx} で近似する．
+残差の類は零に収束するので，十分後の一項では
+命題~\ref{near} により先に用意した計量を動かして正確に補正できる．
+二つの計量の直和をとればよい．
+\end{proof}
+
+\section{内部が生じる階数の指数増大率}\label{growth}
+定理~\ref{secondary} の領域の全てを得る条件より弱く，
+像が空でない内部をもつ条件を調べる．$\cI_r,\cJ_r$ と
+その対角版のそれぞれについて，内部が空でない最小階数を $r_*(X)$
+と書き，対角版は $r_*^{\rm diag}(X)$ で区別する．
+以下の評価はChern 指標形式と二次形式のいずれの像にも適用する．
+\begin{theorem}\label{growthrate}
+$L_n=\binom{2n-2}{n-1}$ とおくと，
+\begin{equation}\label{growthbounds}
+  L_n\le r_*^{\rm diag}(X)\le B(n),\qquad
+  \sqrt{L_n}\le r_*(X)\le (2n+1)2^n .
+\end{equation}
+下限を下回る階数では像は疎である．従って任意の次元 $n$ の
+$X_n$ を一つずつとっても
+\[
+    \lim_n\big(r_*^{\rm diag}(X_n)\big)^{1/n}=4,\qquad
+    \lim_n r_*(X_n)^{1/n}=2 .
+\]
+\end{theorem}
+\begin{proof}
+\proofstep{下界}
+Chern 指標の組について下界を示す．
+一点で座標をとり，各 $p=1,\ldots,n-1$ について
+$(p+1,p+1)$ 成分のうち $dz_1,d\bar z_1$ の両方を含む成分をとる．
+実成分数の合計は $L_n-1$ である．
+これらの任意の $k$ ジェットは $D$ 完全な形式で実現できる．
+実際，$dz_1,d\bar z_1$ のどちらも含まないポテンシャルをとると，
+各成分で定数倍の $\partial_{z_1}\partial_{\bar z_1}$ を指定すればよい．
+多項式上で積分して台を切れる．
+
+一方，行列式一の計量は対角の場合 $r-1$，一般には $r^2-1$ 個の
+実関数で有理的に書ける．最後の対角成分は行列式から決まり，
+その余因子は正である．従ってこれらの出力ジェットは
+$e=r-1$ または $e=r^2-1$ として，高々
+$e\binom{2n+k+2}{2n}$ 個の変数の有理関数となる．
+$e<L_n-1$ なら大きい $k$ で出力数
+$(L_n-1)\binom{2n+k}{2n}$ の方が大きく，
+非零の多項式関係が生じる．
+ジェットへの写像は連続線形な開全射だから，
+この関係の逆像は内部のない閉集合である．
+二次形式でも $D$ による開全射を使えば同じことが従う．
+
+\proofstep{微分の全射性による上界}
+対角の場合は命題~\ref{near} でよい．
+一般の行列式一の計量 $h$ でも，
+\begin{equation}\label{matrixpoint}
+       a\longmapsto\left(\tr(aK_h^p)/p!\right)_{p=1}^n
+\end{equation}
+が跡零自己共役行列から各点で全射なら同じ結論になる．
+実際，その滑らかな右逆を $R$ として，
+$h\exp(Ry)$ を使い，$\Delta_p$ は
+$h\exp(tRy)$ による \eqref{BC} の代表に替える．
+$D\Delta_p$ は二つの Chern 指標の差なので二階までしか含まない．
+\eqref{nonlin} の実解析性，原点での微分，滑らかな解への移行は
+全て同じである．
+
+\proofstep{外積代数上の行列}
+$2^n$ 次元の空間 $\bigwedge^\bullet\C^n$ で
+$c_i$ を第 $i$ 基底ベクトルによる左外積，
+$a_i=c_i^*$ をその随伴とする．
+$\{c_i,a_j\}=\delta_{ij}$，$\{c_i,c_j\}=\{a_i,a_j\}=0$
+である．ここで波括弧は反交換子である．
+次の自己共役行列値の実 $(1,1)$ 形式をとる．
+\[
+            A=\ii\sum_{i,j}\left(c_i a_j-\frac{\delta_{ij}}2 I\right)
+                                         dz_i\wedge d\bar z_j .
+\]
+$c_i a_i$ は基底のちょうど半分への射影なので $\tr A=0$ である．
+$A^p$ の $dz_I\wedge d\bar z_J$ 成分は，
+全ての $c$ を左に移せば，零でない定数倍の
+$c_I a_J$ と，より少ない対の積の線形結合となる．
+$I,J$ はそれぞれ $p$ 個の増加添字列で，各積もその順にとる．
+実際，最高次数の項では $c$ と $a$ の入れ替えで生じる
+Kronecker のデルタを使わず，各添字列の順列の符号が
+外積の符号と相殺するので $(p!)^2$ 個の寄与が同符号となる．
+
+$1$ と $c_I a_J$ $(|I|=|J|>0)$ は全て一次独立である．
+定数項を外積次数零に作用させて取り除き，
+対の少ない順にその次数の外積空間に作用させれば，
+より長い積は零で，ちょうどその長さのものは符号を除いて
+行列単位となるからである．従って $A^p$ の係数は単位行列を
+法として全て独立で，跡零行列による評価が全射となる．
+これは複素化による検査で，実形でも全射である．
+
+\proofstep{大域化}
+座標球上で自己共役な跡零二次式 $b$ を
+$c\bar\partial\partial b=A$ となるようにとる．
+実際，係数行列に $z_i\bar z_j$ と共通の実定数を掛ければよい．
+第\ref{bound}節の色ごとに一つの階数 $2^n$ の自明束を用意し，
+補題~\ref{free} と同じカットオフと加算の後で $\exp(tb)$ を計量とする．
+カットオフが一の小球で $K_{\exp(tb)}/t\to A$ であり，
+全射性は各 $p$ で $t^p$ を割って検査できるから，
+縮めた被覆の各閉包で小さい $t>0$ に対して全射である．
+全色の直和で各点に少なくとも一つ使える因子があり，
+\eqref{matrixpoint} が全射となる．これで上界を得る．
+最後の極限は二項係数の最大項と全項の和の比較から従う．
+\end{proof}
+
+\paragraph{有限次元の検算}
+\texttt{scripts/chern\_cones.py} では補題~\ref{wave} の平均を
+Fourier 係数と Cauchy--Binet の公式で $1\le p\le8$ について検算した．
+また $A^p$ の係数を外積空間の基底で逐次計算して，
+単位行列を含めた階数が $n=2,\ldots,6$ で順に
+$6,20,70,252,924$ となることを有理数で確かめた．
+これらは全次元での証明には使わない．
+
+\section{像の内部と閉包}\label{separate}
+\subsection{分離のための凸性}
+$\cQ_1$ の中で正定値な代表をもつ類全体を $\cU$ とする．
+非空の開凸錐である．
+$E$ 上で行列式を一に固定し，
+\[
+                \cS=\{W_1(h_0,g):\det g=1\}
+\]
+とおく．自明束で基準を $I$ とする場合には $\cS=\{0\}$ としてもよい．
+$\cS+\cU$ は開凸集合である．
+実際，任意の二つの計量を $g_t=g_0\exp(ta)$ で結ぶと
+$\tr a=0$ であり，補題~\ref{path} から
+\begin{equation}\label{ordered}
+       (1-t)W_1(h_0,g_0)+tW_1(h_0,g_1)-W_1(h_0,g_t)
+\end{equation}
+には半正値な代表がある．
+\eqref{convex} の代表に区間の $-d^2/dt^2$ の
+非負の Dirichlet Green 関数を掛けて積分すればよい．
+これで二点の凸結合が $\cS+\cU$ に留まる．
+従って $D(\cS+\cU)$ も開凸である．
+
+\begin{lemma}\label{separation}
+$\cS+\cU$ は，
+全ての非零の正の $d$ 閉な $(n-1,n-1)$ カレント $T$ について
+\begin{equation}\label{inequality}
+                   \langle B,T\rangle>\inf_{b\in\cS}\langle b,T\rangle
+\end{equation}
+を満たす $B$ の全体である．
+$D(\cS+\cU)$ は，$V=DB$ としたとき
+非零の正の $D$ 完全な $T$ について同じ条件を満たす
+$V$ の全体である．いずれも閉包は広義不等式で記述できる．
+\end{lemma}
+\begin{proof}
+$\cQ_1$ の連続線形汎関数は
+$\im\partial+\im\bar\partial$ の実部を消すカレント，
+すなわち実 $d$ 閉カレントである．
+$\cZ_2$ の連続線形汎関数を $D$ で引き戻すと，
+$D$ 完全なカレントを正確に得る．実際，汎関数を
+Hahn--Banach の定理で全ての実 $(2,2)$ 形式に延長すればよい．
+逆は部分積分による．
+
+いずれの空間でも与えられた開凸集合の外の点を，
+その集合の下限以下の値となるように非零汎関数で分離する．
+正定値な代表の任意の正数倍を足せるので，分離汎関数は正である．
+従って下限は \eqref{inequality} の右辺である．
+逆に正の非零カレントは正定値な形式に対して狭義正なので，
+開集合の点は狭義不等式を満たす．
+閉包については広義の条件が必要であり，それを満たす点に
+任意の固定した正定値形式の類またはその $D$ の微小な正数倍を
+加えれば狭義の条件となる．
+\end{proof}
+
+\begin{proof}[定理~\ref{primarytheorem}，\ref{secondary}，\ref{stabilized} の証明]
+二次形式については，$\cS+\cU$ の元を第一成分とする任意の組をとる．
+$\cS$ の元を与える計量 $g$ の二次形式を全ての成分で引くと，
+残った組の第一成分は $\cU$ に入る．
+従って系~\ref{strict} を適用し，足りない階数は定数計量で埋めればよい．
+自明束で $\cS=\{0\}$ とした場合は系~\ref{strict} を直接使う．
+Chern 指標の場合は $D(\cS+\cU)$ から第一成分を持ち上げ，
+他の成分は任意に持ち上げれば同じ議論が使える．
+
+一方，補題~\ref{orthogonal} と \eqref{psd} によって
+任意の計量の第一成分は $\cS+\cU$ の閉包，または
+その $D$ による像の閉包に入る．半正値代表に
+任意に小さな正定値形式を加えればよい．
+補題~\ref{separation} によってこの閉包の内部はもとの開集合である．
+実際，有限な下限に等しい点は非零汎関数で検出されるので
+内部にはない．以上で内部と閉包の記述を得る．
+\end{proof}
+
+\subsection{直和による相殺}
+\begin{proof}[系~\ref{skt} の証明]
+第一条件は $0\in D\cU$ と同値である．
+補題~\ref{separation} で $\cS=\{0\}$ とすれば第四条件と同値であり，
+定理~\ref{primarytheorem} から第二条件と同値でもある．
+実際，開錐が原点を含めば全空間である．
+第二条件から第三条件を示すには，まず $h$ に
+直線束の計量 $(\det h)^{-1}$ を加え，行列式を一にする．
+正次数の Chern 指標は $D$ 完全だから，第二条件によって
+残る全ての成分を相殺できる．
+
+逆に第三条件を仮定する．$W_1(I,h)$ が正定値な代表をもつ
+行列式一の対角計量をとる．例えば座標球で実座標関数を切り，
+その微分が全ての点で余接空間を張るよう有限組を選び，
+各関数とその負を \eqref{diagonal} に使えばよい．
+相殺後の $W_1(I,h\oplus k)$ は \eqref{psd} から正定値な代表をもち，
+その $D$ は零である．従って第一条件が従う．
+\end{proof}
+
+\begin{proof}[系~\ref{noinverse} の証明]
+$0\notin\cU$ である．実際，
+$\gamma=\partial u+\bar\partial\bar u>0$ なら
+$B=d(u+\bar u)$ は実完全二形式で，その $(1,1)$ 部分が $\gamma$ である．
+従って全ての $0\le t\le1$ で
+$\gamma+t(B-\gamma)$ は複素直線上で正であり非退化である．
+その $n$ 乗の向きは変わらないから $\int_X B^n>0$ となり，
+Stokes の定理に反する．
+従って前の証明の $h$ はどの $k$ を足しても
+$W_1(I,h\oplus k)\in\cU$ が零にならない．
+
+さらに $d\omega^{n-1}=0,\ \omega>0$ なら
+$W_1(I,h\oplus k)=0$ のとき
+\eqref{psd} の和と $\omega^{n-1}$ の積分が零である．
+従って両方の代表が零で，$h,k$ は定数となる．逆も明らかである．
+\end{proof}
+
+ここで，直和を正則自明束にするために正則自明束に加える因子は
+もともと正則自明である．実際，正則な射影の成分は定数である．
+また正則自明化の変更も定数行列であり，定数計量の間では
+$W_1$ は零である．従って系~\ref{noinverse} は自明化の選択によらない．
+
+\begin{corollary}\label{difference}
+任意の $B_p\in\cQ_p$ $(0\le p\le n)$ に対し，
+階数 $R(n)+1$ の正則自明束上の二対角計量 $h_0,h_1$ があり，
+$W_p(h_0,h_1)=B_p$ が同時に成り立つ．
+$B_0=0$ なら両計量を行列式一にでき，階数 $R(n)$ でよい．
+\end{corollary}
+\begin{proof}
+$B_0$ は直線束の計量 $1,e^{B_0}$ で先に指定し，
+その二次形式を引く．残った組に，第一成分だけが十分大きな
+正定値形式の類となる組を足してから引く．
+どちらも \eqref{secondarycone} を満たすので
+定理~\ref{secondary} と加法性で結論を得る．
+\end{proof}
+
+\paragraph{台についての注意}
+系~\ref{difference} では台を指定していない．
+\cite[Remark~14]{pcPT} にある，指定した Chern 指標の差が
+開集合で消えれば両計量をそこで定数にできるという主張は，
+そのままでは次数二に反例がある．
+非定数の実多重調和関数を座標球でとり，少し小さい球 $U$ で
+それに等しい大域的な滑らかな実関数 $f$ を作る．
+$Df$ は $U$ 上零である．これを二計量の $\ch_1$ の差とすれば，
+行列式の対数の差は符号を除き $f$ に定数を加えたものである．
+実際，コンパクト多様体の実多重調和関数は定数である．
+従って両方の計量を $U$ 上で定数にはできない．
+
+\section{球面の積における逆元の決定}\label{units}
+各 $X$ に対し
+\[
+           \cI(X)=\bigcup_{r\ge1}\cI_r,\qquad
+           \cJ(X)=\bigcup_{r\ge1}\cJ_r
+\]
+とおく．これらは直和によって加法モノイドであり，
+その中で負も入る元を単元と呼ぶ．単元群には上添字 $\times$ を付ける．
+$D$ によって $\cJ(X)$ から $\cI(X)$ への全射がある．
+この節では単元群に対する作用を決める．
+
+\subsection{楕円曲線束}
+$\pi:X\to Y$ をコンパクト複素多様体の間の正則な沈め込みで，
+各ファイバーが連結なコンパクト複素曲線であるものとする．
+ここでは $\dim_\C Y=n-1\ge2$ とし，
+$\gamma>0$ が $Y$ 上で
+\begin{equation}\label{basecondition}
+                       [\pi^*\gamma]=0 \quad\text{in }\cQ_1(X)
+\end{equation}
+を満たすと仮定する．
+
+\begin{proposition}\label{unit}
+$\cJ(X)^\times=\pi^*(\prod_{p=1}^{n-1}\cQ_p(Y))$ である．
+さらに $Y$ 上の正の体積形式 $\nu$ に対して
+$\pi^*\nu$ が $D$ 完全なら
+\[
+                \cI(X)^\times=\pi^*
+                        \left(\prod_{p=1}^{n-2}\cZ_{p+1}(Y)\right).
+\]
+いずれの主張でも，単元を表す計量は全て $Y$ からの引き戻しである．
+右辺の積は足りない次数に零を入れている．
+\end{proposition}
+\begin{proof}
+$\cJ(X)$ で $h$ の表す元に逆元があれば，打ち消す計量を $k$ として
+$W_1(I,h\oplus k)$ を各ファイバーで積分すると零である．
+\eqref{psd} の非負性から $\log h$ の各成分は
+ファイバー上で正則，従って定数である．
+正則な局所切断を用いれば $h$ は $Y$ 上の滑らかな計量から来る．
+$\cI(X)$ の場合は $D W_1(I,h\oplus k)=0$ なので
+$\pi^*\nu$ との対をとる．ファイバーでの積分が非負かつ連続で，
+その $\nu$ に関する積分が零なので同じことが従う．
+
+逆に任意の組 $(B_p)$ を $Y$ 上でとり，第一成分に
+十分大きい正数倍の $[\gamma]$ を足すと，
+定理~\ref{secondary} により一つの行列式一の対角計量で実現できる．
+引き戻せば \eqref{basecondition} によりもとの組の引き戻しを得る．
+負の組にも同じことができるので第一の等式を得る．
+$D$ をとれば第二の等式の逆向きも得られる．
+\end{proof}
+
+\subsection{Calabi--Eckmann 多様体}
+$p,q\ge2$，$\operatorname{Im}\tau>0$ とし，
+\[
+ X_\tau=\big((\C^p\setminus0)\times(\C^q\setminus0)\big)/\C,\qquad
+    t\cdot(x,y)=(e^t x,e^{\tau t}y)
+\]
+をとる．$Y=\PP^{p-1}\times\PP^{q-1}$ への自然な写像 $\pi$ は
+楕円曲線束であり，$X_\tau$ は $S^{2p-1}\times S^{2q-1}$ に
+微分同相である \cite[定理1.1]{acCE}．
+実際，各軌道において二つのノルムを一にする条件は
+対数をとれば $\operatorname{Re}t,\operatorname{Im}t$ について
+係数行列が可逆な連立一次方程式となる．$n=p+q-1$ である．
+
+\begin{theorem}\label{CE}
+$D$ は常に
+\[
+           \cJ(X_\tau)^\times
+                  \ \xrightarrow{\ \sim\ }\
+           \pi^*\left(\prod_{j=2}^{n-1}\cZ_j(Y)\right)
+\]
+を与える．
+$p=q=2$ かつ $\operatorname{Re}\tau=0$ の場合には
+$\cI(X_\tau)$ は全空間である．それ以外では
+$\cI(X_\tau)^\times$ は上の右辺に等しく，
+$\cI(X_\tau)$ は閉集合でない．
+\end{theorem}
+\begin{proof}
+$Y$ の両因子から引き戻した Fubini--Study 形式を $\alpha,\beta$
+と書き，引き戻しにも同じ記号を使う．
+\[
+                \theta=\partial\log|y|^2-\tau\partial\log|x|^2
+\]
+は作用方向を消して不変なので $X_\tau$ 上の $(1,0)$ 形式である．
+ファイバー上零点がない．$\partial\theta=0$，
+$c\bar\partial\theta=-(\beta-\tau\alpha)$ であり，
+$\alpha,\beta$ の両方が $\cQ_1(X_\tau)$ で零になる．
+実際，この式と共役の式を使えばよい．
+$\gamma=\alpha+\beta$ は \eqref{basecondition} を満たす．
+さらに
+\[
+       D(\ii\theta\wedge\bar\theta)
+                =C\,(\beta-\tau\alpha)\wedge(\beta-\bar\tau\alpha)
+\]
+であり，$C$ は零でない実定数である．
+$p\ge3$ なら $\alpha^{p-3}\beta^{q-1}$ を掛けると
+$\alpha^{p-1}\beta^{q-1}$ の零でない倍数が得られる．
+$q\ge3$ のときも同様である．
+$p=q=2$ なら $\operatorname{Re}\tau\ne0$ のとき同じ結論である．
+これらの場合は命題~\ref{unit} を使える．
+残る場合は $\alpha+\beta+\ii\theta\wedge\bar\theta$ が
+pluriclosed 計量なので系~\ref{skt} を使える．
+
+$\cJ(X_\tau)^\times$ 上の単射性を確認する．
+$Y$ からの引き戻しが $D$ で消えるとき，$\pi$ は沈め込みだから
+もとの各形式も $D$ 閉である．
+$Y$ 上の $D$ 閉な実 $(j,j)$ 形式は $\cQ_j(Y)$ では
+$\alpha^a\beta^b$ $(a+b=j)$ の線形結合で表される．
+実際，第\ref{elliptic}節の分解を積計量で使うと，
+$\cH_j$ の元は K\"ahler 調和形式となる．
+この点は K\"ahler 恒等式から直接にも分かる．
+$\partial^*\eta=\bar\partial^*\eta=0$，
+$\partial\bar\partial\eta=0$ とすると
+$\partial^*\partial\bar\partial\eta=0$ であり，
+$\partial^*\bar\partial\eta=0$ なので
+$\Delta_\partial\bar\partial\eta=0$ である．
+$\Delta_\partial=\Delta_{\bar\partial}$ より $\bar\partial\eta=0$
+を得る．従って通常の調和形式である．
+積射影空間のコホモロジーの基底である上記の積は平行なので結論を得る．
+$j>0$ のこれらの積は $X_\tau$ 上 $\cQ_j$ で零である．
+これで単射性が分かる．
+
+最後に全空間でない場合，$V_1=0$ かつ $V_{n-1}\ne0$ として
+他の成分が零の組は定理~\ref{primarytheorem} により閉包に属する．
+$V_{n-1}$ は座標球内に台をもつ $(n-2,n-2)$ 形式への
+$D$ で非零にできる．しかし $V_1=0$ なら \eqref{psd} と
+$D$ 完全な $\alpha^{p-1}\beta^{q-1}$ を使って，命題~\ref{unit} と
+同様に計量は $Y$ からの引き戻しとなる．
+従って $V_{n-1}=0$ が必要である．
+\end{proof}
+
+
+特に $S^3\times S^3$ の $X_\tau$ では，二次形式について
+逆元をもつ部分は $\PP^1\times\PP^1$ 上の $D$ 完全な
+最高次形式に同型である．これは非零である．
+次数四以上の Chern 指標で逆元をもつ部分は，
+$\operatorname{Re}\tau\ne0$ ではこれと等しく，
+$\operatorname{Re}\tau=0$ ではさらに大きい．
+後者では $X_\tau$ 上の非零の $D$ 完全な最高次形式も使えるからである．
+
+\paragraph{二次形式の境界}
+$\cJ(X)$ でも閉包と像は異なり得る．
+例えば K\"ahler 多様体 $X$ では $B_1=0$ のとき
+\eqref{psd} から計量は定数となり，残る全ての成分も消える．
+一方，$B_n\ne0$ を任意に指定し他の成分を零にした組は
+定理~\ref{secondary} により閉包に属する．
+
+\footnotesize
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}

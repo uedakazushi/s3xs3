@@ -1,6 +1,6 @@
 # $S^3\times S^3$ 上の正則体積形式と変形
 
-2026-12-30 / v1.66　[研究方針](research/PLAN.md)・[研究ノート](research/NOTES.md)・[作業指示](AGENTS.md)・[文献](papers/references.bib)
+2026-12-30 / v1.67　[研究方針](research/PLAN.md)・[研究ノート](research/NOTES.md)・[作業指示](AGENTS.md)・[文献](papers/references.bib)
 
 正則な標準束が自明な $M_1$ の双正則同型類と変形同値類を分類する。$M_1=S^3\times S^3$、$M_N=\#_N(S^3\times S^3)$ とする。問題 C は $M_1$ 上で標準束自明かつ $\partial\bar\partial$ 補題を満たす複素構造の存在問題である。 代数次元が正なら問題 C の解にはならない。構成稿の公表、正の代数次元の分類と実現、代数次元零での存在問題を独立の課題として進める。
 
@@ -192,6 +192,8 @@
 
 **第二 Chern 形式の局所指定**　[曲率指定稿 定理1.1–1.3・系1.4](papers/curvature-prescription.tex)。単純正則束で行列式の計量を固定し、底の balanced 計量を同じ Bott–Chern 類内で変える。実解析的な基準と一点での曲率の全射性の下、一般の計量では離れた開集合での変分だけで射影的 Hermite–Einstein 計量の許される全有限ジェットを指定できる。底の次元と束の階数が等しく三以上なら、一般の二計量で第二 Chern 形式の和を類の中で局所指定できる。一計量で線形化が可逆となる必要十分条件も与えた。問題 C への応用では、$u=q=0$ で二乗が $i\partial\bar\partial$ 完全な balanced 計量があれば、一般の二計量について一階変分の和の像自体が滑らかな閉実 $(2,2)$ 形式の中で実余次元 $2h^1(T_X)$ となる。問題 C の成否は未決。
 
+**一つの計量による Chern 指標の指定**　[Chern 指標稿 定理1.1–1.5・6.1・8.2](papers/chern-cones.tex)。コンパクト複素多様体上の正則自明束で行列式一の一計量による Chern 指標と Bott–Chern 二次形式の像の内部・閉包を、底の次元だけで定まる階数以上で決定。第二 Chern 形式が正定値なポテンシャルをもつとき、高次の全成分を同時に指定できる。全ての完全な Chern 指標を実現できることと pluriclosed 計量の存在は同値。直和で二次形式を打ち消す逆元は一般にはない。像が内部をもつ最小階数の次元乗根の極限は対角で4、一般で2。Calabi–Eckmann 多様体で両単元群を決定した。
+
 **第二 Betti 数零の三次元多様体**　分類稿定理 9.1・系 9.5 は連結コンパクト複素三次元多様体から滑らかな曲線への連結ファイバーの正則全射を扱う。$b_2(X)=0$ なら底は射影直線で幾何種数は高々一。非零正則三形式があれば $b_1(X)=0$、正則値のファイバーは二次元トーラス、射は代数的簡約で、一次のモノドロミーは非半単純。$R^1 f_*\mathcal O_X=\mathcal O\oplus\mathcal O(-2)$、$R^2 f_*\mathcal O_X=\mathcal O(-2)$、全成分数の超過は高々一。非自明な局所モノドロミーは少なくとも三か所。命題 9.7 により可約ファイバーがあれば一般トーラスは虚数乗法をもつ固定楕円曲線を商にもつ。さらに $M_1$ のように $b_3=2$ なら、系 9.6 が各ファイバーの Betti 数を局所モノドロミーと成分数から決め、二次の局所不変サイクルへの写像は高々一点を除き同型である。構成稿の例がこの場合を実現する。
 
 **可約ファイバーと極大楕円 K3 曲面**　上の可約な場合、分類稿定理 9.8・9.10 は一次局所系の不変平面による商から切断つき極大楕円 K3 曲面を構成する。局所余不変群の捩れの位数の積を $d$ とすると、固定楕円曲線商の虚数乗法体は $\mathbf Q(\sqrt{-d})$ で、[35候補](scripts/elliptic_cm.py)に限られる。分類稿命題 9.12・定理 10.12・系 10.13 では $H^4(X,\mathbf Z)=0$ なら商は高々1,322同型類、さらに $H^2(X,\mathbf Z)=0$ なら909、小平次元も零なら608、標準束自明で K3 の特異ファイバーが全て乗法型なら403に[絞れる](scripts/cm_orders.py)。最後の場合を[半安定稿](papers/semistable.tex)で386同型類と確定した。この場合は可約な値で整数分裂する。特に $I_{19}+5I_1$ の幅19の値に可約ファイバーがあるときは指数19に限られる。幅1の値が可約なら指数1であり、[構成稿 命題9.13](papers/sections/real-cusp.tex) でその実現を示した。既約な台での被約性と局所整数分裂を加えると $H^4=0$ の下で五つの $j$ 値に限られる。商の同型類についてのこれらの上界は必要条件である。
@@ -254,6 +256,7 @@ latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/lattice-isogenies.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/covering-models.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/dominant-factorizations.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/curvature-prescription.tex"
+latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/chern-cones.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/anticanonical-rings.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/surface-degrees.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/ratio-matrices.tex"
@@ -317,10 +320,12 @@ python3 scripts/split_poles.py
 python3 scripts/reeb_period.py
 python3 scripts/zero_dimension.py
 python3 scripts/curvature_symbols.py
+python3 scripts/chern_cones.py
 ```
 
 | 再現コード | 検算の範囲 |
 | --- | --- |
+| [chern_cones.py](scripts/chern_cones.py) | Chern 指標稿 §§3–6。位相平均を次数八、外積代数の係数行列を次元六、指数の不等式を次元六十まで検算。Python 3.8 以上の標準ライブラリ |
 | [curvature_symbols.py](scripts/curvature_symbols.py) | 曲率指定稿 §§4・7。次元三の偏極の係数行列を有理数上で消去し、主記号の像の次元を次元三から十二で検算。Python 3.8 以上の標準ライブラリ |
 | [zero_dimension.py](scripts/zero_dimension.py) | 分類稿 9.48・9.50・9.57 の行列式、曲率の双対錐、葉方向の混合二階微分、体積の Hessian を記号計算で検査。Python 3 と SymPy |
 | [cm_orders.py](scripts/cm_orders.py) | 分類稿命題 9.12・系 9.17・10.13。島田・張の表2の格子データ、局所条件、判別形式の埋込みと被約二元形式の計算。Python 3.8 以上の標準ライブラリのみ |

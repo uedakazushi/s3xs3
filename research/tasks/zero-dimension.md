@@ -1,6 +1,6 @@
 # 課題4　代数次元零と一次変形
 
-2026-12-30 / v1.8　[研究方針](../PLAN.md)・[共通ノート](../NOTES.md)・[作業指示](../../AGENTS.md)・[分類稿の専用入力](../../papers/sections/zero-dimension-fields.tex)・[文献](../../papers/references.bib)
+2026-12-30 / v1.9　[研究方針](../PLAN.md)・[共通ノート](../NOTES.md)・[作業指示](../../AGENTS.md)・[分類稿の専用入力](../../papers/sections/zero-dimension-fields.tex)・[文献](../../papers/references.bib)
 
 ## 目標と判定
 
@@ -62,6 +62,8 @@ $E(\chi)=-\int_X\chi\wedge\mathcal T\chi$ は非負であり、$t=0$ なら $\de
 
 **次の課題。** 平均曲率方程式を保って第二 Chern 形式の和をどこまで動かせるか調べる。局所指定から零形式の実現は従わない。二つの曲率が相殺できるときの点ごとの代数条件、行列式一定の変分での単調性と、体積枠束の実三次類からくる制約の関係を調べる。balanced 計量がない場合は下記のカレントの退化が残る。
 
+**自明束を加えた大域的な指定。** [Chern 指標稿](../../papers/chern-cones.tex) 定理1.5では、$E=T_X$ など行列式自明な正則束に十分大きい自明束を直和し、行列式一の全計量を扱う。第二 Chern 形式の差のポテンシャルと正の $D$ 完全な $(2,2)$ カレント $T$ との対が、もとの束の計量に関する下限を全ての非零 $T$ で狭義に上回れば、全ての次数を同時に指定できる。$T$ が正定値で滑らかならこの下限は命題9.53の最小値から基準計量での値を引いたものに規格化因子を掛けて得る。$W_1$ の $D$ は基準からの $c_2$ の増分に等しい。独立稿の $D$ はこのノートの $D$ の $1/(2\pi)$ 倍である。基準を変えると下限と判定する側が同じだけ移る。自明化した直和因子を除けるか、特異な $T$ の下限をどう計算するかは未決。特に $D\zeta>0$ があれば、ある自明束の計量の Chern 指標を他の計量との直和で相殺することはできない。射影的 Hermite–Einstein 条件を保つ曲率指定稿とは別の問題である。
+
 **変分法の限界。** $\tau=0$ と $\Xi=D\zeta$ のとき $m(\Xi)=\min_h\int\zeta\wedge\operatorname{tr}(F_h^2)$ は加法定数を含まず定まる。命題9.53によりその Hessian は非正で、定理9.54の階数条件なら核は動径だけである。$\zeta_0>0$ が $-D\zeta_0=\Xi>0$ を満たすなら、$\zeta_0$ を底の計量として平均曲率零の接続を代入すると $m(\Xi)<0$。他方 $D\beta_h=P_h$ かつ $\beta_h>0$ ならその $h$ での値は正であり、$h=h_\Xi$ なら前者と矛盾する。いずれの正値性も一般には仮定できない。
 
 定理9.57の規格化では臨界点が存在すれば鞍点であり、極値の達成を前提にする方法は使えない。通常の体積では主要項の消える変分に位相をずらした一次補正を加え、捩れから正の体積二階変分を得た。命題9.58では傾き零の異常流に沿って $m$ が狭義増加する。歪み $\kappa$ の条件から、例えば $\|\kappa(r)\|_3=O((1+r)^{1/3})$ で全時間存在する解があれば矛盾する。有限時間特異点や速い歪みの増大は排除できず、この流れ自体は高い $b_3$ との違いを検出しない。
@@ -91,6 +93,8 @@ $E(\chi)=-\int_X\chi\wedge\mathcal T\chi$ は非負であり、$t=0$ なら $\de
 ```sh
 python3 scripts/zero_dimension.py
 python3 scripts/curvature_symbols.py
+python3 scripts/chern_cones.py
+latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/chern-cones.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/curvature-prescription.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/classification.tex"
 ```
