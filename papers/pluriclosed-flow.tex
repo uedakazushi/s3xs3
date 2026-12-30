@@ -85,7 +85,7 @@
 \large 周期が動く場合の相対 Schwarz 評価}
 {複素トーラスの族における pluriclosed flow の長時間存在}}
 \author{}
-\date{2026年12月30日\quad v1.0\quad 研究草稿}
+\date{2026年12月30日\quad v1.1\quad 研究草稿}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -195,7 +195,10 @@ $Y$ 上に pluriclosed 計量があるための必要十分条件は実偏極が
 流れの最大存在時刻が有限となるための必要十分条件は，
 底が $\PP^1$ で族が正則直積であることである．
 この判定は pluriclosed 初期計量の選択によらない．
-さらに $\PP^1$ 上の直積でない場合は流れが
+直積の場合，断面 $D=\PP^1\times\{p\}$ と任意の Hermitian 計量 $k$
+の Chern--Ricci 形式 $\rho(k)$ に対し，
+最大存在時刻は $\int_D\omega_0/\int_D\rho(k)$ である．
+また $\PP^1$ 上の直積でない場合は流れが
 Bismut 平坦計量に滑らかに収束する．
 \end{corollary}
 
@@ -230,7 +233,9 @@ Fusi--Stanfield--Vezzoni \cite[Theorem~1.2, Corollary~1.3]{pfFSV} は
 零である（命題~\ref{ks}）．
 一方，同定理はトーラス族以外にも適用でき，本稿の結果は
 その全ての場合を含むものではない．
-系~\ref{classification} の球面上の部分では
+系~\ref{classification} の直積の時刻の計算には
+Streets \cite[Theorem~1.1]{hfK} の K\"ahler 多様体における
+最大存在時刻の定理を，球面上の直積でない場合には
 Barbaro--Pediconi \cite[Theorem~A]{pfBP} の大域安定性定理を使う．
 この定理は Garcia-Fernandez--Jordan--Streets
 \cite[Theorem~1.2]{pfGJS} の初期計量についての
@@ -657,7 +662,15 @@ $e=0$ なら直積である．$\PP^1$ とトーラスの一点の積を $D$ と�
 $\int_D\omega(t)$ は一定の負の傾きで減少する．
 実際，\cite[(2.1), (2.2)]{pfGenerated} により
 Aeppli 類の時間微分は第一 Chern 類の負の定数倍で，$c_1(Y)[D]=2$ である．
-従って最大存在時刻は有限である．
+従って $\int_D\omega_0/\int_D\rho(k)$ が上界となる．
+逆に直積は K\"ahler なので，$\partial\bar\partial$ 補題と
+K\"unneth 公式から，実 $(1,1)$ 型の Aeppli 類は両因子への
+制限で決まる．実際 $\PP^1$ に由来する一次の項はない．
+トーラスへの制限は $[\omega_0|_T]$ のままであり，
+$D$ への制限は上記時刻より前なら正の面積をもつ．
+従って $T$ 上の初期値の制限と $D$ 上の所定の面積の正形式を
+引き戻して足すと，$[\omega_0]-t[\rho(k)]$ の正値な代表を得る．
+\cite[Theorem~1.1]{hfK} により上界まで存在する．
 
 $e\ne0$ なら $W=\C e\oplus W'$ と分解する．
 $\C^2\setminus0\to\PP^1$ を主 $\C^*$ 束とし，

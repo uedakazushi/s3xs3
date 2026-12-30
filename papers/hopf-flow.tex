@@ -1,0 +1,776 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{\par\addvspace{0.5\baselineskip}%
+  \noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Hom}{\operatorname{Hom}}
+
+\newcommand{\OO}{\mathcal O}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\MC}{\mathcal C}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\oo}{\mathfrak o}
+\newcommand{\dd}{\mathbf d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sd}{\operatorname{sd}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\frg}{\mathfrak g}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\prm}{\operatorname{prim}}
+\newcommand{\Herm}{\operatorname{Herm}}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\symb}{\sigma}
+\newcommand{\Diff}{\operatorname{Diff}}
+\newcommand{\ddc}{\partial\bar\partial}
+\newcommand{\BC}{\mathrm{BC}}
+\newcommand{\Nef}{\operatorname{Nef}}
+\newcommand{\Psef}{\operatorname{Psef}}
+\newcommand{\Ga}{\operatorname{Gaud}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\vvert}{\mathrm{vert}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cLop}{\mathcal L_t}
+\newcommand{\bs}{\overline s}
+\newcommand{\Amax}{A_*}
+\newcommand{\Bmax}{B_*}
+\newcommand{\cPsf}{\mathfrak p}
+\newcommand{\Mat}{\mathrm{Mat}}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\ddbar}{\partial\bar\partial}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\bdel}{\bar\partial}
+\newcommand{\cHh}{\mathcal H}
+\newcommand{\cMm}{\mathcal M}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Lin}{\operatorname{Lin}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\title{\texorpdfstring{Hopf 曲面上の pluriclosed flow の長時間存在\\
+\large 熱方程式による正則 Courant 束の枠の選択}
+{Hopf 曲面上の pluriclosed flow の長時間存在}}
+\author{}
+\date{2026年12月30日\quad v1.0\quad 研究草稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+任意の Hopf 曲面で，任意の pluriclosed 計量を初期値とする
+pluriclosed flow が全ての正時間で滑らかに存在することを示す．
+二固有値の絶対値が異なる場合，線形で対角化できない場合，
+非線形の共鳴項がある場合を一緒に扱う．
+流れに付随する正則 Courant 束を二次正方行列の束として記述し，
+普遍被覆上で熱方程式を解いて，その解をパラメータとする枠を作る．
+この枠に関する一般化計量の評価と，正規化した被覆座標が
+原点に近づく速さの評価を組み合わせる．
+これにより Streets の Hopf 曲面に関する予想の長時間存在の部分が従う．
+\end{abstract}
+
+\section{結果}
+複素多様体上の Hermitian 計量 $g$ が pluriclosed であるとは，
+対応する実 $(1,1)$ 形式 $\omega$ が
+$\ddbar\omega=0$ を満たすことをいう．非正規化の
+pluriclosed flow \cite[(1.3)]{pfST} を扱う．
+Hopf 曲面とは普遍被覆が $U=\C^2\setminus\{0\}$ と双正則な
+連結コンパクト複素曲面をいう．
+
+\begin{theorem}\label{main}
+全ての Hopf 曲面で，任意の滑らかな pluriclosed 計量 $g_0$ から始めた
+pluriclosed flow は $0\le t<\infty$ で滑らかに存在する．
+\end{theorem}
+
+\begin{corollary}\label{all}
+第二 Betti 数零の連結コンパクト複素曲面で，
+任意の pluriclosed 初期計量からの流れは全ての正時間で存在する．
+\end{corollary}
+
+この系には井上曲面の場合も必要になる．第\ref{inoue}節で
+三種類の井上曲面に対する直接の評価を与える．
+
+\subsection{既存の結果と解決する範囲}
+Streets--Tian \cite[Conjecture~5.2]{hfWeak} の予想は，
+Aeppli 類 $[\omega_0]-tc_1$ が正値な代表をもつ時刻の上限が
+滑らかな解の最大存在時刻に等しいというものである．
+\cite[Conjecture~3.6, \S7.3.2, Conjecture~7.6]{hfSurvey}
+では Hopf 曲面の場合の長時間存在と極限が述べられている．
+$b_2=0$ なら第一 Chern 類は実 de Rham 類として零であり，
+従って実 Aeppli 類としても零である．
+上の結果はこの場合の最大存在時刻を決定する．特に
+\cite[Conjecture~7.6]{hfSurvey} の冒頭の存在の主張を示す．
+同予想の (1)--(3) にある収束の主張は本稿の結論に含めない．
+
+標準 Hopf 曲面における任意の初期値からの収束は
+Garcia-Fernandez--Jordan--Streets
+\cite[Theorem~1.2, Example~2.7]{pfGJS} による．
+Bismut 平坦計量が存在するコンパクト複素多様体全般での
+大域安定性については Barbaro--Pediconi \cite[Theorem~A]{pfBP}
+を参照されたい．一方，対角化できる収縮が定める曲面上の
+定常ソリトンについては Streets \cite[Theorem~1.1]{hfSolitons}，
+その一意性と他の型での非存在については Zhang--Zhou
+\cite[Theorems~1.1, 1.2]{hfZZ} がある．
+従って特に非対角化型では，流れが長時間存在することと，
+固定した複素構造上で定常ソリトンが存在することは異なる．
+
+証明は \cite[Propositions~3.21, 5.5]{pfGJS} の一般化計量の
+熱方程式を用いる．Bismut 平坦な背景計量があれば，
+その計量に平行な枠で熱不等式が得られる．
+ここでは正則束の具体的な表示から出発し，実の熱方程式で
+時間とともに変わる枠を選ぶ．このとき必要になるのは
+枠のパラメータによる微分の評価で，枠の変換行列そのものは
+時間一様に有界である必要がない．
+特に非線形項の微分を支配する量として，第二座標の微分の
+重みつきノルムを使う．
+
+井上曲面の $S_M$ 型に関連して，Streets--Wang
+\cite[Theorem~1.1]{hfSW} は Oeljeklaus--Toma 多様体について
+長時間存在を証明している．また，正則沈め込みを使う方法については
+Fusi--Stanfield--Vezzoni \cite[Theorem~1.4]{pfFSV} および
+\cite[定理1.2]{hfTransfer} がある．
+K\"ahler 多様体に対する最大存在時刻については
+Streets \cite[Theorem~1.1]{hfK} を参照されたい．
+本稿の対象では $b_2=0$ なので K\"ahler 計量は存在しない．
+
+\subsection{正規形と定量的主張}
+小平の正規形 \cite[Theorem~2.3]{hfZZ} によって，
+有限不分岐被覆に移れば，すべての Hopf 曲面は次の表示をもつ．
+\begin{equation}\label{norm}
+ X=U/\langle\gamma\rangle,\qquad
+ \gamma(z,w)=(\alpha z+\lambda w^m,\beta w),\qquad
+             0<|\alpha|\le|\beta|<1,\quad
+             \lambda(\alpha-\beta^m)=0 .
+\end{equation}
+$m$ は正の整数で，$\lambda=0$ の場合には $m=1$ としてよい．
+この表示をもつ曲面は一次 Hopf 曲面と呼ばれる．
+$\lambda=0$ の場合を本稿では対角化型という．
+$\lambda\ne0$ で $m=1$ の場合も扱う．
+
+\begin{theorem}\label{bounds}
+\eqref{norm} 上の任意の pluriclosed 初期計量からの解に対して，
+$g_0$ と表示にのみ依存する $C\ge1$ があり，
+\begin{equation}\label{twoside}
+   L(t)^{-1}g_0\le g(t)\le L(t)g_0,\qquad
+   L(t)=
+   \begin{cases}
+     C\exp(Ct)&\lambda=0,\\
+     \exp(C\exp(Ct))&\lambda\ne0
+   \end{cases}
+\end{equation}
+が存在区間で成り立つ．
+\end{theorem}
+
+この定理から定理~\ref{main} への移行は，最後の時刻の近くで
+計量の一様な下界を使う延長判定と，短時間解の一意性による．
+指数の重なりが最良とは主張しない．
+
+
+\section{熱方程式と移動する枠}\label{heat}
+\subsection{捩率項の符号}
+$\nabla$ は Chern 接続とし，曲率を
+$R_{i\bar j}=[\nabla_i,\nabla_{\bar j}]$ とする．
+正則枠での接続行列を $G^{-1}\partial G$ と書けば，
+曲率の $i,\bar j$ 成分は $-\partial_{\bar j}(G^{-1}\partial_iG)$ である．
+流れに沿って
+\[
+      \Delta=g^{i\bar j}\partial_i\partial_{\bar j},\qquad
+                            \cLop=\partial_t-\Delta
+\]
+とする．テンソルの添字が対になるときは和をとる．
+流れの規約は
+\begin{equation}\label{flow}
+ \partial_t g=-S+Q,\qquad
+   S_{i\bar j}=g^{k\bar l}R^g_{k\bar l i\bar j},\qquad
+   Q_{i\bar j}=g^{k\bar l}g^{a\bar b}
+                           T_{ik\bar b}\overline{T_{jl\bar a}},
+\end{equation}
+$T_{ik\bar b}=\partial_i g_{k\bar b}-\partial_k g_{i\bar b}$ である．
+\cite[Definition~2.3]{hfSurvey} により
+対応する形式は $\partial_t\omega=-(\rho_B)^{1,1}$ を満たす．
+$\rho_B$ は Bismut 接続の Ricci 形式を表す．
+
+\begin{lemma}\label{gradient}
+任意次元で \eqref{flow} に対し実関数 $u$ が $\cLop u=0$ を満たすとき，
+$\cLop|\partial u|_g^2\le0$ である．
+また時間によらない正則一形式 $\xi$ に対し，
+$\cLop|\xi|_g^2\le-|\nabla^{1,0}\xi|_g^2$ であり，
+$\xi\ne0$ のところで $\cLop\log|\xi|_g^2\le0$ となる．
+これらは局所的な主張である．
+\end{lemma}
+\begin{proof}
+一点で正則座標をユニタリにとる．一次微分を零にはしない．
+余接束に値をとる時間依存の切断 $v$ について
+\begin{align}
+ \cLop|v|_g^2
+   ={}&-|\nabla^{1,0}v|^2-|\nabla^{0,1}v|^2
+       -\sum_{i,j}Q_{i\bar j}\bar v_i v_j \notag\\
+      &+2\operatorname{Re}
+       \sum_i\left(\partial_t v_i-\sum_k(\nabla_k\nabla_{\bar k}v)_i\right)
+                                       \bar v_i .\label{bochner}
+\end{align}
+実際，二階微分を $\nabla_k\nabla_{\bar k}$ にそろえると，
+余接束の曲率の項が逆計量の時間微分の $S$ の項と相殺する．
+正則一形式の場合には右辺の第二項と最後の項が零である．
+従って所要の不等式を得る．対数には
+$|\partial|\xi|^2|^2\le|\xi|^2|\nabla^{1,0}\xi|^2$ を使う．
+
+$v_i=\partial_i u$ の場合は，$u_{p\bar k}=\partial_p\partial_{\bar k}u$
+と書くと
+\[
+       \partial_t v_i-\sum_k(\nabla_k\nabla_{\bar k}v)_i
+       =\sum_k(\nabla_i u_{k\bar k}-\nabla_k u_{i\bar k})
+       =-\sum_{k,p}T_{ik}^{p}u_{p\bar k}.
+\]
+従って \eqref{bochner} は
+\begin{equation}\label{square}
+     \cLop|\partial u|^2=-|\nabla^{1,0}\partial u|^2
+          -\sum_{k,p}\left|u_{p\bar k}
+                    +\overline{\sum_i T_{ik}^{p}\bar v_i}\right|^2
+\end{equation}
+となる．特に $\nabla^{0,1}\partial u$ と捩率の積は
+流れの $Q$ により平方の中に入る．
+\end{proof}
+
+\subsection{正則束の熱方程式}
+正則ベクトル束 $\cE$ の Hermitian 計量 $G(t)$ が
+\begin{equation}\label{bundleheat}
+             G^{-1}\partial_tG=-g^{i\bar j}R^G_{i\bar j}
+\end{equation}
+を満たすとする．時間に依存しない局所正則切断 $E$ について
+\[
+                  \cLop |E|_G^2=-|\nabla^{1,0}E|_{g,G}^2
+\]
+となる \cite[(5.1)]{pfGJS}．接続は $\cE$ の Chern 接続を表す．
+従って $E\ne0$ では $\cLop\log |E|_G^2\le0$ でもある．
+
+\begin{lemma}\label{moving}
+$u$ が $\cLop u=0$，$|\partial u|_g\le C_0$ を満たすとする．
+実パラメータ $s$ に滑らかに依存する局所正則枠
+$E_1(x,s),\ldots,E_r(x,s)$ があり，
+\[
+            \partial_s E_j(x,s)=\sum_k E_k(x,s) L_{kj}(x,s)
+\]
+とする．$s=u(x,t)$ で
+\begin{equation}\label{assume}
+           |L|+|\partial_sL|+|\partial_x L|_g\le C_1
+\end{equation}
+と仮定する．ここで行列の成分には通常のユークリッドノルムを用い，
+$\partial_x$ は $s$ を固定してとる．このとき
+\[
+       H(x,t)=\sum_{j=1}^r|E_j(x,u(x,t))|_{G(t)}^2
+           \quad\text{は}\quad \cLop H\le C_2 H
+\]
+を満たす．$C_2$ は $C_0,C_1,r$ にのみ依存する．
+\end{lemma}
+\begin{proof}
+$h(x,t,s)=\sum_j|E_j(x,s)|_{G(t)}^2$ とし，
+$D_E^2=\sum_j|\nabla^{1,0}_x E_j|_{g,G}^2$ とおく．
+$s$ を固定すれば $(\partial_t-\Delta_x)h=-D_E^2$ である．
+$h_s$ は $L_{kj}$ と $G(E_k,E_j)$ の積の和の実部の二倍である．
+従って \eqref{assume} から，代入点で
+\[
+              |h_{ss}|\le Ch,\qquad
+              |\partial_x h_s|_g\le C(h+\sqrt h D_E).
+\]
+第二の評価で内積の微分は枠の接続微分により計算している．
+合成の微分公式で
+\begin{equation}\label{chain}
+  \cLop H=(\partial_t-\Delta_x)h+h_s\cLop u
+      -2\operatorname{Re}\langle\partial_x h_s,\partial u\rangle_g
+      -h_{ss}|\partial u|_g^2
+\end{equation}
+となる．右辺の第一項が $-D_E^2$ であることから主張が従う．
+\end{proof}
+
+\subsection{一般化計量}
+初期計量の形式を $\omega_0$ とする．
+Garcia-Fernandez--Jordan--Streets \cite[Definition~3.4, Propositions~3.21, 5.5]{pfGJS}
+の結果を次の形で使う．
+\begin{enumerate}
+\item 固定した正則束 $\cQ=\cQ_{\ii\partial\omega_0}$ があり，
+正則完全列
+\begin{equation}\label{extension}
+       0\longrightarrow\Omega^1_X\xrightarrow{\iota}\cQ
+                 \xrightarrow{\pi}T^{1,0}X\longrightarrow0
+\end{equation}
+をもつ．滑らかな直和での $\bdel$ 作用素の非対角項は，
+ベクトル $V$ に $-\iota_V(\ii\partial\omega_0)$ を対応させる．
+\item $\omega(t)$ に対して $\eta(0)=0$，
+$\partial_t\eta=-(\rho_B)^{2,0}$ とおく．
+$\rho_B$ の閉性より $\bdel\eta=\partial\omega_0-\partial\omega$ である．
+この組から作る $\cQ$ 上の一般化計量 $G(t)$ は
+\eqref{bundleheat} を満たし，滑らかな直和表示で
+\[
+       |V+\xi|_G^2=|V|_g^2+|\xi+\ii\iota_V\eta|_{g^{-1}}^2 .
+\]
+従って $|\iota\xi|_G=|\xi|_{g^{-1}}$ であり，
+$|\pi E|_g\le |E|_G$ である．
+\end{enumerate}
+以下では一形式のノルムに添える $g$ と $g^{-1}$ はともに
+余接束の誘導計量を指す．正則束の構造と上の二つの比較以外に，
+Courant 括弧の具体式は必要としない．
+
+
+\section{行列による拡大の表示}\label{matrix}
+\eqref{norm} の $X$ をとり，$x=(z,w)^{\mathsf t}$ とする．
+$\exp a=\alpha,\ \exp b=\beta$ とし，
+$\lambda\ne0$ なら $a=mb$ となるように取る．
+$\nu=\lambda/\alpha$，$N=e_{12}$（行列単位）とし，
+\begin{equation}\label{real}
+ \begin{split}
+ C_s(x)&=\diag(e^{as},e^{bs})(1+s\nu w^{m-1}N),\\
+ D_s(x)&=\diag(e^{as},e^{bs})(1+ms\nu w^{m-1}N),\\
+ \gamma_s x&=C_s(x)x=(e^{as}(z+s\nu w^m),e^{bs}w)^{\mathsf t}.
+ \end{split}
+\end{equation}
+$\gamma_1=\gamma$，$D_s=d\gamma_s$ である．共鳴条件から
+\[
+ C_{s+t}(x)=C_s(\gamma_t x)\,C_t(x),\qquad
+ D_{s+t}(x)=D_s(\gamma_t x)\,D_t(x)
+\]
+が成立する．従って $\gamma_s$ は加法群の作用であり，
+二つの行列は同じ行列式 $e^{(a+b)s}$ をもつ．以下 $s$ は実数で足りる．
+
+$\Mat=M_2(\C)$ とし，$U\times\Mat$ 上で
+\begin{equation}\label{action}
+       (x,A)\longmapsto
+       \big(\gamma_s x,\ \Phi_s(x) A\big),\qquad
+                 \Phi_s(x) A=D_s(x)A C_s(x)^{-1}
+\end{equation}
+とする．これは各ファイバーの二次形式 $\det A$ を保つ．
+その極化を
+$\cPsf(A,B)=\det(A+B)-\det A-\det B$
+とする．各 $x\in U$ において
+\begin{equation}\label{modelseq}
+  \pi_x(A)=Ax,\qquad
+  \cPsf(j_x\xi,A)=\xi(Ax),\qquad
+        j_x\xi=
+       \begin{pmatrix}
+            \xi_2 w&-\xi_2 z\\ -\xi_1 w&\xi_1 z
+       \end{pmatrix}
+\end{equation}
+とおく．$\pi_x$ は全射で，核は $j_x$ の像である．
+また $C_s(x)x=\gamma_s x$ だから
+\begin{equation}\label{equiv}
+   \pi_{\gamma_s x}\Phi_s(x)=D_s(x)\pi_x,\qquad
+   j_{\gamma_s x}(\xi D_s(x)^{-1})=\Phi_s(x)j_x\xi .
+\end{equation}
+従って整数 $s$ による商をとれば，正則束 $\cMm$ と正則完全列
+\[
+       0\longrightarrow\Omega_X^1\xrightarrow{j}\cMm
+                 \xrightarrow{\pi}T^{1,0}X\longrightarrow0
+\]
+を得る．
+
+\begin{proposition}\label{model}
+初期計量ごとに正則同型 $\cQ\simeq\cMm$ を選べる．
+これは両方の $\pi$ と両立し，$\iota$ を
+ある非零定数倍の $j$ に移す．
+\end{proposition}
+\begin{proof}
+\proofstep{拡大類の空間}
+両方の拡大類は
+\[
+                 H^1(X,K_X)\subset
+                   H^1(X,\Omega_X^1\otimes\Omega_X^1)
+\]
+に入る．$\cQ$ では \eqref{extension} の非対角項の交代性による．
+$\cMm$ では $j(\Omega_X^1)$ が $\cPsf$ に関して極大等方であり，
+\eqref{modelseq} から商との対は標準的な評価である．
+従って局所正則分裂を，その上の対称形式の半分だけ
+$j(\Omega_X^1)$ の方向に引くことで等方的にできる．
+二つの等方分裂の差は交代形式となる．上記の包含は交代化で分裂する．
+
+$H^1(X,K_X)$ は一次元である．実際 $U$ は三次元球面と
+ホモトピー同値で，$\Z$ 被覆の完全列から
+$b_1(X)=1,b_2(X)=0$ となる．例えば $U\times\R$ を
+$(x,r)\mapsto(\gamma x,r+1)$ で割ると，
+$X$ 上では可縮ファイバーの束，円周上では $U$ 束となる．
+従って Euler 数と $c_1^2$ は零であり，曲面の Riemann--Roch により
+$\chi(\OO_X)=0$ である．$H^0(K_X)=0$ は，
+引き上げた正則二形式の係数 $f$ が原点に延び，
+$f(x)=\alpha\beta f(\gamma x)$ を満たすことから分かる．
+よって Serre 双対性から $h^1(K_X)=h^1(\OO_X)=1$ である．
+
+\proofstep{両方の非消滅}
+行列の拡大が分裂すれば，$U$ 上で定数ベクトル
+$(1,0)^{\mathsf t}$ に正則な持ち上げ $A(x)$ が存在する．
+その成分を Hartogs の定理で原点に延ばし，
+$A(x)x=(1,0)^{\mathsf t}$ に $x=0$ を代入すると矛盾する．
+
+次に $\partial\omega_0$ の Dolbeault 類が非零であることを示す．
+$w=0$ は $X$ 上の楕円曲線 $D$ を与え，
+$\bdel\log|w|$ は商上の $\bdel$ 閉カレントである．
+Poincar\'e--Lelong の公式と部分積分によって
+\[
+      \int_X \partial\omega_0\wedge
+            \frac{\ii}{\pi}\bdel\log|w|=-\int_D\omega_0\ne0 .
+\]
+従って $\cQ$ の拡大類も非零である．
+二つの拡大類が比例するので，核の同一視を定数倍して
+所要の同型を得る．
+\end{proof}
+
+この同型で $G$ を行列の束に移し，その引き戻しを同じ記号で書く．
+ある固定した $c>0$ で
+\begin{equation}\label{metriccompare}
+                |\xi|_{g^{-1}}^2=c\,|j_x\xi|_G^2,\qquad
+                 |Ax|_g^2\le |A|_G^2
+\end{equation}
+となる．ここで $c$ は拡大類を合わせた定数だけから決まる．
+
+
+\section{実の熱方程式による正規化}\label{movingsection}
+滑らかな実関数 $u_0$ を $U$ 上で
+$u_0(\gamma x)=u_0(x)+1$ となるように選ぶ．
+局所的な持ち上げでこの規則を満たす関数を定め，
+商上の一の分割で平均すればよい．
+解 $g(t)$ の存在区間で
+\begin{equation}\label{potential}
+                \cLop u=0,\qquad u(x,0)=u_0(x),\qquad
+                       u(\gamma x,t)=u(x,t)+1
+\end{equation}
+を解く．実際，$u-u_0$ についてはコンパクトな $X$ 上で
+右辺が $\Delta u_0$ の線形放物型方程式である．
+存在区間内の任意のコンパクトな時間区間上でこれを解き，
+一意性でつなげばよい．
+
+\begin{lemma}\label{w}
+$g(t)$ の存在区間で，ある一様定数 $C$ によって
+\begin{equation}\label{three}
+       |\partial u|_g^2\le C,\qquad
+       |e^{-bu}w|^2\le C,\qquad
+       |e^{-bu}dw|_{g^{-1}}^2\le C
+\end{equation}
+である．
+\end{lemma}
+\begin{proof}
+三つの量は全て $X$ 上一価である．最初の量には
+補題~\ref{gradient} を適用する．第二の量は正となるところで
+その対数が $\log|w|^2-2\operatorname{Re}(b)u$ に等しく，
+$\cLop$ を作用させると零となる．第三の量の対数に対しては
+補題~\ref{gradient} の正則一形式に対する主張から
+$\cLop$ が非正となる．よって全て初期値の上限で抑えられる．
+第二の量では正の最大値だけが問題になるので，零点は妨げにならない．
+\end{proof}
+
+\subsection{枠の定義}
+実数 $s$ に対し
+\begin{equation}\label{normcoords}
+          P(x,s)=\gamma_{-s}x=(Z,W)^{\mathsf t},\qquad
+          W=e^{-bs}w,\quad Z=e^{-as}(z-s\nu w^m)
+\end{equation}
+とおく．
+定数行列 $A$ に対し
+\begin{equation}\label{movingframe}
+       E_A(x,s)=\Phi_{-s}(x)^{-1} A
+                  =D_{-s}(x)^{-1}A C_{-s}(x)
+\end{equation}
+とし，四つの行列単位 $A$ について枠をとる．
+$P(\gamma x,s+1)=P(x,s)$，また
+\[
+                   E_A(\gamma x,s+1)=\Phi_1(x) E_A(x,s)
+\]
+である．よって $s=u(x,t)$ と置いた $P$ と枠は商上の関数と
+大域枠になる．固定した $s$ での $E_A$ は正則だが，
+代入後に正則とは限らない．
+
+\begin{lemma}\label{upperG}
+一般化計量 $G$ の枠 \eqref{movingframe} での跡について
+\begin{equation}\label{trace}
+              H(x,t)=\sum_{i,j=1}^2|E_{e_{ij}}(x,u(x,t))|_G^2
+                    \le K(t),\qquad
+ K(t)=\begin{cases}
+        C &\lambda=0,\\
+        C e^{Ct}&\lambda\ne0
+      \end{cases}
+\end{equation}
+となる $C\ge1$ がある．
+\end{lemma}
+\begin{proof}
+$L_0=\diag(a,b)$，$N=e_{12}$ とする．
+\eqref{action} の合成則を $s$ について微分すると，
+\begin{equation}\label{L}
+       \partial_s E_A=E_{L(A)},\qquad
+       L(A)=(L_0+m\nu W^{m-1}N)A-A(L_0+\nu W^{m-1}N).
+\end{equation}
+実際，$E_A(x,s+\delta)$ は
+$\Phi_{-s}(x)^{-1}\Phi_{-\delta}(P(x,s))^{-1} A$
+に等しい．
+従って \eqref{assume} に現れるのは $W^{m-1}$ の
+大きさとその一階微分までである．
+$m=1$ ならこの項は定数，$m\ge2$ なら
+$\partial_s W=-bW,\ \partial_x W=e^{-bs}dw$ である．
+$s=u$ としたとき補題~\ref{w} から \eqref{assume} が従う．
+特に $m=2$ で微分に負冪は出ない．
+補題~\ref{moving} とコンパクトな商上の最大値原理によって
+後者の評価を得る．
+
+$\lambda=0$ の場合，
+$E_{e_{ij}}(x,s)=\exp((a_i-a_j)s)e_{ij}$，
+$(a_1,a_2)=(a,b)$ である．
+代入後のノルム二乗の対数は，固定した正則切断の
+ノルム二乗の対数と $\cLop u=0$ を満たす $u$ の定数倍の和である．
+従って各項の最大値が単調非増加となり，前者の評価が従う．
+\end{proof}
+
+
+\section{原点からの距離と解の延長}\label{distance}
+\subsection{固定したパラメータでの微分}
+$\rho(x,s)=|P(x,s)|$ とする．$P$ は $U$ に値をとるので
+$\rho>0$ である．
+\begin{lemma}\label{relative}
+$s=u(x,t)$ で，パラメータを固定した正則微分に対し
+\begin{equation}\label{dP}
+              |\partial_xP|_{g^{-1}}^2\le C K(t)\rho^2
+\end{equation}
+である．左辺は二つの座標のノルム二乗の和である．
+\end{lemma}
+\begin{proof}
+$y=P(x,s)$ とし，点 $y$ での定数共変ベクトルを $\xi$ とする．
+$\partial_xP=D_{-s}(x)$ だから，\eqref{equiv} より
+\[
+                 j_x(\xi D_{-s}(x))=E_{j_y\xi}(x,s).
+\]
+\eqref{metriccompare} と \eqref{trace} により
+\[
+    |\xi D_{-s}(x)|_{g^{-1}}^2=c\,|E_{j_y\xi}(x,s)|_G^2
+          \le c K(t)|j_y\xi|^2=c K(t)|y|^2|\xi|^2 .
+\]
+最後のノルムは行列成分と共変ベクトル成分の
+絶対値の二乗和を用いた．特に最後の等号は \eqref{modelseq} による．
+座標の各成分に適用して主張を得る．
+\end{proof}
+
+\begin{proposition}\label{logr}
+初期値に依存する定数 $C$ により
+\begin{equation}\label{boundsP}
+          \left|\log|P(x,u(x,t))|^2\right|
+                        \le C+C\int_0^t K(r)\,dr .
+\end{equation}
+\end{proposition}
+\begin{proof}
+$l(x,s)=\log|P(x,s)|^2$ とおき，
+\eqref{chain} を $h=l$ に対して用いる．
+まず，パラメータ微分について
+\[
+                P_s=-(aZ+\nu W^m,bW)^{\mathsf t}.
+\]
+補題~\ref{w} から $|W|^{m-1}$ は代入点で有界なので
+$|P_s|+|P_{ss}|\le C\rho$，
+$|\partial_xP_s|_g\le C|\partial_xP|_g$ となる．
+従って $s=u(x,t)$ で
+\[
+     |l_s|+|l_{ss}|\le C,\qquad
+     |\partial_x l_s|_g\le C\frac{|\partial_x P|_g}{\rho},\qquad
+     0\le\Delta_x l\le\frac{|\partial_x P|_g^2}{\rho^2}.
+\]
+最後は固定パラメータでの正則性による．補題~\ref{relative} と
+$|\partial u|_g\le C$ を代入することにより
+\[
+                  |\cLop l(x,u(x,t))|\le C K(t)
+\]
+が得られる．商上の最大値原理を両符号で使えばよい．
+この推論では $P$ が原点に近づかないことを前もって仮定せず，
+\eqref{dP} にある $\rho^2$ で対数の分母を相殺している．
+\end{proof}
+
+\subsection{もとの計量に戻る}
+\begin{proof}[定理~\ref{bounds} の証明]
+$U$ のコンパクト集合 $K_0$ を $X$ を覆うようにとる．
+有限個の比較的コンパクトな局所切断の像の閉包の和で十分である．
+$x\in K_0$ では，固有値の絶対値が一より小さいことにより，
+ある $C,c>0$ があり，全ての $s\ge0$ に対し
+\[
+            |\gamma_{-s}x|\ge C^{-1}e^{cs},\qquad
+            |\gamma_s x|\le Ce^{-cs}
+\]
+が成り立つ．実際，$C_s$ と $C_{-s}^{-1}$ の演算子ノルムは
+いずれも $C(1+s)\max(|\alpha|,|\beta|)^s$ 以下である．
+よって \eqref{boundsP} から
+\begin{equation}\label{u}
+                  |u(x,t)|\le C+C\int_0^t K(r)\,dr
+                           \qquad (x\in K_0)
+\end{equation}
+である．
+
+\eqref{real} と \eqref{movingframe} より，
+$K_0$ 上で固定枠から動く枠への変換とその逆のノルムはともに
+$C\exp(C|u|)$ 以下である．従って任意の行列 $A$ に対して
+\[
+                      |A|_G^2\le C K(t)\exp(C|u|)|A|^2 .
+\]
+\eqref{metriccompare} によって $g^{-1}$ の上界を得る．
+$g$ についても，各ベクトル $v$ に対し $Ax=v$ を満たす $A$ で
+$|A|\le C|v|$ となるものがとれる．
+例えば $A=v x^*/|x|^2$ とすればよい．
+これで $g$ と $g^{-1}$ の両方に同じ上界を得る．
+初期計量は $K_0$ 上で標準計量と一様に比較できる．
+従って \eqref{trace}，\eqref{u} から \eqref{twoside} が従う．
+\end{proof}
+
+\begin{proof}[定理~\ref{main} の証明]
+\eqref{norm} の場合，有限の最大存在時刻があれば
+\eqref{twoside} によりその時刻まで計量に一様な正の下界がある．
+これは \cite[Theorems~1.7, 1.8]{pfStreets} の延長判定に反する．
+詳しくは，最大時刻に十分近い時刻 $a$ から
+$\omega(a)-(t-a)\rho(g_0)$ を背景にとれば，
+この背景は終端まで正である．$\rho$ は Chern--Ricci 形式である．
+同稿 Lemma~3.2 で一形式の方程式に移り，
+同稿 Theorem~1.8 で上界と捩率ポテンシャルの上界を，
+Theorem~1.7 で接続の差とその微分の上界を得ることができ，
+\cite[Theorem~1.3]{pfST} に矛盾する．
+この適用の詳細は \cite[補題2.3]{hfTransfer} も参照されたい．
+一般の場合は初期計量を有限被覆に引き戻して解けばよい．
+有限被覆は正規なものにとれる．例えば部分群の共役全ての
+共通部分をとっても有限指数であり，$\gamma$ の正冪で生成される．
+\eqref{real} によりこの生成元でも同じ正規形である．
+短時間存在と一意性 \cite[Theorem~1.2]{pfST} から被覆上の解は
+被覆変換で不変であり，各時刻でもとの商に降りる．
+\end{proof}
+
+
+\section{井上曲面と第二 Betti 数零の場合}\label{inoue}
+\begin{proposition}\label{Inoue}
+井上曲面の任意の pluriclosed 初期計量からの流れは全ての正時間で
+存在する．さらに固定計量 $h$ に対し
+$\tr_{g(t)}h\le C(1+t)^N$ となる定数 $C,N>0$ がある．
+\end{proposition}
+\begin{proof}
+\proofstep{普遍被覆と背景計量}
+井上曲面の表示と不変形式は \cite[第2，3節]{hcInoue} による．
+$S^-$ 型には $S^+$ 型の不分岐二重被覆があるので，
+$S_M$ 型と $S^+$ 型に対して示せばよい．
+普遍被覆を $\C\times\HH$，座標を $(v,z)$，$y=\operatorname{Im}z$ とする．
+上半平面への射影は被覆変換の作用を双曲計量の等長変換に移す．
+従って
+\[
+                          B(t)=\max_X |dz|_{g(t)}^2/y^2
+\]
+が定義され，$B(t)\le C/(1+t)$ である．
+実際，\cite[補題2.1，系2.2]{hfTransfer} の
+正則写像の熱不等式を被覆上で上半平面への射影に適用すれば，
+この密度に $\cLop$ を施したものはその二乗の負の定数倍以下である．
+密度はコンパクトな商上の関数なので最大値原理が使える．
+
+次の計量はいずれも被覆変換で不変である．
+\[
+    h=\frac{|dz|^2}{y^2}+
+    \begin{cases}
+                     y\,|dv|^2&S_M\text{ 型},\\
+       \displaystyle\left|dv-\frac{\operatorname{Im}v-k\log y}{y}\,dz\right|^2
+                            &S^+\text{ 型}.
+    \end{cases}
+\]
+後者の $k$ は，生成元 $(v,z)\mapsto(v+\tau,\alpha z)$，
+$\alpha>1$ に対して $k=\operatorname{Im}\tau/\log\alpha$ としたもの．
+他の生成元は $(v,z)\mapsto(v+bz+c,z+a)$，$a,b,c$ 実数の形である．
+前者では $(v,z)\mapsto(\beta v,\alpha z)$，
+$\alpha|\beta|^2=1$ と平行移動である．
+
+\proofstep{切り取り}
+$X$ を覆う普遍被覆上のコンパクト集合 $K$ をとる．
+$K$ の $z$ への射影を含む比較的コンパクトな円板
+$D\Subset\HH$ と，$R_0\ge1$ で $|v|\le R_0$ が $K$ 上成立するものを選ぶ．
+$z\in D$ のとき，両方の計量について
+\[
+                 |dv|^2\le C\big(h+(1+|v|^2)|dz|^2/y^2\big)
+\]
+である．ここで正則関数 $v$ は被覆上で大域的に定義されている．
+従って \cite[補題3.1]{hfTransfer} の切り取りをそのまま使える．
+以下に不等式を記す．$A(t)=\max_X\tr_{g(t)}h$ とし，
+$I=[a,b]$ における $A,B$ の上限を $\Amax,\Bmax$ とする．
+$\psi=\xi(z)\eta(v/R)$ を $D$ と単位円板のカットオフで作る．
+$R\ge2R_0$ のとき $K$ 上一になるように選ぶ．
+$u=|dv|_g^2$ とすれば，台上で
+\[
+      u\le C(\Amax+R^2\Bmax),\qquad
+      |\partial\psi|_g^2+|\Delta\psi|\le C(\Bmax+\Amax/R^2).
+\]
+補題~\ref{gradient} より
+$\cLop(\psi^2 u)\le C(\Amax+R^2\Bmax)(\Bmax+\Amax/R^2)$ である．
+従ってコンパクト台で最大値原理を用い，$K$ 上で
+$\tr_g h\le C(u+B(t))$ を用いれば
+\[
+  \Amax\le C_0\big(A(a)+R^2\Bmax+
+            (b-a)(\Amax+R^2\Bmax)(\Bmax+\Amax/R^2)\big)
+\]
+を得る．$R^2=\Amax/(4C_0\Bmax)$ をとる．
+$R<2R_0$ であれば既に $\Amax\le C\Bmax$ であり，
+そうでなければ $(b-a)\Bmax\le c$ のとき
+$\Amax\le C(A(a)+\Bmax)$ となる．ここで $c>0$ は
+時間区間によらない十分小さい定数である．
+$B(t)\le C/(1+t)$ だから，時刻 $a$ から $1+a$ の
+一定の正数倍の長さの区間をつなぐことができる．
+従って $1+A$ は $1+t$ が定数倍ごとに高々定数倍となり，
+多項式の上界を得る．延長判定は先と同じである．
+\end{proof}
+
+\begin{proof}[系~\ref{all} の証明]
+$b_2=0$ なので K\"ahler でなく，自己交点 $-1$ の曲線がなく極小である．
+小平次元が非負なら \cite[Theorem~1.3]{pfGJS} によって結論を得る．
+小平次元が $-\infty$ なら $p_g=0$ なので，
+$q=h^1(\OO)$ として曲面の Riemann--Roch から
+\[
+                       12(1-q)=c_1^2+c_2=2-2b_1 .
+\]
+一方 $b_1\le 2q$ である．実際，閉実一形式の $(0,1)$ 成分が
+$\bdel f$ なら，閉性から $\operatorname{Im} f$ が多重調和で定数となり，
+もとの一形式は実完全である．従って $b_1=6q-5$ と合わせて
+$q=b_1=1$ である．すなわち極小 VII 型であるから，
+Bogomolov の分類定理
+\cite[Theorem~1]{hfBBK} により，有限不分岐被覆に移って
+Hopf 曲面または井上曲面である．
+被覆上の解は定理~\ref{main} と命題~\ref{Inoue} により長時間存在する．
+商の解の存在区間上ではその引き戻しが被覆上の解と一致するから，
+有限時刻までの一様な正の下界が商でも得られる．
+これで延長判定により主張が従う．
+\end{proof}
+
+\footnotesize
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}
