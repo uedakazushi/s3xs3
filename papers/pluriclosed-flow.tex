@@ -1,0 +1,779 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{\par\addvspace{0.5\baselineskip}%
+  \noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Hom}{\operatorname{Hom}}
+
+\newcommand{\OO}{\mathcal O}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\MC}{\mathcal C}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\oo}{\mathfrak o}
+\newcommand{\dd}{\mathbf d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sd}{\operatorname{sd}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\frg}{\mathfrak g}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\prm}{\operatorname{prim}}
+\newcommand{\Herm}{\operatorname{Herm}}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\symb}{\sigma}
+\newcommand{\Diff}{\operatorname{Diff}}
+\newcommand{\ddc}{\partial\bar\partial}
+\newcommand{\BC}{\mathrm{BC}}
+\newcommand{\Nef}{\operatorname{Nef}}
+\newcommand{\Psef}{\operatorname{Psef}}
+\newcommand{\Ga}{\operatorname{Gaud}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\vvert}{\mathrm{vert}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cLop}{\mathcal L_t}
+\newcommand{\bs}{\overline s}
+\newcommand{\Amax}{A_*}
+\newcommand{\Bmax}{B_*}
+\title{\texorpdfstring{複素トーラスの族における pluriclosed flow の長時間存在\\
+\large 周期が動く場合の相対 Schwarz 評価}
+{複素トーラスの族における pluriclosed flow の長時間存在}}
+\author{}
+\date{2026年12月30日\quad v1.0\quad 研究草稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+コンパクト複素多様体から別のコンパクト複素多様体への正則沈め込みで，
+全てのファイバーが複素トーラスであるものを考える．
+底が正則双断面曲率非正の Hermitian 計量をもてば，
+全空間の任意の pluriclosed 計量から始めた pluriclosed flow は
+全ての正時間で存在する．トーラスの周期は動いてよく，切断も要求しない．
+より一般に，この族への正則写像のエネルギー密度を
+底への合成のエネルギー密度によって制御する．
+ファイバーの普遍被覆上で，時間区間の最大値に応じて
+円板の半径を選ぶことが証明の要点である．
+さらに，曲線上では初期計量の存在も判定する．それが存在するとき，
+有限時間で止まる場合は射影直線との直積に限られる．
+\end{abstract}
+
+\section{結果}
+多様体は連結であり，特に断らなければコンパクトとする．
+Hermitian 計量 $g$ は，その実 $(1,1)$ 形式 $\omega$ が
+$\partial\bar\partial\omega=0$ を満たすとき pluriclosed と呼ばれる．
+本稿では Streets--Tian \cite[(1.3), Theorem~1.2]{pfST} の
+非正規化の流れ
+\begin{equation}\label{pcf}
+                     \partial_t g=-S(g)+Q(g)
+\end{equation}
+を扱う．$S$ は第二 Chern--Ricci テンソルで，$Q$ は Chern 接続の
+捩率の二次式で半正値である（第\ref{comparison}節）．
+
+\begin{theorem}\label{main}
+$p:Y\to B$ をコンパクト複素多様体の間の全射正則沈め込みで，
+全てのファイバーが複素トーラスであるものとする．
+$B$ 上に次のいずれかの計量があれば，$Y$ 上の任意の
+pluriclosed 初期計量から始めた \eqref{pcf} の解は
+$0\le t<\infty$ で滑らかに存在する．
+\begin{enumerate}
+ \item Chern 接続の正則双断面曲率が非正の Hermitian 計量．
+ \item 正則断面曲率が非正の K\"ahler 計量．
+\end{enumerate}
+同じ結論は，このような底から始め，複素トーラスをファイバーとする
+全射正則沈め込みを有限回重ねた多様体の任意のコンパクト複素部分多様体，
+さらにそこへの任意のコンパクト複素多様体からの正則はめ込みの始域で成り立つ．
+\end{theorem}
+
+例えば種数一以上の曲線上なら，自明なモノドロミーも
+局所的な正則直積構造も仮定しない．中間の多様体に
+pluriclosed 計量があるとも仮定しない．
+
+\subsection{写像についての定量的主張}
+$M$ を流れの定義されるコンパクト複素多様体とし，
+$F:M\to Y$ を正則写像とする．$Y,B$ 上の
+固定した任意の Hermitian 計量 $k,h$ に対し
+\begin{equation}\label{densities}
+             A(t)=\max_M\tr_{g(t)}F^*k,\qquad
+             B(t)=\max_M\tr_{g(t)}(pF)^*h
+\end{equation}
+と書く．底 $B$ とは引数で区別する．
+特に，$F$ の階数の一定性は要求しない．
+
+\begin{theorem}\label{transfer}
+定理~\ref{main} の一段のトーラス族について，底の曲率条件を除く．
+解の存在区間内の閉区間 $I=[a,b]$ に対して
+$\Amax=\max_I A$，$\Bmax=\max_I B$ とする．
+$p,k,h$ と $\dim M$ だけによる定数 $c>0,\ C>1$ があり，
+\begin{equation}\label{step}
+              (b-a)\Bmax\le c
+               \quad\Longrightarrow\quad
+              \Amax\le C\big(A(a)+\Bmax\big)
+\end{equation}
+である．特に次が成り立つ．
+\begin{enumerate}
+\item $B(t)$ が一様に有界なら $A(t)\le C_1 e^{C_2t}$，
+$B(t)\le C_3/(1+t)$ なら $A(t)\le C_4(1+t)^{C_5}$ である．
+\item $F$ がはめ込みで，有限時刻 $T$ が最大存在時刻なら，
+ある $c_1>0$ について全ての $0\le t<T$ で
+\[
+                            B(t)\ge\frac{c_1}{T-t}
+\]
+である．従って $\int_0^T B(t)\,dt<\infty$ は延長の十分条件となる．
+\end{enumerate}
+\end{theorem}
+
+この評価を重ねると，最大存在時刻が有限の場合，
+最下段への合成のエネルギー密度にも同じ発散が必要となる．
+第\ref{more}節では局所的な正則束および余接束の対称微分に対しても
+\eqref{step} を示す．
+
+\subsection{初期計量}
+複素トーラス族の一次ホモロジーの実局所系を $L$ とする．
+ファイバー方向の平行移動不変な実二形式を
+$\bigwedge^2 L^\vee$ の切断と同一視する．
+実偏極とはこの空間の平坦切断で，各ファイバーで正定値な
+$(1,1)$ 形式を与えるものとする．整数性は課さない．
+
+\begin{theorem}\label{curve}
+$p:Y\to B$ がコンパクト Riemann 面の上の滑らかな複素トーラス族なら，
+$Y$ 上に pluriclosed 計量があるための必要十分条件は実偏極があることである．
+任意の実偏極はそのような計量の垂直成分として実現できる．
+従って $B$ の種数が正の場合，この条件だけで初期計量の存在と
+任意の pluriclosed 初期計量からの長時間存在が同時に分かる．
+\end{theorem}
+
+球面上を合わせると，初期計量をもつ族について有限時間特異点が
+生じるかどうかが決まる．
+\begin{corollary}\label{classification}
+コンパクト曲線上の滑らかな複素トーラス族で，
+全空間に pluriclosed 計量があるとする．
+流れの最大存在時刻が有限となるための必要十分条件は，
+底が $\PP^1$ で族が正則直積であることである．
+この判定は pluriclosed 初期計量の選択によらない．
+さらに $\PP^1$ 上の直積でない場合は流れが
+Bismut 平坦計量に滑らかに収束する．
+\end{corollary}
+
+定理~\ref{curve} の必要性はトーラス族の平均定理 \cite[定理1.5と第4.1節]{pfHarmonic}
+から従う．十分性の証明は直接的である．
+第\ref{example}節では種数二以上の曲線上で，周期の動く
+非 K\"ahler の四次元の例を与える．
+
+\subsection{先行研究との関係}
+Streets \cite[Theorem~1.1]{pfStreets} は多様体自身に正則双断面曲率非正の
+Hermitian 計量があるときの長時間存在を示した．
+また \cite[Theorem~1.3, Corollary~3.3]{pfGenerated} は
+余接束のテンソル冪の部分束が大域切断で生成される場合に
+その切断を流れに沿って評価した．
+
+Fusi--Stanfield--Vezzoni \cite[Theorem~1.2, Corollary~1.3]{pfFSV} は
+正則双断面曲率非正のコンパクト K\"ahler 多様体上の
+正則主トーラス束について，ある接続の曲率が $(1,1)$ 型で
+底の計量に関して平行という仮定の下で長時間存在を示した．
+特に種数一以上の曲線上の主トーラス束に適用できる．
+その証明の基礎である \cite[Theorem~1.4]{pfFSV} は，正規被覆を許す
+さらに広い状況で全空間の背景計量の Chern 曲率に条件を課し，
+射影と恒等写像に順に Schwarz の補題を用いる．
+
+本稿も底への写像の評価を最初に使うが，第二段階では
+ファイバーの普遍被覆上の正則写像を使う．
+従って主束の場合に接続の平行性を外せるだけでなく，
+周期が動くトーラス族にも適用できる．
+実際，固定したトーラス族に対して
+\cite[Theorem~1.4, (1)]{pfFSV} の垂直方向の曲率条件を
+満たす計量が全空間にあれば，その族の Kodaira--Spencer 写像は
+零である（命題~\ref{ks}）．
+一方，同定理はトーラス族以外にも適用でき，本稿の結果は
+その全ての場合を含むものではない．
+系~\ref{classification} の球面上の部分では
+Barbaro--Pediconi \cite[Theorem~A]{pfBP} の大域安定性定理を使う．
+この定理は Garcia-Fernandez--Jordan--Streets
+\cite[Theorem~1.2]{pfGJS} の初期計量についての
+コホモロジー条件を除いたものである．
+
+
+\section{写像の熱不等式と延長}\label{comparison}
+\subsection{曲率の規約}
+計量 $g$ に対して正則座標で
+\[
+\begin{split}
+ R^g_{i\bar j k\bar l}
+     &=-\partial_i\partial_{\bar j}g_{k\bar l}
+             +g^{a\bar b}\partial_i g_{k\bar b}
+                                   \partial_{\bar j}g_{a\bar l},\\
+ S_{k\bar l}&=g^{i\bar j}R^g_{i\bar j k\bar l},\qquad
+ T_{ik\bar n}=\partial_i g_{k\bar n}-\partial_k g_{i\bar n},\\
+ Q_{i\bar j}&=g^{k\bar l}g^{m\bar n}T_{ik\bar n}\overline{T_{jl\bar m}}
+\end{split}
+\]
+とする．添字の縮約に和をとる．
+$\Delta=g^{i\bar j}\partial_i\partial_{\bar j}$，
+$\cLop=\partial_t-\Delta$ と書く．
+流れの局所的な持ち上げにも同じ記号を用いる．
+
+\begin{lemma}\label{heat}
+$P$ を流れの定義された多様体の開集合から固定した Hermitian 多様体
+$(N,\gamma)$ への時間によらない正則写像とする．
+$u=\tr_g P^*\gamma$ とし，各点で $g$ に関するユニタリ枠 $e_j$ を選び
+$v_j=dP(e_j)$ とする．このとき
+\[
+       \cLop u\le-|\nabla^{1,0}dP|^2
+                    +\sum_{j,k} R^\gamma(v_j,\bar v_j,v_k,\bar v_k).
+\]
+$\nabla$ は両 Chern 接続から作る．右辺の和が非正なら，
+$u>0$ で $\cLop\log u\le0$ となる．
+\end{lemma}
+\begin{proof}
+$dP$ は $\Omega^1_M\otimes P^*T^{1,0}N$ の正則切断である．
+各正則束の一点での正規正則枠を使うと，ノルム二乗の Laplace 作用素は
+接続微分のノルム二乗から曲率の縮約を引いたものである．
+余接束の曲率は接束の曲率の負の転置だから
+\[
+        \Delta u=|\nabla^{1,0}dP|^2
+                    +\langle S,P^*\gamma\rangle_g
+                    -\sum_{j,k} R^\gamma(v_j,\bar v_j,v_k,\bar v_k).
+\]
+一方 $\partial_tu=\langle S-Q,P^*\gamma\rangle_g$ である．
+$Q\ge0$ と $|\partial u|^2\le u|\nabla^{1,0}dP|^2$ を使えばよい．
+\end{proof}
+
+\begin{corollary}\label{bounded}
+$M$ がコンパクト，$P$ が全域で定義されているとする．
+定理~\ref{main} の二条件のいずれかを $\gamma$ が満たすなら
+$\max_M u$ は単調非増加である．
+さらに $\gamma$ が正則断面曲率 $\le-\kappa<0$ の K\"ahler 計量なら
+正の定数 $C$ により $u\le C/(1+t)$ である．
+一般にも $\gamma$ の曲率が有界なら，ある $K>0$ で
+\begin{equation}\label{growth}
+                          \cLop u\le K u^2
+\end{equation}
+である．
+\end{corollary}
+\begin{proof}
+K\"ahler の場合の縮約の符号だけを確認する．
+$v_j$ が互いに直交するように $e_j$ をとる．
+独立な単位複素数 $\epsilon_j$ に一様確率を入れ，
+$v=\sum\epsilon_j v_j$ に対する正則断面曲率の分子を平均すると，
+K\"ahler 対称性により
+\[
+ \mathbb E R^\gamma(v,\bar v,v,\bar v)=
+          2\sum_{j,k}R^\gamma(v_j,\bar v_j,v_k,\bar v_k)
+                        -\sum_j R^\gamma(v_j,\bar v_j,v_j,\bar v_j).
+\]
+よって正則断面曲率が $\le-\kappa$，$\kappa\ge0$ なら
+補題~\ref{heat} の和は $-\kappa u^2/2$ 以下である．
+残りは最大値原理とスカラーの常微分方程式との比較から従う．
+\end{proof}
+
+\begin{lemma}\label{extend}
+コンパクトな $M$ 上で最大存在時刻 $T$ が有限なら，
+任意の固定 Hermitian 計量 $k_0$ に対して
+$\max_M\tr_{g(t)}k_0$ は $[0,T)$ 上有界ではない．
+\end{lemma}
+\begin{proof}
+\cite[Theorems~1.7, 1.8, Lemma~3.2]{pfStreets} の
+延長判定を適用する仮定を確認する．
+もし有界なら $\lambda k_0\le g(t)$ なる $\lambda>0$ がある．
+時刻 $a<T$ を $T$ に十分近くとり，
+$t\in[a,T]$ に対する背景形式を
+\[
+                \widehat\omega_t=\omega(a)-(t-a)\rho(k_0)
+\]
+とする．ここで $\rho(k_0)$ は同稿 (3.1) の Chern--Ricci 形式である．
+$T-a\le1$ かつ全区間で背景形式が正定値となるようにできる．
+これは同稿の $\mu=0$ の場合で，任意の $b<T$，$a<b$ に対して
+$[a,b]$ 上で同じ背景を使える．
+同稿 Lemma~3.2 の式 (3.3) の積分で得る一形式 $\alpha$ も整合する．
+$g(a)$ を初期計量として同稿 Theorem~1.8 により，
+$g$ の上界および $|\partial\alpha|_g$ の上界が得られる．
+従って同稿 Theorem~1.7 により，終端近傍で
+Chern 接続の差とその任意階の共変微分は一様に有界である．
+特に曲率，捩率と捩率の一階共変微分が有界で，
+\cite[Theorem~1.3]{pfST} に反する．
+\end{proof}
+
+
+\section{普遍被覆上での見積もり}\label{cover}
+\subsection{正則な線形座標}
+$p:Y\to B$ のファイバーの次元を $d$ とする．底の小座標多重円板
+$V$ 上で，族は
+\begin{equation}\label{univ}
+            V\times\C^d\longrightarrow Y_V,\qquad
+                (s,y)\sim(s,y+P(s)n),\qquad n\in\Z^{2d}
+\end{equation}
+と表せる．ここで $Y_V=p^{-1}(V)$，$P(s)$ は
+$\R^{2d}$ から $\C^d$ への実線形同型で係数は $s$ に正則である．
+実際，局所正則切断を原点にとり，相対正則一形式の直像の枠を積分する．
+直像の局所自由性と基底変換は次元の一定性による．
+積分による写像は各ファイバーで Albanese 同型となり，
+一次ホモロジーの標識をとれば所要の表示となる．
+
+$V$ を少し縮めて係数と逆写像とその微分が有界とし，
+このような座標と $V'\Subset V$ を有限個とって
+$V'$ たちで $B$ を覆う．$y=P(s)w$ とおき，実変数 $w$ に対して
+\[
+                    \theta=dy-(dP)w=P(s)\,dw
+\]
+とする．$\theta$ は $(1,0)$ 形式で，$w\mapsto w+n$ の下で不変である．
+従って \eqref{univ} の被覆上での $k$ は
+$|\theta|^2+|ds|^2$ と一様に比較できる．$|w|\le C|y|$ だから
+\begin{align}
+          |dy|^2&\le C\{k+(1+|y|^2)p^*h\},\label{upperlift}\\
+          k&\le C\{|dy|^2+(1+|y|^2)p^*h\} .\label{lowerlift}
+\end{align}
+全ての点は少なくとも一つ $|y|\le R_0$ の持ち上げをもつ．
+実際，$w$ を固定した単位立方体に戻せばよい．
+これらの定数は有限被覆で共通にとる．
+
+\subsection{半径を固定した評価}
+各 $V$ について $\{x\in M:pF(x)\in V\}$ 上で \eqref{univ} を
+$F$ によって引き戻した被覆を考え，その上で持ち上げた写像を
+$(s,y)$ と書く．この被覆は $(x,y)$ の空間で，
+$pF(x)\in V$ と $y$ が $F(x)$ の持ち上げであることが条件となる．
+従って $s$ が $V$ のコンパクト部分にあり $|y|$ が有界という
+閉条件を課すとコンパクトになる．流れの解を引き戻し，
+\[
+                    u=\tr_g |dy|^2=\sum_{j=1}^d|\partial y_j|_g^2
+\]
+とする．$\cLop u\le-|\nabla^{1,0}dy|^2$ である．
+
+\begin{lemma}\label{estimate}
+$R\ge R_1:=\max(1,2R_0)$ とする．任意の閉時間区間 $I=[a,b]$ で
+\begin{equation}\label{prior}
+  \Amax\le C_0\left(A(a)+R^2\Bmax+
+          (b-a)(\Amax+R^2\Bmax)(\Bmax+\Amax/R^2)\right).
+\end{equation}
+定数 $C_0$ は $I,R$，写像 $F$，解および初期計量に依存しない．
+\end{lemma}
+\begin{proof}
+$V'$ で一となる滑らかなカットオフ $\xi\in C_c^\infty(V)$ と，
+単位球にコンパクト台をもち半径 $1/2$ の球で一となる
+滑らかなカットオフ $\eta$ をとり，いずれも $0$ 以上 $1$ 以下とする．
+$\psi=\xi(s)\eta(y/R)$ とする．台上で \eqref{upperlift} より
+\[
+       u\le C(A(t)+R^2 B(t)).
+\]
+$s,y$ は正則写像だから，カットオフに $\Delta$ を作用させると
+$\xi,\eta$ の二階までの微分と写像の一階微分しか現れない．
+従って
+\[
+      |\partial\psi|_g^2+|\Delta\psi|
+            \le C(B(t)+u/R^2)
+            \le C(\Bmax+\Amax/R^2).
+\]
+ここで混合項には $2ab\le a^2+b^2$ を用いた．
+補題~\ref{heat} による負の項と
+$|\partial u|_g\le\sqrt{u}\,|\nabla^{1,0}dy|$ を組み合わせると
+\begin{align*}
+       \cLop(\psi^2u)
+        &\le-\psi^2|\nabla^{1,0}dy|^2
+             +4\psi|\partial\psi|_g\sqrt u\,|\nabla^{1,0}dy|
+             +2u|\Delta\psi|\\
+        &\le C(\Amax+R^2\Bmax)(\Bmax+\Amax/R^2).
+\end{align*}
+$\psi^2u$ の台は時間と無関係なコンパクト集合に含まれるので，
+最大値原理により各被覆上の $\max\psi^2u$ は
+$C(A(a)+R^2\Bmax)$ に右辺の $(b-a)$ 倍を加えたもの以下である．
+任意の $x$ について $s\in V'$，$|y|\le R_0$ の持ち上げをとれば
+$\psi=1$ である．\eqref{lowerlift} で戻すと
+$\tr_g F^*k\le C(u+B(t))$ であり，求める評価が得られる．
+\end{proof}
+
+\subsection{半径の選択}
+\begin{proof}[定理~\ref{transfer} の証明]
+$C_0\ge1$ としておく．$\Bmax=0$ なら
+\eqref{prior} で $R\to\infty$ としてよい．
+$\Bmax>0$ のとき
+\[
+                       \delta=\frac{1}{4C_0},\qquad
+                       R^2=\delta\,\frac{\Amax}{\Bmax}
+\]
+とおく．$R<R_1$ なら既に $\Amax\le R_1^2\Bmax/\delta$ である．
+そうでなければ \eqref{prior} は
+\[
+     \Amax\le C_0 A(a)+\tfrac14\Amax
+        +C_0(1+\delta)(1+\delta^{-1})(b-a)\Bmax\Amax
+\]
+となる．最後の $\Amax$ の係数を $1/4$ 以下にするように
+$c$ を選べば \eqref{step} が従う．
+$\Amax$ は解の存在区間内のコンパクトな時間区間でとるので，
+その値によって $R$ を選んでも事前の一様評価は必要ない．
+
+$B(t)\le L$ なら長さ $c/L$ の区間に分ける．
+$B(t)\le L/(1+t)$ のときには $a$ から長さ $c(1+a)/L$ の区間をとる．
+いずれも $L>0$ としてよく，最後の区間は短くしてよい．
+各段階で $A+L$ は高々 $C+1$ 倍され，必要な段階の数は
+前者で $1+tL/c$ 以下，後者で $1+\log(1+t)/\log(1+c/L)$ 以下である．
+これで第一の主張が従う．
+
+$F$ がはめ込みなら $F^*k$ は計量である．有限の最大存在時刻 $T$ で
+$B(t)$ が有界なら，今の評価は補題~\ref{extend} に反する．
+他方，$P=pF$ に対する \eqref{growth} によって
+\[
+                 B(s)\le\frac{B(t)}{1-K B(t)(s-t)}
+\]
+が $t\le s<T$ で分母が正である限り成り立つ．
+$K B(t)(T-t)<1$ では $B$ が有界になるから第二の主張を得る．
+\end{proof}
+
+\begin{proof}[定理~\ref{main} の証明]
+はめ込みを最上段までの写像とし，各段階へのその合成を考える．
+もし最大時刻が有限なら，系~\ref{bounded} により
+最下段への写像のエネルギー密度は有界である．
+定理~\ref{transfer} を順に使えば最上段でも有界であり，
+補題~\ref{extend} に反する．同じ理由で，
+最下段に曲率の仮定がない場合でも，有限時間特異点が生じれば
+最下段への合成のエネルギー密度は有界でない．
+従って \eqref{growth} から同じ発散率の下界を得る．
+\end{proof}
+
+\section{他のファイバーと局所的な仮定}\label{more}
+定理~\ref{transfer} の底の曲率条件を使わないことには，
+途中で種類の異なる写像を挿入できるという利点がある．
+以下 $p:Y\to B$ をコンパクト複素多様体の間の任意の正則写像とする．
+
+\begin{theorem}\label{other}
+次の各仮定の下で \eqref{step} と定理~\ref{transfer} の結論が成り立つ．
+\begin{enumerate}
+\item 各 $s\in B$ の小近傍 $V$ 上，$Y_V$ から次の空間の
+有限個への正則写像があり，その微分の共通核と $\ker dp$ との
+交わりが各点で零である．
+\begin{itemize}
+\item $V$ 上の滑らかな複素トーラス族．この場合は $V$ 上の写像とする．
+\item 定理~\ref{main} の計量のいずれかをもつ複素多様体．
+\end{itemize}
+\item 各 $s\in B$ の小近傍 $V$ 上で，$Y_V$ の正則接束に
+連続関数 $G\ge0$ があり，$G(\lambda v)=|\lambda|^2G(v)$，
+$v\in\ker dp\setminus\{0\}$ で $G(v)>0$，
+$G>0$ の部分で $\log G$ は滑らかな多重劣調和関数である．
+\item $p$ が沈め込みで，各ファイバーが正則断面曲率の
+狭義負な K\"ahler 計量をもつ．
+\end{enumerate}
+第一，第二の条件のもとでは，$Y$ と $B$ 以外の標的は
+コンパクトでなくてもよい．
+\end{theorem}
+\begin{proof}
+\proofstep{局所写像}
+第一の場合は底の座標近傍を二度縮め，第\ref{cover}節と同様に
+$V'\Subset V$ の有限組をとる．
+トーラス族への写像を $j$ とすると，被覆上で $jF$ の
+$y$ 成分を使い，$F$ の代わりに $jF$ について
+\eqref{upperlift} を適用する．$j^*k'$ は $k$ の一定倍以下である．
+ここで $k'$ はトーラス族上の固定計量で，$\overline V$ の上までとれる．
+従って補題~\ref{estimate} のカットオフの計算が同じ
+$A(t),B(t)$ を上界として使える．
+第二種の標的への写像 $j$ には，
+$u=\tr_g (jF)^*\gamma$，$\psi=\xi(s)$ として
+補題~\ref{heat} を使う．$u\le CA$，
+$|\partial\psi|^2+|\Delta\psi|\le CB(t)$ なので同じ右辺で足りる．
+最後に $k$ は $p^*h$ と各 $j$ による計量の引き戻しの和の
+一定倍以下である．従って各写像に対する下側の比較を加えれば
+\eqref{prior} が得られる．
+
+\proofstep{斉次関数}
+第二の場合，有限個の $V'\Subset V$ と $\xi$ をとり，
+$\{x:pF(x)\in V\}$ 上の接方向 $[v]$ について
+\[
+           P(x,[v],t)=\xi(pF(x))^2
+                          \frac{G(dF(v))}{|v|^2_{g(t)}}
+\]
+の最大値を考える．正の最大点で，担当する $v$ を時間に依存しない
+局所正則ベクトル場に延ばし，その点で $\nabla^{g(t)}v=0$ とする．
+Chern 正規正則枠によってこれは可能である．この延長に沿って
+$dF(v)$ は接束への正則写像であり，
+\[
+ \Delta\log G(dF(v))\ge0,\qquad
+ \cLop\log |v|^2_{g(t)}
+     =\frac{Q(v,\bar v)}{|v|^2_{g(t)}}\ge0 .
+\]
+従ってこの試験関数の空間極大で
+\[
+       \partial_t P\le P\cLop\log P
+       \le \frac{G(dF(v))}{|v|^2_{g(t)}}
+                    (2|\Delta\xi|+2|\partial\xi|^2)
+       \le C\Amax\Bmax .
+\]
+最後のノルムは合成に対して測る．正の空間最大値の増加率の上界は
+この式から従う．実際，$P-(C\Amax\Bmax+\epsilon)(t-a)$ の
+時空間最大が正で初期時刻以外で生じれば，同じ点で左時間微分を
+とって矛盾する．$\epsilon\downarrow0$ とすればよい．
+$G$ の零集合での微分は要らない．
+
+$\xi=1$ となる小近傍上では，単位接球面のコンパクト性から
+$k(v,\bar v)\le C(G(v)+|dp(v)|_h^2)$ である．よって
+$\Amax\le C(A(a)+\Bmax+(b-a)\Amax\Bmax)$ が従う．
+この形でも最後の項を左へ移せる．
+
+\proofstep{狭義負のファイバー}
+一つのファイバーに沿って指定した計量を垂直接束の
+滑らかな計量に延ばし，水平補空間を選び，水平成分に
+$L p^*h$ を入れた計量を $k_L$ とする．
+$L\to\infty$ のとき，四引数が垂直な $R^{k_L}$ は
+ファイバー計量の Chern 曲率に収束する．
+実際，沈め込みの正則座標で垂直方向に微分すると
+$p^*h$ の微分は消える．逆計量の垂直ブロックは
+ファイバーの逆計量に収束し，残りは $O(L^{-1})$ である．
+従って $L$ を固定して十分大きくとると，もとのファイバーで
+垂直ベクトルの任意の組 $v_j$ について，
+系~\ref{bounded} と同じ平均計算から
+\[
+         \sum_{j,k} R^{k_L}(v_j,\bar v_j,v_k,\bar v_k)
+                             \le -c\big(\sum_j|v_j|_{k_L}^2\big)^2
+\]
+となる．組の直交化は添字にユニタリ変換を施せばよい．
+従ってコンパクト性と連続性から，ある近傍で任意の組について
+\[
+         \sum_{j,k} R^{k_L}(v_j,\bar v_j,v_k,\bar v_k)
+             \le C\sum_j|v_j|_{k_L}^2\sum_j|dp(v_j)|_h^2 .
+\]
+実際，左辺が非負で，第一の和を一に正規化した組では
+第二の和は一様に零から離れる．これで
+$\cLop u\le-|\nabla^{1,0}dF|^2+CuB(t)$ が
+$u=\tr_g F^*k_L$ について成り立ち，
+第一の場合と同じ底のカットオフで足りる．
+\end{proof}
+
+第二の条件は例えば，$Y_V$ 上の同じ次数 $r$ の有限個の正則対称微分
+$\tau_j$ が垂直方向の射影化上に共通零点をもたない場合に成り立つ．
+実際，$G(v)=(\sum|\tau_j(v,\ldots,v)|^2)^{1/r}$ とすればよい．
+底が一点ならこれは射影化した接束上の $\OO(1)$ が半豊富な場合を含む．
+第三の条件ではファイバー計量の選択を大域化する必要はない．
+特に種数二以上の曲線の滑らかな族を任意段階に挿入できる．
+
+\section{垂直曲率と初期計量}\label{initial}
+\begin{proposition}\label{ks}
+複素トーラス族 $p:Y\to B$ で，ある Hermitian 計量 $k$ に関して
+垂直接ベクトル $V,W$ の全ての組で
+$R^k(V,\bar V,W,\bar W)\le0$ なら，族の Kodaira--Spencer 写像は零である．
+\end{proposition}
+\begin{proof}
+各トーラス $Z$ 上で，$T^{1,0}Y|_Z$ の垂直な正則切断 $\sigma$ の
+ノルム二乗は多重劣調和である．実際，$Z$ の接方向 $V$ での
+複素 Hessian は $|\nabla_V\sigma|^2-R^k(V,\bar V,\sigma,\bar\sigma)$
+であり，非負だからである．
+特に $T^{1,0}Z$ の大域的な正則枠の各元について最大値原理により
+ノルムは定数，従って $Z$ に沿って平行である．
+ゆえに $T^{1,0}Z$ の直交補も $Z$ に沿って平行であり，
+\[
+      0\longrightarrow T^{1,0}Z\longrightarrow T^{1,0}Y|_Z
+         \longrightarrow Z\times T^{1,0}_{p(Z)}B\longrightarrow0
+\]
+は正則に分裂する．この列の連結写像は零である．
+\end{proof}
+
+\begin{proof}[定理~\ref{curve} の証明]
+必要性について，pluriclosed 計量の垂直成分を
+ファイバーごとに平行移動で平均すれば正定値である．
+\cite[定理1.5]{pfHarmonic} から平坦性を得る．
+
+逆に実偏極 $\beta$ をとる．各局所表示 \eqref{univ} において
+$L$ に値をとる実一形式 $dw$ を考える．
+これは定数格子による平行移動で不変であり，接束から
+ファイバーの実 Lie 環への複素線形な全射である．
+実際，その複素表示は $(1,0)$ 形式 $\theta$ である．
+原点を替えると，$dw$ は平坦な基底変換を除き
+底からの一形式だけ変わる．
+底上の一の分割でこれらを平均して，
+$p^*L$ に値をとる大域的な実一形式 $\Theta$ を得る．
+これは複素線形で，垂直接束では標準的な同一視である．
+平坦枠では $\Theta=dw+\gamma(s)$，$\gamma$ は底から来るので，
+$d\Theta$ は底からの二形式である．
+
+$\omega_V(v,v')=\beta(\Theta(v),\Theta(v'))$ とおく．
+これは半正値の $(1,1)$ 形式で，制限は所要の実偏極となる．
+$\beta$ は平坦だから $d\omega_V$ は
+底の二形式と $\Theta$ の成分の積の和である．
+$d^c=\ii(\bar\partial-\partial)$ とおくと，
+$d^c\omega_V$ もこの形で，係数は底だけによる．
+実際，$d\omega_V$ に各引数の複素構造を作用させて符号を調整すればよく，
+$\Theta$ は複素線形で $L$ の複素構造は底だけによる．
+底の実次元が二なので，係数の微分も $d\Theta$ も
+底の二形式との外積が零である．よって $dd^c\omega_V=0$ となる．
+$\omega_V$ に底の正の面積形式の引き戻しを加えればよい．
+\end{proof}
+
+
+\begin{proof}[系~\ref{classification} の証明]
+定理~\ref{curve} により底が $\PP^1$ のときだけ考えればよい．
+大域的な標識をとり，実偏極に関する実シンプレクティック基底を選ぶと，
+複素構造の族は Siegel 上半空間への正則写像となる．
+実際，一次ホモロジーの複素化から相対 Lie 環への射影の核は
+正則に動く Lagrange 部分空間で，実 Lagrange 部分空間の
+複素化とは正値性により交わらない．従って写像の像は
+一つの行列座標に入り，コンパクト性から一定である．
+よってファイバーのトーラス $T=W/\Lambda$ は固定でき，
+格子の標識により座標変換の線形部分は恒等，族は主 $T$ 束である．
+
+その同型類は $\Lambda$ の元 $e$ で決まる．実際，
+$\Lambda\to\OO\otimes W\to\OO(T)$ の指数列を使うと，
+$H^1(\PP^1,\OO)=H^2(\PP^1,\OO)=0$ なので
+$H^1(\PP^1,\OO(T))\simeq H^2(\PP^1,\Lambda)=\Lambda$ となる．
+$e=0$ なら直積である．$\PP^1$ とトーラスの一点の積を $D$ とすれば，
+$\int_D\omega(t)$ は一定の負の傾きで減少する．
+実際，\cite[(2.1), (2.2)]{pfGenerated} により
+Aeppli 類の時間微分は第一 Chern 類の負の定数倍で，$c_1(Y)[D]=2$ である．
+従って最大存在時刻は有限である．
+
+$e\ne0$ なら $W=\C e\oplus W'$ と分解する．
+$\C^2\setminus0\to\PP^1$ を主 $\C^*$ 束とし，
+$\C^*=\C/\Z$ から $T$ への準同型 $s\mapsto -s e$ に沿って
+構造群を拡大すると，もとの主束を得る．ここで
+$s\mapsto \exp(2\pi\ii s)$ の同一視を使い，符号は
+$\OO(-1)$ の次数による．
+従って $Y$ は $(\C^2\setminus0)\times W'$ の離散商である．
+具体的には $W/\Z e\simeq\C^*\times W'$ を使い，
+$\Lambda/\Z e$ の元が第一因子にスカラー倍，第二因子に
+平行移動で作用する．主束の局所自明化でこれは
+離散閉部分群の平行移動であり，$e$ が原始的である必要はない．
+第一因子の計量 $|dz|^2/|z|^2$ は Bismut 平坦である
+\cite[Example~2.7]{pfGJS}．これと第二因子の定数計量の
+積は群作用に不変で，$Y$ 上の Bismut 平坦計量を与える．
+従って \cite[Theorem~A]{pfBP} が適用できる．
+\end{proof}
+
+\section{非定数周期をもつ非 K\"ahler の例}\label{example}
+\begin{proposition}\label{exampleprop}
+コンパクト Riemann 面の上の複素トーラス族で，
+底の種数が二以上，Kodaira--Spencer 写像が各点で非零，
+全空間が複素四次元で非 K\"ahler であり，
+pluriclosed 計量をもつものがある．特にこの全空間で，
+全ての pluriclosed 初期計量に対して流れが長時間存在する．
+\end{proposition}
+\begin{proof}
+\proofstep{四元数による族}
+第一の因子には四元数環によるアーベル曲面のモジュラー族
+\cite[Example~1.2]{pfJR} と同じ構成を用いる．
+格子，底のコンパクト性，周期の微分をここで確認する．
+$M_2(\R)$ で
+\[
+           I=\begin{pmatrix}0&-1\\1&0\end{pmatrix},
+        \qquad J=\begin{pmatrix}\sqrt3&0\\0&-\sqrt3\end{pmatrix},
+        \qquad \Lambda=\Z\,1+\Z I+\Z J+\Z IJ
+\]
+とする．$I^2=-1,\ J^2=3,\ IJ=-JI$ だから $\Lambda$ は環であり
+実階数四の充満格子である．
+\[
+                \det(x+yI+zJ+wIJ)=x^2+y^2-3z^2-3w^2
+\]
+は非零格子点上で零にならない．実際，零なら法三で
+$x,y$，次に $z,w$ が三の倍数となり，降下法で分かる．
+
+$\Gamma_0=\{A\in\Lambda:\det A=1\}$ とする．
+余因子による逆行列も $\Lambda$ に入る．
+$\Gamma_0$ は $\SL_2(\R)$ の離散部分群で商はコンパクトである．
+これを確かめるため $g\in\SL_2(\R)$ に対して
+$\Lambda g$ の余体積が一定であることを使う．
+従ってある $0\ne A\in\Lambda$ が存在し $\|Ag\|\le C$ となる．
+実際，体積が余体積より大きい固定球を基本領域に移し，
+重なった二点の差をとればよい．
+ゆえに $0<|\det A|\le C'$ で，
+加法部分群 $A\Lambda\subset\Lambda$ の指数は $(\det A)^2$ である．
+指数が有界な部分群は有限個だから，
+$A\Lambda$ と $\det A$ の各組に対して一つの代表 $A_0$ をとると，
+$A=A_0\gamma,\ \gamma\in\Gamma_0$ である．
+従って $\|\gamma g\|$ は一様に有界にでき，コンパクト性が従う．
+
+$\Gamma=\{\gamma\in\Gamma_0:\gamma-1\in3\Lambda\}$ は
+有限指数で捩れがない．実際，素数位数 $l$ の元を
+$1+3^aD$，$a\ge1$，$D\notin3\Lambda$ と書けば，
+$l$ 乗から一を引いた式の三進位数は
+$l\ne3$ のとき $a$，$l=3$ のとき $a+1$ である．
+従って $\Gamma$ の上半平面 $\HH$ への作用は自由であり，
+$B=\Gamma\backslash\HH$ はコンパクトな双曲曲線である．
+
+各 $\tau\in\HH$ で $P_\tau:M_2(\R)\to\C^2$ を
+$A$ の各列 $(r,s)^{\mathsf t}$ に $r-\tau s$ を対応させて定める．
+これは実線形同型であり，
+$\gamma=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$ に対し
+\[
+                         P_{\gamma\tau}(\gamma A)
+                               =(c\tau+d)^{-1}P_\tau(A).
+\]
+$\C^2/P_\tau(\Lambda)$ の族はこの作用で $B$ 上の正則トーラス族
+$Z\to B$ に降り，零切断をもつ．
+各列に関する $s r'-r s'$ の和は
+$\Gamma$ 不変の実偏極である．実際，
+$\operatorname{Im}\big(\overline{r-\tau s}(r'-\tau s')\big)$ は
+この列の項の $\operatorname{Im}\tau$ 倍である．
+
+\proofstep{周期の変化}
+Kodaira--Spencer 写像がある点で零なら，
+そのファイバー上で $\partial_\tau$ は正則に持ち上がる．
+普遍被覆上でその持ち上げを $(1,V(y))$ と書くと
+\[
+            V(y+P_\tau(A))-V(y)=P'_\tau(A)
+                      \qquad (A\in\Lambda)
+\]
+である．従って $V$ の微分は周期的で定数，すなわち
+$P'_\tau=H P_\tau$ がある複素行列 $H$ で成り立つ．
+実線形性によりこの式は $M_2(\R)$ 全体で成り立つが，
+各列で $s=0$ とすれば $H=0$ となり矛盾する．
+
+\proofstep{楕円曲線束との積}
+$B$ 上の次数一の正則直線束 $D$ と実数 $q>1$ に対し，
+零切断を除いた $D^\circ$ の乗法による商
+$P=D^\circ/q^\Z$ は主楕円曲線束である．
+$Y=Z\times_B P$ は相対次元三のトーラス族であり，
+実偏極は二つの実偏極の直和で与えられる．
+Kodaira--Spencer 写像が消えないことは第一因子への射影から従う．
+実際，積のファイバー上の持ち上げがあれば第二因子の点を固定して
+第一因子に射影すればよい．
+
+$Z$ の零切断を使えば $P$ は $Y$ の複素部分多様体である．
+$P$ は K\"ahler でない．実際，$D$ の Hermitian 計量に対し
+$d^c\log\|v\|$ は $P$ 上に降り，その微分は
+$D$ の第一 Chern 形式の零でない定数倍の引き戻しである．
+従って $B$ 上の面積形式の $P$ への引き戻しは実完全であり，
+K\"ahler 形式との外積の全積分が正となることに反する．
+よって $Y$ も非 K\"ahler である．定理~\ref{curve} が適用できる．
+\end{proof}
+
+\footnotesize
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}
