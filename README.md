@@ -1,6 +1,6 @@
 # $S^3\times S^3$ 上の正則体積形式と変形
 
-2026-12-30 / v1.67　[研究方針](research/PLAN.md)・[研究ノート](research/NOTES.md)・[作業指示](AGENTS.md)・[文献](papers/references.bib)
+2026-12-30 / v1.68　[研究方針](research/PLAN.md)・[研究ノート](research/NOTES.md)・[作業指示](AGENTS.md)・[文献](papers/references.bib)
 
 正則な標準束が自明な $M_1$ の双正則同型類と変形同値類を分類する。$M_1=S^3\times S^3$、$M_N=\#_N(S^3\times S^3)$ とする。問題 C は $M_1$ 上で標準束自明かつ $\partial\bar\partial$ 補題を満たす複素構造の存在問題である。 代数次元が正なら問題 C の解にはならない。構成稿の公表、正の代数次元の分類と実現、代数次元零での存在問題を独立の課題として進める。
 
@@ -33,6 +33,8 @@
 **全ての正規な始域**　[被覆模型稿 定理1.1–1.3・7.1・8.1・9.1・11.1・12.1](papers/covering-models.tex)。標的を上の分類の一点に固定すると、標準因子が捩れの正規連結コンパクト複素三次元空間からの支配的有理型写像は、始域の**同型**を除いて有限個。各双有理同値類に滑らかな始域がただ一つあり、他は特異ファイバーの一部の成分を曲線に収縮して得る。滑らかな始域の基本群と被覆変換群はそれぞれ奇数位数の巡回群である。整数周回と退化の型から次数ごとの同型類の個数を計算できる。全台既約、$c=0$ の四点配置では、滑らかな始域からの写像は標的の底上の自己同型を除いて一意。三重に関する三進の例外が実現すれば、次数3と9の始域は普遍被覆で対応し、いずれも第二ホモロジーは位数3となる。例外の実現は未決。証明は研究草稿。
 
 **共通の始域と写像の分解**　[分解稿 定理1.1–1.2・系1.3](papers/dominant-factorizations.tex)。標準束自明、代数次元正の $S^3\times S^3$ の支配関係の各連結成分で、全てを支配する多様体は同型を除いてただ一つ。各二点間の写像は、存在すれば始域と標的の自己同型群がそれぞれ単純推移的に作用する。固定した写像の中間空間は有限分配束となる。任意の既約コンパクト複素三次元空間を中間に許し、双有理同値で割っても同様で、このときは各点が標準束自明な滑らかな模型をもち、これ以上分けられない因子の次数は奇素数かその二乗。どちらの分解でも長さと次数の多重集合は一定である。研究草稿。
+
+**正の多重調和カレント**　[多重調和稿 定理1.1・1.3・1.5・9.1、系1.2・1.4・9.2](papers/harmonic-currents.tex)。$b_2=0$、$p_g,a>0$ のコンパクト複素三次元多様体では、正の $\partial\bar\partial$ 閉 $(1,1)$ カレントは全て閉じ、正則値上の有限正測度と特異ファイバーの素成分の係数だけで一意に決まる。滑らかな弱近似、$(2,2)$ 形式の正値化、擬有効錐・ネフ錐を決定した。これらの結果は支配的有理型写像の滑らかな三次元の始域にも成立する。任意次元のコンパクト strongly Gauduchon 多様体の Zariski 開集合上のトーラス族には、境界での増大度を仮定せず垂直平均の平坦性を示した。
 
 ## 論文
 
@@ -257,6 +259,7 @@ latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/covering-models.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/dominant-factorizations.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/curvature-prescription.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/chern-cones.tex"
+latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/harmonic-currents.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/anticanonical-rings.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/surface-degrees.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/ratio-matrices.tex"
@@ -321,10 +324,12 @@ python3 scripts/reeb_period.py
 python3 scripts/zero_dimension.py
 python3 scripts/curvature_symbols.py
 python3 scripts/chern_cones.py
+python3 scripts/harmonic_currents.py
 ```
 
 | 再現コード | 検算の範囲 |
 | --- | --- |
+| [harmonic_currents.py](scripts/harmonic_currents.py) | 多重調和稿 §§2・4。一次から三次の行列で正則座標の混合二階微分と体積の対数の Hessian を記号計算。Python 3 と SymPy |
 | [chern_cones.py](scripts/chern_cones.py) | Chern 指標稿 §§3–6。位相平均を次数八、外積代数の係数行列を次元六、指数の不等式を次元六十まで検算。Python 3.8 以上の標準ライブラリ |
 | [curvature_symbols.py](scripts/curvature_symbols.py) | 曲率指定稿 §§4・7。次元三の偏極の係数行列を有理数上で消去し、主記号の像の次元を次元三から十二で検算。Python 3.8 以上の標準ライブラリ |
 | [zero_dimension.py](scripts/zero_dimension.py) | 分類稿 9.48・9.50・9.57 の行列式、曲率の双対錐、葉方向の混合二階微分、体積の Hessian を記号計算で検査。Python 3 と SymPy |

@@ -1,0 +1,1157 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{\par\addvspace{0.5\baselineskip}%
+  \noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Hom}{\operatorname{Hom}}
+
+\newcommand{\OO}{\mathcal O}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\MC}{\mathcal C}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\oo}{\mathfrak o}
+\newcommand{\dd}{\mathbf d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sd}{\operatorname{sd}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\frg}{\mathfrak g}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\prm}{\operatorname{prim}}
+\newcommand{\Herm}{\operatorname{Herm}}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\symb}{\sigma}
+\newcommand{\Diff}{\operatorname{Diff}}
+\newcommand{\ddc}{\partial\bar\partial}
+\newcommand{\BC}{\mathrm{BC}}
+\newcommand{\Nef}{\operatorname{Nef}}
+\newcommand{\Psef}{\operatorname{Psef}}
+\newcommand{\Ga}{\operatorname{Gaud}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\vvert}{\mathrm{vert}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cI}{\mathcal I}
+\title{\texorpdfstring{正の多重調和カレントとトーラスの退化\\
+\large 第二 Betti 数零の複素三次元多様体における閉性と正値錐}
+{正の多重調和カレントとトーラスの退化}}
+\author{}
+\date{2026年12月30日\quad v1.0\quad 研究草稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+コンパクト曲線の Zariski 開集合上の複素トーラス族で，
+正の $\partial\bar\partial$ 閉 $(1,1)$ カレントを
+ファイバーに沿って平均すると，平坦な交代形式を得る．
+この結果は任意次元のコンパクト strongly Gauduchon 多様体を底として成り立つ．
+コンパクト曲線への全射の全空間がコンパクト三次元で
+第二 Betti 数が零，正則三形式が非零なら，
+その平均は常に零になる．特に全てのこのようなカレントは閉じており，
+底の測度と特異ファイバーの成分だけで一意に記述される．
+可約ファイバーでは正の半直線がモノドロミーの不変部分に残るため，
+二成分間の円環の巻き数と，カレントの対数的な質量評価を使う．
+応用として，滑らかな近似の可否，擬有効錐とネフ錐，
+正の $(2,2)$ 形式をポテンシャルの変更で得る条件を決定する．
+\end{abstract}
+
+\section{結果}
+$D=(\ii/\pi)\ddc$ とする．従って $D\log|z|$ は原点の単位質量である．
+正の多重調和カレントとは，ここでは正の実 $(1,1)$ カレント $T$ で
+$DT=0$ のものとする．正は零を許し，$dT=0$ は仮定しない．
+
+\subsection{複素三次元での分類}
+$X$ を連結コンパクト複素三次元多様体とし，
+\begin{equation}\label{X}
+               b_2(X)=0,\qquad H^0(X,K_X)\ne0,\qquad a(X)>0
+\end{equation}
+とする．$a(X)$ は有理型関数体の超越次数である．
+このとき代数的簡約は正則写像
+\[
+                        f:X\longrightarrow C=\PP^1
+\]
+で与えられ，ファイバーは連結である \cite[定理9.22]{eqClassification}．
+$\Sigma$ を臨界値の有限集合，$U=C\setminus\Sigma$ とする．
+$X_t=f^{-1}(t)$ とし，各 $t$ で
+$f^*t=\sum_j m_{tj}D_{tj}$ と素因子に分解する．
+$F$ を正則値のファイバーの類とする．
+
+\begin{theorem}\label{main}
+\eqref{X} の下で，正の多重調和カレントは正確に
+\begin{equation}\label{decomp}
+          T=f^*\mu+\sum_{t\in\Sigma,j} b_{tj}[D_{tj}],
+         \qquad \mu\ge0,\quad b_{tj}\ge0
+\end{equation}
+の形であり，この表示は一意である．
+ここで $\mu$ は $C$ 上の有限正測度で $\mu(\Sigma)=0$ とし，
+$f^*\mu$ は $[X_t]$ を $U$ 上の $\mu$ で積分したカレントである．
+特に次が成り立つ．
+\begin{enumerate}
+\item $dT=0$ であり，実カレントとして $d$ 完全である．
+\item 滑らかな半正値の $D$ 閉実 $(1,1)$ 形式は
+正則値上で底からの引き戻しであり，全域で階数一以下である．
+特に pluriclosed 計量は存在しない．
+\item $T$ を滑らかな半正値の $D$ 閉 $(1,1)$ 形式で弱近似できるための
+必要十分条件は，各 $t\in\Sigma$ で $b_{tj}/m_{tj}$ が $j$ によらないことである．
+\end{enumerate}
+\end{theorem}
+
+仮定には $K_X$ の自明性も第三 Betti 数の制限もない．
+特に標準束が自明で代数次元が正の $S^3\times S^3$ には適用できる．
+可約な値があればただ一つで，その成分は二つである．
+
+\begin{corollary}\label{lelong}
+\eqref{decomp} で Lelong 数は
+\[
+ \nu(T,x)=
+ \begin{cases}
+   \mu(\{f(x)\}) & f(x)\in U,\\
+   \displaystyle\sum_j b_{tj}\mult_x D_{tj} & f(x)=t\in\Sigma
+ \end{cases}
+\]
+である．従って正の定数 $c$ に対し
+$\{\nu(T,\cdot)\ge c\}$ は解析的集合であり，
+全ての因子の寄与を引いた残りの Lelong 数は各点で零である．
+\end{corollary}
+
+\subsection{正の形式の指定}
+以下の判定では最初の形式の閉性も仮定しない．
+\begin{theorem}\label{test}
+\eqref{X} の下で滑らかな実 $(2,2)$ 形式 $\Psi$ をとる．
+\[
+               \Psi+D\eta>0
+             \qquad(\eta\text{ は滑らかな実 }(1,1)\text{ 形式})
+\]
+とできるための必要十分条件は
+\begin{equation}\label{positive}
+             \int_{X_t}\Psi>0\quad(t\in U),\qquad
+             \int_{D_{tj}}\Psi>0\quad(t\in\Sigma,\ \text{全ての }j)
+\end{equation}
+である．$D\Psi=0$ なら，正則値一つでの検査と，
+可約な値がある場合のその二成分での検査だけで足りる．
+\end{theorem}
+
+実 Bott--Chern 群 $H^{1,1}_{\BC}$ は閉実 $(1,1)$ 形式を
+実関数の $D$ で割ったものとし，実 Aeppli 群 $H_A^{2,2}$ は
+$D$ 閉実 $(2,2)$ 形式を $\im\partial+\im\bar\partial$ の実部で割る．
+擬有効とは正の閉カレントの代表をもつこと，ネフとは
+任意の $\ep>0$ で固定 Hermitian 計量の $-\ep$ 倍以上の
+滑らかな代表をもつこととする．Gauduchon 錐は正定値な代表をもつ
+$H_A^{2,2}$ の類のなす錐である．
+
+\begin{corollary}\label{cones}
+\eqref{X} の下で $H^{1,1}_{\BC}(X,\R)$ は二次元であり，
+\[
+ \begin{split}
+             \Nef(X)&=\R_{\ge0} F,\\
+             \Psef(X)&=
+ \begin{cases}
+   \R_{\ge0}F&\text{可約な値がないとき},\\
+   \R_{\ge0}[D_1]+\R_{\ge0}[D_2]&\text{可約な値があるとき}
+ \end{cases}
+ \end{split}
+\]
+である．後者で $D_1,D_2$ は可約ファイバーの二成分で，
+その類は独立である．Gauduchon 錐はそれぞれ
+$F$，または $[D_1],[D_2]$ に狭義正の値をとる開半平面，開角領域である．
+\end{corollary}
+
+
+これらの結果には支配的有理型写像に関する安定性がある．
+すなわち，\eqref{X} を満たす $X$ に支配的有理型写像をもつ
+コンパクト複素三次元多様体でも，正の多重調和カレントは
+閉じており，同様の表示をもつ（定理~\ref{birational}）．
+この範囲では自明束の第二 Chern 形式を直和で零にできる計量も
+決定できる（系~\ref{units}）．
+
+\subsection{任意次元での平均}
+証明の第一段階は独立に使える．
+$C$ を連結コンパクト複素多様体とし，$m=\dim_\C C\ge1$ とする．
+実閉 $(2m-2)$ 形式 $\Xi$ で $(m-1,m-1)$ 成分が正定値のものが
+あるとする（strongly Gauduchon 条件 \cite[第1節]{spPU}）．
+実際，$m\ge2$ ならこの正定値成分を $\omega^{m-1}$ と書ける．
+これは局所枠で余因子行列を指定して正定値行列を一意に復元することによる．
+閉性は $\partial\omega^{m-1}=-\bar\partial\Xi^{m,m-2}$
+およびその共役である．
+例えば任意のコンパクト Riemann 面，任意のコンパクト K\"ahler 多様体でよい．
+$U$ を $C$ から真の解析的部分集合を除いたものとし，
+$f:Y\to U$ を固有な正則沈め込みで，ファイバーが $d$ 次元複素トーラス
+であるものとする．$B=R_1f_*\R$ は一次ホモロジーの実局所系を表す．
+
+\begin{theorem}\label{flat}
+$Y$ 上の正の多重調和カレント $T$ をファイバーの平行移動で平均し，
+ファイバーに沿う $(1,1)$ 成分をとる．これは滑らかであり，
+$\bigwedge^2 B^\vee$ の平坦切断を与える．
+その核はファイバーの複素構造で不変な実部分局所系である．
+商ではこの交代形式は正定値な実 $(1,1)$ 形式を与える．
+\end{theorem}
+
+平均は局所的なトーラスの原点の選び方によらず，
+最初は底上の分布として定める．
+$Y$ のコンパクト化，モノドロミーの準冪単性，カレントの境界近くでの増大度は
+いずれも仮定しない．また一般のコンパクトな底での反例を第\ref{volume}節に与える．
+可約ファイバーがある場合，定理~\ref{flat} だけでは
+階数一の平均を排除できない．その場合の第二段階が
+第\ref{mass}，\ref{winding}節の質量評価である．
+
+\subsection{先行研究と依存関係}
+Dinh--Nguyen--Nguy\^en \cite[Theorem~1.2]{hcDNN} は，
+コンパクト K\"ahler 多様体上の正の多重調和カレントについて，
+任意の双次元で Lelong 数の上位集合の解析性と Siu 型分解を証明した．
+本稿の \eqref{X} の多様体は $b_2=0$ のため K\"ahler でない．
+ここでは双次数 $(1,1)$ に限るが，残余部分そのものを
+底の非原子的な測度で記述できる．
+因子に載る部分を分離する際には
+\cite[Theorem~2.1]{hcDNN} に対応するこの次数の議論を
+非 K\"ahler の場合に直接与える．
+
+正定値で $D$ 閉な $(1,1)$ 形式と K\"ahler 性に関して，
+Ren--Tang \cite[Theorem~1.1]{hcRT} は三次元で
+ある Gauduchon 類に閉代表がある場合を扱い，
+Conti--Marigliano \cite[Theorem~A]{hcCM} は任意次元で
+balanced 計量も存在する場合を扱った．
+本稿の設定では Gauduchon 類に閉代表はない．
+実際，ファイバー上の積分は Gauduchon 類上定まり，
+その値は正である一方，閉形式では $b_2=0$ により零となる．
+錐の双対性については Popovici--Ugarte \cite[第1節]{spPU} を参照されたい．
+定理~\ref{test} では Aeppli 類の中でさらに
+$D$ 完全な方向だけを使うことができる．
+
+\eqref{X} でのトーラス族と不変二次類の幾何には
+\cite[定理9.1，系9.5，命題9.7，定理9.22]{eqClassification}
+および同稿の用いる \cite[定理8.7とその証明]{vsPartI} を使う．
+定理~\ref{flat} はこの分類に依存しない．
+行列式への微分不等式には
+\cite[定理9.50の証明]{eqClassification} での二次元横断方向の
+計算との共通点があるが，ここでは平均の方程式から
+退化階数の一定性と全ての方向での平坦性を示す．
+最後に \cite[第8節]{hcChern} の Chern 指標の直和に応用する．
+
+
+\section{トーラスに沿った平均の方程式}\label{equation}
+\subsection{局所座標と測度}
+定理~\ref{flat} の状況で底の小座標多重円板をとり，座標を $t=(t_1,\ldots,t_m)$ とする．
+一方向についての式では他の座標を省略し，その方向の座標を $t$ と書く．
+局所正則切断を原点に選ぶ．ファイバーの正則一形式を積分すれば，
+多重円板上の族は $\C^d$ の自明束を正則に動く格子で割ったものと書ける．
+実際，正則一形式の次元は一定で $d$ だから相対一形式の直像は
+局所自由で基底変換と両立し，その枠の積分は各トーラスを
+自分の Albanese トーラスに同型に写す．
+格子を標識して，実ベクトル空間 $B_\R$ と書く一つの固定された空間で
+全ての一次ホモロジーを表す．$B$ は既に実係数であり，
+この記号は局所自明化を強調するためのものである．
+
+中心で $B_\R$ に複素座標 $w$ を入れる．相対 Lie 環に値をとる
+周期行列を $w,\bar w$ に関して書くと，一次の両係数は $t$ に正則である．
+$w$ の係数を左から逆行列で消去して，普遍被覆上で
+\begin{equation}\label{centered}
+                    y=w+A(t)\bar w,\qquad A(0)=0
+\end{equation}
+と書ける．ここで $(t,y)$ は正則座標で，$w$ は平坦な実座標である．
+実トーラスの定数元による平行移動は全空間の局所正則自己同型を
+与える．従って確率 Haar 測度による $T$ の平均も正で $D$ 閉である．
+原点を替えたときの平行移動の作用は同じである．
+
+平均は
+\[
+    \theta=dy-\sum_j g_j\,dt_j=dw+A\,d\bar w,\qquad g_j=(\partial_{t_j}A)\bar w
+\]
+と各 $dt_j$ およびその共役を使って書け，係数は $t$ のみの分布になる．
+ファイバー方向の部分を
+\begin{equation}\label{H}
+          \ii\sum_{a,b=1}^d H_{\bar b a}(t)
+                             \,\theta^a\wedge\overline{\theta^b}
+\end{equation}
+とする．$H$ は半正値な Hermitian 行列値測度である．
+これは底方向の微分を含む成分を無視しているので，
+ファイバーを平行移動してから座標を替えても同じ垂直形式を与える．
+以下，一つの座標方向に関して $g=A'(t)\bar w$，
+$\Delta=\partial_t\partial_{\bar t}$ とおく．
+
+\begin{lemma}\label{local}
+$H$ は滑らかである．任意の点が中心になるように
+\eqref{centered} をとり，$Q=A'(0)$ とおくと，中心で各座標方向について
+\begin{equation}\label{matrix}
+       \Delta H=H Q\bar Q+(Q\bar Q)^*H-\overline{Q^* H Q}
+\end{equation}
+が成り立つ．
+\end{lemma}
+\begin{proof}
+$D$ の方程式で $dt,d\bar t,dy_a,d\bar y_b$ の四方向を使う．
+平均の混合成分からの寄与はない．
+実際，$dt\wedge\bar\theta$ と $\theta\wedge d\bar t$ の係数は
+$t$ のみの分布であり，$dt\wedge d\bar t$ の係数への寄与は
+$y,\bar y$ の一次式までだからである．
+\eqref{H} の展開から，この方程式は
+\[
+   \Delta H_{\bar b a}
+   +\partial_a\partial_{\bar t}(Hg)_{\bar b}
+   +\partial_t\partial_{\bar b}(g^*H)_a
+   +\partial_a\partial_{\bar b}(g^*H g)=0 .
+\]
+ここで $\partial_a=\partial/\partial y_a$ である．
+この式は分布でも成立する．最後の三項は $H$ の一階微分までを含み，
+$g$ が $y,\bar y$ に一次だから係数は底のみの滑らかな関数となる．
+従って底の全座標方向に対する式を足せばスカラー主部をもつ楕円系で，
+$H$ は滑らかである．ここまで分布を部分空間に制限する操作はない．
+
+\eqref{centered} を逆に解くと
+$g=A'(1-\bar A A)^{-1}(\bar y-\bar A y)$ だから，中心で
+\[
+                  g_y=0,\quad g_{\bar y}=Q,\qquad
+                          \partial_{\bar t}g_y=-Q\bar Q .
+\]
+これを代入すれば \eqref{matrix} が得られる．
+\end{proof}
+
+\begin{lemma}\label{disintegration}
+$T$ のもとの垂直成分は，底の通常の体積測度に関して分解でき，
+ほとんど全ての $t$ に対してファイバー上の正の多重調和カレント
+$T_t$ を与える．その Haar 平均は \eqref{H} である．
+特に平均が零なら，もとの垂直成分も零である．
+\end{lemma}
+\begin{proof}
+局所的に $T\wedge\bigwedge_{j=1}^m(\ii dt_j\wedge d\bar t_j)$ を考える．
+ファイバー方向の平行移動不変な枠に関して垂直係数を測ると，
+その対角成分の和のファイバー積分が，確率 Haar 測度を基準に
+\eqref{H} の跡である．従って補題~\ref{local} によって
+跡測度の底への像は体積測度に絶対連続である．
+正値性から全ての成分がこの跡測度で制御され，
+測度の分解により $T_t$ が得られる．
+滑らかな $T$ なら通常の制限になる規約を用いている．
+垂直方向だけでの $D$ の方程式を，局所自明化で底の試験関数と
+ファイバーの試験形式の積に作用させれば，
+可算稠密な試験形式を使ってほとんど全ての $t$ で
+$D_{X_t} T_t=0$ が従う．この箇所では $X_t$ は $Y$ のファイバーを表す．
+\end{proof}
+
+
+\section{退化する平均の核}\label{kernel}
+$H$ の階数の一定性をまだ仮定しない．$H$ は既に滑らかであり，
+一つの座標方向に沿う円板上で議論すれば十分である．
+実際，平坦移動はこのような円板内の道をつないで調べられる．
+$B$ の実全空間上，平坦な実ベクトル $w$ の
+ファイバー Lie 環での表示を $v=w+A(t)\bar w$ と書き，
+\[
+                            u(t,w)=v^*H(t)v
+\]
+とおく．
+\begin{lemma}\label{parallel}
+$u=0$ であるベクトルは実平坦移動で $u=0$ に留まる．
+従って $H$ の階数は一定で，その核は複素構造で不変な
+実部分局所系を定める．
+\end{lemma}
+\begin{proof}
+\proofstep{二階作用素}
+$B\otimes\C$ で $(1,0)$ 部分への射影を用い，
+平坦接続を射影した接続をファイバーの Lie 環に入れる．
+ここでファイバー Lie 環は実接空間を $(1,0)$ 空間に射影して
+同一視したものである．この接続によって底の
+$s=\operatorname{Re}t,\ r=\operatorname{Im}t$ の各座標方向を
+持ち上げた実ベクトル場を $L_s,L_r$ とする．
+中心で \eqref{centered} を使うと，この二つは $v$ を固定した
+座標微分に一致する．実際，平坦切断の $(1,0)$ 表示の変化
+$A'\bar w\,dt$ は，中心では $(0,1)$ 部分から来るものだけであり，
+$(1,0)$ 枠における接続行列は零である．
+
+ある滑らかな垂直一次微分作用素 $Z$ により
+\begin{equation}\label{degenerate}
+                   (L_s^2+L_r^2+Z)u\le0
+\end{equation}
+となる．確認には各点を中心にとればよい．
+$v$ を固定したときの $4\Delta u$ は \eqref{matrix} から
+\[
+           8\operatorname{Re}(v^*H Q\bar Q v)
+                                -4\, (Q\bar v)^*H(Q\bar v)
+\]
+である．第一項は $v$ の方向 $4Q\bar Qv$ での $u$ の微分に等しい．
+$L_s^2+L_r^2$ と $v$ を固定した $4\Delta$ の差も中心では
+垂直一次微分だけである．この二種類の一次項を $Z$ で取り除けばよい．
+中心を動かした正規化は滑らかに選べる．
+実際，その点の実線形周期写像で $w$ の座標を取り直し，
+新しい $w$ の係数の逆行列を掛けるだけである．
+これで \eqref{degenerate} は近傍全体で成り立つ．
+また $u=0$ なら極小点だから $v$ 固定での $\Delta u$ は非負である．
+従って
+\begin{equation}\label{null}
+                          H v=0\quad\Longrightarrow\quad
+                                  H Q\bar v=0
+\end{equation}
+も分かる．
+
+\proofstep{零集合への接方向}
+$S=\{u=0\}$ とする．局所実座標で $S$ と交わらない開球が
+$z\in S$ に接していれば，その法線は $L_s,L_r$ の両方に直交する．
+実際，もし一方と直交しなければ，接点を保ち半径を小さくして
+他の接点を除き，球内の接点近くで
+\[
+                 b=e^{-k|x-x_0|^2}-e^{-kR^2}
+\]
+を使う．$x_0,R$ は小さくした球の中心，半径である．
+\eqref{degenerate} の作用素を施すと，
+接点の十分小さな近傍で $k^2$ の係数が正であり，
+大きい $k$ で狭義正となる．
+この近傍を小球にとり，二球の共通部分の境界で
+$u\ge\ep b$ とできる．実際，一方の球面で $b=0$，
+他方の共通部分では $u$ に正の下界がある．
+内部に $u-\ep b$ の負の極小はないので共通部分で同じ不等式が成り立つ．
+しかし接点で $du=0$ であり，$b$ の内向き微分は正だから矛盾する．
+
+法線は各ファイバー内の $\ker H$ 方向にも直交する．
+その直線は $S$ に含まれるからである．一方，実平坦な持ち上げと
+$L_s,L_r$ の差は，中心の $v$ 座標で $Q\bar v,\ \ii Q\bar v$
+の方向である．\eqref{null} よりこの差も核に入る．
+よって法線は実平坦な持ち上げに直交する．
+
+最後に平坦な座標 $(t,w)$ を使う．固定した $w$ で
+$S$ の点から底の線分に沿って動く点を $x(a)$ とし，
+$S$ までの距離の二乗を考える．近くの最近点 $z$ を選ぶと，
+$x(a)-z$ は上の球の法線または零である．従って距離の二乗の
+右上微分は $2\langle x(a)-z,x'(a)\rangle=0$ 以下である．
+最近点を局所座標内にとれる短い線分でこの議論をし，
+距離の局所 Lipschitz 性を用いれば，距離は零のままである．
+線分をつなぎ，逆向きにも使って主張を得る．
+\end{proof}
+
+
+\section{行列式による平坦性}\label{volume}
+\begin{proof}[定理~\ref{flat} の証明]
+補題~\ref{parallel} で得た部分局所系を $N$ とする．
+商 $B/N$ の実階数を $2l$ と書く．$l=0$ なら既に主張を得た．
+商に格子があるとは仮定しない．
+\eqref{centered} の中心で $N$ に適合する複素枠を選ぶ．
+このとき全ての $t$ で $A(t)\bar N\subset N$ が成り立つ．
+実際，$N$ の像は複素部分空間であるから，
+$w\in N$ と $\ii w\in N$ の像を合わせると
+$w$ 自身がその像の空間に入る．従って次元を比較して
+この複素部分空間は中心でのものと一致する．
+$H(t)$ は $N$ の行と列で零になる．
+ゆえに商の行列にも \eqref{matrix} が成立する．
+以下この商の $l$ 次行列を $H,A,Q$ と書く．
+
+商の平坦実体積要素に対する \eqref{H} の $l$ 乗の比を $b^l$ とする．
+$b$ は滑らかな正関数で，平坦体積の取り替えで正定数倍になる．
+局所的には正定数倍を除き
+\[
+                        b^l=\det H\,\det(I-A\bar A)
+\]
+である．後者の因子は実座標変換 \eqref{centered} の行列式である．
+中心で $H=I$ にして計算すると
+\begin{align}
+    l\Delta\log b
+       &=\tr(\Delta H)-\|H_t\|^2-\tr(Q\bar Q)\notag\\
+       &=-\tfrac12\|Q-Q^{\mathsf t}\|^2-\|H_t\|^2,\label{concave}\\
+   l^2|\partial_t\log b|^2
+       &=|\tr H_t|^2\le l\|H_t\|^2 .\notag
+\end{align}
+ここで $H_t=\partial H/\partial t$ で，ノルムは
+行列成分の絶対値の二乗和による．従って各方向で $\Delta b\le0$ である．
+$u=-\log b$ とおく．局所平坦体積の変更で $u$ は
+定数しか変わらないから，$du,d^cu$ は $U$ 上の一価な実一形式である．
+ここで $d^c=(\ii/2\pi)(\bar\partial-\partial)$ とする．
+任意の複素方向を座標方向にとれることから
+\begin{equation}\label{energie}
+                Du\ge du\wedge d^c u\ge0
+\end{equation}
+である．
+
+\proofstep{境界近くの切り取り}
+$C$ 上の固定 Hermitian 計量とその体積でノルムと積分を測る．
+$0\le\chi_L\le1$，$\chi_L\in C_c^2(U)$ で，
+ほとんど至る所 $1$ に収束し，$\int_C|d\chi_L|^2\to0$
+となるものをとれる．実際，$C\setminus U$ の各点の近くで
+この集合を含む局所超曲面 $g=0$ をとり，$|g|<1$ として
+\[
+                  v_L=\big(\max(0,1+L^{-1}\log|g|)\big)^3
+\]
+とおく．$0\le v_L\le1$，$dv_L\wedge d^cv_L\le2 Dv_L$ である．
+$v_L$ は分布として $1$ に収束するため，$Dv_L$ は正カレントとして
+零に収束する．よって任意の相対コンパクト部分で
+$\int |dv_L|^2\to0$ となる．局所カットオフ $\xi$ が
+小さい近傍で $1$ のとき，$1-\xi(1-v_L)$ にも同じ評価が
+有界収束により成り立つ．このような関数の有限個の積をとればよい．
+
+実閉形式 $\Xi$ に関し，コンパクト台での Stokes の公式と
+\eqref{energie} から，ある正数 $c,C_0$ で
+\[
+\begin{split}
+ c\int_U\chi_L^2|du|^2
+  &\le\int_U\chi_L^2 Du\wedge\Xi
+     =-2\int_U\chi_L d\chi_L\wedge d^cu\wedge\Xi\\
+  &\le C_0\left(\int_U|d\chi_L|^2\right)^{1/2}
+               \left(\int_U\chi_L^2|du|^2\right)^{1/2}.
+\end{split}
+\]
+左端の評価に使うのは $\Xi$ の $(m-1,m-1)$ 成分だけである．
+従って Fatou の補題で $du=0$ が分かる．
+
+\eqref{concave} より任意の中心で
+$Q=Q^{\mathsf t}$ かつ $H_t=0$ となる．
+\eqref{H} を $dw,d\bar w$ に関して $t$ で微分すると，
+係数の微分は零で，残る $\sum_{a,j}Q_{aj}d\bar w_j\wedge d\bar w_a$
+も対称性で消える．共役も同様である．
+よって商の交代形式は平坦で，もとの平均も平坦である．
+\end{proof}
+
+\subsection{底についての条件と反例}
+上の証明は $B/N$ の平坦移動の実行列式の絶対値が常に一なら，
+$\Xi$ がなくても成り立つ．実際，このとき $-b$ は一価で
+上に有界な多重劣調和関数であり，解析的部分集合を越えて延び，
+最大値原理により定数である．これには例えば，平均が一点で正定値の
+場合や $N$ が有理部分局所系の場合が含まれる．
+
+一般のコンパクトな底で，退化する平均には反例がある．
+底には井上曲面 $S_M$ を使い，\cite[第2節]{hcInoue} の
+Tricerri 計量の階数一の項と同じ係数をトーラス方向に用いる．
+整数行列 $A\in\mathrm{SL}_3(\Z)$ を
+$x^3-x-1$ の同伴行列とする．この多項式は $1$ より大きい実根
+$\alpha$ と二つの非実根 $\beta,\bar\beta$ をもち，
+$\alpha|\beta|^2=1$ である．固有値 $\alpha,\beta$ の
+左固有ベクトルを行 $a\in\R^3,b\in\C^3$ にとる．
+上半平面と複素直線の積 $(z,w)\in\mathbb H\times\C$ に
+\[
+           (z,w)\mapsto(z+a n,w+b n)\quad(n\in\Z^3),\qquad
+           (z,w)\mapsto(\alpha z,\beta w)
+\]
+で作用させる．拡大は平行移動を $n\mapsto A n$ で共役する．
+平行移動は $\R\times\C$ の充満格子であり，
+残る $\operatorname{Im}z>0$ では拡大が自由に作用し商は円周である．
+従って作用は自由かつ固有不連続で，商はコンパクトな複素曲面である．
+
+さらに $V=(\C/(\Z+\ii\Z))^3$ を直積し，平行移動では
+$V$ を動かさず，拡大では $V$ の変数 $v$ に $A$ を作用させる．
+こうして得た正則トーラス束上で，形式
+\[
+                  (\operatorname{Im}z)\,\ii (b\,dv)\wedge\overline{b\,dv}
+\]
+は一価である．係数が多重調和であるから正の $D$ 閉形式で，
+垂直平均は自分自身の垂直成分であり平坦でない．
+従って底に関する条件は無条件には外せない．
+
+\section{因子の近くでの質量}\label{mass}
+次の補題ではトーラス族を仮定しない．
+$T$ の係数測度の Borel 集合 $A$ への制限を $\ind_A T$ と書く．
+\begin{lemma}\label{cut}
+複素次元 $m\ge2$ のコンパクト複素多様体 $Z$ 上の正の多重調和カレントを $T$，
+コンパクトな被約因子を $H=\bigcup_i H_i$ とする．
+\[
+                        \ind_H T=\sum_i a_i[H_i],
+                          \qquad a_i\ge0 .
+\]
+さらに局所的に $H=\{g=0\}$ とし，$g$ の零点に重複を許す．
+$|g|<1$ の座標球で，固定した正定値 $(1,1)$ 形式 $\omega$ と
+任意のコンパクト集合 $K$ に対し，
+\begin{equation}\label{upper}
+ \int_{K\cap\{L/4<-\log|g|<L/2\}}
+      T\wedge\frac{\ii\,dg\wedge d\bar g}{|g|^2}\wedge\omega^{m-2}
+                                        =o(L^2)
+                           \quad(L\to\infty)
+\end{equation}
+である．
+\end{lemma}
+\begin{proof}
+\proofstep{因子への制限の微分}
+$u_L=\big(\max(0,1+L^{-1}\log|g|)\big)^3$ とおく．
+$H$ の近くでは零で，$0\le u_L\le1$，$C^2$ 級である．
+$Du_L\ge0$ で，ある一定の $C$ により
+$\ii\partial u_L\wedge\bar\partial u_L\le C Du_L$ である．
+実際，$1+L^{-1}\log|g|>0$ の範囲ではこの関数の
+三乗の微分をとり，$\log|g|$ の多重調和性を使えばよい．
+
+ユークリッド計量 $\omega_0$ と実カットオフ $\chi$ をとり，
+\[
+             E_L=\int\chi^2 Du_L\wedge T\wedge\omega_0^{m-2}
+\]
+と書く．$D(\chi^2 u_L\omega_0^{m-2})$ を $T$ に作用させれば，
+$DT=0$ と上の評価により
+$E_L\le C_1+C_2\sqrt{E_L}$ となる．
+実際，混合項は正のカレント $T\wedge\omega_0^{m-2}$ についての
+Cauchy--Schwarz 不等式で評価できる．
+$C^2$ 級の試験形式には近似でこの計算が使える．
+よって $Du_L\wedge T$ の質量は局所有界である．
+
+さらに $\partial u_L\wedge T$ は零に弱収束する．
+$H$ から離れたコンパクト集合では $\partial u_L$ は一様に零に向かい，
+$H$ 上では零である．残る細い近傍から $H$ を除いた部分での
+試験形式との対の絶対値は，直前の一様評価と同じ不等式により，
+その部分の $T$ の跡測度の平方根の一定倍以下である．
+ここで一般の試験形式についても，局所正規直交枠で
+$T$ の密度を正の階数一の形式の和に書き，
+各項の直交補で $\partial u_L$ を測ればこの評価が従う．
+近傍を縮めればこの測度は零に近づく．共役も同様である．
+任意の試験形式 $\psi$ に対して
+$\langle T,D(u_L\psi)\rangle=0$ を展開すると
+\begin{equation}\label{restriction}
+        \lim_{L\to\infty}Du_L\wedge T
+                    =-D(\ind_{Z\setminus H}T)=D(\ind_H T)\ge0
+\end{equation}
+となる．
+
+
+\proofstep{係数の定数性}
+$S=\ind_H T$ と書く．$DS$ が位数零なので，
+$H$ の正則部分で $S$ は $H$ に沿う非負の密度による積分である．
+詳しくは $H=\{z_1=0\}$ で，
+$|z_1|^2\psi$ を $DS$ に作用させれば左辺は零で，
+$S\wedge\ii dz_1\wedge d\bar z_1=0$ が従う．
+正値性より $S$ は法方向の成分だけをもち，
+$H$ 上の非負の分布 $h$ を使って $h[H]$ と書ける．
+$DS\ge0$ なので $h$ は多重劣調和である．
+ここでは正の複素 Hessian をもつ分布を
+多重劣調和な代表で表した．局所的に球対称な平滑化をとると，
+平滑化した関数は多重劣調和であり，半径を減らすと減少し，
+分布極限に一致する代表が得られる．
+
+特異点の近くで，$H$ 上有限固有になる一般の線形射影
+$p$ を複素次元 $m-1$ の小多重円板上にとる．
+これは Weierstrass の準備定理で可能である．
+$p_*S$ は非負の分布で $D(p_*S)\ge0$ だから，
+非負の多重劣調和関数である．
+射影の正則値上では各枝での $h$ の和なので，
+各 $h$ は特異点の近くで局所的に上に有界である．
+分岐点のうち $H$ の正則点には平均値不等式で同じ上界を延ばせる．
+また $p_*S$ の測度は特異部分の像を荷わない．
+このことを複数の一般射影に用い，底の体積形式の引き戻しの和が
+狭義正の $(m-1,m-1)$ 形式になるようにすれば，
+$S$ は特異部分を荷わないことも従う．
+実際，核の直線が全接空間を張るようにとればよい．
+
+各 $H_i$ のコンパクトな解消に移る．
+正則部分から来る $h$ は上に局所有界なので
+例外集合を越えて多重劣調和に延びる．
+例えば局所的に例外集合を含む超曲面の方程式の
+対数絶対値を小さな正数倍して加え，超曲面上で $-\infty$
+として直線上の劣調和性を使った後，正数を零に近づけて
+上半連続正則化すればよい．従って最大値原理から定数となる．
+ここで解消には \cite[Theorem~1.6]{adRes} を使える．
+よって $S=\sum a_i[H_i]$ であり，特に $DS=0$ である．
+
+\eqref{restriction} に戻ると極限は零である．
+\eqref{upper} の積分領域で $Du_L$ は
+$L^{-2}\ii\,dg\wedge d\bar g/|g|^2$ の一定の正数倍以上なので
+主張した評価が従う．
+\end{proof}
+
+
+\section{二成分間の円環と固定楕円曲線}\label{winding}
+ここから \eqref{X} とする．分類稿から用いる事実をまとめる．
+\begin{enumerate}
+\item $b_1=0$，$h^1(\OO_X)=1$ で，$U$ 上は二次元複素トーラスの族である．
+$V=B^\vee$ とし，
+$s=\dim H^0(U,V)$ とすると $s\le2$，
+成分数の一からの超過の総和は $s-1$ である．
+\item $H^0(U,\bigwedge^2 V)$ は高々一次元である．
+全ての台が既約なら非零の不変二次類の自乗の積分は負である．
+\item 可約な値があれば $s=2$ である．このとき不変二次類は
+不変一次類の外積で生成される．不変一次類の平面は一定の Hodge 構造をもち，
+一つの固定楕円曲線 $E$ への連結核をもつ全射
+\[
+                          q_t:X_t\to E\qquad(t\in U)
+\]
+を与える．各 $q_t$ は原点の選択に応じて平行移動の自由度をもち，
+底の小円板上では正則に選べる．
+\end{enumerate}
+これは \cite[定理9.1，系9.5とその証明，命題9.7とその証明]{eqClassification}
+による．特に最後の平面は，各ファイバーで $q_t^*H^1(E,\R)$ に等しい．
+全ての台が既約なら，定理~\ref{flat} の平坦な平均は
+半正値性により自乗の積分が非負なので零である．
+以下では可約な値がある場合を扱う．
+
+\subsection{垂直測度の降下}
+平均が非零であると仮定する．
+$E$ 上の確率 Haar 面積を $\omega_E$ とすると，
+ある固定した $b>0$ により平均は $b\,q_t^*\omega_E$ である．
+このときほとんど全ての $t$ で
+\begin{equation}\label{vertical}
+                  T_t=q_t^*\mu_t,\qquad
+                     \mu_t\ge0,\qquad \mu_t(E)=b
+\end{equation}
+となる．実際，$q_t$ の核方向の対角成分は非負で平均が零なので
+恒等的に零であり，混合成分も零である．
+よって $T_t$ は $q_t^*\omega_E$ に非負分布を掛けたものである．
+$D_{X_t}T_t=0$ はこの分布の核方向の Laplace 作用素が
+零であることを与える．従って核の楕円曲線による平行移動で不変である．
+例えば実トーラス上の Fourier 級数で核に自明でない指標が全て消える．
+これで \eqref{vertical} を得る．
+
+\subsection{巻き数の検出}
+可約な値を $t=0$ とし，$f^*0=m_1D_1+m_2D_2$ とする．
+$X_U=f^{-1}(U)$ と書く．
+$\mu_1',\mu_2'\in H_1(X_U,\R)$ を $D_1,D_2$ の正メリディアンとすると
+この二つは独立である．実際，対 $(X,X_U)$ の完全列で
+\[
+            H_2(X,\R)\to H_2(X,X_U;\R)\to H_1(X_U,\R)
+\]
+の最初の項は零であり，中央には除いた全ての素因子の
+横断円板の類を基底にとれる．特異部分と異なる成分の交わりは
+実余次元四以上なので，二次の相対鎖とその間の三次の鎖を
+これらから離して滑らかな部分で Thom 同型を使えばよい．
+
+\begin{lemma}\label{neck}
+可約ファイバーの二成分の交わりを支配する曲線の近くで，
+修正 $\sigma:\widetilde X\to X$ とその上の座標 $(x,y,z)$ を
+\[
+                    f\circ\sigma=x^m y^n,\qquad m,n>0
+\]
+となるようにとれる．$\sigma$ は $t\ne0$ で同型で，
+$z$ は $X$ 上の局所正則関数の引き戻しである．
+さらに，この座標をとる場所を選ぶと，
+固定した小さい $t\ne0,z$ に対する
+$x^m y^n=t$ の各局所円環の周回は
+$q_t$ によって $H_1(E,\Z)$ の非零元に移る．
+\end{lemma}
+\begin{proof}
+$D_1,D_2$ は連結性から交わる．その交わりの一つの既約曲線を
+$Z$ とする．$D_1\cup D_2$ を埋め込んで解消し
+\cite[Theorem~1.6]{adRes}，$Z$ の一般点 $p$ の逆像を考える．
+修正は滑らかな中心の爆発の合成で，この逆像は連結である．
+全変換の被約台は単純正規交叉である．
+$p$ の逆像に会う全成分を頂点とし，二成分がその上で交われば辺を結ぶと，
+連結なグラフで，両狭義変換が現れる．
+一般の $p$ では三成分の交わりはなく，各辺の交わりの曲線は
+$Z$ を支配し $p$ の上で非分岐である．
+従って $Z$ の局所座標を $X$ 上に延長した $z$ を引き戻し，
+各辺で二成分の方程式と共に座標にとれる．
+単元の根を吸収すると上の単項式表示になる．
+
+各頂点 $A$ で重複度を $n_A$，正メリディアンの $H_1(X_U,\R)$
+における像を $\mu_A$ とする．全ての辺で
+$\mu_A/n_A=\mu_B/n_B$ なら両端で
+$\mu_1'/m_1=\mu_2'/m_2$ となり，独立性に反する．
+従って異なる辺を一つ選べる．その辺で $m=n_A,\ n=n_B$ とし，
+$h=\gcd(m,n)$ とすれば円環の周回の像は，向きを選んで
+\[
+                          \frac{n\mu_A-m\mu_B}{h}\ne0
+\]
+である．実際，$x,y$ の偏角は $n/h,-m/h$ 回転する．
+この類に零でない値をとる $X_U$ の実一次類を選ぶと，
+そのファイバーへの制限は不変一次類である．
+従って $q_t$ による像は零にならない．
+\end{proof}
+
+
+\subsection{円環ごとの下界}
+$E=\C/\Lambda$ と書く．
+\begin{lemma}\label{bloch}
+対数幅 $M=\log(R/r)$ の円環 $r<|\lambda|<R$ から $E$ への
+正則写像で，周回が $H_1(E,\Z)$ で非零となるものを考える．
+全ての点は，分岐していない逆像を少なくとも
+$\lfloor M/M_0\rfloor$ 個もつ．$M_0$ は $E$ だけに依存する．
+\end{lemma}
+\begin{proof}
+$\lambda=e^w$ として縦の帯から $\C$ へ持ち上げた写像を $G$ とする．
+$G(w+2\pi\ii)-G(w)$ は $\Lambda$ の非零元である．
+幅 $M_0$ の各部分帯の中心線に，
+$|G'|$ が最短非零周期の長さの $1/(2\pi)$ 倍以上の点 $w_0$ がある．
+
+$R_0=M_0/3$ とし，閉円板 $|w-w_0|\le R_0$ の中で
+$(R_0-|w-w_0|)|G'(w)|$ が最大となる点を $w_1$，
+$\rho=R_0-|w_1-w_0|$ とする．
+半径 $\rho/2$ の $w_1$ 中心の円板で $|G'|\le2|G'(w_1)|$ なので，
+Cauchy の評価により半径 $\rho/16$ では
+$|G'-G'(w_1)|\le|G'(w_1)|/2$ である．
+線分上で積分すればこの小円板では単射で，像は
+半径 $\rho|G'(w_1)|/32$ の円板を含む．
+この半径は $R_0|G'(w_0)|/32$ 以上だから，
+$M_0$ を固定して十分大きくすれば $\Lambda$ の被覆半径を超える．
+よって各部分帯の内部で全ての点に正則な逆像を得る．
+互いに交わらない部分帯は円環上でも交わらない．
+\end{proof}
+
+補題~\ref{neck} の座標多重円板を少し縮め，$|x|,|y|<r$，
+$|z|<r$ とする．$\sigma$ の像は $X$ の一座標近傍の
+コンパクト集合に入るようにとる．
+固定した $z,t$ で円環の一成分は定数 $x_0,y_0$ を選んで
+\[
+                 x=x_0\lambda^{n/h},\qquad
+                 y=y_0\lambda^{-m/h}
+\]
+と書ける．その対数幅は
+\[
+                 \frac{h}{mn}\log\left(\frac{r^{m+n}}{|t|}\right)
+\]
+である．$q_t$ をこの円環に制限すれば，補題~\ref{bloch} によって
+$|t|$ が十分小さいとき，$E$ の各点には少なくとも
+$c_0(-\log|t|)$ 個の分岐していない逆像がある．$c_0>0$ は
+$z,t$ に依存しない．
+
+従って \eqref{vertical} により，多重円板の中での積分について
+\begin{equation}\label{fiberbound}
+                 \int_{X_t} T_t\wedge\ii dz\wedge d\bar z
+                                    \ge c_1 b(-\log|t|)
+\end{equation}
+となる．ここで $\sigma$ による同型で領域を同一視し，
+積分をこの領域に限った．
+実際，$(q_t,z)$ は分岐の外で局所正則同型であり，
+そこでは $\mu_t$ と $z$ の面積の積測度を引き戻している．
+可算個の単射開集合に分け，重複がないよう Borel 集合に分割して
+変数変換すると，正則な逆像の数を掛けた積分になる．
+分岐点での寄与は捨ててよい．
+このため $\mu_t$ に原子があっても同じ下界となる．
+
+\begin{proposition}\label{vanish}
+\eqref{X} の下で，正の多重調和カレントの垂直成分は
+$X_U$ 上零である．
+\end{proposition}
+\begin{proof}
+残るのは可約ファイバーのある場合である．
+\eqref{fiberbound} を
+$L/4<-\log|t|<L/2$ で
+$\ii\,dt\wedge d\bar t/|t|^2$ に関して積分する．
+補題~\ref{disintegration} から左辺は
+\[
+              T\wedge\frac{\ii\,df\wedge d\bar f}{|f|^2}
+                         \wedge\ii dz\wedge d\bar z
+\]
+の対応する領域での積分である．底の局所座標を合成した関数も
+$f$ と書いている．$z$ はもとの $X$ 上の滑らかな関数なので，
+これは補題~\ref{cut} により $o(L^2)$ である．
+ところが右辺は $b L^2$ の固定した正数倍となる．
+よって $b>0$ ではあり得ず，平均は零である．
+補題~\ref{disintegration} により主張を得る．
+修正の例外集合上へのカレントの引き戻しは使っていない．
+\end{proof}
+
+
+\section{測度による表示と近似}\label{measures}
+\begin{lemma}\label{continuity}
+任意の滑らかな実 $(2,2)$ 形式 $\Psi$ に対して，
+$t\mapsto\int_{f^*t}\Psi$ は $C$ 上連続である．
+$\mu$ を $C$ 上の有限正測度とすれば
+\begin{equation}\label{pullback}
+                f^*\mu=\int_C [f^*t]\,d\mu(t)
+\end{equation}
+は閉正カレントを定め，弱収束に関して連続である．
+\end{lemma}
+\begin{proof}
+局所的に $[f^*t]=D\log|f-t|$ である．
+この対数は $t$ について $L^1_{\mathrm{loc}}$ 連続である．
+実際，中心の点で $f-t$ が恒等的に消えない複素直線を選び，
+その方向に $t$ をパラメータに含めて Weierstrass の準備定理を使う．
+小円板内の根は重複度込みの組として連続に動く．
+各根に対する対数は円板上で $L^1$ 連続かつ局所一様に
+$L^1$ 有界であり，残る変数で積分すればよい．
+対数の式は一変数での公式を一般の平行な複素直線に適用しても分かる．
+有限個の座標近傍と分割によって第一の主張が従い，
+\eqref{pullback} の定義と連続性を得る．
+\end{proof}
+
+\begin{proof}[定理~\ref{main} の証明]
+命題~\ref{vanish} と正値性により $X_U$ 上では混合成分も零である．
+局所的に $T$ は $\ii dt\wedge d\bar t$ と非負分布の積で，
+$DT=0$ よりその分布のファイバー方向の複素 Hessian は零である．
+従ってこの係数は底から来る．
+詳しくは第\ref{equation}節の実トーラス表示をとり，
+平坦な実座標について Fourier 展開する．
+ファイバーごとの平坦な Hermitian 計量に関する
+Laplace 作用素を使えば，各非零指標の係数は
+$t$ に滑らかな正関数を掛けて零になるので，分布として零である．
+従って $T=f^*\mu$ を与える正測度が $U$ 上に一意に存在する．
+
+臨界値の各成分の滑らかな一般点で $f=s^m$ と書ける．
+そこで残りの二座標の面積を掛けて積分すれば，
+穿孔円板上の $\mu$ の質量の正数倍が $T$ の局所的な質量で
+抑えられる．よって $\mu$ は有限であり，$\mu(\Sigma)=0$ として
+$C$ 上に延ばせる．補題~\ref{continuity} による引き戻しは
+除いたファイバーに質量を与えない．
+残った部分に補題~\ref{cut} を適用して \eqref{decomp} を得る．
+逆と一意性も分かる．各項は閉じ，$b_2=0$ だから実完全である．
+滑らかな場合の階数の主張は稠密な $X_U$ での表示と連続性による．
+
+最後に滑らかな半正値の $D$ 閉形式は因子を荷わないので
+底の有限正測度の引き戻しである．
+これらが弱収束すれば，対応する測度の全質量は有界である．
+実際，固定した正定値な $\Psi$ に対する
+$\int_{f^*t}\Psi$ はコンパクトな底で正の下界をもつ．
+従って部分列の極限を \eqref{pullback} に入れることができ，
+臨界値の原子は必ず重複度の比で各成分に分布する．
+逆にこの比をもつ場合は，全てを底の測度にまとめ，
+それを滑らかな正測度で近似すればよい．
+\end{proof}
+
+\begin{proof}[系~\ref{lelong} の証明]
+局所的なファイバーの積分カレントの Lelong 数は因子の重複度である．
+測度に関する積分の部分を確認する．
+$x$ を中心とする半径 $r$ の座標球で，
+近くの全ての $t$ に対し $f^*t$ の体積は $C_0 r^4$ 以下である．
+実際，補題~\ref{continuity} のように
+一般の直線方向に沿った有限射影を使うと，その次数には
+局所一様な上界がある．そのような射影を核の直線が
+全空間を張るように選び，射影先の半径 $O(r)$ の球の
+体積を足せばよい．従って $\mu$ の $f(x)$ での原子を除けば，
+対応するカレントの球内の質量は $o(r^4)$ である．
+因子の重複度についても，法線化した積分を一般射影で
+計算すればよい．具体的には最低次斉次項の次数を $a$ とすると，
+拡大 $z\mapsto rz$ による因子の引き戻しは，方程式を $r^a$ で割り
+補題~\ref{continuity} と同じ $L^1$ 連続性を使って
+その斉次項の因子に収束する．斉次錐の単位球内の規格化体積は，
+射影化の次数 $a$ に等しい．これは Hopf 射影に沿って
+半径と円周を積分し，射影空間で超平面の次数を一として
+$D\log$ の公式を使えば分かる．単位球面にこの錐の質量はない．
+これで式が得られる．
+$c>0$ に対し質量 $c$ 以上の原子は有限個で，
+固定因子の重複度の下限を課す条件は偏微分の消滅で解析的である．
+各因子の重複度は局所有界なので，有限個の項の和の条件も
+有限和と共通部分で表せる．
+\end{proof}
+
+
+\section{二つの錐とポテンシャルの変更}
+\begin{proof}[定理~\ref{test} の証明]
+必要性は閉カレントとの対をとれば明らかである．
+十分性について，$\Psi+D\eta$ のなすアフィン部分空間と
+正定値な形式の開凸錐が交わらなければ，分離定理により
+$D$ の像で消え，正定値形式で非負，$\Psi$ で非正の
+非零連続線形汎関数を得る．それは正の多重調和カレントである．
+定理~\ref{main} と \eqref{positive} によれば
+このカレントと $\Psi$ の対は狭義正になり矛盾する．
+最後に $D\Psi=0$ なら積分の関数は一定である．
+実際，底上で相異なる二点の差は絶対値の対数をとった
+有理関数への $D$ であり，その引き戻しとの対をとればよい．
+不可約なファイバーでは成分への積分がこの定数を重複度で
+割ったものになる．
+\end{proof}
+
+\begin{proof}[系~\ref{cones} の証明]
+$H^1(\OO_X)$ の実化から $H^{1,1}_{\BC}(X,\R)$ へ
+\[
+                 [u]\longmapsto [d(u+\bar u)],\qquad
+                       u\text{ は }\bar\partial\text{ 閉な }(0,1)\text{ 形式}
+\]
+とすれば同型である．実際，$u=\bar\partial v$ に対して
+像の代表は $D$ 完全であり，$b_2=0$ から全射である．
+$d(u+\bar u)=D\varphi$ なら $u+\bar u-d^c\varphi$ は
+$b_1=0$ より実完全であるから $[u]=0$ を得る．
+従って実次元は二である．
+これらの群ではカレントによる表示と滑らかな表示は一致する．
+また $H^{1,1}_{\BC}$ と $H_A^{2,2}$ の積分対は非退化である．
+実際，\cite[第5節]{hcChern} の
+$D^*D+(\delta\delta^*)^2$ による楕円分解と
+その Hodge 星印による共役を使えばよい．
+分布にも同じ一般逆が作用し，調和成分は滑らかである．
+
+$F$ は積分一の底の正形式の引き戻しで表される．
+一般の有限測度についても
+$[f^*\mu]=\mu(C)F$ となる．
+これは点の差についての対数の公式と，
+補題~\ref{continuity} の積分を $D$ 閉な試験形式に適用すればよい．
+特に $F$ はネフである．また $F\ne0$ である．
+非零の正の閉 $(1,1)$ カレントが $D$ 完全なら
+大域的な多重劣調和関数の $D$ となり，最大値原理に反する．
+定理~\ref{main} から擬有効錐が表示の類で生成される．
+ネフな類は擬有効である．この最後の包含には，
+滑らかな正定値 $D$ 閉 $(2,2)$ 形式を使って
+近似代表の質量を一様に抑え弱極限をとればよい．
+このような正定値形式は任意の Hermitian 計量 $\omega$ に対して
+$\lambda\omega^2$ の形で存在する．実際，
+$u\mapsto Du\wedge\omega^2/\omega^3$ は最大値原理から核が定数で，
+正の関数を像にもたず，Laplace 作用素との変形により指数零である．
+従って随伴核の生成元は非負にとれ，強最小値原理から狭義正である．
+
+可約ファイバーを $m_1 D_1+m_2 D_2$ と書く．
+$D_1$ の滑らかなコンパクトな解消に $[D_2]$ を制限すると，
+非零の有効因子の類となる．
+実際，$D_2$ の標準切断の引き戻しは恒等的には零でなく，
+二成分は交わる．この制限では積分カレント自体を引き戻さず，
+直線束の第一 Chern 類を用いる．
+$F$ の制限は零なので，$[D_1],[D_2]$ は独立である．
+類 $a_1[D_1]+a_2[D_2]$ がネフならこの制限もネフで，
+\[
+                         a_2-a_1 m_2/m_1\ge0
+\]
+である．実際，解消上の Gauduchon 計量で積分すれば，
+非零の有効因子の次数は正で，ネフ類の次数は非負である．
+この計量の存在には先と同じ随伴核の議論を複素次元二で使える．
+逆の制限で反対の不等式も得るから，ネフ錐は表示の半直線に限る．
+最後に定理~\ref{test} と非退化な対から Gauduchon 錐を得る．
+\end{proof}
+
+
+\section{支配的有理型写像の始域}\label{dominant}
+\begin{theorem}\label{birational}
+\eqref{X} を満たす $X$ と，連結コンパクト複素三次元多様体 $Z$ からの
+支配的有理型写像 $\phi:Z\dashrightarrow X$ をとる．
+$f\circ\phi$ は正則になり，その Stein 分解を
+\[
+                   Z\xrightarrow{g} C'\xrightarrow{\lambda} C
+\]
+と書くと，$g$ は代数的簡約である．
+$Z$ の Betti 数や標準束を指定しなくても次が成り立つ．
+\begin{enumerate}
+\item 正の多重調和カレントは全て閉じ，$g$ に関して
+\eqref{decomp} の一意な表示をもつ．
+定理~\ref{main} (2)，(3)，系~\ref{lelong} と
+定理~\ref{test} は，可約ファイバーの個数と成分数を制限せず，
+全ての可約ファイバーを使って成り立つ．
+\item 擬有効錐はファイバーの全ての素成分の類で生成され，
+ネフ錐は全ファイバーの類 $F'$ の非負半直線である．
+成分類の間の実線形関係は，各ファイバーの重複度つきの和が
+全て同じ類になることから生成される．
+従って擬有効錐の張る空間の次元は
+$1+\sum_{t\in C'}(\#\{g^*t\text{ の素成分}\}-1)$ である．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+グラフを解消して $p:M\to Z,\ q:M\to X$ をとる．
+$X$ の全ての真の解析的部分集合は有限個のファイバーに含まれる．
+実際，因子には \cite[定理9.1]{eqClassification} を使い，
+曲線には $f$ による底の面積形式の引き戻しが実完全で
+積分が零となることを使えばよい．
+従って $f q$ は各 $p$ ファイバー上一定である．
+ここで $p$ は修正なのでファイバーは連結で，次元は二以下である．
+$Z$ の正規性により $f q$ は $Z$ の正則写像に降りる．
+$Z$ の任意の因子を $M$ に狭義変換し $q$ で写せば，
+その因子が $g$ に関して垂直であることも従う．
+よって任意の有理型関数は一般ファイバーで定数であり，
+グラフの固有像と連結性から $C'$ に降りる．
+
+$Z$ 上の正の多重調和カレント $T$ に対し，
+Alessandrini--Bassanelli \cite[Definition~3.3, Theorem~3.11]{hcAB}
+の全変換 $\widetilde T$ をとる．これは $M$ 上の正の多重調和カレントで
+$p_*\widetilde T=T$，同型部分では通常の引き戻しである．
+$q_*\widetilde T$ に定理~\ref{main} を使う．
+$q$ の臨界点の像，$p$ の例外集合の $q$ による像は
+全て $X$ の真の解析的部分集合なので，
+底の有限個の値を除けば $p$ は同型，$q$ は有限エタールである．
+$\lambda$ の分岐値も除いておく．
+この部分で $q_*\widetilde T$ の垂直成分は零だから，
+各シートの正値性より $T$ の垂直成分も零である．
+従って第\ref{measures}節の議論が使える．
+実際，ここでの $g$ のファイバーはトーラスの連結な有限エタール
+被覆で，やはりトーラスである．
+余分に除いた正則値での成分の係数は底の測度の原子に戻せばよい．
+これで表示，閉性，滑らかな場合と近似の条件および
+Lelong 数の式が分かる．$C'$ が正の種数でも，
+同じ全積分の二つの測度の差は底で関数の $D$ となる．
+例えば底の Laplace 作用素の一般逆を使えばよい．
+二点の差で必要な関数は各点の近くで対数に滑らかな関数を加えたものなので，
+その引き戻しも使える．従って正値性の判定は同じである．
+
+擬有効錐については既に表示から分かる．
+一つのファイバーの成分を $D_j$，重複度を $m_j$ とする．
+有限個のファイバーの諸成分の実線形結合がネフであれば，
+このファイバーでの係数を $a_j$ として
+$a_i/m_i=\max_j a_j/m_j$ となる $i$ を選ぶ．
+$D_i$ の解消に制限すると他のファイバーの寄与はなく，
+全ファイバーの制限も零なので
+\[
+                  \sum_{j\ne i}(a_j-m_j a_i/m_i)[D_j]\big|_{\widetilde D_i}
+\]
+となる．係数は全て非正で，$D_i$ に会う $D_j$ の制限は
+非零有効因子の類なので，系~\ref{cones} と同様に
+隣接する全ての $j$ で等号が必要になる．
+これを繰り返すと連結性より比は全て一致し，
+もとの類は $F'$ の倍数となる．$F'$ は非零であり，
+正定値な $D$ 閉形式との対から倍数は非負である．
+零の場合にも同じ議論が適用でき，関係の主張も従う．
+\end{proof}
+
+
+\begin{corollary}\label{units}
+定理~\ref{birational} の $Z$（特に $X$ 自身）を考える．
+正則自明束の行列式一の滑らかな Hermitian 計量 $h$ について，
+次の条件は同値である．
+\begin{enumerate}
+\item 他の自明束の行列式一の計量 $k$ を直和して
+$c_2(h\oplus k)=0$ とできる．
+\item $c_2(h)=0$ である．
+\item $h$ は $g$ の各ファイバー上で定数である．
+\item 正次数の全ての Chern 指標形式と，
+恒等計量からの全ての二次形式 $W_p(I,h)$（$p\ge1$）が零である．
+\end{enumerate}
+従って \cite[第8節]{hcChern} の二つの加法モノイドについて
+\[
+                    \cI(Z)^\times=\cJ(Z)^\times=\{0\}
+\]
+が成り立つ．
+\end{corollary}
+\begin{proof}
+曲率を $\Theta$ とし $K=(\ii/2\pi)\Theta$ とおく．
+ここで $\cI$ は $(-\ch_{p+1})_{p=1,2}$ の組，
+$\cJ$ は
+\[
+       W_p(I,h)=\left[\int_0^1 \tr(a K_{\exp(ta)}^p)\,\frac{dt}{p!}\right],
+             \qquad a=\log h,\quad 1\le p\le3
+\]
+の組の実現する値全体で，階数は任意である．
+角括弧は $\im\partial+\im\bar\partial$ を法とした類を表す．
+\cite[第2節，式(2.2)]{hcChern} により $W_1$ は
+\[
+         \beta(h)=\int_0^1(1-t)\frac{\ii}{2\pi}
+                \tr(\partial_{\exp(ta)}a\wedge\bar\partial a)\,dt
+\]
+で代表される．各方向における値は $\bar\partial a$ の
+その方向のノルムの二乗の重みつき積分であり，半正値である．
+本稿の規格化で $D\beta(h)=2c_2(h)$ である．
+
+第一条件により $\beta(h)+\beta(k)$ は正の多重調和カレントになる．
+定理~\ref{birational} より正則値のファイバーでその制限は零だから，
+$a$ はその上で正則，従って定数となる．
+任意のファイバーの任意の二点を同じ正則値のファイバー上の
+二点で同時に近似できる．実際，$g$ は開写像である．
+よって第三条件が成立する．
+
+逆に第三条件の下では正則値上で $h$ は底の滑らかな計量の
+引き戻しである．従って各 $\exp(ta)$ で曲率の二乗以上は零であり，
+連続性で全域でそうである．さらに $\beta(h)$ は滑らかな正の
+閉形式だから，その Bott--Chern 類は定理~\ref{birational} と
+近似の条件により $F'$ の倍数である．
+$F'$ は実 de Rham 類として零である．実際，$\lambda$ の次数倍の
+$F'$ を $M$ に引き戻せば $q^*F$ であり，$b_2(X)=0$ より零となる．
+$p_*\circ p^*$ が実コホモロジーで恒等だから主張が従う．
+従って $\beta(h)$ は実完全であり，$(1,1)$ 成分をとれば
+$W_1(I,h)=0$ を得る．これで第四条件が従う．
+第四から第二，第二から第一は直ちに従う．
+二次形式の組を打ち消せば $D$ をとって Chern 指標の組も
+打ち消されるので，単元群の主張も従う．
+\end{proof}
+
+ここでの結論は閉包をとる前のものである．例えば
+\cite[定理1.1]{hcChern} によると，
+$\cI$ の閉包には第一成分が零で第二成分が任意の
+$D$ 完全な $(3,3)$ 形式である組が全て入っている．
+また同じ微分可能多様体 $S^3\times S^3$ 上でも，
+通常の Calabi--Eckmann 構造では両方の単元群が非零になる
+\cite[定理8.2]{hcChern}．
+
+\footnotesize
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}
