@@ -1,6 +1,6 @@
 # 課題4　代数次元零と一次変形
 
-2026-12-28 / v1.7　[研究方針](../PLAN.md)・[共通ノート](../NOTES.md)・[作業指示](../../AGENTS.md)・[分類稿の専用入力](../../papers/sections/zero-dimension-fields.tex)・[文献](../../papers/references.bib)
+2026-12-30 / v1.8　[研究方針](../PLAN.md)・[共通ノート](../NOTES.md)・[作業指示](../../AGENTS.md)・[分類稿の専用入力](../../papers/sections/zero-dimension-fields.tex)・[文献](../../papers/references.bib)
 
 ## 目標と判定
 
@@ -56,7 +56,11 @@ $$
 
 $E(\chi)=-\int_X\chi\wedge\mathcal T\chi$ は非負であり、$t=0$ なら $\delta^*\chi=0$ の下で $\|\chi\|_{H^1}\le C E(\chi)^{\theta/2}\|\chi\|_{H^2}^{1-\theta}$ となる。$\delta u=\partial u+\bar\partial\bar u$。ここでは合成した縮約写像の Gram 行列式の零点での有限位数を用いる。実解析的近似には Grauert の埋め込み定理を用いた。定理の内容は Winkelmann, Theorem 1 と照合した。Grauert 原論文の証明全体は再検証していない。
 
-次は $\|\chi_j\|_{H^1}=1$、$\delta^*\chi_j=0$ で $E(\chi_j)$ が $\|\chi_j\|_{H^2}$ の任意の負冪より速く零に近づく列を探す。これが得られれば仮想解を排除できる。単に縮約の階数が落ちる点に固定形状のカットオフを集中させるだけでは、得られる減衰は通常有限冪にとどまる。接続の変分の原始形式 $2i\operatorname{tr}(sF)$ の重なりでの整合性と体積枠束の実三次類を比較し、大域的な制約を探す。現段階で評価に反する列は構成していない。
+**閉包を外す。** [曲率指定稿](../../papers/curvature-prescription.tex) 系1.4。$\{D\zeta>0\}$ が空でなければ、二つの計量の組の開稠密集合で全ての点において $A\mapsto (F_j\wedge A)_{j=1,2}$ が単射。$\mathcal T$ の像は滑らかな $D$ 完全形式の全体であり、閉形式の中での実余次元は $2t$ である。二計量を同じ $D\chi$ だけ動かして $P_1+P_2$ を Bott–Chern 類内で局所指定できる。$H^1$ 評価は $\delta^*\chi=0$ と実 Aeppli 調和形式への直交の下で $\|\chi\|_{H^1}^2\asymp E(\chi)$ となる。従って $\|\chi\|_{H^1}=1$ と $\delta^*\chi=0$ の下でエネルギーを零に近づける列があれば、部分列は非零調和形式に強収束する。高階ノルムの発散を使って局所的な集中だけで反例を得る方法はここで尽きる。
+
+**検証点。** 分類稿定理9.54を用いる箇所は、ある一計量の一点で曲率の八方向が独立であること。独立稿の一般定理は単純な正則束に対し、実解析的な基準と一点での全射性を仮定する。有限点のジェットに対する障害分布 $s$ の二階微分と曲率の対称積を調べる。消滅条件を微分し、最高次に加え一つ下の次数も使うと、正則自己準同型に帰着できる。単純性の使用には点を越える延長が必要。次元三では三本のベクトルが一つの複素超平面に入らないため、偏極と原始条件を使う。[記号計算](../../scripts/curvature_symbols.py) では未知数108で、偏極後の核の次元六、跡条件後は零。楕円系では非対角項が負の随伴であり、滑らかな解への移行では低い Sobolev ノルムでの小ささのみを使う。
+
+**次の課題。** 平均曲率方程式を保って第二 Chern 形式の和をどこまで動かせるか調べる。局所指定から零形式の実現は従わない。二つの曲率が相殺できるときの点ごとの代数条件、行列式一定の変分での単調性と、体積枠束の実三次類からくる制約の関係を調べる。balanced 計量がない場合は下記のカレントの退化が残る。
 
 **変分法の限界。** $\tau=0$ と $\Xi=D\zeta$ のとき $m(\Xi)=\min_h\int\zeta\wedge\operatorname{tr}(F_h^2)$ は加法定数を含まず定まる。命題9.53によりその Hessian は非正で、定理9.54の階数条件なら核は動径だけである。$\zeta_0>0$ が $-D\zeta_0=\Xi>0$ を満たすなら、$\zeta_0$ を底の計量として平均曲率零の接続を代入すると $m(\Xi)<0$。他方 $D\beta_h=P_h$ かつ $\beta_h>0$ ならその $h$ での値は正であり、$h=h_\Xi$ なら前者と矛盾する。いずれの正値性も一般には仮定できない。
 
@@ -86,5 +90,7 @@ $E(\chi)=-\int_X\chi\wedge\mathcal T\chi$ は非負であり、$t=0$ なら $\de
 
 ```sh
 python3 scripts/zero_dimension.py
+python3 scripts/curvature_symbols.py
+latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/curvature-prescription.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/classification.tex"
 ```

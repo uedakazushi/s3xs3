@@ -1,0 +1,1037 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{\par\addvspace{0.5\baselineskip}%
+  \noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Hom}{\operatorname{Hom}}
+
+\newcommand{\OO}{\mathcal O}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\MC}{\mathcal C}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\oo}{\mathfrak o}
+\newcommand{\dd}{\mathbf d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sd}{\operatorname{sd}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\frg}{\mathfrak g}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\prm}{\operatorname{prim}}
+\newcommand{\Herm}{\operatorname{Herm}}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\symb}{\sigma}
+\newcommand{\Diff}{\operatorname{Diff}}
+\title{\texorpdfstring{Hermite--Einstein 計量のジェットと第二 Chern 形式の局所指定\\
+\large Balanced 計量を動かす変分と $S^3\times S^3$ の一次変形への応用}
+{Hermite--Einstein 計量のジェットと第二 Chern 形式の局所指定}}
+\author{}
+\date{2026年12月30日\quad v1.0\quad 研究草稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+正則ベクトル束，その行列式の計量および底の balanced 類を固定し，
+底の計量を動かして射影的 Hermite--Einstein 計量を変分する．
+曲率の跡零成分が一点で全方向を張るという仮定の下で，
+一般の底の計量において，離れた開集合に台をもつ変分が，
+線形化方程式の許すすべての有限ジェットを実現することを示す．
+底の複素次元と束の階数が等しく三以上のとき，一般の二つの計量に
+同じ変分を与えることにより，二つの第二 Chern 形式の和を
+Bott--Chern 類の中で局所的に指定できる．
+一つの計量での可逆性の必要十分条件も与える．
+最後に，正則体積形式と balanced 計量をもつ球面の積で，
+一次変形を測る線形作用素の像と余次元を滑らかな位相で求める．
+\end{abstract}
+
+\section{結果}
+\subsection{設定}
+$X$ を複素次元 $n\ge3$ の連結コンパクト複素多様体，
+$E$ を階数 $r\ge2$ の単純な正則ベクトル束とする．
+単純とは正則自己準同型がスカラーに限ることである．
+$\det E$ の Hermitian 計量を固定する．$D=\ii\partial\bar\partial$ とし，
+$\cA^{a,a}_\R$ は滑らかな実 $(a,a)$ 形式の空間とする．
+閉正定値な実 $(n-1,n-1)$ 形式 $\Xi_*$ を固定し，
+\begin{equation}\label{range}
+   \Xi\in\Xi_*+D\cA^{n-2,n-2}_\R,\quad \Xi>0,\qquad
+   F_h\wedge\Xi=0,\quad
+   F_h=\Theta_h-\tfrac1r(\tr\Theta_h)1
+\end{equation}
+を考える．$\Theta_h$ は計量 $h$ の Chern 曲率で，$\det h$ は指定通りとする．
+$\Xi=\omega^{n-1}$ により一意に定まる $\omega>0$ は
+$d\omega^{n-1}=0$ を満たす balanced 計量である．
+実際，$\Xi$ の行列は定数倍を除き $\omega$ の余因子行列である．
+\eqref{range} は跡を除いた Hermite--Einstein 方程式である．
+解の存在する開集合の一つの連結成分を $\cB$ とし，
+一意な解を $h_\Xi$ と書く．開性と一意性は第\ref{variation}節で示す．
+
+正の体積要素 $\mu$ を固定する．$\Herm_0(E,h)$ を跡零自己共役
+自己準同型の実ベクトル束とする．次の点ごとの写像と閉形式を使う．
+\begin{equation}\label{R}
+ \begin{split}
+  R_{\Xi,x}:\ \bigwedge^{n-1,n-1}_\R T_x^*X&\longrightarrow
+                            \Herm_0(E_x,h_\Xi),\qquad
+         U\longmapsto\ii F_{h_\Xi}\wedge U/\mu,\\
+   P(\Xi)&=\tr(F_{h_\Xi}\wedge F_{h_\Xi}) .
+ \end{split}
+\end{equation}
+$R_{\Xi,x}(\Xi_x)=0$ である．Chern 形式を $\ii\Theta_h/(2\pi)$ で
+規格化すれば
+\[
+          P(\Xi)=8\pi^2\left(c_2(E,h_\Xi)
+                          -\frac{r-1}{2r}c_1(E,h_\Xi)^2\right).
+\]
+$c_1$ は固定されるので，$P$ の指定は第二 Chern 形式の指定に等しい．
+
+次の仮定を明示しておく．
+\begin{equation}\label{span}
+\begin{gathered}
+ \Xi_*,\ \det h\text{ は実解析的であり，ある }\Xi\in\cB
+        \text{ と一点 }x\in X\text{ に対し}\\
+                           \rk R_{\Xi,x}=r^2-1 .
+\end{gathered}
+\end{equation}
+特に $r\le n$ である．以下，一般とは指定された開稠密集合，
+または明記した可算個の開稠密集合の交わりを指す．
+密度は滑らかな位相でのものである．
+
+\subsection{第二 Chern 形式}
+$m$ 個の計量から始め，同じ方向に動かす．
+\begin{equation}\label{nonlinear}
+ \cF(U)=\sum_{j=1}^m\big(P(\Xi_j+U)-P(\Xi_j)\big),
+       \qquad U\in D\cA^{n-2,n-2}_\R,\quad \Xi_j+U\in\cB .
+\end{equation}
+これは $D\cA^{1,1}_\R$ に値をとる．
+$H^s$ は実 Sobolev 空間を表す．
+
+\begin{theorem}\label{main}
+\eqref{span} と $m(r^2-1)\ge n^2+2n$ を仮定する．
+$\cB^m$ の開稠密な集合で
+\begin{equation}\label{joint}
+                         \bigcap_{j=1}^m\ker R_{\Xi_j,x}=0
+                          \qquad(x\in X)
+\end{equation}
+が成り立つ．特に $r=n$ なら $m=2$ でよい．
+
+\eqref{joint} を満たす任意の組に対し，\eqref{nonlinear} は
+原点の近くで可逆である．正確には，整数 $s>n+1$ で
+両側の $D$ 完全な形式をそれぞれ $H^s$ で完備化すれば
+原点の近傍の間の実解析的微分同相を与え，滑らかな右辺に対する
+逆像は滑らかである．線形化は各整数 $s\ge0$ の完備化でも
+有界な逆をもつ．また，滑らかな解の一つで
+$(\Xi_j+U)_j$ が \eqref{joint} を満たせば，
+その右辺に対する滑らかな解は \eqref{nonlinear} の定義域全体で一意である．
+\end{theorem}
+
+\begin{theorem}\label{single}
+$r=n$，$m=1$ とする．この定理では実解析性を仮定しない．
+\eqref{nonlinear} の線形化が $L^2$ 完備化の間で
+有界な逆をもつ必要十分条件は
+\[
+   \rk R_{\Xi,x}=n^2-1\quad(x\in X),\qquad
+                     \Xi\notin D\cA^{n-2,n-2}_\R
+\]
+である．このとき定理~\ref{main} と同じ局所指定ができ，
+この条件を満たす解があれば大域的な一意性も成立する．
+特に $\PP^n$ の接束の Fubini--Study 計量に適用できる．
+\end{theorem}
+
+\subsection{開集合での変分とジェット}
+$L_\Xi$ を，束計量を $h\exp(tv)$ と動かしたときの
+$\ii F_h\wedge\Xi/\mu$ の線形化とする．
+$\eta\in\cA^{n-2,n-2}_\R$ に対し
+\[
+        v_\eta=h_\Xi^{-1}\left.\frac{d}{dt}\right|_{0} h_{\Xi+tD\eta}
+\]
+とおく．$\eta$ の台の外では $L_\Xi v_\eta=0$ である．
+
+\begin{theorem}\label{jets}
+\eqref{span} の下で，$\cB$ の可算個の開稠密集合の交わりに属する
+$\Xi$ について次が成り立つ．$U\subset X$ を任意の空でない開集合，
+$x_1,\ldots,x_l$ を $U$ 外の任意の相異なる有限個の点，
+$k\ge0$ を整数とする．$\supp\eta\subset U$ として
+$(j_{x_a}^k v_\eta)_{a=1}^l$ が動く範囲は
+\[
+ \bigoplus_a\{j_{x_a}^k v:\ v\in\cA^0(\Herm_0(E,h_\Xi)),\
+                                  j_{x_a}^{k-2}L_\Xi v=0\}
+\]
+の全体である．負の階数のジェットの条件は空とする．
+\end{theorem}
+
+ここで変えるのは底の計量の $n-1$ 乗であり，
+束の正則構造も底の複素構造も固定している．
+この局所的な自由度が，定理~\ref{main} の全ての点で同時に
+核を消すために使える．
+
+\subsection{球面の積での帰結}
+$X$ を $S^3\times S^3$ に微分同相な複素三次元多様体とし，
+\begin{equation}\label{sphere}
+       H^0(X,T_X)=H^1(X,\OO_X)=0,\qquad
+                \{\Xi=D\zeta>0:\ \zeta\in\cA^{1,1}_\R\}\ne\varnothing
+\end{equation}
+とする．このとき $K_X$ は自明である．$E=T_X$ とし，
+体積形式で行列式の計量を固定する．
+$\delta u=\partial u+\bar\partial\bar u$ $(u\in\cA^{0,1})$ とし，
+$\delta^*$ とノルムには任意の固定した背景計量を使う．
+
+\begin{corollary}\label{spherecor}
+\eqref{sphere} の二つの $\Xi_1,\Xi_2$ の組の開稠密な集合で，
+定理~\ref{main} が成立する．さらに
+\[
+          \cT\chi=\sum_{j=1}^2 dP_{\Xi_j}(D\chi),\qquad
+                           \chi\in\cA^{1,1}_\R
+\]
+の像は $D\cA^{1,1}_\R$ に等しく，閉実 $(2,2)$ 形式の中での実余次元は
+$2h^1(X,T_X)$ である．以下の三条件は同値である．
+\begin{enumerate}
+\item $X$ が $\partial\bar\partial$ 補題を満たす．
+\item $\cT$ の像が全ての滑らかな閉実 $(2,2)$ 形式を含む．
+\item 全ての滑らかな実 $(1,1)$ 形式に対して，ある一つの $C>0$ で
+\[
+          \delta^*\chi=0\quad\Longrightarrow\quad
+               \|\chi\|_{H^1}^2\le -C\int_X\chi\wedge\cT\chi .
+\]
+\end{enumerate}
+\end{corollary}
+
+これは \eqref{sphere} の例の存在も，その上での
+$\partial\bar\partial$ 補題の成否も決定しない．
+同補題と正則体積形式をもつ $S^3\times S^3$ があって
+balanced 計量をもてば，\eqref{sphere} は自動的に成立する．
+実際，前二つの消滅は Hodge 分解と $b_1=b_2=0$ から従い，
+最後には $b_4=0$ を使えばよい．
+
+\paragraph{従来の問題と本稿の方法}
+所定の形式を Chern--Weil 形式で表す問題について，
+Pingali--Takhtajan \cite[Theorem~3]{pcPT} は
+$\partial\bar\partial$ 完全な実形式を自明束上の
+二計量の Chern 指標形式の差で表した．
+Pingali \cite[Theorem~2.3]{pcPingali} は
+曲面と三次元複素トーラスで，正値性などの仮定の下に
+最上次数の Chern 指標形式を共形変更で指定した．
+同氏の \cite[第1節]{pcRepresent} と
+\cite[第1節]{pcMA} には，正則束上での代表の選択と
+曲率の冪の方程式が論じられている．
+本稿は固定した束の行列式と跡零平均曲率を指定したまま，
+複素次元三以上で $(2,2)$ 成分の局所指定を扱う．
+複数の計量を使うときは和の近くでの指定である．
+
+\cite[定理9.54，9.55，系9.56]{eqClassification} は
+\eqref{sphere} で，稠密開集合での最大階数を用いて
+$\cT$ の像の $H^{-2}$ 閉包の余次元と，
+$H^2$ ノルムを含む補間評価を得た．
+本稿では随伴方程式を解き，一つの点でジェットが指定できないときの
+条件を二段階に分ける．第一の条件を局所振動で微分すると，
+曲率の変化はある歪対称写像によるものに限られる．
+第二の条件を一つ下の次数まで微分すると，その写像の共変微分が
+決まる．これを正則な自己準同型の延長と組み合わせて
+定理~\ref{jets} を得る．その後は楕円評価を全域で使えるため，
+系~\ref{spherecor} では像の閉包をとる必要がなく，
+高階ノルムも不要になる．
+
+\section{基本変分と正則性}\label{variation}
+$\frg=\End_0 E$ を複素ベクトル束とし，自己共役部分を実形にとる．
+必要に応じて自己共役の変分を複素化する．内積を複素化したものは
+$\tr(ab)$ である．$\nabla=\partial_h+\bar\partial$ は $\frg$ 上の
+誘導接続とする．$h^{-1}\dot h=v$ と書き，
+$F=F_h,\ P_h=\tr(F\wedge F)$ とおけば
+\begin{equation}\label{var}
+    \dot F=\bar\partial\partial_h v,\qquad
+    \dot P_h=2\bar\partial\partial\tr(v F)
+                  =2\ii D\tr(v F).
+\end{equation}
+正則枠で $h^{-1}\partial h$ を微分し，Bianchi 恒等式を用いた．
+$h,h'$ が行列式の等しい二計量なら $h'=h\exp v$ と一意に書け，
+$v$ は $h$ 自己共役で跡零である．この道に沿って積分すると
+$P_{h'}-P_h$ は $D$ 完全となる．
+
+\begin{lemma}\label{inverse}
+\eqref{range} の解は存在すれば一意である．解において，
+\begin{equation}\label{L}
+ L v=\ii\bar\partial\partial_h v\wedge\Xi/\mu,\qquad
+                    L v_\eta=-R_\Xi(D\eta)
+\end{equation}
+であり，$L$ は自己共役部分上の正定値自己共役楕円作用素である．
+$H^{s+2}\to H^s$ の同型を全ての整数 $s$ で与える．
+従って解の存在は開条件で，
+$\Xi\mapsto h_\Xi$ は $H^s\to H^{s+2}$ $(s>n+1)$ で実解析的である．
+\end{lemma}
+\begin{proof}
+$h_t=h\exp(tv)$ とおく．閉性から
+\begin{equation}\label{strict}
+ \frac{d}{dt}\int_X\tr(v\ii F_{h_t})\wedge\Xi
+       =\ii\int_X\tr(\partial_{h_t}v\wedge\bar\partial v)\wedge\Xi .
+\end{equation}
+$v$ は $h_t$ に関しても自己共役であるから右辺は非負であり，
+零なら $v$ は正則自己準同型であり，単純性から零である．
+両端が解なら左辺の原始関数は両端で零なので一意性が従う．
+
+解での $L$ は自己共役部分を保つ．これは平均曲率零のとき，
+計量による自己共役性の変分に現れる交換子が消えるためである．
+二つの変分に対して同じ部分積分をし，
+$[\partial_h,\bar\partial]$ の次数つき交換子が
+$[F,\,\cdot\,]$ であることを使えば，$L$ は形式的に自己共役である．
+主記号は正のスカラーであり，\eqref{strict} より核はない．
+楕円理論から主張の同型を得る．$h\exp(v)$ を変数にし，
+方程式の値を $\exp(v/2)$ で共役して固定した自己共役部分に移せば，
+Sobolev 空間での実解析的陰関数定理が使える．
+滑らかな係数に対しては楕円正則性により解は滑らかである．
+具体的には正則枠で，$h$ の各成分へのスカラー楕円作用素を左辺に残し，
+右辺に一階微分以下の項と行列式の曲率を置いて反復すればよい．
+これで開性と微分の式を得る．
+\end{proof}
+
+\begin{lemma}\label{analytic}
+\eqref{span} の下で，$\Xi$ が実解析的であり
+$R_\Xi$ が稠密開集合で全射となるような $\Xi$ は
+$\cB$ で稠密である．そのとき $h_\Xi$ は実解析的で，
+$L s=0$ の局所解も実解析的である．
+\end{lemma}
+\begin{proof}
+まず一点での全射性が開稠密である．
+\eqref{span} の一点における階数の条件は，補題~\ref{inverse} により
+計量に実解析的に依存する小行列式の条件である．
+$\cB$ 内で任意の二点を有限折れ線で結べるから，
+もし非全射性が開集合を含めば，それぞれの凸近傍で
+直線上の実解析的延長により非全射性が全域に伝わる．
+これは仮定に反する．
+次に，$\Xi=\Xi_*+D\eta$ で $\eta$ を実解析的に近似できる．
+実際，実解析的埋め込み定理
+\cite[Theorem~3]{zdGrauert}\cite[Theorem~1]{zdWink} により
+$X$ を実 Euclid 空間に埋め込み，$\eta$ を滑らかに延長して
+台を切り，Gaussian との畳み込みで近似した後に制限し，
+所定の型の部分をとればよい．
+
+$\Xi$ が実解析的なときの正則性の議論も記す．
+小座標球で境界値を固定し，内部で恒等写像に近い
+$y\mapsto y+\chi(y)t$ を使う．$\chi$ は中心付近で一で，
+境界の近くで零の滑らかな関数である．
+方程式をこの写像で移し，移した計量を未知数とする．
+局所正則枠で行列式を既知の正の関数で調整すれば，
+移した方程式の係数は $t$ に実解析的に依存する．
+実際，既知の実解析的な関数への代入のほかは，
+写像の微分と逆行列，それらの微分を使うだけである．
+$t=0$ での Dirichlet 線形化は \eqref{strict} により核がなく，
+自己共役で同型である．陰関数定理から中心で評価した
+$h(y+t)$ は実解析的である．同じ議論を線形方程式にも使える．
+従って一点での全射性は稠密開集合での全射性を与える．
+\end{proof}
+
+\section{ジェットの障害を表す分布}\label{obstruction}
+\subsection{有限次元のパラメータ}
+空でない座標球 $U$ と，互いに離れた $l$ 個の小座標球の閉包
+$K_1,\ldots,K_l$ をとり，それぞれ $\bar U$ と交わらないとする．
+$x=(x_1,\ldots,x_l)\in K_1\times\cdots\times K_l$ とし，
+$k$ を固定する．この節から第\ref{remove}節までは
+$U$ に台をもつ変分だけを用いる．
+補題~\ref{inverse} の $L$ に対し
+\[
+      \cV_{\Xi,x}=\bigoplus_a\ker\big(j^k_{x_a} v
+                               \mapsto j^{k-2}_{x_a} L v\big)
+\]
+は滑らかな有限階数の実ベクトル束をなす．
+実際，この括弧内の写像は全射である．
+一つの実座標方向の二階微分の係数は可逆であり，
+他の方向の初期値と一階までを指定して，高い微分を順に解ける．
+ここで $k<2$ なら右側を零とする．
+
+双対束の単位球面をとり，その点 $a$ をジェット全空間の
+線形汎関数に直交射影で延ばす．
+内積などの補助的選択は固定した背景計量と
+各点での $h_\Xi,\Xi$ の有限ジェットに滑らかに依存するようにとる．
+分布 $s=s_{\Xi,x,a}$ を次で定める．
+\begin{equation}\label{green}
+          \langle s,Lv\rangle=a\big((j_{x_b}^k v)_b\big) .
+\end{equation}
+対は $\mu$ と跡によるものとする．
+$s$ は実であり，$x_b$ を除き滑らかな跡零自己共役切断である．
+$\Xi$ を滑らかな有限次元族で動かすとき，
+$U$ 内の任意のコンパクト集合上でこの切断は
+$(\Xi,x,a)$ に滑らかに依存する．実際，点に台をもつ有限階の分布は
+必要な微分回数に応じて負の Sobolev 指数を十分小さくすれば
+その回数まで微分でき，$L$ の逆と内部楕円評価を使えばよい．
+
+\subsection{二つの消滅条件}
+$s$ に対して $U$ 上で
+\[
+                              P_s=\bar\partial\partial_h s
+\]
+と書く．ここで $P_s$ は $\frg$ 値の二形式であり，
+\eqref{R} の四形式 $P(\Xi)$ とは区別する．
+$a$ が全ての $\eta$ で $(j_{x_b}^k v_\eta)_b$ を消すことは，
+次の第一条件と同値である．
+\begin{align}
+ G_0&=\tr(P_s\wedge F)=0 \quad\text{on }U ,
+                              \label{zero}\\
+ G_1(A,B)&=\tr\big(P_s(A)F(B)+F(A)P_s(B)\big)=0
+                   \quad\text{on }U\quad(\text{全ての } A,B).
+                              \label{one}
+\end{align}
+ここで $A,B$ は $(1,1)$ 形式に作用する双ベクトルで，
+例えば $F(A)$ は縮約を表す．
+実際，\eqref{L}，\eqref{green} と部分積分により
+\[
+     a\big((j_{x_b}^k v_\eta)_b\big)
+                =-\ii\int_U\tr(s F)\wedge D\eta .
+\]
+$\partial\bar\partial\tr(s F)=-\tr(P_s\wedge F)$ は Bianchi 恒等式による．
+第二条件はこれより強く，二つの $(1,1)$ 形式の対称積を
+外積へ送ると第一条件を与える．
+
+第\ref{symbols}節の目標は，第二条件が破れていれば
+$G_0$ の変分は無限階数であり，第二条件が成り立つ場合も
+$G_1$ の変分が有限階数なら強い微分条件があることを示すことである．
+階数は，$U$ に台をもつ $\eta$ を変数にし，
+$U$ 上の滑らかなテンソルを値にとる実線形写像の階数を指す．
+$x,a$ は固定し，球面束は上記の局所自明化で比較する．
+
+\section{局所振動による二つの微分条件}\label{symbols}
+\subsection{展開の正当化}
+$U$ に含まれる小球で微分が非零の実線形座標関数 $\phi$ をとり，
+小球内に台をもつ滑らかな形式 $\eta_0$ を用いて変分を複素化し，
+\[
+   \eta_N=-N^{-2}e^{\ii N\phi}\eta_0,\qquad
+   \xi=\partial\phi,\qquad H=\ii\xi\wedge\bar\xi
+\]
+とする．$\Psi_N=D\eta_N$ の先頭項は
+$e^{\ii N\phi}\Psi_0$，$\Psi_0=H\wedge\eta_0$ である．
+以下，ドットは $\Xi$ を $\Psi_N$ 方向に動かす微分とし，
+$v=h^{-1}\dot h=v_{\eta_N}$ とおく．
+
+\begin{lemma}\label{osc}
+$U$ 上で $v,\dot s$ は，$e^{\ii N\phi}N^{-2}$ から始まる
+$N^{-1}$ の漸近展開をもつ．展開の係数は
+$\eta_0$ の台に含まれる滑らかな切断である．
+任意の固定した微分回数と負冪の精度に対して，
+十分多くの項をとれば，残差をその微分回数でその精度以内にできる．
+特に $\dot F,\dot P_s$ の $N^0$ での係数は
+\begin{equation}\label{osc1}
+   -H\,\frac{F\wedge\Psi_0}{H\wedge\Xi},\qquad
+   -H\,\frac{P_s\wedge\Psi_0}{H\wedge\Xi}
+\end{equation}
+である．
+\end{lemma}
+\begin{proof}
+$L$ の主記号は $H\wedge\Xi/\mu>0$ である．
+$Lv=-R_\Xi(\Psi_N)$ に
+$e^{\ii N\phi}\sum_{j=0}^b N^{-2-j}v_j$ を代入し，
+各次数でこの正の関数で割って係数を順に決める．
+残差は固定した $H^a$ で $O(N^{a-b-1})$ となる．
+$b$ を十分大きくとり $L^{-1}$ の評価と Sobolev 埋め込みを使えば，
+主張した意味での展開を得る．特に $x_b$ の各近傍では，
+$v$ は全ての固定した微分次数で $N$ の任意の負冪よりも小さい．
+
+$s$ は，複素化して固定した $\frg$ と跡の対を使うと，
+$L s$ が各点に台をもつ分布で与えられる方程式を満たす．
+その右辺の微分は全ての係数が上の意味で急減少する．
+$\dot L s$ には $\Psi_N$ による項と，
+接続の微分 $\partial_h v$ およびその一階微分を含む項がある．
+$\eta_0$ の台の近傍に限れば $s$ は滑らかであり，
+これらは $N^0$ からの展開をもつ．
+各 $x_b$ の近傍では $s$ は有限階の分布であっても，
+掛ける係数が急減少するため，ある負の Sobolev ノルムで
+任意の負冪まで小さい．
+従って $L\dot s=(Ls)^{\displaystyle\cdot}-\dot Ls$ に同じ展開を用い，
+残差の負の Sobolev ノルムの評価と $U$ 内での内部楕円評価を使えばよい．
+ここで $s$ の自己共役性が動くことは問題にならない．
+実形からの複素化は $\frg$ 全体で，複素双線形な跡の対は固定である．
+
+最後に
+\begin{equation}\label{prolong}
+   \dot P_s=\bar\partial\partial_h(\dot s+[v,s])
+                            -\bar\partial[v,\partial_hs] .
+\end{equation}
+この右端の項は $N^{-1}$ から始まる．
+従って $\dot F,\dot P_s$ の先頭の二形式部分はともに $H$ の倍数である．
+$U$ 上で $F\wedge\Xi=P_s\wedge\Xi=0$ を微分すると
+その係数は \eqref{osc1} に定まる．
+\end{proof}
+
+\paragraph{有限階数が意味すること}
+$G_0,G_1$ の微分にこの展開を使える．
+微分が有限階数なら，全ての展開係数は零である．
+実際，最初に非零である係数の次数に合わせ $N$ の冪を掛けると，
+値は分布として零に収束するが，係数が消えない小球で
+$L^2$ ノルムは零に収束しない．有限次元空間上では
+分布位相の収束は滑らかな収束も含意するので矛盾する．
+
+\subsection{最高次}
+\begin{lemma}\label{first}
+$G_0$ の微分が有限階数なら $G_1=0$ である．
+\end{lemma}
+\begin{proof}
+\eqref{osc1} を用いると，任意の $\xi,\eta_0$ に対し
+\[
+       H\wedge\tr\big((P_s\wedge\Psi_0)F+
+                                   (F\wedge\Psi_0)P_s\big)=0
+\]
+となる．ここで括弧内の最高次形式は体積要素で割って係数にする．
+$\omega$ で $\xi$ と対応する接ベクトルの複素直交補を $W$ とする．
+$\Psi_0$ を双ベクトルとして見ると，$W$ 上の任意の Hermitian 行列を
+指定できる．実際，$\xi$ を第一余枠にとり，残る $n-1$ 方向で
+$(n-2,n-2)$ 形式を指定すればよい．
+上式の外側の $H$ との外積は，残る $(1,1)$ 形式を $W$ 上に
+制限して零であることに等しい．
+従って $A,B$ がともに $W$ に支えをもつなら $G_1(A,B)=0$ である．
+二つの任意の階数一の Hermitian 行列に対して，
+$n\ge3$ だから両方を含むこのような $W$ がある．
+階数一で全体を張ることから主張が従う．
+\end{proof}
+
+\subsection{一つ下の次数}
+$G_1=0$ とする．$U$ で $R_\Xi$ が全射である開部分を $U_0$ と書く．
+そこでは $A\mapsto F(A)$ は複素化により $\frg$ へ全射である．
+$F(A)=0$ なら \eqref{one} で全ての $B$ を使い $P_s(A)=0$ となる．
+従って一意な滑らかな $J\in\End_\C\frg$ があり，
+\begin{equation}\label{J}
+                  P_s=JF,\qquad
+     \tr((Ja)b)+\tr(a(Jb))=0\qquad(a,b\in\frg)
+\end{equation}
+である．
+
+\begin{lemma}\label{sub}
+さらに $G_1$ の微分が有限階数なら，$U_0$ 上で
+\begin{equation}\label{der}
+            \nabla''J=0,\qquad
+            \nabla'J+\ad(\partial_h s)=0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+$U_0$ に含まれる小球内の変分を使う．
+\[
+   Q=\dot P_s-J\dot F,\qquad
+   w=\dot s+[v,s]-Jv,\qquad
+   B''=\nabla''J,\quad B'=\nabla'J+\ad(\partial_h s)
+\]
+とおく．$J$ は元の点での切断であり，変分に沿って選ぶ必要はない．
+\eqref{prolong} と積の微分により
+\begin{equation}\label{Q}
+       Q=\bar\partial\partial_h w+B''\wedge\partial_h v
+                                       +\bar\partial(B'v).
+\end{equation}
+ここで左作用の Lie 括弧は $[a,b]=ab-ba$ とした．
+実際，$\partial_h(Jv)=(\nabla'J)v+J\partial_hv$ であり，
+$-[v,\partial_hs]=[\partial_hs,v]$ である．
+\eqref{osc1} と \eqref{J} から $Q$ の $N^0$ 項は消える．
+特に $w$ の $N^{-2}$ 項も零である．
+
+$\xi$ を第一余枠の非零倍数とするユニタリ枠をとり，
+$Q$ の $N^{-1}$ 項の係数を $Q_1$ とする．
+$v$ の $N^{-2}$ 項の係数 $v_0$ は，
+$A$ が $W=\xi^\perp$ に支えをもつときの $F(A)$ の範囲を動く．
+これは \eqref{L} の主記号による．
+\eqref{Q} で第一項からの寄与は $H$ の倍数だから，
+$Q_1$ を $W$ 上に制限すると零である．
+$Q_1$ の混合成分は
+\[
+                \ii B'' v_0\wedge\xi+\ii\bar\xi\wedge B'v_0
+\]
+の混合成分に等しい．
+一方，\eqref{one} の微分で \eqref{J} の歪対称性を使うと
+\[
+       \dot G_1(A,B)=\tr\big(Q(A)F(B)+F(A)Q(B)\big)
+\]
+となる．この $N^{-1}$ 項は仮定により消える．
+$B$ を $W$ 上にとり，$A$ には混合成分をとると，
+任意の $a\in W$ と $W$ に支えをもつ $D_1,D_2$ について
+\begin{equation}\label{triple}
+       \tr\big((B'_a F(D_1)) F(D_2)\big)=
+       \tr\big((B''_{\bar a} F(D_1)) F(D_2)\big)=0
+\end{equation}
+を得る．
+
+\proofstep{偏極}
+第一式を $C(a,D_1,D_2)$ と書く．
+二つの行列について交代的であり，
+いずれかの行列が単位行列でも零になる．
+前者は $B'$ の歪対称性，後者は $F$ の原始性による．
+任意の $u,v$ に対し $D_1=u\bar u^{\mathsf t},D_2=v\bar v^{\mathsf t}$
+とし，$a=u$ または $a=v$ とできる．従って複素多項式の
+係数を比較して $C_{a;i\bar j,k\bar l}$ は
+$a,i,k$ の三添字に関し完全交代的である．
+一方 $\bar j,\bar l$ に関しては対称である．
+
+$n=3$ なら $C_{a;i\bar j,k\bar l}=\ep_{aik}S_{\bar j\bar l}$
+と書ける．$\ep$ は完全交代記号である．
+第一行列で跡をとれば
+$\sum_i\ep_{aik} S_{\bar i\bar l}=0$ となり，$S=0$ を得る．
+$n\ge4$ ならさらに直接に，$a,u,v$ の三つを同時に含む $W$ があるので
+\eqref{triple} が全ての $a,u,v$ で成立する．
+従って全ての次元で $C=0$ である．
+第二式も正則と反正則の添字を入れ替えれば同様である．
+$F$ の成分が $\frg$ を張るので $B'=B''=0$ となる．
+\end{proof}
+
+\paragraph{次元三の偏極の検算}
+交代性だけを課すと未知数は $3\binom92=108$ 個ある．
+$a=u$ の式の単項式の係数を並べ，その後に跡の条件を加える．
+\texttt{scripts/curvature\_symbols.py} で有理数上の行基本変形を行うと，
+核の次元は順に六，零である．この計算は上の証明には必要ない．
+
+\section{正則自己準同型への帰着}\label{extension}
+\begin{proposition}\label{infinite}
+補題~\ref{analytic} の実解析的な $\Xi$ に対して，
+$G_1=0$ なら $G_1$ の微分は無限階数である．
+\end{proposition}
+\begin{proof}
+有限階数と仮定し，補題~\ref{sub} を使う．
+$U_0$ は空でない．$\End\frg$ から $\ad\frg$ に
+跡の対に関して直交射影し，$J$ の射影を $\ad b$ と書く．
+これは接続と可換な射影である．実際，
+$\operatorname{Tr}_{\frg}(\ad a\,\ad b)=2r\tr(ab)$ は
+全行列上で左乗算と右乗算を展開すれば分かり，非退化である．
+\eqref{der} から
+\begin{equation}\label{b}
+                   \bar\partial b=0,\qquad
+                   \partial_h b=-\partial_h s
+\end{equation}
+となる．
+
+$s$ は $X'=X\setminus\{x_1,\ldots,x_l\}$ 上実解析的である．
+\eqref{b} の $b$ は $X'$ 上で一意に接続できることを示す．
+まず二つの局所解の差は平行である．
+任意の連結な開集合で $R_\Xi$ は稠密開集合上で全射なので，
+この差は曲率の全成分と可換で，跡零ゆえ零である．
+次に一つの解のある点から，実解析的な小座標球で
+$\nabla b=-\partial_hs$ を放射状の線分に沿って解く．
+係数が実解析的なので球内で実解析的な切断となり，
+出発点の近くではもとの解に一致する．
+全方向の方程式も実解析性で球内に延びる．
+凸な座標球内では任意の出発点からこれを行えるので，
+球を連ねて $X'$ 全体に延ばせる．重なりでは一意性を使う．
+
+従って $b$ と $(b+s)^{*h}$ は $X'$ 上正則である．
+有限個の点を Hartogs の定理で越えて延長でき，
+どちらも跡零なので単純性から零となる．よって $s$ は
+分布として指定した有限個の点だけに台をもつ．
+
+点に台をもつ分布は有限個のデルタ関数の微分の和であり，
+非零なら $L$ を作用させると最高次数がちょうど二つ増える．
+主記号が非零のスカラー多項式だからである．
+$Ls$ の各点での次数は $k$ 以下なので，$s$ の次数は $k-2$ 以下である．
+すると \eqref{green} の右辺は $\cV_{\Xi,x}$ 全体で消える．
+これは $a$ の選び方に反する．
+\end{proof}
+
+\section{全ての点での同時指定}\label{remove}
+\subsection{有限次元への帰着}
+次の基本的な議論を二回使う．コンパクトな有限次元パラメータ集合 $T$
+を，次元 $d$ の滑らかな多様体の中で考える．
+基準の $\Xi$ の近くで有限階数の球面束は基準の球面束と
+同一視しておく．$G(\Xi,t)$ は滑らかなテンソル場に値をとり，
+$t$ と任意の有限次元の滑らかな変分に関し滑らかとする．
+$G(\Xi,t)=0$ である全ての $t\in T$ で，
+許された変分に関する微分の階数が $d$ より大きければ，
+$\Xi$ を任意に小さく動かして全ての $t$ で零を避けられる．
+
+実際，各零点で $d+1$ 個の変分をとり，値の側も
+$d+1$ 個の実線形汎関数で評価して正則な小行列式を得る．
+テンソル場の点ごとの成分の実部と虚部で線形独立性は検出できる．
+コンパクト性で有限組を使えばよい．
+全ての変分を合わせた実パラメータを $\lambda\in\R^b$ とすると，
+小行列式が非零の範囲で，選んだ評価が同時に消える集合は
+$(\lambda,t)$ の空間で余次元 $d+1$ の部分多様体である．
+その $\R^b$ への射影は次元により測度零である．
+もとの零点の近傍の外のコンパクト集合では小変分で零が現れないから，
+有限個の測度零集合の外から任意に小さな $\lambda$ をとればよい．
+同時非消滅は開条件でもある．
+
+\begin{proof}[定理~\ref{jets} の証明]
+第\ref{obstruction}節の $U,K_b,k$ を固定し，
+$T$ は $x\in\prod K_b$ 上の $a$ の単位球面束とする．
+球面束が空なら主張は自明である．
+まず補題~\ref{analytic} の計量から出発し，
+命題~\ref{infinite} を使って $G_1$ が全ての $t$ で
+恒等的には零でないように動かす．
+次に補題~\ref{first} を使えば，全ての $t$ で $G_0$ の微分は
+無限階数である．従って同じ議論で $G_0$ の恒等的消滅も避けられる．
+二回目には実解析性を使わない．
+これで全射性を与える開稠密集合が得られた．
+
+$X$ の可算開基の小座標球とその閉包から
+$U,K_b$ を選び，$k,l$ も全て動かして交わりをとる．
+任意の有限点集合とそこから離れた小球に適用できるので結論を得る．
+ここで $D$ の滑らかな像が閉で，従って $\cB$ が Baire 空間であることは
+第\ref{estimate}節の楕円分解からも分かる．
+\end{proof}
+
+\subsection{曲率の成分の変分}
+\begin{lemma}\label{primitive}
+定理~\ref{jets} の結論を満たす $\Xi$ と $x\in X$ をとる．
+$x$ の近くで底の計量を変えずに，
+$h_\Xi$ の値と一次微分が $x$ で不変な一次変分で
+$\ii F$ の変化を $x$ で任意の
+$\Herm_0(E_x,h_\Xi)$ 値の原始実 $(1,1)$ 形式に指定できる．
+原始とは $\Xi$ との外積が零であることとする．
+\end{lemma}
+\begin{proof}
+定理~\ref{jets} を二次まで使う．$v$ の一次ジェットが零のとき，
+$\ii\bar\partial\partial_h v$ は混合二階微分のみで与えられ，
+実形の局所枠で二次式を指定すれば自己共役値の任意の実 $(1,1)$ 形式を得る．
+$Lv(x)=0$ は正確に原始条件である．
+\end{proof}
+
+\begin{proposition}\label{generic}
+定理~\ref{main} の仮定の下で \eqref{joint} は開稠密である．
+\end{proposition}
+\begin{proof}
+開性はコンパクト性による．各 $\Xi_j$ が補題~\ref{primitive} の
+仮定を満たす場合から出発すればよい．
+実 $(n-1,n-1)$ 形式の直線 $[A]$ をとり，
+$(x,[A])$ をパラメータとする．全空間はコンパクトで，
+次元は $2n+n^2-1$ である．
+
+このパラメータの下で，$j$ 番目の計量の点でのデータを
+\[
+          [\Xi_j(x)],\qquad
+    \widetilde R_j:\bigwedge^{n-1,n-1}_\R T_x^*X/\R\Xi_j(x)
+                    \longrightarrow\Herm_0(E_x,h_{\Xi_j})
+\]
+とする．局所自明化には指定点の計量による正の平方根を使える．
+$\Xi_j$ の変分からこのデータへの微分は全射である．
+まず $D\eta(x)$ には任意の値を指定できる．
+型の合う任意の単項式に対して，一対の正則・反正則余枠を外し，
+その二つの座標の積を掛けてから $D$ をとればよい．
+残った $\widetilde R_j$ の変化は補題~\ref{primitive} で指定できる．
+計量の値を動かさないため，自明化による補正もない．
+有限個の変分を用いて，全ての点の近傍でこの全射性を保てる．
+
+$R_{\Xi_j,x}(A)=0$ になる場合を，
+$[A]=[\Xi_j(x)]$ とそれ以外に分ける．
+前者は上のデータで余次元 $n^2-1$，
+後者は零でないベクトルでの線形写像の評価だから余次元 $r^2-1$ である．
+この条件を全ての $j$ で課すと，どの組合せでも
+少なくとも $m(r^2-1)>2n+n^2-1$ の余次元がある．
+よって有限次元の変分と $(x,[A])$ を併せた空間から変分への射影で，
+悪い集合の像は測度零となる．これで稠密性を得る．
+\end{proof}
+
+\begin{corollary}\label{strata}
+\eqref{span} の下で，開稠密な $\Xi$ に対して
+$R_\Xi$ は階数ごとの層に横断的にできる．
+階数 $r^2-1-a$ の集合は空か，実余次元
+$a(n^2-r^2+a)$ の滑らかな部分多様体である．
+特に $n=r=3$ では全ての点で階数六以上となる．
+\end{corollary}
+\begin{proof}
+同じ有限次元の変分を一つの計量に使い，
+$\widetilde R$ の行列の各階数の層の逆像から
+変分パラメータへの射影の正則値をとる．
+層の余次元は可逆な小行列を消去した残りの行列の成分数である．
+横断性の開性も直接確かめられる．ある階数の点で可逆な小行列を
+選ぶと，消去した残りの行列がそこで零となり，
+その全成分への微分が全射である．この性質を近傍で保てば，
+そこで現れるより高い階数の層にも横断的となる．
+コンパクト性で有限個の近傍を使えばよい．
+\end{proof}
+
+\section{線形化の逆と一様な評価}\label{estimate}
+\subsection{ポテンシャルの選択}
+背景 Hermitian 計量で形式の内積，Hodge 星印 $*$ と随伴をとる．
+$q=n-2$ とおく．以下，束値の内積は $h_{\Xi_j}$ と $\mu$ を使い，
+それを明記しない随伴もこの規約とする．
+実 $(a,a)$ 形式に対して
+\[
+       \delta u=\partial u+\bar\partial\bar u,\qquad
+                        u\in\cA^{a-1,a}(X)
+\]
+と書く．$\delta$ は実線形で，$D\delta=0$ である．
+\[
+     \cH_a=\ker D\cap\ker\delta^*
+                \quad\text{on }\cA^{a,a}_\R
+\]
+とすれば，これは実 Aeppli 群の代表となる．
+必要な楕円分解を記す．
+\[
+                       D^*D+(\delta\delta^*)^2
+\]
+は四階楕円的である．非零実余接ベクトルの $(1,0)$ 部分を
+第一余枠にとると，$D$ の記号の核は第一正則余枠またはその共役を
+因子にもつ項からなり，$\delta$ の記号の像に等しいからである．
+従って滑らかな実 $(a,a)$ 形式は
+\[
+                   \cH_a\oplus\im\delta\oplus\im D^*
+\]
+に直交分解する．実際，上の作用素の一般逆を使えばよい．
+星印で共役することで $D$ の像についても閉性と分解が得られる．
+ここで $D^*$ は型を対応させて $*D*$ に等しい．
+符号は偶数次の形式について $\int\chi\wedge D\eta=
+\int D\chi\wedge\eta$ から分かる．
+特に $U=D\chi$ のポテンシャルは
+\begin{equation}\label{gauge}
+           \delta^*\chi=0,\qquad\chi\perp\cH_q
+\end{equation}
+で一意に選べ，$H^s$ の像に対し $H^{s+2}$ のポテンシャルを得る．
+例えば上の一般逆を $D^*U$ に作用させればよい．
+
+\subsection{二階の連立系}
+以下のいずれかを仮定する．
+\begin{enumerate}
+\item \eqref{joint} が成立する．
+\item $m=1,\ r=n$ で，$R_\Xi$ が全ての点で全射，
+かつ $\Xi$ が $D$ 完全でない．
+\end{enumerate}
+$R_j=R_{\Xi_j}$，$L_j=L_{\Xi_j}$ と書く．
+$U=D\chi$ の変分のときの $v_j$ は
+$L_jv_j=-R_jD\chi$ である．\eqref{var} より
+\begin{align}
+    *d\cF_0(D\chi)&=2\sum_j D^*R_j^*v_j,\label{lin}\\
+  -\int_X\chi\wedge d\cF_0(D\chi)
+           &=2\sum_j\langle v_j,L_jv_j\rangle
+                  \asymp \sum_j\|v_j\|_{H^1}^2 .
+                                                 \label{energy}
+\end{align}
+最後の比較は \eqref{strict} と核の消滅による．
+
+\begin{proposition}\label{system}
+上のいずれの仮定でも，$d\cF_0$ は各整数 $s\ge0$ で
+\eqref{nonlinear} の両側の $H^s$ 完備化の間の有界同型である．
+また \eqref{gauge} を満たすとき
+\begin{equation}\label{coercive}
+              \|\chi\|_{H^1}^2\asymp
+                        -\int_X\chi\wedge d\cF_0(D\chi).
+\end{equation}
+\end{proposition}
+\begin{proof}
+微分作用素
+\begin{equation}\label{operator}
+ \cD(\chi,(v_j))=
+   \left(\delta\delta^*\chi-2\sum_j D^*R_j^*v_j,\
+                           (L_jv_j+R_jD\chi)_j\right)
+\end{equation}
+を使う．自己共役切断の各直和因子の内積を二倍すれば，
+二つの非対角項は負の随伴同士である．
+主記号の核をとり，元との内積の実部をとると，
+$\delta^*$ の記号で $\chi$ は消え，全ての $v_j$ は零となる．
+従って $D$ の記号を $\sigma D$ として
+$R_j(\sigma D)\chi=0$ となる．
+\eqref{joint} なら $(\sigma D)\chi=0$ である．
+第二の場合も $R$ の核は $\Xi$ の直線だが，
+$(\sigma D)\chi$ は第一正則余枠とその共役の両方を因子にもつので
+$\Xi$ の非零倍になれない．実際，第一方向に沿う
+正の階数一の形式を掛けると零になる．
+これでどちらの場合も $\chi=0$ で，二階の楕円性が従う．
+
+同じ内積を積分で使うと，核および随伴の核では
+$\delta^*\chi=0,\ v_j=0,\ R_jD\chi=0$ が従う．
+第二の場合は $D\chi=f\Xi$ なら $df\wedge\Xi=0$ で $f$ は定数，
+仮定から零である．従って両核は $\cH_q\oplus0$ である．
+
+$D$ 完全な実 $(2,2)$ 形式 $V$ に対し，
+\[
+                   \cD(\chi,(v_j))=(-*V,0)
+\]
+の右辺は随伴の核に直交する．
+楕円理論により核に直交する解をただ一つ得る．
+第一成分で $\im\delta$ への射影をとると
+$\delta\delta^*\chi=0$ なので \eqref{gauge} を満たす．
+\eqref{lin} から $d\cF_0(D\chi)=V$ である．
+逆に \eqref{gauge} を満たすポテンシャルからの解は
+必ずこの連立系を満たすので一意である．
+$H^{s+2}$ の解への評価から逆の有界性も従う．
+
+最後に \eqref{gauge} の下で \eqref{operator} の
+$H^1$ から $H^{-1}$ への評価を用いると
+\[
+  \|\chi\|_{H^1}\le C\left\|\sum_j D^*R_j^*v_j\right\|_{H^{-1}}
+                      \le C'\sum_j\|v_j\|_{H^1}.
+\]
+逆向きは $L_j$ の評価から従う．\eqref{energy} を使えばよい．
+\end{proof}
+
+\subsection{一つの計量での必要性}
+$\Xi$ が $D$ 完全なら，$\Xi$ 自身を方向にとると
+$dP_\Xi(\Xi)=0$ なので単射でない．
+一方，$r=n$ である点 $x$ で階数が $n^2-1$ より小さければ，
+$\ker R_x$ には $\Xi$ に独立な実元がある．
+$\Xi$ を単位行列とした表示で，その元から固有値の一つに
+単位行列を掛けて引く．従って非零の特異行列 $A\in\ker R_x$ がある．
+核ベクトルを第一方向とすれば
+\[
+               A=H\wedge\eta_0,\qquad
+                  H=\ii\partial\phi\wedge\bar\partial\phi
+\]
+とできる．ここで $\phi$ は実線形座標関数である．
+$\eta_0$ を小球に延長し，カットオフを掛けて
+$\eta_N=-N^{-2} e^{\ii N\phi}\eta_0$ をとる．
+任意の $\ep>0$ に対して小球を十分小さくすれば，
+大きな $N$ で
+\[
+               \|R D\eta_N\|_{L^2}
+                         \le\ep\|D\eta_N\|_{L^2},\qquad D\eta_N\ne0 .
+\]
+実際，先頭項には中心での消滅と連続性を使い，
+カットオフの微分は $N\to\infty$ で消える．
+複素化した写像でこの評価を使える．
+\eqref{lin} と $L^{-1}:L^2\to H^2$ より
+$\|dP_\Xi(D\eta_N)\|_{L^2}\le C\|R D\eta_N\|_{L^2}$
+だから，有界な逆は存在しない．
+
+\section{局所指定と解の一意性}\label{smooth}
+\begin{proof}[定理~\ref{main}，\ref{single} の証明]
+$H^s$ 上での実解析性は補題~\ref{inverse} と
+\eqref{var} による．実際，$s>n+1$ なら $H^s$ は積をとれる．
+$D$ 完全な部分空間は閉であり，滑らかな元での公式は連続に延びる．
+命題~\ref{system} より逆関数定理を適用できる．
+定理~\ref{main} の稠密性は命題~\ref{generic}，
+定理~\ref{single} の必要性は前節で示した．
+
+\proofstep{滑らかな右辺}
+滑らかな $V$ に対して低いノルムでの近傍の中で解が得られたとする．
+高いノルムでも $V$ が小さいとは限らないので，正則性を確認する．
+$\chi$ は \eqref{gauge} を満たすポテンシャルにとる．
+背景の $h_j=h_{\Xi_j}$ に関し，
+$v_j$ を未知数として $h'_j=h_j\exp(v_j)$ とおく．
+$H^{s+2}$ の未知数 $(\chi,(v_j))$ に対し，次の三種類の式を
+一つの写像の成分とする．
+\begin{enumerate}
+\item $\delta\delta^*\chi$ および $\cH_q$ への直交射影．
+\item $\ii F_{h'_j}\wedge(\Xi_j+D\chi)/\mu$ を自己共役部分の
+固定した実形に移したもの．
+\item $\sum_j(P_{h'_j}-P_{h_j})$．
+\end{enumerate}
+有限次元成分を除き値域はいずれも $H^s$ とする．
+最後の成分に $-*$ を掛けて第一の $\delta\delta^*$ の項を加えると，
+原点での線形化は，第二の成分と併せて \eqref{operator} となる．
+従って値域から定義域への有界な左逆がある．
+実際，$\cD$ の一般逆に $\cH_q$ への射影の値を加えればよい．
+この固定した左逆を写像の後に施せば，
+十分小さい解においても線形化は同型である．
+
+右辺を $(0,0,V)$ とする方程式を，座標球内の小平行移動を
+カットオフで延ばした微分同相で移す．
+未知数は滑らかな固定局所枠で成分ごとに合成しておき，
+作用素は定義域と値域の両方で座標を移す．
+従って各微分作用素の係数はパラメータに滑らかに依存する．
+有限階数の直交射影についても，積分変数を替えれば同様である．
+右辺は $V$ が滑らかだからパラメータに滑らかである．
+先の左逆を施して陰関数定理を使うと，移した解が
+$H^{s+2}$ においてパラメータに滑らかに依存することが分かる．
+実際，元の解を合成したものは連続に依存し，
+移した方程式を満たすので局所一意性を使える．
+これを小球の内部に制限すれば全ての階数の微分が得られる．
+従って $D\chi$ も滑らかである．
+
+\proofstep{大域的な一意性}
+$\cF(U_0)=\cF(U_1)$ とし，
+$\Xi_{j,k}=\Xi_j+U_k,\ U_1-U_0=D\chi$ と書く．
+各 $j$ で，両端の束計量を
+$h_{j,t}=h_{\Xi_{j,0}}\exp(ta_j)$ により結ぶ．
+この道の途中で \eqref{range} を解く必要はない．
+\eqref{var} より
+\[
+   0=\int_X\chi\wedge(\cF(U_1)-\cF(U_0))
+     =2\sum_j\int_0^1\!\!\int_X
+          \tr(a_j\ii F_{h_{j,t}})\wedge(\Xi_{j,1}-\Xi_{j,0})\,dt .
+\]
+$a_j\ne0$ なら \eqref{strict} より，
+$\Xi_{j,1}$ と掛けた積分は $t=1$ で零まで狭義に増加し，
+$\Xi_{j,0}$ と掛けた積分は $t=0$ で零から狭義に増加する．
+従ってその差は負である．よって全ての $a_j$ が零である．
+両端の平均曲率方程式を引けば $R_{\Xi_{j,0}}(U_1-U_0)=0$ となる．
+一方の端点での仮定から，命題~\ref{system} と同じく
+$U_0=U_1$ を得る．
+
+\proofstep{射影空間}
+$X=\PP^n$，$E=T_X$ とし，Fubini--Study 計量を底と束に使い，
+行列式もこれで指定する．ポテンシャルを
+$\log(1+\sum|z_i|^2)$ とすれば，原点での曲率行列の
+$dz_j\wedge d\bar z_k$ 成分は $\delta_{jk}1+E_{jk}$ である．
+実際，計量行列の定数項は単位行列，一次は零，
+二次は $-|z|^2 1-zz^*$ である．
+従って跡を除くと $E_{jk}-\delta_{jk}1/n$ で，
+\eqref{range} と全射性が成り立つ．等質性により全点で同様である．
+正則自己準同型は，$\frg$ での平均曲率が零なので平行である．
+実際，$\bar\partial u=0$ なら
+$\bar\partial\partial_hu\wedge\Xi=[F,u]\wedge\Xi=0$ であり，
+$u^{*h}$ を掛けて部分積分すれば $\partial_hu=0$ となる．
+曲率の成分と可換だからスカラーで，単純性を得る．
+また $\Xi=\omega^{n-1}$ は閉形式 $\omega$ と掛けて正の積分をもつので，
+$D$ 完全でない．これで全ての主張が従う．
+\end{proof}
+
+\section{球面の積と一次変形}\label{last}
+\begin{proof}[系~\ref{spherecor} の証明]
+\eqref{sphere} の下では指数列と $H^2(X,\Z)=0$ より
+$\operatorname{Pic}(X)=0$ である．
+$\Omega$ を零点のない正則三形式にとる．
+\cite[命題9.34の証明，定理9.54]{eqClassification} を使う．
+ここで必要なのは $H^0(T_X)=H^1(\OO_X)=0$，
+$X$ の微分同相型および $\cB_0=\{D\zeta>0\}\ne\varnothing$ である．
+同稿より $T_X$ は単純で，全ての $\Xi\in\cB_0$ で
+\eqref{range} が解け，ある実解析的な $\Xi$ では
+$R_\Xi$ は稠密開集合上全射である．
+従って $\Xi_*=0$ の代わりにその $\Xi$ 自身を基準にとれば，
+連結な $\cB_0$ で \eqref{span} は成立する．
+$\det h$ は $\Omega$ により実解析的である．
+$n=r=3$ なので，定理~\ref{main} が適用できる．
+
+命題~\ref{system} の線形方程式は滑らかな右辺に対し
+滑らかな解を与えるので，
+$\im\cT=D\cA^{1,1}_\R$ となる．
+閉実 $(2,2)$ 形式の中での余次元は実 Bott--Chern 群の次元であり，
+星印による楕円分解の双対性から $\dim_\R\cH_1$ に等しい．
+実際，$\cH_1$ の星印が，閉形式のうち $D$ の像に直交するものを与える．
+一方，\cite[補題9.33，定理9.55]{eqClassification} より
+\[
+         \cH_1\simeq H^1(X,T_X)_\R,\qquad
+     h^1(X,T_X)=0\quad\Longleftrightarrow\quad
+                   \partial\bar\partial\text{ 補題}
+\]
+である．同型は $\chi\mapsto[\partial\chi]$ と $\Omega$ による．
+従って像の余次元と第一，第二条件の同値が分かる．
+第三条件は $\cH_1=0$ なら \eqref{coercive} に他ならず，
+そうでなければ $\cH_1$ の非零元で破れる．
+\end{proof}
+
+\paragraph{判定の限界}
+一計量の線形化では $\Xi=D\zeta$ の方向が必ず核に入る．
+二計量を用いると，$\delta^*\chi=0$ の下で
+評価に残る核はちょうど一次変形の空間である．
+特に \eqref{joint} を満たす組に対し，単位 $H^1$ ノルムで
+エネルギー \eqref{energy} を零に近づける列があれば，
+$\cH_1$ の非零元の周りに集積しなければならない．
+これは \eqref{coercive} を $\cH_1$ の直交補に適用すれば従う．
+局所的な集中だけでこのような列を得ることはできない．
+一方，局所指定は与えた第二 Chern 形式の和の近くでの主張で，
+零形式まで動かせることは含意しない．
+
+\footnotesize
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}
