@@ -1,6 +1,6 @@
 # $S^3\times S^3$ 上の正則体積形式と変形
 
-2026-12-30 / v1.64　[研究方針](research/PLAN.md)・[研究ノート](research/NOTES.md)・[作業指示](AGENTS.md)・[文献](papers/references.bib)
+2026-12-30 / v1.65　[研究方針](research/PLAN.md)・[研究ノート](research/NOTES.md)・[作業指示](AGENTS.md)・[文献](papers/references.bib)
 
 正則な標準束が自明な $M_1$ の双正則同型類と変形同値類を分類する。$M_1=S^3\times S^3$、$M_N=\#_N(S^3\times S^3)$ とする。問題 C は $M_1$ 上で標準束自明かつ $\partial\bar\partial$ 補題を満たす複素構造の存在問題である。 代数次元が正なら問題 C の解にはならない。構成稿の公表、正の代数次元の分類と実現、代数次元零での存在問題を独立の課題として進める。
 
@@ -28,9 +28,11 @@
 
 **不変サイクルと同種写像**　[同種写像稿 定理1.1–1.2、系7.3–7.5](papers/cusp-isogenies.tex)。$c=1$ の標的では上の任意の始域も同じクラスの多様体となり、標的と次数を固定すれば始域の同型を除き高々一写像。次数が一を超えるのは滑らかな台の $n$ 重と加法型の $(n-1)$ 重がある場合に限る。標的を動かすと $n=3,4,6$ で素因子が全て $n$ を法として一の任意の次数、さらに $n=6$ ではその三倍を実現する。不定集合は楕円曲線一本。各連結成分は二本の等長の鎖を始点で合わせたものの直積で、次数三の一辺も一因子に限り許される。異なる頂点は変形同値でない。
 
-**階数三の格子と支配関係**　[格子比較稿 定理1.1–1.2](papers/lattice-isogenies.tex)。全台既約、$c=0$ では、与えた一例からこのクラス内の支配関係の連結成分を求める。標識の下で素数ごとの有限個の格子を比較し、最後に底の対称性で割る。二頂点間の次数は一意で、各特異値で動く格子の指数の積は次数の二乗。指数が一を超え、台が特異な値の特異曲線を合わせたものが不定集合。次数の三進付値は高々三。周期を満たす表現での非自明な例は未決。
+**階数三の格子と支配関係**　[格子比較稿 定理1.1–1.2](papers/lattice-isogenies.tex)。全台既約、$c=0$ では、与えた一例からこのクラス内の支配関係の連結成分を求める。標識の下で素数ごとの有限個の格子を比較する。底の対称性は各頂点を固定することが分解稿命題7.1から分かる。二頂点間の次数は一意で、各特異値で動く格子の指数の積は次数の二乗。指数が一を超え、台が特異な値の特異曲線を合わせたものが不定集合。次数の三進付値は高々三。周期を満たす表現での非自明な例は未決。
 
 **全ての正規な始域**　[被覆模型稿 定理1.1–1.3・7.1・8.1・9.1・11.1・12.1](papers/covering-models.tex)。標的を上の分類の一点に固定すると、標準因子が捩れの正規連結コンパクト複素三次元空間からの支配的有理型写像は、始域の**同型**を除いて有限個。各双有理同値類に滑らかな始域がただ一つあり、他は特異ファイバーの一部の成分を曲線に収縮して得る。滑らかな始域の基本群と被覆変換群はそれぞれ奇数位数の巡回群である。整数周回と退化の型から次数ごとの同型類の個数を計算できる。全台既約、$c=0$ の四点配置では、滑らかな始域からの写像は標的の底上の自己同型を除いて一意。三重に関する三進の例外が実現すれば、次数3と9の始域は普遍被覆で対応し、いずれも第二ホモロジーは位数3となる。例外の実現は未決。証明は研究草稿。
+
+**共通の始域と写像の分解**　[分解稿 定理1.1–1.2・系1.3](papers/dominant-factorizations.tex)。標準束自明、代数次元正の $S^3\times S^3$ の支配関係の各連結成分で、全てを支配する多様体は同型を除いてただ一つ。各二点間の写像は、存在すれば始域と標的の自己同型群がそれぞれ単純推移的に作用する。固定した写像の中間空間は有限分配束となる。任意の既約コンパクト複素三次元空間を中間に許し、双有理同値で割っても同様で、このときは各点が標準束自明な滑らかな模型をもち、これ以上分けられない因子の次数は奇素数かその二乗。どちらの分解でも長さと次数の多重集合は一定である。研究草稿。
 
 ## 論文
 
@@ -248,6 +250,7 @@ latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/meromorphic-rigidity.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/cusp-isogenies.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/lattice-isogenies.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/covering-models.tex"
+latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/dominant-factorizations.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/anticanonical-rings.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/surface-degrees.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/ratio-matrices.tex"
@@ -355,6 +358,7 @@ python3 scripts/zero_dimension.py
 | [disconnected_translations.py](scripts/disconnected_translations.py) | 非連結な平行移動群の稿 §§3–4、6。境界の共役、平行移動項の二つの符号、格子の捩れと消滅、固定部分群。Python 3.8 以上と SymPy |
 | [collar_bounds.py](scripts/collar_bounds.py) | 同稿 §5。跡10、14での面積の不等式、40項ずつの区間評価と尾部。Python と python-flint 0.9.0 |
 | [cusp_isogenies.py](scripts/cusp_isogenies.py) | 同種写像稿 §§5–8。鏡映の幅から全格子を二通りに列挙し、基本因子、周回群と全ての包含の指数・巡回性を検算。既定の8例40格子と幅300以下の398例964格子。Python 3.8 以上と SymPy |
+| [dominant_factorizations.py](scripts/dominant_factorizations.py) | 分解稿 §10。周回、整数環の指数、法七の全ての直線・平面からの格子、和と交わり、極大鎖を検算。Python 3.8 以上と SymPy。正則周期は未判定 |
 | [covering_models.py](scripts/covering_models.py) | 被覆模型稿 §§9–11。整数表現で、格子、ノルム条件、平行移動の軌道、実の枠の偶奇と第二ホモロジーの境界項を検算。最初の例は排除。無限系列の周期の存在は未決。Python 3.8 以上と SymPy |
 | [cone_periods.py](scripts/cone_periods.py) | 円錐面稿 §§9–11。跡3で多重のある場合の平方条件、一次・二次の Smith 標準形、射影、メリディアンとその軌道、横断性の定数。Python 3.8 以上と SymPy |
 | [six_cusps.py](scripts/six_cusps.py) | 六点稿 §§8–9。跡3の簡約、四組の辺、格子の持ち上げ五通りと外積の Smith 標準形。Python 3.8 以上と SymPy |
